@@ -20,7 +20,7 @@ import android.view.View;
 public class Gauge extends View {
 
     private static final float START = 150f, SWEEP = 240f;   // de las 8 a las 4 del reloj
-    private static final float TAU = 0.42f;                  // segundos: cuanto más alto, más suave
+    private static final float TAU = 0.10f;                  // segundos: micro-suavizado sin retrasar el velocímetro
 
     private final float k;                 // escala del lienzo de StradaOS (px por unidad)
     private int accent, ring, soft;
@@ -89,9 +89,10 @@ public class Gauge extends View {
 
     /** Velocidad ya en la unidad elegida. Sin GPS la aguja vuelve a cero y el número muestra «--». */
     public void setSpeed(float v, boolean hasFix) {
+        boolean prevOk = ok;
         ok = hasFix;
         float t = hasFix ? Math.max(0, Math.min(max * 1.05f, v)) : 0;
-        if (t == target) { if (!hasFix) invalidate(); return; }
+        if (t == target) { if (prevOk != hasFix) invalidate(); return; }
         target = t;
         if (last == 0) last = SystemClock.uptimeMillis() - 16;
         postInvalidateOnAnimation();
@@ -203,7 +204,7 @@ public class Gauge extends View {
         if (number) {
             pBig.setColor(ring);
             pBig.setTextSize(r * (small ? 0.46f : 0.40f));
-            String s = ok ? String.valueOf(Math.round(val < 1.5f && target == 0 ? 0 : val)) : "--";
+            String s = ok ? String.valueOf(Math.round(val < 0.5f && target == 0 ? 0 : val)) : "--";
             c.drawText(s, cx, cy + r * (small ? 0.16f : 0.14f), pBig);
             c.drawText(unit, cx, cy - r * (small ? 0.24f : 0.26f), pUnit);
         } else {

@@ -24,7 +24,7 @@ import android.view.View;
 public class FaroGauge extends View {
 
     private static final float START = 135f, SWEEP = 270f;
-    private static final float TAU = 0.42f;
+    private static final float TAU = 0.10f;
 
     private final float k;
     private int mode = 2;
@@ -86,9 +86,10 @@ public class FaroGauge extends View {
 
     /** Velocidad ya en la unidad elegida. Sin GPS el avance vuelve a cero y el número muestra «--». */
     public void setSpeed(float v, boolean hasFix) {
+        boolean prevOk = ok;
         ok = hasFix;
         float t = hasFix ? Math.max(0, Math.min(max * 1.05f, v)) : 0;
-        if (t == target) { invalidate(); return; }
+        if (t == target) { if (prevOk != hasFix) invalidate(); return; }
         target = t;
         if (last == 0) last = SystemClock.uptimeMillis() - 16;
         postInvalidateOnAnimation();
@@ -135,7 +136,7 @@ public class FaroGauge extends View {
             c.drawCircle(cx, cy, d / 2f, pBg);
         }
         float frac = Math.max(0, Math.min(1, val / max));
-        String num = ok ? String.valueOf(Math.round(val < 1.5f && target == 0 ? 0 : val)) : "--";
+        String num = ok ? String.valueOf(Math.round(val < 0.5f && target == 0 ? 0 : val)) : "--";
         String unit = mph ? "mph" : "km/h";
         if (mode == 0) { drawDigital(c, w, h, cx, cy, d, frac, num, unit); return; }
 
