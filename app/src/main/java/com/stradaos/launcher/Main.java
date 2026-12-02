@@ -488,6 +488,7 @@ public class Main extends Activity {
         odoRunning = false;
         if (odoPending > 0) prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
         Nav.shutdownTts();
+        stopSpeedTicker();
         Guard.stopWatchdog();
         super.onDestroy();
     }
@@ -615,7 +616,7 @@ public class Main extends Activity {
         idleView = ov;
         root.addView(ov, new FrameLayout.LayoutParams(-1, -1));
         updateIdleClock();
-        setGps(lastOk, lastKmh);
+        showSpeed(true);
     }
 
     private void hideIdle() {
@@ -1361,6 +1362,7 @@ public class Main extends Activity {
     private void build0(int W, int H) {
         root.removeAllViews();
         idleView = null; idleClock = idleDate = idleSpeedTv = null; idleGauge = null;
+        lastDispStr = null; lastGpsBadgeKey = null;
         // versión de prueba: simular otra pantalla (p. ej. una ancha de 1920x720 en una tablet)
         int sim = getPackageName().endsWith(".debug") ? prefs.getInt("sim_screen", 0) : 0;
         if (sim > 0) {
@@ -9400,7 +9402,7 @@ public class Main extends Activity {
     private void startGps() {
         if (gpsStartAt == 0) gpsStartAt = SystemClock.elapsedRealtime();
         try {
-            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, gpsListener);
+            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 250, 0, gpsListener);
             try { lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 10000, 0, netListener); } catch (Throwable ignored) { }
         } catch (Exception e) {
             setGps(false, 0);
@@ -9408,6 +9410,7 @@ public class Main extends Activity {
     }
 
     private void stopGps() {
+        stopSpeedTicker();
         try { lm.removeUpdates(gpsListener); } catch (Exception ignored) { }
         try { lm.removeUpdates(netListener); } catch (Exception ignored) { }
     }
@@ -9415,11 +9418,142 @@ public class Main extends Activity {
     private float lastKmh;
     private boolean lastOk;
 
+    // Monotonic Fix-Paced Speed Interpolator (glides across measured fix interval at 30Hz while changing, 0 CPU when steady)
+    private float dispKmh = 0f;
+    private float animStartKmh = 0f;
+    private float animEndKmh = 0f;
+    private long animStartMs = 0L;
+    private long animDurMs = 0L;
+    private long prevFixMs = 0L;
+    private float fixPeriodMs = 1000f;
+    private String lastDispStr = null;
+    private String lastGpsBadgeKey = null;
+    private boolean tickerRunning = false;
+
+    private float sampleDispKmh(long now) {
+        if (animDurMs <= 0L) return animEndKmh;
+        long el = now - animStartMs;
+        if (el <= 0L) return animStartKmh;
+        if (el >= animDurMs) return animEndKmh;
+        return animStartKmh + (animEndKmh - animStartKmh) * ((float) el / (float) animDurMs);
+    }
+
+    private final Runnable speedTicker = new Runnable() {
+        @Override
+        public void run() {
+            if (!lastOk || !Float.isNaN(obdKmh())) {
+                tickerRunning = false;
+                return;
+            }
+            long now = SystemClock.elapsedRealtime();
+            dispKmh = sampleDispKmh(now);
+            boolean done = animDurMs <= 0L || (now - animStartMs) >= animDurMs
+                    || Math.abs(animEndKmh - dispKmh) < 0.05f;
+            if (done) {
+                dispKmh = animEndKmh;
+                animDurMs = 0L;
+            }
+            renderSpeedViews(false, true, dispKmh, dispKmh, false, false);
+            if (done) {
+                tickerRunning = false;
+            } else {
+                h.postDelayed(this, 33);
+            }
+        }
+    };
+
+    private void startSpeedTicker() {
+        if (!tickerRunning) {
+            tickerRunning = true;
+            h.postDelayed(speedTicker, 33);
+        }
+    }
+
+    private void stopSpeedTicker() {
+        tickerRunning = false;
+        h.removeCallbacks(speedTicker);
+    }
+
     private void setGps(boolean ok, float kmh) {
-        lastKmh = kmh;
-        lastOk = ok;
-        if (!ok && speedTv != null) lastFix = 0;
-        showSpeed();
+        if (Float.isNaN(kmh) || Float.isInfinite(kmh) || kmh < 0f) kmh = 0f;
+        if (!ok) {
+            lastKmh = 0f;
+            lastOk = false;
+            if (speedTv != null) lastFix = 0;
+            prevFixMs = 0L;
+            fixPeriodMs = 1000f;
+            dispKmh = 0f;
+            animStartKmh = 0f;
+            animEndKmh = 0f;
+            animStartMs = 0L;
+            animDurMs = 0L;
+            stopSpeedTicker();
+            showSpeed(false);
+            return;
+        }
+        long now = SystemClock.elapsedRealtime();
+        if (prevFixMs > 0L) dispKmh = sampleDispKmh(now);
+        if (prevFixMs == 0L) {
+            float clean = kmh < 2.0f ? 0f : kmh;
+            lastKmh = kmh;
+            lastOk = true;
+            prevFixMs = now;
+            fixPeriodMs = 1000f;
+            dispKmh = clean;
+            animStartKmh = clean;
+            animEndKmh = clean;
+            animStartMs = now;
+            animDurMs = 0L;
+        } else {
+            long dtMs = now - prevFixMs;
+            if (dtMs > 3000L) {
+                fixPeriodMs = 1000f;
+            } else {
+                if (dtMs >= 80L && dtMs <= 2500L) {
+                    fixPeriodMs = 0.75f * fixPeriodMs + 0.25f * dtMs;
+                }
+                float dtSec = Math.max(0.25f, Math.min(2.5f, dtMs / 1000f));
+                float maxUp = 35f * dtSec, maxDown = 55f * dtSec;
+                if (kmh - lastKmh > maxUp) kmh = lastKmh + maxUp;
+                else if (lastKmh - kmh > maxDown) kmh = Math.max(0f, lastKmh - maxDown);
+            }
+            lastKmh = kmh;
+            lastOk = true;
+            prevFixMs = now;
+            float clean = kmh < 2.0f ? 0f : kmh;
+            float delta = clean - dispKmh;
+            if (Math.abs(delta) < 0.35f) {
+                dispKmh = clean;
+                animStartKmh = clean;
+                animEndKmh = clean;
+                animStartMs = now;
+                animDurMs = 0L;
+            } else {
+                long dur;
+                if (dtMs > 3000L) dur = 450L;
+                else if (clean == 0f) dur = Math.round(Math.min(550f, Math.max(150f, fixPeriodMs * 0.60f)));
+                else if (delta < -3.0f) dur = Math.round(Math.min(850f, Math.max(100f, fixPeriodMs * 0.72f)));
+                else dur = Math.round(Math.min(1100f, Math.max(80f, fixPeriodMs * 0.95f)));
+                animStartKmh = dispKmh;
+                animEndKmh = clean;
+                animStartMs = now;
+                animDurMs = dur;
+            }
+        }
+
+        float ob = obdKmh();
+        if (!Float.isNaN(ob)) {
+            stopSpeedTicker();
+            showSpeed(false);
+        } else if (animDurMs > 0L && Math.abs(animEndKmh - dispKmh) >= 0.1f) {
+            renderSpeedViews(false, true, dispKmh, dispKmh, false, true);
+            startSpeedTicker();
+        } else {
+            dispKmh = animEndKmh;
+            animDurMs = 0L;
+            stopSpeedTicker();
+            renderSpeedViews(false, true, dispKmh, dispKmh, false, true);
+        }
     }
 
     /**
@@ -9458,39 +9592,69 @@ public class Main extends Activity {
     }
 
     private void showSpeed() {
+        showSpeed(false);
+    }
+
+    private void showSpeed(boolean force) {
         float ob = obdKmh();
         boolean fromObd = !Float.isNaN(ob);
         speedFromObd = fromObd;
-        boolean ok = fromObd || lastOk;
-        float kmh = fromObd ? ob : lastKmh;
-        float conv = useMph() ? kmh * 0.621371f : kmh;
-        if (!fromObd) conv = speedFix(conv);      // la corrección del velocímetro es para el GPS
-        if (idleView != null) {
-            float iv = conv;
-            if (idleSpeedTv != null) idleSpeedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : iv)) : "--");
-            if (idleGauge != null) idleGauge.setSpeed(kmh < 2 ? 0 : iv, ok);
+        if (fromObd) {
+            stopSpeedTicker();
+            dispKmh = ob;
+            renderSpeedViews(true, true, ob, ob, force, true);
+            return;
         }
+        if (!lastOk) {
+            renderSpeedViews(false, false, 0f, 0f, force, true);
+            return;
+        }
+        dispKmh = sampleDispKmh(SystemClock.elapsedRealtime());
+        renderSpeedViews(false, true, dispKmh, dispKmh, force, true);
+    }
+
+    private void renderSpeedViews(boolean fromObd, boolean ok, float digitKmh, float gaugeKmh, boolean force, boolean updateTag) {
+        boolean mph = useMph();
+        float digitVal = (digitKmh < 0.05f) ? 0f : (mph ? digitKmh * 0.621371f : digitKmh);
+        float gaugeVal = (gaugeKmh < 0.05f) ? 0f : (mph ? gaugeKmh * 0.621371f : gaugeKmh);
+        if (!fromObd) {
+            if (digitKmh >= 0.05f) digitVal = speedFix(digitVal);
+            if (gaugeKmh >= 0.05f) gaugeVal = speedFix(gaugeVal);
+        }
+        String numStr = ok ? String.valueOf(Math.round(digitVal)) : "--";
+        String dispKey = ok + ":" + numStr + ":" + mph;
+
+        if (force || !dispKey.equals(lastDispStr)) {
+            lastDispStr = dispKey;
+            if (idleView != null && idleSpeedTv != null) idleSpeedTv.setText(numStr);
+            if (speedTv != null) speedTv.setText(numStr);
+            if (topSpeedTv != null) topSpeedTv.setText(numStr + " " + (mph ? "mph" : "km/h"));
+        }
+        if (idleView != null && idleGauge != null) idleGauge.setSpeed(gaugeVal, ok);
         if (speedTv == null) return;
-        float v = conv;
-        speedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--");
-        if (carGauge != null) carGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-        if (mapGauge != null) mapGauge.setSpeed(kmh < 2 ? 0 : v, ok);
+
+        if (carGauge != null) carGauge.setSpeed(gaugeVal, ok);
+        if (mapGauge != null) mapGauge.setSpeed(gaugeVal, ok);
         if (faroGauge != null) {
-            faroGauge.setSpeed(kmh < 2 ? 0 : v, ok);
+            faroGauge.setSpeed(gaugeVal, ok);
             int lim = Nav.active != null && Nav.curSpeedLimitKmh > 0
-                ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0;
+                ? (mph ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0;
             faroGauge.setLimit(lim);
         }
         if (ckGauge != null) {
-            ckGauge.setSpeed(kmh < 2 ? 0 : v, ok);
+            ckGauge.setSpeed(gaugeVal, ok);
             ckGauge.setLimit(Nav.active != null && Nav.curSpeedLimitKmh > 0
-                ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0);
+                ? (mph ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0);
         }
-        if (topSpeedTv != null) topSpeedTv.setText((ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--") + " " + (useMph() ? "mph" : "km/h"));
+
         int gs = ok ? 0 : gpsState();
-        gpsTv.setText(fromObd ? "OBD" : ok ? "GPS" : I18n.t(gs == 1 ? "Sin permiso" : gs == 2 ? "GPS apagado" : "Buscando GPS"));
-        gpsDot.setBackground(round(ok ? 0xFF3DDC84 : MUTED, 4));
-        updateMapTag();
+        String badgeKey = fromObd ? "OBD" : ok ? "GPS" : ("S" + gs);
+        if (force || !badgeKey.equals(lastGpsBadgeKey)) {
+            lastGpsBadgeKey = badgeKey;
+            gpsTv.setText(fromObd ? "OBD" : ok ? "GPS" : I18n.t(gs == 1 ? "Sin permiso" : gs == 2 ? "GPS apagado" : "Buscando GPS"));
+            gpsDot.setBackground(round(ok ? 0xFF3DDC84 : MUTED, 4));
+        }
+        if (updateTag) updateMapTag();
     }
 
     private View.OnClickListener mediaClick(final int code) {

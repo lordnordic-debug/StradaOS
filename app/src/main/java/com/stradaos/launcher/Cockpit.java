@@ -354,7 +354,7 @@ final class Cockpit {
      * (navegación integrada) va abajo, en el hueco de la escala. Se acerca a la velocidad nueva cuadro a cuadro.
      */
     static final class Gauge extends View {
-        private static final float START = 150f, SWEEP = 240f, TAU = 0.42f;
+        private static final float START = 150f, SWEEP = 240f, TAU = 0.10f;
         private final float k;
         private boolean light, mph, ok;
         private int accent = Main.RED, text = 0xFFF2F3F5, muted = 0xFF8C919A;
@@ -400,9 +400,10 @@ final class Cockpit {
         void setRpm(float rpm) { if (tach.set(rpm)) postInvalidateOnAnimation(); }
 
         void setSpeed(float v, boolean hasFix) {
+            boolean prevOk = ok;
             ok = hasFix;
             float t = hasFix ? Math.max(0, Math.min(max * 1.05f, v)) : 0;
-            if (t == target) { invalidate(); return; }
+            if (t == target) { if (prevOk != hasFix) invalidate(); return; }
             target = t;
             if (last == 0) last = SystemClock.uptimeMillis() - 16;
             postInvalidateOnAnimation();
@@ -488,7 +489,7 @@ final class Cockpit {
 
             // número y unidad, centrados juntos
             boolean rpm = tach.visible();
-            String n = ok ? String.valueOf(Math.round(val < 1.5f && target == 0 ? 0 : val)) : "--";
+            String n = ok ? String.valueOf(Math.round(val < 0.5f && target == 0 ? 0 : val)) : "--";
             String u = mph ? "mph" : "km/h";
             big.setTextSize(rf * 0.40f);
             big.setColor(text);
