@@ -8371,10 +8371,87 @@ public class Main extends Activity {
         Nav.Place p = Nav.savedPlace(this, key);
         if (p == null) {
             toast("Configura «" + label + "» primero en Navegación");
-            if (prefs.getBoolean("map_live", true)) openNavSearch();
+            promptSavedSlot(key, label);
             return;
         }
+        String navApp = prefs.getString("nav_app", null);
+        if (!"internal".equals(navApp) && p.lat != 0 && p.lon != 0) {
+            int slash = navApp != null ? navApp.indexOf('/') : -1;
+            String pkg = navApp != null ? (slash > 0 ? navApp.substring(0, slash) : navApp) : firstInstalled(NAV_PKGS);
+            if (pkg != null && launchExternalNavTo(pkg, p.lat, p.lon)) return;
+        }
         startInternalNav(p);
+    }
+
+    private boolean launchExternalNavTo(String pkg, double lat, double lon) {
+        if ("com.google.android.apps.maps".equals(pkg) || "com.google.android.apps.mapslite".equals(pkg)) {
+            try {
+                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("google.navigation:q=" + lat + "," + lon));
+                i.setPackage(pkg);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+                return true;
+            } catch (Throwable ignored) { }
+        } else if ("com.waze".equals(pkg)) {
+            try {
+                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://waze.com/ul?ll=" + lat + "," + lon + "&navigate=yes"));
+                i.setPackage(pkg);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+                return true;
+            } catch (Throwable ignored) { }
+        }
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("geo:" + lat + "," + lon + "?q=" + lat + "," + lon));
+            i.setPackage(pkg);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+            return true;
+        } catch (Throwable ignored) { }
+        if (!"com.google.android.apps.maps".equals(pkg) && installed("com.google.android.apps.maps")) {
+            try {
+                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("google.navigation:q=" + lat + "," + lon));
+                i.setPackage("com.google.android.apps.maps");
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+                return true;
+            } catch (Throwable ignored) { }
+        }
+        return false;
+    }
+
+    private void promptSavedSlot(final String key, final String label) {
+        final Nav.Place saved = Nav.savedPlace(this, key);
+        String title = I18n.t(label) + (saved != null && saved.name != null ? " (" + saved.name + ")" : "");
+        String[] items = saved != null ? new String[]{
+            I18n.t("Ir ahora"),
+            I18n.t("Actualizar con GPS actual"),
+            I18n.t("Buscar dirección"),
+            I18n.t("Borrar")
+        } : new String[]{
+            I18n.t("Guardar posición GPS actual"),
+            I18n.t("Buscar dirección")
+        };
+        new TB(this, dlg()).raw()
+            .setTitle(title)
+            .setItems(items, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (saved != null) {
+                        if (w == 0) navigateSavedSlot(key, label);
+                        else if (w == 1) saveCurrentGpsAs(key, label);
+                        else if (w == 2) openNavSearch();
+                        else {
+                            Nav.setSavedPlace(Main.this, key, null);
+                            toast("Eliminado");
+                        }
+                    } else {
+                        if (w == 0) saveCurrentGpsAs(key, label);
+                        else openNavSearch();
+                    }
+                }
+            })
+            .setNegativeButton(I18n.t("Cancelar"), null)
+            .show();
     }
 
 
