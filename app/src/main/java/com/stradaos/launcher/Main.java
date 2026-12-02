@@ -1916,7 +1916,7 @@ public class Main extends Activity {
         chip.setVisibility(prefs.getString("car_tag", "").trim().length() == 0 ? View.GONE : View.VISIBLE);
         placeWrap(card, chip, 20, 46);
 
-        Bitmap photo = CarPhoto.load(this);
+        Bitmap photo = CarPhoto.load(this, LIGHT);
         if (photo != null) {
             ImageView car = new ImageView(this);
             // 2.18: una foto con fondo (sin recortar) llena el recuadro con esquinas redondas; la recortada, como siempre
@@ -1946,7 +1946,7 @@ public class Main extends Activity {
             if (152 + dy < 110) t.setVisibility(View.GONE);   // con el velocímetro analógico el recuadro es bajo
             place(card, ph, 18, 82, 264, 152 + dy);
             ph.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { pickPhoto(); }
+                public void onClick(View v) { photoMenu(); }
             });
         }
 
@@ -4811,7 +4811,7 @@ public class Main extends Activity {
         View.OnLongClickListener photoLong = new View.OnLongClickListener() {
             public boolean onLongClick(View v) { photoMenu(); return true; }
         };
-        Bitmap photo = CarPhoto.load(this);
+        Bitmap photo = CarPhoto.load(this, LIGHT);
         if (photo != null) {
             boolean cut = false;
             try { cut = CarPhoto.hasTransparency(photo); } catch (Throwable ignored) { }
@@ -4854,7 +4854,7 @@ public class Main extends Activity {
             ph.addView(t, new LinearLayout.LayoutParams(-1, -2));
             if (ch < 90) t.setVisibility(View.GONE);
             place(card, ph, px0, cy + 4, pw, ch - 8);
-            ph.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pickPhoto(); } });
+            ph.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { photoMenu(); } });
         }
         float ox = sk * (stripY + stripH) / hh + m;   // la barrita del mantenimiento sigue el borde inclinado
         if (oilHome) premOilStrip(card, ox, stripY, w - ox - m, stripH);
@@ -7931,7 +7931,7 @@ public class Main extends Activity {
             // carros sin GPS: la foto del vehículo (o su ícono) en lugar de la velocidad
             sv.setVisibility(View.GONE);
             g.setVisibility(View.GONE);
-            Bitmap photo = CarPhoto.load(this);
+            Bitmap photo = CarPhoto.load(this, LIGHT);
             float pw = w - 2 * m + 8, ph = hh - 34 - 10;
             if (photo != null) {
                 ImageView car = new ImageView(this);
@@ -10501,21 +10501,67 @@ public class Main extends Activity {
     // ── foto del vehículo ──
 
     private static final int REQ_PHOTO = 41;
+    private int targetPhotoSlot = CarPhoto.SLOT_SINGLE;
 
     private void photoMenu() {
-        final boolean has = CarPhoto.load(this) != null;
-        String[] opts = has ? new String[]{"Elegir otra foto", "Quitar la foto"} : new String[]{"Elegir foto"};
-        new TB(this, dlg())
-            .setTitle("Foto del vehículo")
-            .setItems(opts, new DialogInterface.OnClickListener() {
+        final boolean hasDay = CarPhoto.hasDay(this);
+        final boolean hasNight = CarPhoto.hasNight(this);
+        final boolean hasSingle = CarPhoto.hasSingle(this);
+        final boolean hasAny = CarPhoto.hasAny(this);
+
+        String dayStatus = hasDay ? " (" + I18n.t("Configurada") + ")" : "";
+        String nightStatus = hasNight ? " (" + I18n.t("Configurada") + ")" : "";
+        String singleStatus = hasSingle ? " (" + I18n.t("Configurada") + ")" : "";
+
+        List<String> items = new ArrayList<String>();
+        final List<Integer> actions = new ArrayList<Integer>();
+
+        items.add(I18n.t("Foto de día (Modo claro)") + dayStatus);
+        actions.add(1);
+
+        items.add(I18n.t("Foto de noche (Modo oscuro)") + nightStatus);
+        actions.add(2);
+
+        items.add(I18n.t("Foto única (Ambos modos)") + singleStatus);
+        actions.add(0);
+
+        int slotCount = (hasDay ? 1 : 0) + (hasNight ? 1 : 0) + (hasSingle ? 1 : 0);
+        if (hasDay && slotCount > 1) {
+            items.add(I18n.t("Quitar foto de día"));
+            actions.add(4);
+        }
+        if (hasNight && slotCount > 1) {
+            items.add(I18n.t("Quitar foto de noche"));
+            actions.add(5);
+        }
+        if (hasAny) {
+            items.add(I18n.t(slotCount > 1 ? "Quitar todas las fotos" : "Quitar la foto"));
+            actions.add(3);
+        }
+
+        new TB(this, dlg()).raw()
+            .setTitle(I18n.t("Foto del vehículo"))
+            .setItems(items.toArray(new String[0]), new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
-                    if (w == 0) pickPhoto();
-                    else { CarPhoto.delete(Main.this); rebuild(); }
+                    int action = actions.get(w);
+                    if (action == 1) pickPhoto(CarPhoto.SLOT_DAY);
+                    else if (action == 2) pickPhoto(CarPhoto.SLOT_NIGHT);
+                    else if (action == 0) pickPhoto(CarPhoto.SLOT_SINGLE);
+                    else if (action == 4) { CarPhoto.delete(Main.this, CarPhoto.SLOT_DAY); rebuild(); }
+                    else if (action == 5) { CarPhoto.delete(Main.this, CarPhoto.SLOT_NIGHT); rebuild(); }
+                    else if (action == 3) { CarPhoto.deleteAll(Main.this); rebuild(); }
                 }
-            }).show();
+            })
+            .setNegativeButton(I18n.t("Cancelar"), null)
+            .show();
     }
 
     private void pickPhoto() {
+        pickPhoto(CarPhoto.SLOT_SINGLE);
+    }
+
+    private void pickPhoto(int slot) {
+        targetPhotoSlot = slot;
         new TB(this, dlg())
             .setTitle("¿De dónde sacamos la foto?")
             .setMessage("Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.")
@@ -10713,7 +10759,7 @@ public class Main extends Activity {
             .setView(col)
             .setPositiveButton("Usar esta", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
-                    if (CarPhoto.save(Main.this, shown)) { toast("Foto guardada"); rebuild(); }
+                    if (CarPhoto.save(Main.this, shown, targetPhotoSlot)) { toast("Foto guardada"); rebuild(); }
                     else toast("No se pudo guardar la foto");
                 }
             })
@@ -11863,7 +11909,9 @@ public class Main extends Activity {
         row(c, "Nombre del vehículo", null, prefs.getString("car_name", "Mi vehículo"), edit("car_name", "Nombre del vehículo", "Mi vehículo"));
         row(c, "Etiqueta", "Versión o placa. Déjala vacía para ocultarla", prefs.getString("car_tag", ""), edit("car_tag", "Etiqueta (vacío para ocultarla)", ""));
         LinearLayout f = section(body, "Foto");
-        row(f, "Foto del vehículo", "Se usa tal cual; si quieres, le puedes quitar el fondo", CarPhoto.load(this) != null ? "Configurada" : "Sin foto",
+        String photoState = CarPhoto.hasDay(this) && CarPhoto.hasNight(this) ? "Día y noche"
+                : CarPhoto.hasAny(this) ? "Configurada" : "Sin foto";
+        row(f, "Foto del vehículo", "Se usa tal cual; si quieres, le puedes quitar el fondo", photoState,
             new Runnable() { public void run() { photoMenu(); } });
         LinearLayout un = section(body, "Unidades");
         String su = prefs.getString("speed_unit", "auto");

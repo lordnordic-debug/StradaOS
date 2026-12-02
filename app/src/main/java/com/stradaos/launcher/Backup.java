@@ -16,6 +16,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -55,8 +56,8 @@ public class Backup {
 
     // ───────────────────────── crear ─────────────────────────
 
-    private static String photoCache;
-    private static long photoStamp = -1;
+    private static final Map<String, String> photoCache = new HashMap<String, String>();
+    private static final Map<String, String> photoSig = new HashMap<String, String>();
 
     /** El texto de la copia (JSON). */
     static String build(Context c) throws Exception {
@@ -91,21 +92,38 @@ public class Backup {
         }
         root.put("prefs", pr);
         // la foto del vehículo (un PNG pequeño) va dentro del mismo archivo
-        File photo = new File(c.getFilesDir(), CarPhoto.FILE);
-        if (photo.isFile() && photo.length() > 0 && photo.length() < 6L * 1024 * 1024) {
-            synchronized (Backup.class) {
-                if (photoCache == null || photoStamp != photo.lastModified()) {
-                    photoCache = Base64.encodeToString(readAll(new FileInputStream(photo)), Base64.NO_WRAP);
-                    photoStamp = photo.lastModified();
-                }
-                root.put("photo", photoCache);
-            }
-        }
+        putPhoto(root, "photo", new File(c.getFilesDir(), CarPhoto.FILE));
+        putPhoto(root, "photo_day", new File(c.getFilesDir(), CarPhoto.FILE_DAY));
+        putPhoto(root, "photo_night", new File(c.getFilesDir(), CarPhoto.FILE_NIGHT));
         // íconos propios de las apps (PNG pequeños); siempre va, aunque esté vacío: al restaurar se reemplazan
         JSONObject ic = new JSONObject();
         for (Map.Entry<String, byte[]> e : AppIcons.all(c).entrySet()) ic.put(e.getKey(), Base64.encodeToString(e.getValue(), Base64.NO_WRAP));
         root.put("icons", ic);
         return root.toString();
+    }
+
+    private static void putPhoto(JSONObject root, String key, File photo) {
+        try {
+            if (!photo.isFile() || photo.length() <= 0 || photo.length() >= 6L * 1024 * 1024) {
+                synchronized (Backup.class) {
+                    photoCache.remove(key);
+                    photoSig.remove(key);
+                }
+                return;
+            }
+            String sig = photo.lastModified() + ":" + photo.length();
+            String enc;
+            synchronized (Backup.class) {
+                if (!sig.equals(photoSig.get(key)) || photoCache.get(key) == null) {
+                    enc = Base64.encodeToString(readAll(new FileInputStream(photo)), Base64.NO_WRAP);
+                    photoCache.put(key, enc);
+                    photoSig.put(key, sig);
+                } else {
+                    enc = photoCache.get(key);
+                }
+            }
+            root.put(key, enc);
+        } catch (Throwable ignored) { }
     }
 
     static byte[] readAll(InputStream in) throws Exception {
@@ -329,7 +347,9 @@ public class Backup {
             i.version = root.optString("version", "");
             i.device = root.optString("device", "");
             i.settings = pr.length();
-            i.photo = root.optString("photo", "").length() > 0;
+            i.photo = root.optString("photo", "").length() > 0
+                    || root.optString("photo_day", "").length() > 0
+                    || root.optString("photo_night", "").length() > 0;
             return i;
         } catch (Throwable e) { return null; }
     }
@@ -373,8 +393,9 @@ public class Backup {
                 }
             }
             e.putBoolean("setup_done", true);   // quien restaura ya configuró: no se repite el asistente
-            String photo = root.optString("photo", "");
-            byte[] data = photo.length() > 0 ? Base64.decode(photo, Base64.DEFAULT) : null;   // antes de guardar: si está dañada, no se cambia nada
+            byte[] dataSingle = decodePhoto(root, "photo");   // antes de guardar: si está dañada, no se cambia nada
+            byte[] dataDay = decodePhoto(root, "photo_day");
+            byte[] dataNight = decodePhoto(root, "photo_night");
             // íconos propios: las copias anteriores no los traen y entonces se quedan los de ahora
             JSONObject ic = root.optJSONObject("icons");
             Map<String, byte[]> icons = null;
@@ -384,15 +405,52 @@ public class Backup {
                 while (ik.hasNext()) { String n = ik.next(); icons.put(n, Base64.decode(ic.getString(n), Base64.DEFAULT)); }
             }
             if (!e.commit()) return "No se pudo guardar la configuración";
-            if (data != null && data.length > 0) {
-                FileOutputStream os = new FileOutputStream(new File(c.getFilesDir(), CarPhoto.FILE));
-                try { os.write(data); } finally { os.close(); }
+            if (dataSingle != null || dataDay != null || dataNight != null) {
+                writeOrDeletePhoto(new File(c.getFilesDir(), CarPhoto.FILE), dataSingle);
+                writeOrDeletePhoto(new File(c.getFilesDir(), CarPhoto.FILE_DAY), dataDay);
+                writeOrDeletePhoto(new File(c.getFilesDir(), CarPhoto.FILE_NIGHT), dataNight);
+                CarPhoto.clearCache();
             }
             if (icons != null) AppIcons.replaceAll(c, icons);
             return null;
         } catch (Throwable ex) {
             Guard.log("Restaurar copia: " + ex);
             return "La copia está dañada o incompleta";
+        }
+    }
+
+    private static byte[] decodePhoto(JSONObject root, String key) {
+        String photo = root.optString(key, "");
+        if (photo.length() == 0) return null;
+        byte[] data = Base64.decode(photo, Base64.DEFAULT);
+        return data != null && data.length > 0 ? data : null;
+    }
+
+    private static void writeOrDeletePhoto(File target, byte[] data) throws Exception {
+        if (data == null || data.length == 0) {
+            if (target.exists()) target.delete();
+            return;
+        }
+        File tmp = new File(target.getParentFile(), target.getName() + ".tmp");
+        FileOutputStream os = null;
+        try {
+            os = new FileOutputStream(tmp);
+            os.write(data);
+            os.flush();
+            os.close();
+            os = null;
+            if (!tmp.renameTo(target)) {
+                if (target.exists()) target.delete();
+                if (!tmp.renameTo(target)) {
+                    tmp.delete();
+                    throw new Exception("No se pudo escribir " + target.getName());
+                }
+            }
+        } catch (Throwable ex) {
+            tmp.delete();
+            throw ex instanceof Exception ? (Exception) ex : new Exception(ex);
+        } finally {
+            if (os != null) try { os.close(); } catch (Throwable ignored) { }
         }
     }
 }
