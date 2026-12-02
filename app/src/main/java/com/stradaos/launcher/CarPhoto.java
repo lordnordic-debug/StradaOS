@@ -15,7 +15,48 @@ import java.io.InputStream;
 public class CarPhoto {
 
     static final String FILE = "car_custom.png";
+    static final String FILE_DAY = "car_custom_day.png";
+    static final String FILE_NIGHT = "car_custom_night.png";
+
+    public static final int SLOT_SINGLE = 0;
+    public static final int SLOT_DAY = 1;
+    public static final int SLOT_NIGHT = 2;
     static final int MAX = 900;          // lado máximo al procesar (memoria/CPU de pantallas antiguas)
+
+    private static String cacheName;
+    private static long cacheStamp = -1;
+    private static long cacheLen = -1;
+    private static Bitmap cacheBmp;
+
+    public static synchronized void clearCache() {
+        cacheName = null;
+        cacheStamp = -1;
+        cacheLen = -1;
+        cacheBmp = null;
+    }
+
+    private static synchronized Bitmap decodeCached(File f) {
+        if (!f.isFile() || f.length() <= 0) return null;
+        String name = f.getName();
+        long stamp = f.lastModified();
+        long len = f.length();
+        if (cacheBmp != null && !cacheBmp.isRecycled()
+                && name.equals(cacheName) && stamp == cacheStamp && len == cacheLen) {
+            return cacheBmp;
+        }
+        try {
+            Bitmap b = BitmapFactory.decodeFile(f.getAbsolutePath());
+            if (b != null) {
+                cacheName = name;
+                cacheStamp = stamp;
+                cacheLen = len;
+                cacheBmp = b;
+            }
+            return b;
+        } catch (Throwable e) {
+            return null;
+        }
+    }
 
     public interface Opener { InputStream open() throws Exception; }
 
@@ -281,24 +322,93 @@ public class CarPhoto {
         return out;
     }
 
+    static String fileName(int slot) {
+        if (slot == SLOT_DAY) return FILE_DAY;
+        if (slot == SLOT_NIGHT) return FILE_NIGHT;
+        return FILE;
+    }
+
     public static boolean save(Context ctx, Bitmap b) {
+        return save(ctx, b, SLOT_SINGLE);
+    }
+
+    public static boolean save(Context ctx, Bitmap b, int slot) {
+        File dir = ctx.getFilesDir();
+        String name = fileName(slot);
+        File dst = new File(dir, name);
+        File tmp = new File(dir, name + ".tmp");
+        FileOutputStream os = null;
         try {
-            FileOutputStream os = new FileOutputStream(new File(ctx.getFilesDir(), FILE));
-            b.compress(Bitmap.CompressFormat.PNG, 100, os);
+            os = new FileOutputStream(tmp);
+            if (!b.compress(Bitmap.CompressFormat.PNG, 100, os)) {
+                tmp.delete();
+                return false;
+            }
+            os.flush();
             os.close();
+            os = null;
+            if (!tmp.renameTo(dst)) {
+                if (dst.exists()) dst.delete();
+                if (!tmp.renameTo(dst)) {
+                    tmp.delete();
+                    return false;
+                }
+            }
+            clearCache();
             return true;
         } catch (Throwable e) {
+            tmp.delete();
             return false;
+        } finally {
+            if (os != null) try { os.close(); } catch (Throwable ignored) { }
         }
     }
 
     public static Bitmap load(Context ctx) {
+        return decodeCached(new File(ctx.getFilesDir(), FILE));
+    }
+
+    public static Bitmap load(Context ctx, boolean lightTheme) {
+        File dir = ctx.getFilesDir();
+        Bitmap b = decodeCached(new File(dir, lightTheme ? FILE_DAY : FILE_NIGHT));
+        if (b != null) return b;
+        b = decodeCached(new File(dir, FILE));
+        if (b != null) return b;
+        return decodeCached(new File(dir, lightTheme ? FILE_NIGHT : FILE_DAY));
+    }
+
+    public static boolean hasSingle(Context ctx) {
         File f = new File(ctx.getFilesDir(), FILE);
-        if (!f.exists()) return null;
-        try { return BitmapFactory.decodeFile(f.getAbsolutePath()); } catch (Throwable e) { return null; }
+        return f.isFile() && f.length() > 0;
+    }
+
+    public static boolean hasDay(Context ctx) {
+        File f = new File(ctx.getFilesDir(), FILE_DAY);
+        return f.isFile() && f.length() > 0;
+    }
+
+    public static boolean hasNight(Context ctx) {
+        File f = new File(ctx.getFilesDir(), FILE_NIGHT);
+        return f.isFile() && f.length() > 0;
+    }
+
+    public static boolean hasAny(Context ctx) {
+        return hasDay(ctx) || hasNight(ctx) || hasSingle(ctx);
     }
 
     public static void delete(Context ctx) {
+        deleteAll(ctx);
+    }
+
+    public static void delete(Context ctx, int slot) {
+        new File(ctx.getFilesDir(), fileName(slot)).delete();
+        clearCache();
+    }
+
+    public static void deleteAll(Context ctx) {
         new File(ctx.getFilesDir(), FILE).delete();
+        new File(ctx.getFilesDir(), FILE_DAY).delete();
+        new File(ctx.getFilesDir(), FILE_NIGHT).delete();
+        clearCache();
     }
 }
