@@ -6,8 +6,10 @@ import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PathMeasure;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -76,13 +78,14 @@ public class LiveMapView extends View {
     static void loadFile(Context c) {
         String p = c.getSharedPreferences("launcher", 0).getString("map_file", "");
         if (p.length() == 0) {
-            if (fileMap != null) { fileMap.close(); mem.evictAll(); }
+            if (fileMap != null) { fileMap.close(); mem.evictAll(); labelMem.evictAll(); }
             fileMap = null; fileErr = null;
             return;
         }
         if (fileMap != null && fileMap.file.getAbsolutePath().equals(p)) return;
         if (fileMap != null) fileMap.close();
         mem.evictAll();   // otro archivo: lo ya dibujado no sirve
+        labelMem.evictAll();
         fileMap = null;
         try {
             fileMap = OfflineMap.open(new File(p));
@@ -134,6 +137,48 @@ public class LiveMapView extends View {
         long max = Runtime.getRuntime().maxMemory();
         return (int) Math.max(20L * 1024 * 1024, Math.min(40L * 1024 * 1024, max / 8));
     }
+    private static final LruCache<Long, OfflineMap.TileLabels> labelMem = new LruCache<Long, OfflineMap.TileLabels>(128);
+    private static long labelKey(int z, int x, int y) { return ((long) z << 48) | ((long) x << 24) | (long) y; }
+
+    private static final class RoadDrawRef {
+        OfflineMap.RoadLabel rl;
+        float left, top;
+    }
+
+    private static final class PlaceDrawRef {
+        OfflineMap.PlaceLabel pl;
+        float sx, sy;
+    }
+
+    private static final java.util.Comparator<PlaceDrawRef> PLACE_CMP = new java.util.Comparator<PlaceDrawRef>() {
+        public int compare(PlaceDrawRef a, PlaceDrawRef b) {
+            if (a.pl.isPoi != b.pl.isPoi) return a.pl.isPoi ? 1 : -1;
+            return b.pl.rank - a.pl.rank;
+        }
+    };
+
+    private static final java.util.Comparator<RoadDrawRef> ROAD_CMP = new java.util.Comparator<RoadDrawRef>() {
+        public int compare(RoadDrawRef a, RoadDrawRef b) { return b.rl.roadClass - a.rl.roadClass; }
+    };
+
+    private final Paint lblTxt = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint lblHalo = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path lblPath = new Path();
+    private final PathMeasure lblPm = new PathMeasure();
+    private final RectF lblTempBox = new RectF();
+    private final java.util.ArrayList<RectF> lblUsed = new java.util.ArrayList<RectF>(32);
+    private final java.util.ArrayList<RectF> lblUsedPool = new java.util.ArrayList<RectF>(32);
+    private int lblUsedPoolIdx;
+    private final java.util.HashSet<String> lblRoadDone = new java.util.HashSet<String>(32);
+    private final java.util.HashSet<String> lblPlaceDone = new java.util.HashSet<String>(32);
+    private final java.util.ArrayList<RoadDrawRef> lblRoads = new java.util.ArrayList<RoadDrawRef>(64);
+    private final java.util.ArrayList<RoadDrawRef> lblRoadPool = new java.util.ArrayList<RoadDrawRef>(64);
+    private int lblRoadPoolIdx;
+    private final java.util.ArrayList<PlaceDrawRef> lblPlaces = new java.util.ArrayList<PlaceDrawRef>(64);
+    private final java.util.ArrayList<PlaceDrawRef> lblPlacePool = new java.util.ArrayList<PlaceDrawRef>(64);
+    private int lblPlacePoolIdx;
+    private float[] lblPts = new float[256];
+    private final float[] lblPosA = new float[2], lblPosM = new float[2], lblPosB = new float[2];
     private final HashSet<Long> pending = new HashSet<Long>();
     private final HashSet<Long> failed = new HashSet<Long>();
     private final LinkedList<Long> queue = new LinkedList<Long>();
@@ -1207,11 +1252,13 @@ public class LiveMapView extends View {
             // volviendo al carro: la flecha en su sitio del mapa, dentro del giro (apunta según el rumbo)
             if (bk > 0) drawMarker(c, mapX(dLon, fx, cx, ts, n), mapY(dLat, fy, cy, ts, n), false);
             if (rot) c.restore();
-            if (tilted) {
-                c.restore();
-                // arriba, lo lejano se desvanece hacia el fondo del mapa
-                if (!bd) drawHorizon(c, vL, vT, vR, vB - vT, tv / TILT);
+            if (tilted) c.restore();
+            if (anyFile) {
+                float lL = ex && pinch != 1f ? vl : vL, lT = ex && pinch != 1f ? vt : vT;
+                float lR = ex && pinch != 1f ? vr : vR, lB = ex && pinch != 1f ? vb : vB;
+                drawScreenLabels(c, w, h, bd, fx, fy, cx, cy, ts, n, lv, tx0, tx1, ty0, ty1, rot, mapBr, tilted, tv, lL, lT, lR, lB);
             }
+            if (tilted && !bd) drawHorizon(c, vL, vT, vR, vB - vT, tv / TILT);
             if (!ex) {
                 if (bk == 0) drawMarker(c, cx, cy, rot);
                 if (bk == 0 && roadLabel) drawRoadName(c, cx, cy, w, h);
@@ -1239,6 +1286,278 @@ public class LiveMapView extends View {
         }
         drawButtons(c, w, h);
         if (moving || zooming || fading || backing || (carLow && !ex && lowMoving) || tiltMoving) postInvalidateDelayed(FRAME_MS);
+    }
+
+    private void drawScreenLabels(Canvas c, float w, float h, boolean bd, double fx, double fy,
+                                  float cx, float cy, float ts, int n, int lv,
+                                  int tx0, int tx1, int ty0, int ty1,
+                                  boolean rot, float mapBr, boolean tilted, float tv,
+                                  float vL, float vT, float vR, float vB) {
+        float cos = 1f, sin = 0f;
+        if (rot) {
+            double rad = Math.toRadians(-mapBr);
+            cos = (float) Math.cos(rad);
+            sin = (float) Math.sin(rad);
+        }
+        float tiltCos = 1f, tiltPersp = 0f;
+        if (tilted) {
+            double tr = Math.toRadians(tv);
+            float dCam = 1.2f * (vB - vT);
+            tiltCos = (float) Math.cos(tr);
+            tiltPersp = dCam > 1f ? (float) (Math.sin(tr) / dCam) : 0f;
+        }
+        float padX = 12 * s, padY = 14 * s;
+        float minX = vL + padX;
+        float minY = Math.max(vT + padY, (tilted && !bd) ? vT + (vB - vT) * 0.16f * (tv / TILT) : vT + padY);
+        float maxX = (bd && fadeEdge == 1 && fadeLen > 0) ? Math.min(vR - padX, Math.max(minX + 40 * s, w - fadeLen * 0.52f)) : (vR - padX);
+        float maxY = (bd && fadeEdge == 2 && fadeLen > 0) ? Math.min(vB - padY, Math.max(minY + 40 * s, h - fadeLen * 0.52f)) : (vB - padY);
+        if (maxX <= minX || maxY <= minY) return;
+
+        lblUsed.clear();
+        lblRoadDone.clear();
+        lblPlaceDone.clear();
+        lblRoads.clear();
+        lblPlaces.clear();
+        lblPlacePoolIdx = 0;
+        lblRoadPoolIdx = 0;
+        lblUsedPoolIdx = 0;
+
+        for (int tx = tx0; tx <= tx1; tx++) {
+            for (int ty = ty0; ty <= ty1; ty++) {
+                if (ty < 0 || ty >= n) continue;
+                int wx = ((tx % n) + n) % n;
+                float left = cx + (float) ((tx - fx) * ts);
+                float top = cy + (float) ((ty - fy) * ts);
+                if (tilted && !inQuad(left + ts / 2f, top + ts / 2f, ts * 0.71f)) continue;
+                OfflineMap.TileLabels tl = labelMem.get(labelKey(lv, wx, ty));
+                if (tl == null) continue;
+                for (int i = 0; i < tl.places.length; i++) {
+                    OfflineMap.PlaceLabel pl = tl.places[i];
+                    float ux = left + pl.x * ts, uy = top + pl.y * ts;
+                    float dx = ux - cx, dy = uy - cy;
+                    float rx = dx * cos - dy * sin;
+                    float ry = dx * sin + dy * cos;
+                    float sx, sy;
+                    if (tilted) {
+                        float wh = 1f - tiltPersp * ry;
+                        if (wh <= 0.25f) continue;
+                        sx = cx + rx / wh;
+                        sy = cy + (ry * tiltCos) / wh;
+                    } else {
+                        sx = cx + rx;
+                        sy = cy + ry;
+                    }
+                    if (sx >= minX && sx <= maxX && sy >= minY && sy <= maxY) {
+                        lblPlaces.add(obtainPlaceRef(pl, sx, sy));
+                    }
+                }
+                for (int i = 0; i < tl.roads.length; i++) {
+                    lblRoads.add(obtainRoadRef(tl.roads[i], left, top));
+                }
+            }
+        }
+
+        boolean light = Main.MAP_LIGHT;
+        lblHalo.setStyle(Paint.Style.STROKE);
+        lblHalo.setStrokeJoin(Paint.Join.ROUND);
+        lblHalo.setStrokeCap(Paint.Cap.ROUND);
+        lblHalo.setColor(light ? 0xE8FFFFFF : 0xD814171E);
+        lblHalo.setStrokeWidth((light ? 2.6f : 2.8f) * s);
+        int placeColor = light ? 0xFF23272F : 0xFFE4E8F0;
+        int poiColor = light ? 0xFF475060 : 0xFFB0B8C8;
+
+        java.util.Collections.sort(lblPlaces, PLACE_CMP);
+
+        // 1. Ciudades, pueblos y barrios (siempre horizontales)
+        lblTxt.setTypeface(Typeface.DEFAULT_BOLD);
+        lblHalo.setTypeface(Typeface.DEFAULT_BOLD);
+        lblTxt.setColor(placeColor);
+        for (int i = 0; i < lblPlaces.size(); i++) {
+            PlaceDrawRef ref = lblPlaces.get(i);
+            OfflineMap.PlaceLabel pl = ref.pl;
+            if (pl.isPoi) break;
+            if (!lblPlaceDone.add(pl.name)) continue;
+            float textSize = (pl.rank >= 5 ? 14.5f : pl.rank == 4 ? 13f : pl.rank == 3 ? 11.5f : 10.5f) * s;
+            lblTxt.setTextSize(textSize);
+            lblHalo.setTextSize(textSize);
+            float tw = lblTxt.measureText(pl.name);
+            lblTempBox.set(ref.sx - tw * 0.5f - 3 * s, ref.sy - textSize,
+                    ref.sx + tw * 0.5f + 3 * s, ref.sy + textSize * 0.35f);
+            if (lblTempBox.left < minX || lblTempBox.top < minY || lblTempBox.right > maxX || lblTempBox.bottom > maxY) continue;
+            if (intersectsUsed(lblTempBox)) continue;
+            c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblHalo);
+            c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblTxt);
+            lblUsed.add(obtainUsedRect(lblTempBox.left, lblTempBox.top, lblTempBox.right, lblTempBox.bottom));
+        }
+
+        // 2. Calles siguiendo el trazo en pantalla, siempre al derecho
+        if (!lblRoads.isEmpty()) {
+            java.util.Collections.sort(lblRoads, ROAD_CMP);
+            lblTxt.setTypeface(Typeface.DEFAULT);
+            lblHalo.setTypeface(Typeface.DEFAULT);
+            lblTxt.setColor(placeColor);
+            float roadTs = (lv >= 16 ? 10.5f : 9.5f) * s;
+            lblTxt.setTextSize(roadTs);
+            lblHalo.setTextSize(roadTs);
+            float vo = roadTs * 0.35f;
+            float rx0 = minX - 10 * s, rx1 = maxX + 10 * s;
+            float ry0 = minY - 10 * s, ry1 = maxY + 10 * s;
+
+            for (int i = 0; i < lblRoads.size(); i++) {
+                RoadDrawRef ref = lblRoads.get(i);
+                OfflineMap.RoadLabel rl = ref.rl;
+                if (lblRoadDone.contains(rl.name)) continue;
+                if (lblPts.length < rl.pts.length) lblPts = new float[rl.pts.length];
+                int nPts = rl.pts.length / 2;
+                for (int q = 0; q < nPts; q++) {
+                    float ux = ref.left + rl.pts[q * 2] * ts;
+                    float uy = ref.top + rl.pts[q * 2 + 1] * ts;
+                    float dx = ux - cx, dy = uy - cy;
+                    float rx = dx * cos - dy * sin;
+                    float ry = dx * sin + dy * cos;
+                    if (tilted) {
+                        float wh = 1f - tiltPersp * ry;
+                        if (wh <= 0.25f) {
+                            lblPts[q * 2] = Float.NaN;
+                            lblPts[q * 2 + 1] = Float.NaN;
+                        } else {
+                            lblPts[q * 2] = cx + rx / wh;
+                            lblPts[q * 2 + 1] = cy + (ry * tiltCos) / wh;
+                        }
+                    } else {
+                        lblPts[q * 2] = cx + rx;
+                        lblPts[q * 2 + 1] = cy + ry;
+                    }
+                }
+                int bestA = -1, bestB = -1;
+                float bestLen = 0f;
+                int a = -1;
+                float runLen = 0f;
+                for (int q = 0; q <= nPts; q++) {
+                    boolean in = q < nPts && lblPts[q * 2] >= rx0 && lblPts[q * 2] <= rx1
+                            && lblPts[q * 2 + 1] >= ry0 && lblPts[q * 2 + 1] <= ry1;
+                    if (in) {
+                        if (a < 0) { a = q; runLen = 0f; }
+                        else runLen += (float) Math.hypot(lblPts[q * 2] - lblPts[q * 2 - 2], lblPts[q * 2 + 1] - lblPts[q * 2 - 1]);
+                    } else {
+                        if (a >= 0 && q - 1 > a && runLen > bestLen) {
+                            bestLen = runLen; bestA = a; bestB = q - 1;
+                        }
+                        a = -1;
+                    }
+                }
+                float tw = lblTxt.measureText(rl.name);
+                if (bestA < 0 || bestLen < tw + 8 * s) continue;
+
+                float ax = lblPts[bestA * 2], ay = lblPts[bestA * 2 + 1];
+                float bx = lblPts[bestB * 2], by = lblPts[bestB * 2 + 1];
+                boolean rev = bx < ax || (Math.abs(bx - ax) < 4 * s && by > ay);
+                buildScreenRoadPath(bestA, bestB, rev);
+                lblPm.setPath(lblPath, false);
+                float pathLen = lblPm.getLength();
+                if (pathLen < tw + 4 * s) continue;
+                float off = (pathLen - tw) * 0.5f;
+                lblPm.getPosTan(off, lblPosA, null);
+                lblPm.getPosTan(off + tw * 0.5f, lblPosM, null);
+                lblPm.getPosTan(off + tw, lblPosB, null);
+                if (lblPosB[0] < lblPosA[0] - 2 * s) {
+                    rev = !rev;
+                    buildScreenRoadPath(bestA, bestB, rev);
+                    lblPm.setPath(lblPath, false);
+                    pathLen = lblPm.getLength();
+                    if (pathLen < tw + 4 * s) continue;
+                    off = (pathLen - tw) * 0.5f;
+                    lblPm.getPosTan(off, lblPosA, null);
+                    lblPm.getPosTan(off + tw * 0.5f, lblPosM, null);
+                    lblPm.getPosTan(off + tw, lblPosB, null);
+                }
+                if (!inBounds(lblPosA, minX, minY, maxX, maxY)
+                        || !inBounds(lblPosM, minX, minY, maxX, maxY)
+                        || !inBounds(lblPosB, minX, minY, maxX, maxY)) continue;
+
+                float bMinX = Math.min(lblPosA[0], Math.min(lblPosM[0], lblPosB[0])) - 5 * s;
+                float bMaxX = Math.max(lblPosA[0], Math.max(lblPosM[0], lblPosB[0])) + 5 * s;
+                float bMinY = Math.min(lblPosA[1], Math.min(lblPosM[1], lblPosB[1])) - 7 * s;
+                float bMaxY = Math.max(lblPosA[1], Math.max(lblPosM[1], lblPosB[1])) + 7 * s;
+                lblTempBox.set(bMinX, bMinY, bMaxX, bMaxY);
+                if (intersectsUsed(lblTempBox)) continue;
+
+                c.drawTextOnPath(rl.name, lblPath, off, vo, lblHalo);
+                c.drawTextOnPath(rl.name, lblPath, off, vo, lblTxt);
+                lblUsed.add(obtainUsedRect(bMinX, bMinY, bMaxX, bMaxY));
+                lblRoadDone.add(rl.name);
+            }
+        }
+
+        // 3. POIs principales y parques
+        lblTxt.setTypeface(Typeface.DEFAULT);
+        lblHalo.setTypeface(Typeface.DEFAULT);
+        lblTxt.setColor(poiColor);
+        float poiTs = 9.5f * s;
+        lblTxt.setTextSize(poiTs);
+        lblHalo.setTextSize(poiTs);
+        for (int i = 0; i < lblPlaces.size() && lblUsed.size() < 26; i++) {
+            PlaceDrawRef ref = lblPlaces.get(i);
+            OfflineMap.PlaceLabel pl = ref.pl;
+            if (!pl.isPoi) continue;
+            if (!lblPlaceDone.add(pl.name)) continue;
+            float tw = lblTxt.measureText(pl.name);
+            lblTempBox.set(ref.sx - tw * 0.5f - 4 * s, ref.sy - poiTs - 2 * s,
+                    ref.sx + tw * 0.5f + 4 * s, ref.sy + poiTs * 0.35f + 2 * s);
+            if (lblTempBox.left < minX || lblTempBox.top < minY || lblTempBox.right > maxX || lblTempBox.bottom > maxY) continue;
+            if (intersectsUsed(lblTempBox)) continue;
+            c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblHalo);
+            c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblTxt);
+            lblUsed.add(obtainUsedRect(lblTempBox.left, lblTempBox.top, lblTempBox.right, lblTempBox.bottom));
+        }
+    }
+
+    private PlaceDrawRef obtainPlaceRef(OfflineMap.PlaceLabel pl, float sx, float sy) {
+        PlaceDrawRef ref;
+        if (lblPlacePoolIdx < lblPlacePool.size()) ref = lblPlacePool.get(lblPlacePoolIdx);
+        else { ref = new PlaceDrawRef(); lblPlacePool.add(ref); }
+        lblPlacePoolIdx++;
+        ref.pl = pl; ref.sx = sx; ref.sy = sy;
+        return ref;
+    }
+
+    private RoadDrawRef obtainRoadRef(OfflineMap.RoadLabel rl, float left, float top) {
+        RoadDrawRef ref;
+        if (lblRoadPoolIdx < lblRoadPool.size()) ref = lblRoadPool.get(lblRoadPoolIdx);
+        else { ref = new RoadDrawRef(); lblRoadPool.add(ref); }
+        lblRoadPoolIdx++;
+        ref.rl = rl; ref.left = left; ref.top = top;
+        return ref;
+    }
+
+    private RectF obtainUsedRect(float l, float t, float r, float b) {
+        RectF rc;
+        if (lblUsedPoolIdx < lblUsedPool.size()) rc = lblUsedPool.get(lblUsedPoolIdx);
+        else { rc = new RectF(); lblUsedPool.add(rc); }
+        lblUsedPoolIdx++;
+        rc.set(l, t, r, b);
+        return rc;
+    }
+
+    private void buildScreenRoadPath(int bestA, int bestB, boolean rev) {
+        lblPath.reset();
+        for (int q = 0; q <= bestB - bestA; q++) {
+            int idx = rev ? bestB - q : bestA + q;
+            float px = lblPts[idx * 2], py = lblPts[idx * 2 + 1];
+            if (q == 0) lblPath.moveTo(px, py);
+            else lblPath.lineTo(px, py);
+        }
+    }
+
+    private boolean intersectsUsed(RectF box) {
+        for (int i = 0; i < lblUsed.size(); i++) {
+            if (RectF.intersects(lblUsed.get(i), box)) return true;
+        }
+        return false;
+    }
+
+    private static boolean inBounds(float[] pt, float minX, float minY, float maxX, float maxY) {
+        return pt[0] >= minX && pt[0] <= maxX && pt[1] >= minY && pt[1] <= maxY;
     }
 
     /**
@@ -1688,7 +2007,13 @@ public class LiveMapView extends View {
                 try {
                     if (layer == L_FILE) {
                         OfflineMap fm = fileMap;
-                        if (fm != null) b = fm.render(z, x, y, fileTile, Main.MAP_LIGHT, bright);
+                        if (fm != null) {
+                            OfflineMap.RenderResult rr = fm.renderWithLabels(z, x, y, fileTile, Main.MAP_LIGHT, bright);
+                            if (rr != null) {
+                                labelMem.put(labelKey(z, x, y), rr.labels);
+                                b = rr.bitmap;
+                            }
+                        }
                     } else if (layer == L_TRAFFIC) {
                         b = fetchTrafficTile(z, x, y);
                     } else {
