@@ -1,0 +1,1918 @@
+--------- beginning of /dev/log/main
+I/DEBUG   ( 1144): debuggerd: Dec 18 2019 18:32:46
+--------- beginning of /dev/log/system
+E/BandwidthController( 1143): runIptablesCmd(): failed /system/bin/iptables -A bw_INPUT -m owner --socket-exists res=256
+E/BandwidthController( 1143): runIptablesCmd(): failed /system/bin/ip6tables -A bw_INPUT -m owner --socket-exists res=256
+E/AudioMixer( 1149): unable to find downmix effect
+E/SurfaceFlinger( 1146): ro.sf.lcd_density must be defined as a build property
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libwebcore.so)
+E/PhonePolicy( 1147): Could not preload class for phone policy: com.android.internal.policy.impl.PhoneWindow$ContextMenuCallback
+I/dalvikvm( 1147): System server process 1377 has been created
+E/BatteryService( 1377): usbOnlinePath not found
+E/BatteryService( 1377): batteryVoltagePath not found
+E/BatteryService( 1377): batteryTemperaturePath not found
+E/PowerManagerService-JNI( 1377): Couldn't load power module (No such file or directory)
+E/SQLiteLog( 1377): (1) no such table: secure
+E/libsuspend( 1377): Error opening /sys/power/autosleep: No such file or directory
+E/SoundPool( 1377): error loading /system/media/audio/ui/Lock.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Unlock.ogg
+E/EventHub( 1377): could not get driver version for /dev/input/mouse0, Not a typewriter
+E/Trace   ( 1377): error opening trace file: Permission denied (13)
+E/CommandListener( 1143): Failed to open /proc/sys/net/ipv6/conf/wlan0/disable_ipv6: No such file or directory
+E/WifiStateMachine( 1377): Failed to disable IPv6: java.lang.IllegalStateException: command '1 interface ipv6 wlan0 disable' failed with '400 1 Failed to change IPv6 state (No such file or directory)'
+E/MobileDataStateTracker( 1377): default: Ignoring feature request because could not acquire PhoneService
+E/MobileDataStateTracker( 1377): default: Could not enable APN type "default"
+E/EventHub( 1377): could not get driver version for /dev/input/mice, Not a typewriter
+E/SQLiteLog( 1377): (1) no such table: locksettings
+E/Trace   ( 1436): error opening trace file: Permission denied (13)
+E/Trace   ( 1146): error opening trace file: Permission denied (13)
+E/Trace   ( 1449): error opening trace file: Permission denied (13)
+E/Trace   ( 1466): error opening trace file: Permission denied (13)
+E/ActivityThread( 1595): Failed to find provider info for com.google.settings
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1479): error opening trace file: Permission denied (13)
+E/ThrottleService( 1377): Error reading data file
+E/Trace   ( 1493): error opening trace file: Permission denied (13)
+E/Trace   ( 1508): error opening trace file: Permission denied (13)
+E/Trace   ( 1526): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/BinaryDictionaryGetter( 1493): Could not find a dictionary pack
+E/ActivityThread( 1493): Failed to find provider info for com.android.inputmethod.latin.dictionarypack
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1552): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1583): error opening trace file: Permission denied (13)
+E/Trace   ( 1595): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/GoogleSettings( 1595): Can't set key use_location_for_services in content://com.google.settings/partner
+E/GoogleSettings( 1595): java.lang.IllegalArgumentException: Unknown URL content://com.google.settings/partner
+E/GoogleSettings( 1595): 	at android.content.ContentResolver.insert(ContentResolver.java:860)
+E/GoogleSettings( 1595): 	at com.google.android.gsf.GoogleSettingsContract$NameValueTable.putString(GoogleSettingsContract.java:53)
+E/GoogleSettings( 1595): 	at com.google.android.gsf.GoogleSettingsContract$Partner.putString(GoogleSettingsContract.java:124)
+E/GoogleSettings( 1595): 	at com.google.android.gsf.GoogleSettingsContract$Partner.putInt(GoogleSettingsContract.java:136)
+E/GoogleSettings( 1595): 	at com.google.android.gsf.UseLocationForServices.setUseLocationForServices(UseLocationForServices.java:115)
+E/GoogleSettings( 1595): 	at com.android.sdksetup.DefaultActivity.onCreate(DefaultActivity.java:51)
+E/GoogleSettings( 1595): 	at android.app.Activity.performCreate(Activity.java:5008)
+E/GoogleSettings( 1595): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1079)
+E/GoogleSettings( 1595): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2023)
+E/GoogleSettings( 1595): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:2084)
+E/GoogleSettings( 1595): 	at android.app.ActivityThread.access$600(ActivityThread.java:130)
+E/GoogleSettings( 1595): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1195)
+E/GoogleSettings( 1595): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/GoogleSettings( 1595): 	at android.os.Looper.loop(Looper.java:137)
+E/GoogleSettings( 1595): 	at android.app.ActivityThread.main(ActivityThread.java:4745)
+E/GoogleSettings( 1595): 	at java.lang.reflect.Method.invokeNative(Native Method)
+E/GoogleSettings( 1595): 	at java.lang.reflect.Method.invoke(Method.java:511)
+E/GoogleSettings( 1595): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:786)
+E/GoogleSettings( 1595): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:553)
+E/GoogleSettings( 1595): 	at dalvik.system.NativeStart.main(Native Method)
+E/Trace   ( 1616): error opening trace file: Permission denied (13)
+E/Trace   ( 1627): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1659): error opening trace file: Permission denied (13)
+E/ThrottleService( 1377): Error reading data file
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1710): error opening trace file: Permission denied (13)
+E/Trace   ( 1738): error opening trace file: Permission denied (13)
+E/Trace   ( 1750): error opening trace file: Permission denied (13)
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressStandard.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressSpacebar.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressDelete.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressReturn.ogg
+E/Trace   ( 1781): error opening trace file: Permission denied (13)
+E/Trace   ( 1803): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1847): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SQLiteLog( 1710): (1) no such table: files
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MetadataRetrieverClient( 1149): failed to extract an album art
+E/MediaScannerService( 1710): Exception in handleMessage
+E/MediaScannerService( 1710): android.database.sqlite.SQLiteConstraintException: column time is not unique (code 19)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForChangedRowCount(Native Method)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteConnection.executeForChangedRowCount(SQLiteConnection.java:727)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:754)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:64)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:1665)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:1644)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaProvider.logToDb(MediaProvider.java:1738)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaProvider.delete(MediaProvider.java:3744)
+E/MediaScannerService( 1710): 	at android.content.ContentProvider$Transport.delete(ContentProvider.java:228)
+E/MediaScannerService( 1710): 	at android.content.ContentResolver.delete(ContentResolver.java:956)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:109)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:49)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:261)
+E/MediaScannerService( 1710): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/MediaScannerService( 1710): 	at android.os.Looper.loop(Looper.java:137)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:183)
+E/MediaScannerService( 1710): 	at java.lang.Thread.run(Thread.java:856)
+E/SQLiteLog( 1710): (1) no such table: album_info
+E/MediaScannerService( 1710): Exception in handleMessage
+E/MediaScannerService( 1710): android.database.sqlite.SQLiteConstraintException: column time is not unique (code 19)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForChangedRowCount(Native Method)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteConnection.executeForChangedRowCount(SQLiteConnection.java:727)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:754)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:64)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:1665)
+E/MediaScannerService( 1710): 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:1644)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaProvider.logToDb(MediaProvider.java:1738)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaProvider.delete(MediaProvider.java:3744)
+E/MediaScannerService( 1710): 	at android.content.ContentProvider$Transport.delete(ContentProvider.java:228)
+E/MediaScannerService( 1710): 	at android.content.ContentResolver.delete(ContentResolver.java:956)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:109)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:49)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:261)
+E/MediaScannerService( 1710): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/MediaScannerService( 1710): 	at android.os.Looper.loop(Looper.java:137)
+E/MediaScannerService( 1710): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:183)
+E/MediaScannerService( 1710): 	at java.lang.Thread.run(Thread.java:856)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 1870): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 1888): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 1900): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1935): error opening trace file: Permission denied (13)
+I/dalvikvm( 1948): DexOpt: access denied from Lcom/stradaos/launcher/NotifArt; to field Landroid/app/Notification;.extras
+E/Trace   ( 1949): error opening trace file: Permission denied (13)
+I/AndroidRuntime( 1926): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 1969): NOTE: attach of thread 'Binder_3' failed
+E/Trace   ( 1978): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupRestore
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4423: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupSave
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4423: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.btExport
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4423: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.chooseMapToDownload
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4423: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.gpsState
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4423: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+W/dalvikvm( 1978): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (181)
+W/dalvikvm( 1978): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+E/dalvikvm( 1978): Could not find class 'com.stradaos.launcher.MediaListener', referenced from method com.stradaos.launcher.Main.notifAccessAdb
+W/dalvikvm( 1978): VFY: unable to resolve const-class 1216 (Lcom/stradaos/launcher/MediaListener;) in Lcom/stradaos/launcher/Main;
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.pickMapFile
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4423: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/dalvikvm( 1978): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (181)
+W/dalvikvm( 1978): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1978): VFY: unable to resolve static field 2995 (connected) in Lcom/stradaos/launcher/MediaListener;
+W/dalvikvm( 1978): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (181)
+W/dalvikvm( 1978): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1978): VFY: unable to resolve static field 2995 (connected) in Lcom/stradaos/launcher/MediaListener;
+I/dalvikvm( 1978): Could not find method android.widget.FrameLayout.setElevation, referenced from method com.stradaos.launcher.Main.videoMode
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 829: Landroid/widget/FrameLayout;.setElevation (F)V
+W/dalvikvm( 1978): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (181)
+W/dalvikvm( 1978): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1978): VFY: unable to resolve static field 2995 (connected) in Lcom/stradaos/launcher/MediaListener;
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1978): Could not find method android.os.StatFs.getAvailableBytes, referenced from method com.stradaos.launcher.MapDownload.free
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 588: Landroid/os/StatFs;.getAvailableBytes ()J
+I/dalvikvm( 1978): DexOpt: access denied from Lcom/stradaos/launcher/NotifArt; to field Landroid/app/Notification;.extras
+W/dalvikvm( 1978): VFY: unable to resolve instance field 9
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1978): Could not find method android.speech.tts.TextToSpeech.speak, referenced from method com.stradaos.launcher.Nav.doSpeak
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 609: Landroid/speech/tts/TextToSpeech;.speak (Ljava/lang/CharSequence;ILandroid/os/Bundle;Ljava/lang/String;)I
+I/dalvikvm( 1978): Could not find method android.content.Context.getExternalFilesDirs, referenced from method com.stradaos.launcher.Backup.appDirs
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 110: Landroid/content/Context;.getExternalFilesDirs (Ljava/lang/String;)[Ljava/io/File;
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1978): en	mph
+W/StradaI18n( 1978): en	Android Auto
+W/StradaI18n( 1978): en	CarPlay
+W/StradaI18n( 1978): en	Bluetooth
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2007): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2051): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2069): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2088): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2107): NOTE: attach of thread 'Binder_3' failed
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2129): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2147): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2185): NOTE: attach of thread 'Binder_1' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2204): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2223): NOTE: attach of thread 'Binder_2' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2240): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2258): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2278): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2297): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2359): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2376): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2395): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2423): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2442): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2461): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2489): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2507): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2526): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2552): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2577): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2603): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2667): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2688): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2732): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2756): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2782): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2832): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 2854): Turning on JNI app bug workarounds for target SDK version 9...
+E/Trace   ( 2854): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2908): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2932): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2955): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2978): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3035): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3057): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3079): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 3100): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3122): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3144): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3166): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3188): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3221): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3242): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3261): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3277): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3295): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3334): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3371): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3411): NOTE: attach of thread 'Binder_1' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3425): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3465): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3499): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3522): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3538): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3556): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3600): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3616): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3634): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3657): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3676): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3688): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3707): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3752): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3764): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3777): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 3791): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3807): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3825): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3848): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): en	mph
+W/StradaI18n( 1978): en	Android Auto
+W/StradaI18n( 1978): en	CarPlay
+W/StradaI18n( 1978): en	Bluetooth
+W/StradaI18n( 1978): en	StradaOS
+W/StradaI18n( 1978): en	English
+W/StradaI18n( 1978): en	None
+I/AndroidRuntime( 3892): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3914): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): en	— / Bluetooth
+W/StradaI18n( 1978): en	Canción de prueba — StradaOS
+W/StradaI18n( 1978): en	Carátula de internet: apagada
+W/StradaI18n( 1978): en	68/215 s · hcn
+W/StradaI18n( 1978): en	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): en	Cancion de prueba
+W/StradaI18n( 1978): en	com.stradaos.launcher.debug
+W/StradaI18n( 1978): en	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): en	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): en	Al encender: vuelta al inicio
+W/StradaI18n( 1978): en	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3930): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3948): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): en	Zoom: 17
+W/StradaI18n( 1978): en	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): en	Cuadros por segundo en movimiento (2D): 27
+W/StradaI18n( 1978): en	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): en	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): en	OpenTopoMap
+W/StradaI18n( 1978): en	OpenStreetMap
+W/StradaI18n( 1978): en	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): en	Location permission: yes
+W/StradaI18n( 1978): en	Head unit GPS: on · network location: off
+W/StradaI18n( 1978): en	Last signal: 0 s ago
+W/StradaI18n( 1978): en	Searching for 8 min
+W/StradaI18n( 1978): en	Position: 4.65330, -74.08360
+W/StradaI18n( 1978): en	Offline map: none
+W/StradaI18n( 1978): en	Provider: OSM France
+W/StradaI18n( 1978): en	Live traffic: inactive
+W/StradaI18n( 1978): en	Tiles downloaded: 16 · cached: 16
+W/StradaI18n( 1978): en	Errors in a row: 0
+W/StradaI18n( 1978): en	Last error: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): en	Sources tried:
+W/StradaI18n( 1978): en	OSM Germany
+W/StradaI18n( 1978): en	incompatible encryption
+W/StradaI18n( 1978): en	• OSM Germany: incompatible encryption
+W/StradaI18n( 1978): en	OSM France
+W/StradaI18n( 1978): en	• OSM France: OK
+W/StradaI18n( 1978): en	OSM Humanitarian
+W/StradaI18n( 1978): en	not tried
+W/StradaI18n( 1978): en	• OSM Humanitarian: not tried
+W/StradaI18n( 1978): en	• OpenTopoMap: not tried
+W/StradaI18n( 1978): en	Esri dark gray
+W/StradaI18n( 1978): en	• Esri dark gray: not tried
+W/StradaI18n( 1978): en	• OpenStreetMap: not tried
+W/StradaI18n( 1978): en	TLS ready (TLSv1.2), 118 roots
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3966): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3984): NOTE: attach of thread 'Binder_1' failed
+W/StradaI18n( 1978): en	2.43.0-prueba
+W/StradaI18n( 1978): en	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3998): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4016): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): pt	mph
+W/StradaI18n( 1978): pt	Android Auto
+W/StradaI18n( 1978): pt	CarPlay
+W/StradaI18n( 1978): pt	Bluetooth
+I/AndroidRuntime( 4039): NOTE: attach of thread 'Binder_1' failed
+W/StradaI18n( 1978): pt	StradaOS
+W/StradaI18n( 1978): pt	Português
+W/StradaI18n( 1978): pt	Nenhum
+I/AndroidRuntime( 4059): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4081): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): pt	— / Bluetooth
+W/StradaI18n( 1978): pt	Canción de prueba — StradaOS
+W/StradaI18n( 1978): pt	Carátula de internet: apagada
+W/StradaI18n( 1978): pt	68/215 s · hcn
+W/StradaI18n( 1978): pt	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): pt	Cancion de prueba
+W/StradaI18n( 1978): pt	com.stradaos.launcher.debug
+W/StradaI18n( 1978): pt	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): pt	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): pt	Al encender: vuelta al inicio
+W/StradaI18n( 1978): pt	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4097): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4115): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): pt	Zoom: 17
+W/StradaI18n( 1978): pt	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): pt	Cuadros por segundo en movimiento (2D): 27
+W/StradaI18n( 1978): pt	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): pt	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): pt	OpenTopoMap
+W/StradaI18n( 1978): pt	OpenStreetMap
+W/StradaI18n( 1978): pt	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): pt	Permissão de localização: sim
+W/StradaI18n( 1978): pt	GPS do aparelho: ligado · localização por rede: desligada
+W/StradaI18n( 1978): pt	Último sinal: há 0 s
+W/StradaI18n( 1978): pt	Procurando há 9 min
+W/StradaI18n( 1978): pt	Posição: 4.65330, -74.08360
+W/StradaI18n( 1978): pt	Mapa offline: nenhum
+W/StradaI18n( 1978): pt	Provedor: OSM França
+W/StradaI18n( 1978): pt	Trânsito ao vivo: inativo
+W/StradaI18n( 1978): pt	Blocos baixados: 16 · em cache: 16
+W/StradaI18n( 1978): pt	Erros seguidos: 0
+W/StradaI18n( 1978): pt	Último erro: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): pt	Fontes testadas:
+W/StradaI18n( 1978): pt	OSM Alemanha
+W/StradaI18n( 1978): pt	criptografia incompatível
+W/StradaI18n( 1978): pt	• OSM Alemanha: criptografia incompatível
+W/StradaI18n( 1978): pt	OSM França
+W/StradaI18n( 1978): pt	• OSM França: OK
+W/StradaI18n( 1978): pt	OSM Humanitário
+W/StradaI18n( 1978): pt	não testada
+W/StradaI18n( 1978): pt	• OSM Humanitário: não testada
+W/StradaI18n( 1978): pt	• OpenTopoMap: não testada
+W/StradaI18n( 1978): pt	Esri cinza escuro
+W/StradaI18n( 1978): pt	• Esri cinza escuro: não testada
+W/StradaI18n( 1978): pt	• OpenStreetMap: não testada
+W/StradaI18n( 1978): pt	TLS pronto (TLSv1.2), 118 raízes
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4149): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): pt	2.43.0-prueba
+W/StradaI18n( 1978): pt	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4165): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4182): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): it	mph
+W/StradaI18n( 1978): it	Android Auto
+W/StradaI18n( 1978): it	CarPlay
+W/StradaI18n( 1978): it	Bluetooth
+I/AndroidRuntime( 4206): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): it	StradaOS
+W/StradaI18n( 1978): it	Italiano
+W/StradaI18n( 1978): it	Nessuna
+W/StradaI18n( 1978): it	Reale
+I/AndroidRuntime( 4228): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 4249): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): it	— / Bluetooth
+W/StradaI18n( 1978): it	Canción de prueba — StradaOS
+W/StradaI18n( 1978): it	Carátula de internet: apagada
+W/StradaI18n( 1978): it	68/215 s · hcn
+W/StradaI18n( 1978): it	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): it	Cancion de prueba
+W/StradaI18n( 1978): it	com.stradaos.launcher.debug
+W/StradaI18n( 1978): it	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): it	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): it	Al encender: vuelta al inicio
+W/StradaI18n( 1978): it	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4265): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4283): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): it	Zoom: 17
+W/StradaI18n( 1978): it	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): it	Cuadros por segundo en movimiento (2D): 29
+W/StradaI18n( 1978): it	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): it	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): it	• OSM Francia: OK
+W/StradaI18n( 1978): it	OpenTopoMap
+W/StradaI18n( 1978): it	OpenStreetMap
+W/StradaI18n( 1978): it	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): it	Permesso di posizione: sì
+W/StradaI18n( 1978): it	GPS del dispositivo: acceso · posizione da rete: spenta
+W/StradaI18n( 1978): it	Ultimo segnale: 0 s fa
+W/StradaI18n( 1978): it	In ricerca da 10 min
+W/StradaI18n( 1978): it	Posizione: 4.65330, -74.08360
+W/StradaI18n( 1978): it	Mappa offline: nessuno
+W/StradaI18n( 1978): it	Fornitore: OSM Francia
+W/StradaI18n( 1978): it	Traffico in tempo reale: inattivo
+W/StradaI18n( 1978): it	Tessere scaricate: 16 · in cache: 16
+W/StradaI18n( 1978): it	Errori consecutivi: 0
+W/StradaI18n( 1978): it	Ultimo errore: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): it	Fonti provate:
+W/StradaI18n( 1978): it	OSM Germania
+W/StradaI18n( 1978): it	crittografia non compatibile
+W/StradaI18n( 1978): it	• OSM Germania: crittografia non compatibile
+W/StradaI18n( 1978): it	OSM Umanitario
+W/StradaI18n( 1978): it	non provata
+W/StradaI18n( 1978): it	• OSM Umanitario: non provata
+W/StradaI18n( 1978): it	• OpenTopoMap: non provata
+W/StradaI18n( 1978): it	Esri grigio scuro
+W/StradaI18n( 1978): it	• Esri grigio scuro: non provata
+W/StradaI18n( 1978): it	• OpenStreetMap: non provata
+W/StradaI18n( 1978): it	TLS pronto (TLSv1.2), 118 radici
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4299): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4317): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): it	2.43.0-prueba
+W/StradaI18n( 1978): it	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4333): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1978): de	mph
+W/StradaI18n( 1978): de	Android Auto
+W/StradaI18n( 1978): de	CarPlay
+W/StradaI18n( 1978): de	Bluetooth
+I/AndroidRuntime( 4374): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): de	StradaOS
+W/StradaI18n( 1978): de	Deutsch
+W/StradaI18n( 1978): de	Keine
+W/StradaI18n( 1978): de	Tatsächlich
+I/AndroidRuntime( 4396): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4418): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): de	— / Bluetooth
+W/StradaI18n( 1978): de	Canción de prueba — StradaOS
+W/StradaI18n( 1978): de	Carátula de internet: apagada
+W/StradaI18n( 1978): de	68/215 s · hcn
+W/StradaI18n( 1978): de	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): de	Cancion de prueba
+W/StradaI18n( 1978): de	com.stradaos.launcher.debug
+W/StradaI18n( 1978): de	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): de	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): de	Al encender: vuelta al inicio
+W/StradaI18n( 1978): de	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4434): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4452): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): de	Zoom: 17
+W/StradaI18n( 1978): de	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): de	Cuadros por segundo en movimiento (2D): 25
+W/StradaI18n( 1978): de	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): de	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): de	OpenTopoMap
+W/StradaI18n( 1978): de	OpenStreetMap
+W/StradaI18n( 1978): de	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): de	Standortberechtigung: ja
+W/StradaI18n( 1978): de	GPS des Geräts: an · Netzwerkortung: aus
+W/StradaI18n( 1978): de	Letztes Signal: vor 0 s
+W/StradaI18n( 1978): de	Suche seit 10 min
+W/StradaI18n( 1978): de	Position: 4.65330, -74.08360
+W/StradaI18n( 1978): de	Offline-Karte: keine
+W/StradaI18n( 1978): de	Anbieter: OSM Frankreich
+W/StradaI18n( 1978): de	Live-Verkehr: inaktiv
+W/StradaI18n( 1978): de	Heruntergeladene Kacheln: 16 · im Cache: 16
+W/StradaI18n( 1978): de	Fehler in Folge: 0
+W/StradaI18n( 1978): de	Letzter Fehler: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): de	Getestete Quellen:
+W/StradaI18n( 1978): de	OSM Deutschland
+W/StradaI18n( 1978): de	inkompatible Verschlüsselung
+W/StradaI18n( 1978): de	• OSM Deutschland: inkompatible Verschlüsselung
+W/StradaI18n( 1978): de	OSM Frankreich
+W/StradaI18n( 1978): de	• OSM Frankreich: OK
+W/StradaI18n( 1978): de	OSM Humanitär
+W/StradaI18n( 1978): de	nicht getestet
+W/StradaI18n( 1978): de	• OSM Humanitär: nicht getestet
+W/StradaI18n( 1978): de	• OpenTopoMap: nicht getestet
+W/StradaI18n( 1978): de	Esri dunkelgrau
+W/StradaI18n( 1978): de	• Esri dunkelgrau: nicht getestet
+W/StradaI18n( 1978): de	• OpenStreetMap: nicht getestet
+W/StradaI18n( 1978): de	TLS bereit (TLSv1.2), 118 Wurzeln
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4468): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4486): NOTE: attach of thread 'Binder_2' failed
+W/StradaI18n( 1978): de	2.43.0-prueba
+W/StradaI18n( 1978): de	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4501): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4519): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): ms	mph
+W/StradaI18n( 1978): ms	Android Auto
+W/StradaI18n( 1978): ms	CarPlay
+W/StradaI18n( 1978): ms	Bluetooth
+I/AndroidRuntime( 4542): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): ms	StradaOS
+W/StradaI18n( 1978): ms	Melayu
+W/StradaI18n( 1978): ms	Tiada
+W/StradaI18n( 1978): ms	Sebenar
+I/AndroidRuntime( 4564): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4586): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): ms	— / Bluetooth
+W/StradaI18n( 1978): ms	Canción de prueba — StradaOS
+W/StradaI18n( 1978): ms	Carátula de internet: apagada
+W/StradaI18n( 1978): ms	68/215 s · hcn
+W/StradaI18n( 1978): ms	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): ms	Cancion de prueba
+W/StradaI18n( 1978): ms	com.stradaos.launcher.debug
+W/StradaI18n( 1978): ms	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): ms	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): ms	Al encender: vuelta al inicio
+W/StradaI18n( 1978): ms	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4620): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): ms	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): ms	Cuadros por segundo en movimiento (2D): 29
+W/StradaI18n( 1978): ms	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): ms	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): ms	OpenTopoMap
+W/StradaI18n( 1978): ms	OpenStreetMap
+W/StradaI18n( 1978): ms	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): ms	Kebenaran lokasi: ya
+W/StradaI18n( 1978): ms	GPS unit: hidup · lokasi rangkaian: mati
+W/StradaI18n( 1978): ms	Isyarat terakhir: 0 s lalu
+W/StradaI18n( 1978): ms	Mencari sejak 11 min
+W/StradaI18n( 1978): ms	Kedudukan: 4.65330, -74.08360
+W/StradaI18n( 1978): ms	Peta luar talian: tiada
+W/StradaI18n( 1978): ms	Pembekal: OSM Perancis
+W/StradaI18n( 1978): ms	Trafik langsung: tidak aktif
+W/StradaI18n( 1978): ms	Jubin dimuat turun: 16 · dalam cache: 16
+W/StradaI18n( 1978): ms	Ralat berturut-turut: 0
+W/StradaI18n( 1978): ms	Ralat terakhir: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): ms	Sumber dicuba:
+W/StradaI18n( 1978): ms	OSM Jerman
+W/StradaI18n( 1978): ms	enkripsi tidak serasi
+W/StradaI18n( 1978): ms	• OSM Jerman: enkripsi tidak serasi
+W/StradaI18n( 1978): ms	OSM Perancis
+W/StradaI18n( 1978): ms	• OSM Perancis: OK
+W/StradaI18n( 1978): ms	OSM Kemanusiaan
+W/StradaI18n( 1978): ms	belum dicuba
+W/StradaI18n( 1978): ms	• OSM Kemanusiaan: belum dicuba
+W/StradaI18n( 1978): ms	• OpenTopoMap: belum dicuba
+W/StradaI18n( 1978): ms	Esri kelabu gelap
+W/StradaI18n( 1978): ms	• Esri kelabu gelap: belum dicuba
+W/StradaI18n( 1978): ms	• OpenStreetMap: belum dicuba
+W/StradaI18n( 1978): ms	TLS sedia (TLSv1.2), 118 akar
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4636): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1978): ms	2.43.0-prueba
+W/StradaI18n( 1978): ms	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4670): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1978): ar	mph
+W/StradaI18n( 1978): ar	Android Auto
+W/StradaI18n( 1978): ar	CarPlay
+W/StradaI18n( 1978): ar	Bluetooth
+I/AndroidRuntime( 4711): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): ar	StradaOS
+I/AndroidRuntime( 4733): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4755): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): ar	— / Bluetooth
+W/StradaI18n( 1978): ar	Canción de prueba — StradaOS
+W/StradaI18n( 1978): ar	Carátula de internet: apagada
+W/StradaI18n( 1978): ar	68/215 s · hcn
+W/StradaI18n( 1978): ar	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): ar	Cancion de prueba
+W/StradaI18n( 1978): ar	com.stradaos.launcher.debug
+W/StradaI18n( 1978): ar	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): ar	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): ar	Al encender: vuelta al inicio
+W/StradaI18n( 1978): ar	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4771): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4789): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): ar	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): ar	Cuadros por segundo en movimiento (2D): 30
+W/StradaI18n( 1978): ar	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): ar	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): ar	OpenTopoMap
+W/StradaI18n( 1978): ar	OpenStreetMap
+W/StradaI18n( 1978): ar	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): ar	آخر خطأ: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): ar	• OpenTopoMap: لم يُجرَّب
+W/StradaI18n( 1978): ar	Esri رمادي داكن
+W/StradaI18n( 1978): ar	• Esri رمادي داكن: لم يُجرَّب
+W/StradaI18n( 1978): ar	• OpenStreetMap: لم يُجرَّب
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4805): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1978): ar	2.43.0-prueba
+W/StradaI18n( 1978): ar	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4839): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4857): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): tr	mph
+W/StradaI18n( 1978): tr	Android Auto
+W/StradaI18n( 1978): tr	CarPlay
+W/StradaI18n( 1978): tr	Bluetooth
+I/AndroidRuntime( 4880): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): tr	StradaOS
+W/StradaI18n( 1978): tr	Hiçbiri
+I/AndroidRuntime( 4902): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4924): NOTE: attach of thread 'Binder_1' failed
+W/StradaI18n( 1978): tr	— / Bluetooth
+W/StradaI18n( 1978): tr	Canción de prueba — StradaOS
+W/StradaI18n( 1978): tr	Carátula de internet: apagada
+W/StradaI18n( 1978): tr	68/215 s · hcn
+W/StradaI18n( 1978): tr	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): tr	Cancion de prueba
+W/StradaI18n( 1978): tr	com.stradaos.launcher.debug
+W/StradaI18n( 1978): tr	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): tr	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): tr	Al encender: vuelta al inicio
+W/StradaI18n( 1978): tr	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4938): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1978): tr	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): tr	Cuadros por segundo en movimiento (2D): 29
+W/StradaI18n( 1978): tr	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): tr	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): tr	OpenTopoMap
+W/StradaI18n( 1978): tr	OpenStreetMap
+W/StradaI18n( 1978): tr	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): tr	Konum izni: evet
+W/StradaI18n( 1978): tr	Cihaz GPS'i: açık · ağ konumu: kapalı
+W/StradaI18n( 1978): tr	Son sinyal: 0 sn önce
+W/StradaI18n( 1978): tr	12 dk'dır arıyor
+W/StradaI18n( 1978): tr	Konum: 4.65330, -74.08360
+W/StradaI18n( 1978): tr	Yakınlaştırma: 17
+W/StradaI18n( 1978): tr	Çevrimdışı harita: hiçbiri
+W/StradaI18n( 1978): tr	Sağlayıcı: OSM Fransa
+W/StradaI18n( 1978): tr	Canlı trafik: etkin değil
+W/StradaI18n( 1978): tr	İndirilen döşemeler: 16 · önbellekte: 16
+W/StradaI18n( 1978): tr	Üst üste hatalar: 0
+W/StradaI18n( 1978): tr	Son hata: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): tr	Denenen kaynaklar:
+W/StradaI18n( 1978): tr	OSM Almanya
+W/StradaI18n( 1978): tr	şifreleme desteklenmiyor
+W/StradaI18n( 1978): tr	• OSM Almanya: şifreleme desteklenmiyor
+W/StradaI18n( 1978): tr	OSM Fransa
+W/StradaI18n( 1978): tr	• OSM Fransa: OK
+W/StradaI18n( 1978): tr	OSM İnsani
+W/StradaI18n( 1978): tr	denenmedi
+W/StradaI18n( 1978): tr	• OSM İnsani: denenmedi
+W/StradaI18n( 1978): tr	• OpenTopoMap: denenmedi
+W/StradaI18n( 1978): tr	Esri koyu gri
+W/StradaI18n( 1978): tr	• Esri koyu gri: denenmedi
+W/StradaI18n( 1978): tr	• OpenStreetMap: denenmedi
+W/StradaI18n( 1978): tr	TLS hazır (TLSv1.2), 118 kök
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4972): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4990): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): tr	2.43.0-prueba
+W/StradaI18n( 1978): tr	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5006): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5024): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): fr	mph
+W/StradaI18n( 1978): fr	Android Auto
+W/StradaI18n( 1978): fr	CarPlay
+W/StradaI18n( 1978): fr	Bluetooth
+I/AndroidRuntime( 5047): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): fr	StradaOS
+W/StradaI18n( 1978): fr	Français
+W/StradaI18n( 1978): fr	Aucune
+W/StradaI18n( 1978): fr	Réel
+I/AndroidRuntime( 5069): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5091): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): fr	— / Bluetooth
+W/StradaI18n( 1978): fr	Canción de prueba — StradaOS
+W/StradaI18n( 1978): fr	Carátula de internet: apagada
+W/StradaI18n( 1978): fr	68/215 s · hcn
+W/StradaI18n( 1978): fr	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): fr	Cancion de prueba
+W/StradaI18n( 1978): fr	com.stradaos.launcher.debug
+W/StradaI18n( 1978): fr	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): fr	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): fr	Al encender: vuelta al inicio
+W/StradaI18n( 1978): fr	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5107): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5125): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): fr	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): fr	Cuadros por segundo en movimiento (2D): 29
+W/StradaI18n( 1978): fr	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): fr	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): fr	OpenTopoMap
+W/StradaI18n( 1978): fr	OpenStreetMap
+W/StradaI18n( 1978): fr	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): fr	Autorisation de position : oui
+W/StradaI18n( 1978): fr	GPS de l'appareil : activé · position par le réseau : désactivée
+W/StradaI18n( 1978): fr	Dernier signal : il y a 0 s
+W/StradaI18n( 1978): fr	Recherche depuis 13 min
+W/StradaI18n( 1978): fr	Position : 4.65330, -74.08360
+W/StradaI18n( 1978): fr	Zoom : 17
+W/StradaI18n( 1978): fr	Carte hors ligne : aucune
+W/StradaI18n( 1978): fr	Fournisseur : OSM France
+W/StradaI18n( 1978): fr	Trafic en direct : inactif
+W/StradaI18n( 1978): fr	Tuiles téléchargées : 16 · en cache : 16
+W/StradaI18n( 1978): fr	Erreurs consécutives : 0
+W/StradaI18n( 1978): fr	Dernière erreur : [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): fr	Sources testées :
+W/StradaI18n( 1978): fr	OSM Allemagne
+W/StradaI18n( 1978): fr	OSM Allemagne 
+W/StradaI18n( 1978): fr	chiffrement non compatible
+W/StradaI18n( 1978): fr	OSM France
+W/StradaI18n( 1978): fr	OSM France 
+W/StradaI18n( 1978): fr	OSM Humanitaire
+W/StradaI18n( 1978): fr	OSM Humanitaire 
+W/StradaI18n( 1978): fr	non testée
+W/StradaI18n( 1978): fr	OpenTopoMap 
+W/StradaI18n( 1978): fr	Esri gris foncé
+W/StradaI18n( 1978): fr	Esri gris foncé 
+W/StradaI18n( 1978): fr	OpenStreetMap 
+W/StradaI18n( 1978): fr	TLS prêt (TLSv1.2), 118 racines
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5141): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1978): fr	2.43.0-prueba
+W/StradaI18n( 1978): fr	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5175): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5193): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): zh	mph
+W/StradaI18n( 1978): zh	Android Auto
+W/StradaI18n( 1978): zh	CarPlay
+W/StradaI18n( 1978): zh	Bluetooth
+I/AndroidRuntime( 5216): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): zh	StradaOS
+I/AndroidRuntime( 5238): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5260): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): zh	— / Bluetooth
+W/StradaI18n( 1978): zh	Canción de prueba — StradaOS
+W/StradaI18n( 1978): zh	Carátula de internet: apagada
+W/StradaI18n( 1978): zh	68/215 s · hcn
+W/StradaI18n( 1978): zh	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): zh	Cancion de prueba
+W/StradaI18n( 1978): zh	com.stradaos.launcher.debug
+W/StradaI18n( 1978): zh	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): zh	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): zh	Al encender: vuelta al inicio
+W/StradaI18n( 1978): zh	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5276): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5294): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): zh	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): zh	Cuadros por segundo en movimiento (2D): 30
+W/StradaI18n( 1978): zh	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): zh	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): zh	OpenTopoMap
+W/StradaI18n( 1978): zh	OpenStreetMap
+W/StradaI18n( 1978): zh	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): zh	上次错误：[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): zh	• OpenTopoMap：未尝试
+W/StradaI18n( 1978): zh	• Esri 深灰：未尝试
+W/StradaI18n( 1978): zh	• OpenStreetMap：未尝试
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5328): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): zh	2.43.0-prueba
+W/StradaI18n( 1978): zh	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5344): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5362): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): hu	mph
+W/StradaI18n( 1978): hu	Android Auto
+W/StradaI18n( 1978): hu	CarPlay
+W/StradaI18n( 1978): hu	Bluetooth
+I/AndroidRuntime( 5385): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): hu	StradaOS
+W/StradaI18n( 1978): hu	Magyar
+W/StradaI18n( 1978): hu	Nincs
+W/StradaI18n( 1978): hu	Valós
+W/StradaI18n( 1978): hu	— / Bluetooth
+W/StradaI18n( 1978): hu	Canción de prueba — StradaOS
+W/StradaI18n( 1978): hu	Carátula de internet: apagada
+W/StradaI18n( 1978): hu	68/215 s · hcn
+W/StradaI18n( 1978): hu	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): hu	Cancion de prueba
+W/StradaI18n( 1978): hu	com.stradaos.launcher.debug
+W/StradaI18n( 1978): hu	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): hu	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): hu	Al encender: vuelta al inicio
+W/StradaI18n( 1978): hu	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5443): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5462): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): hu	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): hu	Cuadros por segundo en movimiento (2D): 32
+W/StradaI18n( 1978): hu	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): hu	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): hu	OpenTopoMap
+W/StradaI18n( 1978): hu	OpenStreetMap
+W/StradaI18n( 1978): hu	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): hu	Helymeghatározási engedély: igen
+W/StradaI18n( 1978): hu	Fejegység GPS: be · hálózati hely: ki
+W/StradaI18n( 1978): hu	Utolsó jel: 0 mp-e
+W/StradaI18n( 1978): hu	14 perce keres
+W/StradaI18n( 1978): hu	Pozíció: 4.65330, -74.08360
+W/StradaI18n( 1978): hu	Nagyítás: 17
+W/StradaI18n( 1978): hu	Offline térkép: nincs
+W/StradaI18n( 1978): hu	Szolgáltató: OSM Franciaország
+W/StradaI18n( 1978): hu	Élő forgalom: inaktív
+W/StradaI18n( 1978): hu	Letöltött csempék: 16 · gyorsítótárban: 16
+W/StradaI18n( 1978): hu	Egymás utáni hibák: 0
+W/StradaI18n( 1978): hu	Utolsó hiba: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): hu	Kipróbált források:
+W/StradaI18n( 1978): hu	OSM Németország
+W/StradaI18n( 1978): hu	nem kompatibilis titkosítás
+W/StradaI18n( 1978): hu	• OSM Németország: nem kompatibilis titkosítás
+W/StradaI18n( 1978): hu	OSM Franciaország
+W/StradaI18n( 1978): hu	• OSM Franciaország: OK
+W/StradaI18n( 1978): hu	OSM Humanitárius
+W/StradaI18n( 1978): hu	nem kipróbált
+W/StradaI18n( 1978): hu	• OSM Humanitárius: nem kipróbált
+W/StradaI18n( 1978): hu	• OpenTopoMap: nem kipróbált
+W/StradaI18n( 1978): hu	Esri sötétszürke
+W/StradaI18n( 1978): hu	• Esri sötétszürke: nem kipróbált
+W/StradaI18n( 1978): hu	• OpenStreetMap: nem kipróbált
+W/StradaI18n( 1978): hu	TLS kész (TLSv1.2), 118 gyökér
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5478): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5496): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): hu	2.43.0-prueba
+W/StradaI18n( 1978): hu	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5512): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5530): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): pl	mph
+W/StradaI18n( 1978): pl	Android Auto
+W/StradaI18n( 1978): pl	CarPlay
+W/StradaI18n( 1978): pl	Bluetooth
+I/AndroidRuntime( 5553): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): pl	StradaOS
+W/StradaI18n( 1978): pl	Polski
+W/StradaI18n( 1978): pl	Brak
+W/StradaI18n( 1978): pl	Rzeczywisty
+I/AndroidRuntime( 5597): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): pl	— / Bluetooth
+W/StradaI18n( 1978): pl	Canción de prueba — StradaOS
+W/StradaI18n( 1978): pl	Carátula de internet: apagada
+W/StradaI18n( 1978): pl	68/215 s · hcn
+W/StradaI18n( 1978): pl	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): pl	Cancion de prueba
+W/StradaI18n( 1978): pl	com.stradaos.launcher.debug
+W/StradaI18n( 1978): pl	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): pl	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): pl	Al encender: vuelta al inicio
+W/StradaI18n( 1978): pl	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5631): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): pl	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): pl	Cuadros por segundo en movimiento (2D): 25
+W/StradaI18n( 1978): pl	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): pl	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): pl	OpenTopoMap
+W/StradaI18n( 1978): pl	OpenStreetMap
+W/StradaI18n( 1978): pl	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): pl	Uprawnienie do lokalizacji: tak
+W/StradaI18n( 1978): pl	GPS jednostki głównej: włączone · lokalizacja na podstawie sieci: wyłączone
+W/StradaI18n( 1978): pl	Ostatni sygnał: 0 s temu
+W/StradaI18n( 1978): pl	Wyszukiwanie trwa 15 min
+W/StradaI18n( 1978): pl	Pozycja: 4.65330, -74.08360
+W/StradaI18n( 1978): pl	Powiększenie: 17
+W/StradaI18n( 1978): pl	Mapa offline: brak
+W/StradaI18n( 1978): pl	Dostawca: OSM Francja
+W/StradaI18n( 1978): pl	Ruch na żywo: nieaktywny
+W/StradaI18n( 1978): pl	Pobrane kafelki: 16 · w pamięci podręcznej: 16
+W/StradaI18n( 1978): pl	Kolejne błędy: 0
+W/StradaI18n( 1978): pl	Ostatni błąd: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): pl	Sprawdzone źródła:
+W/StradaI18n( 1978): pl	OSM Niemcy
+W/StradaI18n( 1978): pl	incompatible encryption
+W/StradaI18n( 1978): pl	• OSM Niemcy: incompatible encryption
+W/StradaI18n( 1978): pl	OSM Francja
+W/StradaI18n( 1978): pl	• OSM Francja: OK
+W/StradaI18n( 1978): pl	OSM Humanitarian
+W/StradaI18n( 1978): pl	nie sprawdzono
+W/StradaI18n( 1978): pl	• OSM Humanitarian: nie sprawdzono
+W/StradaI18n( 1978): pl	• OpenTopoMap: nie sprawdzono
+W/StradaI18n( 1978): pl	Esri ciemnoszary
+W/StradaI18n( 1978): pl	• Esri ciemnoszary: nie sprawdzono
+W/StradaI18n( 1978): pl	• OpenStreetMap: nie sprawdzono
+W/StradaI18n( 1978): pl	TLS gotowe (TLSv1.2), 118 certyfikatów głównych
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5647): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5665): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): pl	2.43.0-prueba
+W/StradaI18n( 1978): pl	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5681): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1978): ru	mph
+W/StradaI18n( 1978): ru	Android Auto
+W/StradaI18n( 1978): ru	CarPlay
+W/StradaI18n( 1978): ru	Bluetooth
+I/AndroidRuntime( 5722): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): ru	StradaOS
+I/AndroidRuntime( 5766): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): ru	— / Bluetooth
+W/StradaI18n( 1978): ru	Canción de prueba — StradaOS
+W/StradaI18n( 1978): ru	Carátula de internet: apagada
+W/StradaI18n( 1978): ru	68/215 s · hcn
+W/StradaI18n( 1978): ru	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1978): ru	Cancion de prueba
+W/StradaI18n( 1978): ru	com.stradaos.launcher.debug
+W/StradaI18n( 1978): ru	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1978): ru	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1978): ru	Al encender: vuelta al inicio
+W/StradaI18n( 1978): ru	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5782): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5800): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): ru	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1978): ru	Cuadros por segundo en movimiento (2D): 24
+W/StradaI18n( 1978): ru	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): ru	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x8819c925:0x00000000)
+W/StradaI18n( 1978): ru	OpenTopoMap
+W/StradaI18n( 1978): ru	OpenStreetMap
+W/StradaI18n( 1978): ru	Android 4.1.2 (API 16)
+W/StradaI18n( 1978): ru	Последняя ошибка: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb9272f30: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1978): ru	• OpenTopoMap: не проверялось
+W/StradaI18n( 1978): ru	Esri тёмно-серая
+W/StradaI18n( 1978): ru	• Esri тёмно-серая: не проверялось
+W/StradaI18n( 1978): ru	• OpenStreetMap: не проверялось
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5816): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5834): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1978): ru	2.43.0-prueba
+W/StradaI18n( 1978): ru	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5850): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5891): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5913): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5935): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5951): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5985): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6003): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6069): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
