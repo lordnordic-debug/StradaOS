@@ -2066,7 +2066,7 @@ public class Main extends Activity {
     // muestra y se pide. #87 (RGalindo2004): puede ser distinta de la de la velocidad (carro importado que marca millas).
     private float toUnit(float km) { return maintMiles() ? km * 0.621371f : km; }
     private float fromUnit(float v) { return maintMiles() ? v / 0.621371f : v; }
-    private String unit() { return maintMiles() ? "mi" : "km"; }
+    private String unit() { return maintMiles() ? I18n.t("mi") : I18n.t("km"); }
 
     /** Millas en los mantenimientos: lo elegido en Tu vehículo → Unidades → Mantenimientos, o lo mismo que la velocidad. */
     private boolean maintMiles() {
@@ -11920,7 +11920,7 @@ public class Main extends Activity {
             new IntCb() { public void on(int i) {
                 prefs.edit().putString("maint_unit", i == 1 ? "km" : i == 2 ? "mi" : "same").apply(); rebuild(); showSettings(settingsCat);
             }});
-        final String unitLbl = useMph() ? " mph" : " km/h";
+        final String unitLbl = useMph() ? I18n.t(" mph") : I18n.t(" km/h");
         String[] offLbl = new String[SPEED_OFFSETS.length];
         for (int i = 0; i < offLbl.length; i++)
             offLbl[i] = i == 0 ? I18n.t("Ninguna") : SPEED_OFFSETS[i].endsWith("%") ? SPEED_OFFSETS[i].replace("%", " %") : SPEED_OFFSETS[i] + unitLbl;
