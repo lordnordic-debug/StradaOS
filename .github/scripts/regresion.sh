@@ -207,6 +207,28 @@ if part 1; then
   step nav-salir-3 nav-salir 3
   step navegar-aqui navegar-aqui 6 1
   step carro-centro carro:centro 2
+  # ── 2.43 (#62, #85): vista 3D (inclinada) y nombre de la calle, con y sin ruta, explorando y en todos los temas ──
+  step mapa-3d mapa-3d:1 4
+  step mapa-3d-rumbo rumbo:1 5
+  step mapa-3d-calle calle-demo:Avenida_Carrera_68 3
+  step mapa-3d-nav nav-demo 8
+  step mapa-3d-explorar explorar:1 3
+  step mapa-3d-seguir explorar:0 4
+  step mapa-3d-abajo carro:abajo 4
+  step mapa-3d-nav-salir nav-salir 3
+  step mapa-3d-centro carro:centro 2
+  for t in faro carbono cards cockpit aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
+  step mapa-3d-cockpit-mapa cabina:1 4
+  step mapa-3d-cockpit-cabina cabina:0 3
+  step mapa-3d-claro tema:claro 5
+  step mapa-3d-oscuro tema:oscuro 5
+  step mapa-3d-sin-premium tema-premium: 6
+  step mapa-3d-gratis tema-gratis:1 5
+  step mapa-3d-norte rumbo:0 4
+  step mapa-2d mapa-3d:0 3
+  step calle-normal calle-demo: 2
+  step calle-off calle:0 2
+  step calle-on calle:1 2
   step video-vel-0 video-vel:0 1
   step centro-video centro:video 9
   step video-solo video-modo:1 5
@@ -365,6 +387,59 @@ if part 3; then
   step obd-vel obd-vel-demo:1 4
   step obd-vel-off obd-vel-demo:0 3
   step obd-off obd-off 4
+  # ── 2.44: pantalla del celular (StradaOS Link) con un Link simulado que manda video H.264 de verdad ──
+  step celular-sin-ajuste celular-panel 4 1
+  step celular-encender pref:link_on=true 5
+  step celular-ajustes celular-ajustes 4 1
+  step celular-esperando celular-panel 5
+  step celular-esperando-vertical sim:6 6
+  step celular-esperando-horizontal sim:0 6
+  adb forward tcp:47322 tcp:47322
+  echo v > /tmp/link-ctl
+  python3 "$(dirname "$0")/link-falso.py" 127.0.0.1 47322 /tmp/link-ctl > $OUT/link-falso.txt 2>&1 &
+  LF=$!
+  sleep 10
+  # 2.44 r10: aviso de manejo la primera vez que se ve el celular conectado (atrás lo cierra)
+  step celular-aviso celular-panel 4 1
+  step celular-vertical celular-panel 6
+  step celular-vertical-ampliado celular-ampliar:1 5
+  step celular-vertical-normal celular-ampliar:0 5
+  step celular-lento celular-lento 5
+  echo h > /tmp/link-ctl; sleep 4
+  step celular-horizontal celular-panel 6
+  step celular-horizontal-ampliado celular-ampliar:1 5
+  step celular-horizontal-normal celular-ampliar:0 5
+  # 2.44 r2: tarjetas (clima, velocidad, accesos), un acceso puesto, su menú, el selector y sin tarjetas
+  step celular-acceso-puesto pref:link_app_0=s:com.android.settings/com.android.settings.Settings 3
+  step celular-acceso-panel celular-panel 5
+  step celular-acceso-menu celular-acceso-menu:0 4 1
+  step celular-acceso-elegir celular-acceso:1 5 1
+  step celular-sin-tarjetas pref:link_cards=false 3
+  step celular-sin-tarjetas-panel celular-panel 5
+  step celular-con-tarjetas pref:link_cards=true 3
+  step celular-cerrado celular-cerrar 3
+  echo v > /tmp/link-ctl; sleep 2
+  step celular-reabierto celular-panel 6
+  step celular-vertical-tarjetas celular-panel 4
+  step celular-claro tema:claro 6
+  step celular-claro-panel celular-panel 6
+  step celular-oscuro tema:oscuro 5
+  step celular-cockpit tema-premium:cockpit 7
+  step celular-cockpit-panel celular-panel 6
+  # r4: con el tema Cards los bordes de las tarjetas se colaban encima del panel en el Picanto
+  step celular-cards tema-premium:cards 7
+  step celular-cards-panel celular-panel 8
+  step celular-cards-inicio celular-cerrar 3
+  step celular-cards-panel-inicio celular-panel 8
+  step celular-pantalla-vertical sim:6 7
+  step celular-pantalla-vertical-panel celular-panel 6
+  step celular-pantalla-horizontal sim:0 7
+  step celular-gratis tema-gratis:1 6
+  echo bye > /tmp/link-ctl; sleep 5
+  step celular-desconectado celular-panel 5
+  step celular-fin celular-cerrar 2
+  step celular-apagar pref:link_on=false 4
+  kill $LF 2>/dev/null; adb forward --remove tcp:47322 2>/dev/null
   # ── temas de pago: desbloqueo, código y paquete ──
   step lic-prueba lic-prueba:1 3
   step desbloquear desbloquear:faro 5 1
