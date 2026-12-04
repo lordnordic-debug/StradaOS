@@ -584,15 +584,49 @@ public class OfflineMap {
                     0xFFFFFFFF, 0xFFF7FABF, 0xFFFCD6A4, 0xFFF9B29C, 0xFFE892A2};
             p.road = r;
         } else {
-            p.land = 0xFF1C1F25; p.sea = 0xFF15293B; p.urban = 0xFF20232A; p.green = 0xFF1C2B23; p.forest = 0xFF1A2A21;
-            p.building = 0xFF2A2E36; p.rail = 0xFF4E545F; p.text = 0xFFD5D9E0; p.halo = 0xE0101216; p.casing = 0xFF111317;
-            int[] r = {0xFF353A44, 0xFF3A3F49, 0xFF3F4550, 0xFF444A56, 0xFF444A56, 0xFF444A56,
-                    0xFF59606D, 0xFF6A7180, 0xFF8A6D45, 0xFFA2703F, 0xFFB8773E};
+            int[] r;
+            if (Prem.aauto()) {
+                // Paleta oscura de Aauto (tonos azulados)
+                p.land = 0xFF1B2433;
+                p.sea = 0xFF04060B;
+                p.urban = 0xFF212C3B;
+                p.green = 0xFF183840;
+                p.forest = 0xFF203840;
+                p.building = 0xFF343F4F;
+                p.rail = 0xFF46566A;
+                p.text = 0xFFC4C8CC;
+                p.halo = 0xE61B2433;
+                p.casing = 0xFF0E131A;
+                // {"track", "service", "living_street", "residential", "unclassified", "road",
+                //  "tertiary", "secondary", "primary", "trunk", "motorway"}
+                r = new int[]{
+                    0xFF293747, // track
+                    0xFF303D4D, // service
+                    0xFF354354, // living_street
+                    0xFF3B4A5B, // residential
+                    0xFF3B4A5B, // unclassified
+                    0xFF3B4A5B, // road
+                    0xFF46566A, // tertiary
+                    0xFF50617A, // secondary
+                    0xFF5A6D87, // primary
+                    0xFF627895, // trunk
+                    0xFF6B83A2  // motorway
+                };
+            } else {
+                p.land = 0xFF1C1F25; p.sea = 0xFF15293B; p.urban = 0xFF20232A; p.green = 0xFF1C2B23; p.forest = 0xFF1A2A21;
+                p.building = 0xFF2A2E36; p.rail = 0xFF4E545F; p.text = 0xFFD5D9E0; p.halo = 0xE0101216; p.casing = 0xFF111317;
+                r = new int[]{0xFF353A44, 0xFF3A3F49, 0xFF3F4550, 0xFF444A56, 0xFF444A56, 0xFF444A56,
+                        0xFF59606D, 0xFF6A7180, 0xFF8A6D45, 0xFFA2703F, 0xFFB8773E};
+            }
             p.road = r;
             float lift = bright <= 0 ? 0f : bright == 1 ? 0.06f : 0.13f;
             if (lift > 0) {
-                p.land = mix(p.land, lift); p.urban = mix(p.urban, lift); p.green = mix(p.green, lift); p.forest = mix(p.forest, lift);
-                p.building = mix(p.building, lift); p.sea = mix(p.sea, lift);
+                p.land = mix(p.land, lift);
+                p.urban = mix(p.urban, lift);
+                p.green = mix(p.green, lift);
+                p.forest = mix(p.forest, lift);
+                p.building = mix(p.building, lift);
+                p.sea = mix(p.sea, lift);
                 for (int i = 0; i < r.length; i++) r[i] = mix(r[i], lift * 1.6f);
             }
         }

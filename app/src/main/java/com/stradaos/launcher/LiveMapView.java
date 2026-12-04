@@ -438,10 +438,12 @@ public class LiveMapView extends View {
         return new File(dir, pv + "_" + layer + "_" + z + "_" + x + "_" + y + (Main.MAP_LIGHT && pv == 5 ? "L" : "") + ".png");
     }
 
-    /** Clave de una tesela: capa, estilo (claro/oscuro y brillo), fuente, zoom, x, y. */
+    /** Clave de una tesela: capa, estilo (claro/oscuro y brillo), fuente, zoom, x, y.
+     *  El bit 63 distingue el tema: la paleta del mapa offline es otra en Aauto. */
     private long key(int layer, int pv, int z, int x, int y) {
         int style = (Main.MAP_LIGHT ? 4 : 0) | (bright & 3);
-        return ((long) layer << 61) | ((long) style << 58) | ((long) pv << 55) | ((long) z << 48) | ((long) x << 24) | (long) y;
+        return ((long) layer << 61) | ((long) style << 58) | ((long) pv << 55) | ((long) z << 48) | ((long) x << 24) | (long) y
+                | (Prem.aauto() ? Long.MIN_VALUE : 0);
     }
 
     /** Tesela guardada de cualquier fuente (sin internet vale cualquiera). Devuelve {bitmap, fuente} o null. */
