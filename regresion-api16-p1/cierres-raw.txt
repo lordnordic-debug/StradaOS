@@ -1,0 +1,3426 @@
+--------- beginning of /dev/log/main
+I/DEBUG   ( 1144): debuggerd: Dec 18 2019 18:32:46
+--------- beginning of /dev/log/system
+E/AudioMixer( 1149): unable to find downmix effect
+E/BandwidthController( 1143): runIptablesCmd(): failed /system/bin/iptables -A bw_INPUT -m owner --socket-exists res=256
+E/BandwidthController( 1143): runIptablesCmd(): failed /system/bin/ip6tables -A bw_INPUT -m owner --socket-exists res=256
+E/SurfaceFlinger( 1146): ro.sf.lcd_density must be defined as a build property
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libwebcore.so)
+E/PhonePolicy( 1147): Could not preload class for phone policy: com.android.internal.policy.impl.PhoneWindow$ContextMenuCallback
+I/dalvikvm( 1147): System server process 1377 has been created
+E/BatteryService( 1377): usbOnlinePath not found
+E/BatteryService( 1377): batteryVoltagePath not found
+E/BatteryService( 1377): batteryTemperaturePath not found
+E/PowerManagerService-JNI( 1377): Couldn't load power module (No such file or directory)
+E/SQLiteLog( 1377): (1) no such table: secure
+E/libsuspend( 1377): Error opening /sys/power/autosleep: No such file or directory
+E/SoundPool( 1377): error loading /system/media/audio/ui/Lock.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Unlock.ogg
+E/EventHub( 1377): could not get driver version for /dev/input/mouse0, Not a typewriter
+E/Trace   ( 1377): error opening trace file: Permission denied (13)
+E/CommandListener( 1143): Failed to open /proc/sys/net/ipv6/conf/wlan0/disable_ipv6: No such file or directory
+E/WifiStateMachine( 1377): Failed to disable IPv6: java.lang.IllegalStateException: command '1 interface ipv6 wlan0 disable' failed with '400 1 Failed to change IPv6 state (No such file or directory)'
+E/MobileDataStateTracker( 1377): default: Ignoring feature request because could not acquire PhoneService
+E/MobileDataStateTracker( 1377): default: Could not enable APN type "default"
+E/EventHub( 1377): could not get driver version for /dev/input/mice, Not a typewriter
+E/SQLiteLog( 1377): (1) no such table: locksettings
+E/Trace   ( 1439): error opening trace file: Permission denied (13)
+E/Trace   ( 1146): error opening trace file: Permission denied (13)
+E/Trace   ( 1452): error opening trace file: Permission denied (13)
+E/Trace   ( 1466): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1482): error opening trace file: Permission denied (13)
+E/ThrottleService( 1377): Error reading data file
+E/Trace   ( 1496): error opening trace file: Permission denied (13)
+E/Trace   ( 1511): error opening trace file: Permission denied (13)
+E/Trace   ( 1528): error opening trace file: Permission denied (13)
+E/BinaryDictionaryGetter( 1496): Could not find a dictionary pack
+E/ActivityThread( 1496): Failed to find provider info for com.android.inputmethod.latin.dictionarypack
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1554): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1569): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/GoogleSettings( 1569): Can't set key use_location_for_services in content://com.google.settings/partner
+E/GoogleSettings( 1569): java.lang.IllegalArgumentException: Unknown URL content://com.google.settings/partner
+E/GoogleSettings( 1569): 	at android.content.ContentResolver.insert(ContentResolver.java:860)
+E/GoogleSettings( 1569): 	at com.google.android.gsf.GoogleSettingsContract$NameValueTable.putString(GoogleSettingsContract.java:53)
+E/GoogleSettings( 1569): 	at com.google.android.gsf.GoogleSettingsContract$Partner.putString(GoogleSettingsContract.java:124)
+E/GoogleSettings( 1569): 	at com.google.android.gsf.GoogleSettingsContract$Partner.putInt(GoogleSettingsContract.java:136)
+E/GoogleSettings( 1569): 	at com.google.android.gsf.UseLocationForServices.setUseLocationForServices(UseLocationForServices.java:115)
+E/GoogleSettings( 1569): 	at com.android.sdksetup.DefaultActivity.onCreate(DefaultActivity.java:51)
+E/GoogleSettings( 1569): 	at android.app.Activity.performCreate(Activity.java:5008)
+E/GoogleSettings( 1569): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1079)
+E/GoogleSettings( 1569): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2023)
+E/GoogleSettings( 1569): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:2084)
+E/GoogleSettings( 1569): 	at android.app.ActivityThread.access$600(ActivityThread.java:130)
+E/GoogleSettings( 1569): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1195)
+E/GoogleSettings( 1569): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/GoogleSettings( 1569): 	at android.os.Looper.loop(Looper.java:137)
+E/GoogleSettings( 1569): 	at android.app.ActivityThread.main(ActivityThread.java:4745)
+E/GoogleSettings( 1569): 	at java.lang.reflect.Method.invokeNative(Native Method)
+E/GoogleSettings( 1569): 	at java.lang.reflect.Method.invoke(Method.java:511)
+E/GoogleSettings( 1569): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:786)
+E/GoogleSettings( 1569): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:553)
+E/GoogleSettings( 1569): 	at dalvik.system.NativeStart.main(Native Method)
+E/ActivityThread( 1569): Failed to find provider info for com.google.settings
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1599): error opening trace file: Permission denied (13)
+E/Trace   ( 1618): error opening trace file: Permission denied (13)
+E/Trace   ( 1630): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/ThrottleService( 1377): Error reading data file
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1691): error opening trace file: Permission denied (13)
+E/Trace   ( 1711): error opening trace file: Permission denied (13)
+E/Trace   ( 1738): error opening trace file: Permission denied (13)
+E/Trace   ( 1750): error opening trace file: Permission denied (13)
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressStandard.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressSpacebar.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressDelete.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressReturn.ogg
+E/Trace   ( 1780): error opening trace file: Permission denied (13)
+E/Trace   ( 1805): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1846): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SQLiteLog( 1711): (1) no such table: files
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaScannerService( 1711): Exception in handleMessage
+E/MediaScannerService( 1711): android.database.sqlite.SQLiteConstraintException: column time is not unique (code 19)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForChangedRowCount(Native Method)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteConnection.executeForChangedRowCount(SQLiteConnection.java:727)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:754)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:64)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:1665)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:1644)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaProvider.logToDb(MediaProvider.java:1738)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaProvider.delete(MediaProvider.java:3744)
+E/MediaScannerService( 1711): 	at android.content.ContentProvider$Transport.delete(ContentProvider.java:228)
+E/MediaScannerService( 1711): 	at android.content.ContentResolver.delete(ContentResolver.java:956)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:109)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:49)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:261)
+E/MediaScannerService( 1711): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/MediaScannerService( 1711): 	at android.os.Looper.loop(Looper.java:137)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:183)
+E/MediaScannerService( 1711): 	at java.lang.Thread.run(Thread.java:856)
+E/MetadataRetrieverClient( 1149): failed to extract an album art
+E/SQLiteLog( 1711): (1) no such table: album_info
+E/MediaScannerService( 1711): Exception in handleMessage
+E/MediaScannerService( 1711): android.database.sqlite.SQLiteConstraintException: column time is not unique (code 19)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForChangedRowCount(Native Method)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteConnection.executeForChangedRowCount(SQLiteConnection.java:727)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:754)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:64)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:1665)
+E/MediaScannerService( 1711): 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:1644)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaProvider.logToDb(MediaProvider.java:1738)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaProvider.delete(MediaProvider.java:3744)
+E/MediaScannerService( 1711): 	at android.content.ContentProvider$Transport.delete(ContentProvider.java:228)
+E/MediaScannerService( 1711): 	at android.content.ContentResolver.delete(ContentResolver.java:956)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:109)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:49)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:261)
+E/MediaScannerService( 1711): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/MediaScannerService( 1711): 	at android.os.Looper.loop(Looper.java:137)
+E/MediaScannerService( 1711): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:183)
+E/MediaScannerService( 1711): 	at java.lang.Thread.run(Thread.java:856)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 1870): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 1888): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 1900): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 1913): NOTE: attach of thread 'Binder_2' failed
+E/Trace   ( 1934): error opening trace file: Permission denied (13)
+I/dalvikvm( 1947): DexOpt: access denied from Lcom/stradaos/launcher/NotifArt; to field Landroid/app/Notification;.extras
+E/Trace   ( 1948): error opening trace file: Permission denied (13)
+I/AndroidRuntime( 1925): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 1968): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1978): error opening trace file: Permission denied (13)
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupRestore
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4712: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupSave
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4712: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.btExport
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4712: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.chooseMapToDownload
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4712: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.gpsState
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4712: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/dalvikvm( 1978): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (186)
+W/dalvikvm( 1978): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+E/dalvikvm( 1978): Could not find class 'com.stradaos.launcher.MediaListener', referenced from method com.stradaos.launcher.Main.notifAccessAdb
+W/dalvikvm( 1978): VFY: unable to resolve const-class 1288 (Lcom/stradaos/launcher/MediaListener;) in Lcom/stradaos/launcher/Main;
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.pickMapFile
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4712: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/dalvikvm( 1978): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (186)
+W/dalvikvm( 1978): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1978): VFY: unable to resolve static field 3212 (connected) in Lcom/stradaos/launcher/MediaListener;
+W/dalvikvm( 1978): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (186)
+W/dalvikvm( 1978): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1978): VFY: unable to resolve static field 3212 (connected) in Lcom/stradaos/launcher/MediaListener;
+I/dalvikvm( 1978): Could not find method android.widget.FrameLayout.setElevation, referenced from method com.stradaos.launcher.Main.videoMode
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 865: Landroid/widget/FrameLayout;.setElevation (F)V
+W/dalvikvm( 1978): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (186)
+W/dalvikvm( 1978): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1978): VFY: unable to resolve static field 3212 (connected) in Lcom/stradaos/launcher/MediaListener;
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1978): Could not find method android.os.StatFs.getAvailableBytes, referenced from method com.stradaos.launcher.MapDownload.free
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 607: Landroid/os/StatFs;.getAvailableBytes ()J
+I/dalvikvm( 1978): DexOpt: access denied from Lcom/stradaos/launcher/NotifArt; to field Landroid/app/Notification;.extras
+W/dalvikvm( 1978): VFY: unable to resolve instance field 9
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1978): Could not find method android.speech.tts.TextToSpeech.speak, referenced from method com.stradaos.launcher.Nav.doSpeak
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 631: Landroid/speech/tts/TextToSpeech;.speak (Ljava/lang/CharSequence;ILandroid/os/Bundle;Ljava/lang/String;)I
+I/dalvikvm( 1978): Could not find method android.content.Context.getExternalFilesDirs, referenced from method com.stradaos.launcher.Backup.appDirs
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 115: Landroid/content/Context;.getExternalFilesDirs (Ljava/lang/String;)[Ljava/io/File;
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1978): en	mph
+W/StradaI18n( 1978): en	Android Auto
+W/StradaI18n( 1978): en	CarPlay
+W/StradaI18n( 1978): en	Bluetooth
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2006): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2032): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2055): NOTE: attach of thread 'Binder_3' failed
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2149): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2171): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2222): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2245): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2267): NOTE: attach of thread 'Binder_1' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2333): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2356): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2382): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2405): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2430): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2453): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2476): NOTE: attach of thread 'Binder_1' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2544): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2566): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2590): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2613): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2636): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2659): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2686): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2708): NOTE: attach of thread 'Binder_3' failed
+I/dalvikvm( 1978): Could not find method android.view.TextureView.setLayerPaint, referenced from method com.stradaos.launcher.VideoCard.setHdr
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 696: Landroid/view/TextureView;.setLayerPaint (Landroid/graphics/Paint;)V
+I/dalvikvm( 1978): Could not find method android.view.TextureView.setLayerPaint, referenced from method com.stradaos.launcher.VideoCard.setHdr
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 696: Landroid/view/TextureView;.setLayerPaint (Landroid/graphics/Paint;)V
+I/AndroidRuntime( 2731): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2760): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2788): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2811): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2834): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2857): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2880): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2924): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2947): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2993): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3016): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3038): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3084): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3107): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3130): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3152): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3174): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3197): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 3219): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3242): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3288): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3311): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3334): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3357): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3384): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3407): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3430): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3453): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 3474): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3520): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3543): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3566): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3589): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3612): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3635): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3658): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3681): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3704): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3727): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3772): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 3793): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3816): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3839): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 3860): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3882): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 3925): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3948): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3971): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3994): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4017): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4040): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4069): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 4087): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4109): NOTE: attach of thread 'Binder_3' failed
+I/dalvikvm( 1978): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main$522.on
+W/dalvikvm( 1978): VFY: unable to resolve virtual method 4712: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/AndroidRuntime( 4131): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4202): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4245): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4268): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4338): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4360): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4383): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4414): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 4454): NOTE: attach of thread 'Binder_3' failed
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+I/AndroidRuntime( 4476): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4499): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4546): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4568): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4590): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4613): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4632): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 4662): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4706): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4758): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 4775): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4797): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4949): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4971): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4993): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5016): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5039): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5068): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5081): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5092): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5208): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5227): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5239): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5327): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 5383): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5470): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5499): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5554): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5573): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5638): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5861): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5871): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5917): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 5942): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5963): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5980): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5999): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 6010): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6037): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6087): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6105): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6120): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6159): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6182): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6213): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6236): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6258): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6305): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6324): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6343): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6355): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 6365): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6377): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6422): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6446): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6468): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6491): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6510): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6532): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 6552): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6574): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6596): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6655): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6692): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6710): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6728): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6750): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6772): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6820): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6844): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6866): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6888): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6910): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6932): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6954): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6977): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7000): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7023): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7046): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7069): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7092): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7138): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7160): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7183): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7206): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7229): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7252): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7275): NOTE: attach of thread 'Binder_3' failed
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+I/AndroidRuntime( 7297): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7341): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7363): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7385): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1978): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/Trace   ( 1149): error opening trace file: Permission denied (13)
+I/AndroidRuntime( 7420): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1978): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 7458): NOTE: attach of thread 'Binder_1' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1978): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1978): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 7487): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 7562): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7580): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7602): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 7622): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 7652): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 7682): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7706): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7733): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7749): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7765): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 7783): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+F/PowerManager( 1711): WakeLock finalized while still held: MediaScannerService
+E/System  ( 1711): Uncaught exception thrown by finalizer
+E/System  ( 1711): java.lang.IllegalStateException: Binder has been finalized!
+E/System  ( 1711): 	at android.os.BinderProxy.transact(Native Method)
+E/System  ( 1711): 	at android.os.IPowerManager$Stub$Proxy.releaseWakeLock(IPowerManager.java:358)
+E/System  ( 1711): 	at android.os.PowerManager$WakeLock.finalize(PowerManager.java:402)
+E/System  ( 1711): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:186)
+E/System  ( 1711): 	at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:169)
+E/System  ( 1711): 	at java.lang.Thread.run(Thread.java:856)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7833): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 7851): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7863): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 7886): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7909): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7939): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7961): NOTE: attach of thread 'Binder_1' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 7983): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 8030): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8047): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8065): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8084): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8117): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8140): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 8175): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 8210): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 8240): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 8283): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8305): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8328): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 8362): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 8392): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 8424): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8447): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8491): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 8549): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 8580): NOTE: attach of thread 'Binder_1' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 8608): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 8651): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8673): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8696): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 8730): NOTE: attach of thread 'Binder_2' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 8759): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 8791): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8814): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8840): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8862): NOTE: attach of thread 'Binder_1' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8883): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 8953): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 8983): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 9005): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9028): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9050): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 9073): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 9107): NOTE: attach of thread 'Binder_1' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 9135): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 9167): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9194): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9218): NOTE: attach of thread 'Binder_4' failed
+I/AndroidRuntime( 9241): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 9264): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9287): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9309): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9331): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9354): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9376): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9398): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 9421): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 9456): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+I/AndroidRuntime( 9493): NOTE: attach of thread 'Binder_3' failed
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MediaPlayerService( 1149):   error: -2147483648
+E/MediaPlayer( 1978): Unable to to create media player
+E/WVMExtractor( 1149): Failed to open libwvm.so
+I/AndroidRuntime( 9525): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9569): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9591): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9640): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9685): NOTE: attach of thread 'Binder_3' failed
