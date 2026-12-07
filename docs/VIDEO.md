@@ -5,8 +5,8 @@ PR #64 de Jaacern, integrado en la 2.35 (Bloque 22) como carrusel. Opción nueva
 sin fin con dos páginas: el mapa (con todo lo de siempre: botones, clima, navegación) y los videos de la memoria y de
 las USB. Deslizar a cualquier lado pasa a la otra; unos puntitos abajo indican cuál se ve y se desvanecen a los 3,5 s.
 
-Código: [`VideoCard.java`](../app/src/main/java/com/stradaos/launcher/VideoCard.java),
-[`CenterPager.java`](../app/src/main/java/com/stradaos/launcher/CenterPager.java) (el carrusel); en `Main.java`:
+Código: [`VideoCard.kt`](../app/src/main/kotlin/com/stradaos/launcher/VideoCard.kt),
+[`CenterPager.kt`](../app/src/main/kotlin/com/stradaos/launcher/CenterPager.kt) (el carrusel); en `Main.kt`:
 `buildAaCard()` (arma las páginas), `startCenterPager()`, `applyCenterOverlays()`, `currentKmh()`, `videoMode()`,
 `onPause()`/`onResume()`, `pickVideoDir()` y los ajustes de la sección «Mapa».
 

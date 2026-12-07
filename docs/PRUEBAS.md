@@ -11,7 +11,7 @@ Cada push a `main` que toca `app/` corre el workflow **«Pruebas en emuladores»
 - **Falla si StradaOS se cierra o se traba** en cualquiera de esas versiones (`CIERRES.txt`).
 - Las capturas, el logcat y el registro de fallos quedan en la rama **[`pruebas`](https://github.com/lordnordic-debug/StradaOS/tree/pruebas)**, una carpeta por versión de Android, con un resumen en su `README.md`.
 
-El script es `.github/scripts/smoke.sh`. La versión de prueba acepta `--es prueba VALOR` para abrir cada pantalla sin tocar coordenadas (ver `testHook` en `Main.java`; solo funciona en el paquete `.debug`).
+El script es `.github/scripts/smoke.sh`. La versión de prueba acepta `--es prueba VALOR` para abrir cada pantalla sin tocar coordenadas (ver `testHook` en `Main.kt`; solo funciona en el paquete `.debug`).
 
 ## 2. Versión de prueba en el celular (minutos)
 
