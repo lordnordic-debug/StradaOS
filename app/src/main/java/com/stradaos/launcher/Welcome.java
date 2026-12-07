@@ -277,11 +277,13 @@ final class Welcome extends View {
         private boolean ready, want, done, retried;
         private long wantAt, saidAt;
         private final Context app;
-        private AudioManager.OnAudioFocusChangeListener focus;
         /**
          * 2.47 (#118, AC8227L con Android 8.1): al encender, el motor de voz puede tardar más de 6 s en cargar o fallar
          * la primera vez porque el sistema aún no lo arrancó. Ahora espera hasta 20 s para hablar (aunque ya terminó la
-         * animación), reintenta una vez y pide el sonido (foco de audio) mientras habla.
+         * animación) y reintenta una vez.
+         * 2.47.1 (Reddit, radio TDA7708): ya NO pide el foco de audio. Al soltarlo, el reproductor de fábrica de esa
+         * pantalla arrancaba solo con un sonido de tambor que solo se callaba poniendo la radio. Como en la 2.38–2.46,
+         * la voz suena por STREAM_MUSIC sin tocar el foco.
          */
         private static final long WAIT_MS = 20000;
 
@@ -339,11 +341,6 @@ final class Welcome extends View {
         private void say() {
             if (done || tts == null) return;
             try {
-                try {
-                    focus = new AudioManager.OnAudioFocusChangeListener() { public void onAudioFocusChange(int f) { } };
-                    ((AudioManager) app.getSystemService(Context.AUDIO_SERVICE)).requestAudioFocus(focus, AudioManager.STREAM_MUSIC,
-                        AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
-                } catch (Throwable ignored) { }
                 HashMap<String, String> p = new HashMap<String, String>();
                 p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
                 tts.speak(text, TextToSpeech.QUEUE_FLUSH, p);
@@ -369,8 +366,6 @@ final class Welcome extends View {
             done = true;
             try { if (tts != null) tts.shutdown(); } catch (Throwable ignored) { }
             tts = null;
-            try { if (focus != null) ((AudioManager) app.getSystemService(Context.AUDIO_SERVICE)).abandonAudioFocus(focus); } catch (Throwable ignored) { }
-            focus = null;
         }
     }
 }
