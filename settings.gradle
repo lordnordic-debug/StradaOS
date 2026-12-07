@@ -14,3 +14,7 @@ dependencyResolutionManagement {
 }
 rootProject.name = 'StradaOS'
 include ':app'
+// Android 4.0–4.3 hidden API (IRemoteControlDisplay): the stub is compileOnly and never packaged;
+// only :legacy (RcDisplay + RcCallback) goes into the APK.
+include ':hiddenapi'
+include ':legacy'

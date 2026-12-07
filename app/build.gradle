@@ -1,5 +1,6 @@
 plugins {
     id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
 }
 
 // Firma de release: se toma de variables de entorno (GitHub Actions). Sin ellas, el APK de release
@@ -56,8 +57,11 @@ android {
 
     // Canal.java dice en qué versión se está (GitHub o Play); el manifiesto de Play se mezcla encima del principal
     // (quita lo que Play no permite y agrega lo que pide targetSdk 36).
+    // Kotlin y Java conviven durante la migración: cada canal tiene su carpeta java/ y kotlin/.
+    def channel = play ? 'src/play' : 'src/github'
     sourceSets {
-        main.java.srcDirs += play ? 'src/play/java' : 'src/github/java'
+        main.java.srcDirs += "$channel/java"
+        main.kotlin.srcDirs += "$channel/kotlin"
         if (play) {
             release.manifest.srcFile 'src/play/AndroidManifest.xml'
             debug.manifest.srcFile 'src/play/AndroidManifest.xml'
@@ -67,6 +71,11 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        // Mismo bytecode que Java 8: D8 lo adapta a Android 4.1+ (minSdk 16).
+        jvmTarget = '1.8'
     }
 
     lint {
@@ -87,38 +96,9 @@ android {
     }
 }
 
-// API oculta de Android 4.0–4.3 (IRemoteControlDisplay) para leer la pista en reproducción.
-// 1) El stub (src/hiddenapi) se compila solo como referencia: NO entra al APK; en el equipo se usa la clase real.
-// 2) RcDisplay (src/legacy), la única clase que la extiende, se compila contra ese stub y se empaqueta en un jar
-//    que sí entra al APK. El resto del código la carga por reflexión y nunca ve la API oculta.
-def androidJar = files({ android.bootClasspath })
-def stubsDir = layout.buildDirectory.dir('intermediates/hiddenapi/stubs')
-def legacyDir = layout.buildDirectory.dir('intermediates/hiddenapi/legacy')
-
-def compileStubs = tasks.register('compileHiddenApiStubs', JavaCompile) {
-    source = fileTree('src/hiddenapi/java')
-    classpath = androidJar
-    destinationDirectory = stubsDir
-    sourceCompatibility = '1.8'
-    targetCompatibility = '1.8'
-    options.compilerArgs += ['-Xlint:-options']
-}
-def compileLegacy = tasks.register('compileLegacyRc', JavaCompile) {
-    dependsOn compileStubs
-    source = files('src/legacy/java', 'src/main/java/com/stradaos/launcher/RcCallback.java')
-    classpath = androidJar + files(stubsDir)
-    destinationDirectory = legacyDir
-    sourceCompatibility = '1.8'
-    targetCompatibility = '1.8'
-    options.compilerArgs += ['-Xlint:-options']
-}
-def legacyJar = tasks.register('legacyRcJar', Jar) {
-    // solo las clases (antes también entraba previous-compilation-data.bin, el registro de compilación incremental de Gradle)
-    from(compileLegacy.flatMap { it.destinationDirectory }) { exclude 'com/stradaos/launcher/RcCallback*' }
-    archiveFileName = 'stradaos-legacy-rc.jar'
-    destinationDirectory = layout.buildDirectory.dir('intermediates/hiddenapi')
-}
-tasks.named('preBuild') { dependsOn legacyJar }
+// API oculta de Android 4.0–4.3 (IRemoteControlDisplay) para leer la pista en reproducción:
+// los módulos :hiddenapi (stub de solo compilación) y :legacy (RcDisplay) viven en sus propias carpetas
+// y no necesitan tareas propias en este archivo. El resto del código carga RcDisplay por reflexión.
 
 dependencies {
     // P4: cobro de Google para los temas de pago, SOLO en la versión de Play (la de GitHub sigue sin librerías).
@@ -126,7 +106,10 @@ dependencies {
     if (play) {
         implementation 'com.android.billingclient:billing:9.1.0'
         // la librería trae kotlin-stdlib 1.8 y, por otra dependencia, kotlin-stdlib-jdk8 1.6 (clases repetidas): se alinean
-        implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+        implementation platform('org.jetbrains.kotlin:kotlin-bom:2.0.21')
     }
-    implementation files(layout.buildDirectory.file('intermediates/hiddenapi/stradaos-legacy-rc.jar')).builtBy(legacyJar)
+    implementation project(':legacy')
+
+    // Characterization tests: pure logic runs on the JVM, no emulator needed.
+    testImplementation 'junit:junit:4.13.2'
 }
