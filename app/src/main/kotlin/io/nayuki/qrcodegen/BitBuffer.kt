@@ -21,22 +21,22 @@
  *   Software.
  */
 
-package io.nayuki.qrcodegen;
+package io.nayuki.qrcodegen
 
-import java.util.BitSet;
+import java.util.BitSet
 
 
 
 /**
- * An appendable sequence of bits (0s and 1s). Mainly used by {@link QrSegment}.
+ * An appendable sequence of bits (0s and 1s). Mainly used by [QrSegment].
  */
-public final class BitBuffer implements Cloneable {
+class BitBuffer : Cloneable {
 	
 	/*---- Fields ----*/
 	
-	private BitSet data;
+	private var data: BitSet = BitSet()
 	
-	private int bitLength;  // Non-negative
+	private var bitLength: Int = 0  // Non-negative
 	
 	
 	
@@ -45,10 +45,7 @@ public final class BitBuffer implements Cloneable {
 	/**
 	 * Constructs an empty bit buffer (length 0).
 	 */
-	public BitBuffer() {
-		data = new BitSet();
-		bitLength = 0;
-	}
+	// El constructor de Java queda como el constructor por defecto: los campos se inicializan arriba.
 	
 	
 	
@@ -58,9 +55,9 @@ public final class BitBuffer implements Cloneable {
 	 * Returns the length of this sequence, which is a non-negative value.
 	 * @return the length of this sequence
 	 */
-	public int bitLength() {
-		assert bitLength >= 0;
-		return bitLength;
+	fun bitLength(): Int {
+		assert(bitLength >= 0)
+		return bitLength
 	}
 	
 	
@@ -70,10 +67,10 @@ public final class BitBuffer implements Cloneable {
 	 * @return the bit at the specified index
 	 * @throws IndexOutOfBoundsException if index &lt; 0 or index &#x2265; bitLength
 	 */
-	public int getBit(int index) {
+	fun getBit(index: Int): Int {
 		if (index < 0 || index >= bitLength)
-			throw new IndexOutOfBoundsException();
-		return data.get(index) ? 1 : 0;
+			throw IndexOutOfBoundsException()
+		return if (data.get(index)) 1 else 0
 	}
 	
 	
@@ -86,43 +83,49 @@ public final class BitBuffer implements Cloneable {
 	 * @throws IllegalStateException if appending the data
 	 * would make bitLength exceed Integer.MAX_VALUE
 	 */
-	public void appendBits(int val, int len) {
-		if (len < 0 || len > 31 || val >>> len != 0)
-			throw new IllegalArgumentException("Value out of range");
-		if (Integer.MAX_VALUE - bitLength < len)
-			throw new IllegalStateException("Maximum length reached");
-		for (int i = len - 1; i >= 0; i--, bitLength++)  // Append bit by bit
-			data.set(bitLength, QrCode.getBit(val, i));
+	fun appendBits(`val`: Int, len: Int) {
+		if (len < 0 || len > 31 || (`val` ushr len) != 0)
+			throw IllegalArgumentException("Value out of range")
+		if (Int.MAX_VALUE - bitLength < len)
+			throw IllegalStateException("Maximum length reached")
+		for (i in len - 1 downTo 0) {  // Append bit by bit
+			data.set(bitLength, QrCode.getBit(`val`, i))
+			bitLength++
+		}
 	}
 	
 	
 	/**
 	 * Appends the content of the specified bit buffer to this buffer.
-	 * @param bb the bit buffer whose data to append (not {@code null})
-	 * @throws NullPointerException if the bit buffer is {@code null}
+	 * @param bb the bit buffer whose data to append (not `null`)
+	 * @throws NullPointerException if the bit buffer is `null`
 	 * @throws IllegalStateException if appending the data
 	 * would make bitLength exceed Integer.MAX_VALUE
 	 */
-	public void appendData(BitBuffer bb) {
-		Req.nn(bb);
-		if (Integer.MAX_VALUE - bitLength < bb.bitLength)
-			throw new IllegalStateException("Maximum length reached");
-		for (int i = 0; i < bb.bitLength; i++, bitLength++)  // Append bit by bit
-			data.set(bitLength, bb.data.get(i));
+	fun appendData(bb: BitBuffer) {
+		Req.nn(bb)
+		if (Int.MAX_VALUE - bitLength < bb.bitLength)
+			throw IllegalStateException("Maximum length reached")
+		var i = 0
+		while (i < bb.bitLength) {  // Append bit by bit
+			data.set(bitLength, bb.data.get(i))
+			i++
+			bitLength++
+		}
 	}
 	
 	
 	/**
 	 * Returns a new copy of this buffer.
-	 * @return a new copy of this buffer (not {@code null})
+	 * @return a new copy of this buffer (not `null`)
 	 */
-	public BitBuffer clone() {
+	public override fun clone(): BitBuffer {
 		try {
-			BitBuffer result = (BitBuffer)super.clone();
-			result.data = (BitSet)result.data.clone();
-			return result;
-		} catch (CloneNotSupportedException e) {
-			throw new AssertionError(e);
+			val result = super.clone() as BitBuffer
+			result.data = result.data.clone() as BitSet
+			return result
+		} catch (e: CloneNotSupportedException) {
+			throw AssertionError(e)
 		}
 	}
 	
