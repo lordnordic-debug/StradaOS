@@ -1,0 +1,2375 @@
+--------- beginning of main
+--------- beginning of system
+E/cutils  ( 1279): Failed to read /data/.layout_version: No such file or directory
+E/libEGL  ( 1267): load_driver(/system/lib/egl/libGLES_emulation.so): dlopen failed: library "/system/lib/egl/libGLES_emulation.so" not found
+E/perfprofd( 1294): unable to open configuration file /data/data/com.google.android.gms/files/perfprofd.conf
+E/eglCodecCommon( 1267): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 1267): glUtilsParamSize: unknow param 0x00008824
+E/        ( 1278): batterystats service unavailable!
+E/        ( 1278): batterystats service unavailable!
+E/        ( 1278): batterystats service unavailable!
+E/        ( 1278): batterystats service unavailable!
+E/EmulatedCamera_Factory( 1278): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 1278): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/Netd    ( 1274): exec() res=0, status=768 for /system/bin/iptables -w -t nat -N oem_nat_pre 
+E/Netd    ( 1274): exec() res=0, status=768 for /system/bin/iptables -w -t nat -A PREROUTING -j oem_nat_pre 
+E/Netd    ( 1274): exec() res=0, status=768 for /system/bin/iptables -w -t nat -N natctrl_nat_POSTROUTING 
+E/Netd    ( 1274): exec() res=0, status=768 for /system/bin/iptables -w -t nat -A POSTROUTING -j natctrl_nat_POSTROUTING 
+E/memtrack( 1284): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 1284): failed to load memtrack module: -2
+E/Netd    ( 1274): cannot find interface dummy0
+E/Minikin ( 1284): addFont failed to create font /system/fonts/NanumGothic.ttf
+E/Minikin ( 1284): addFont failed to create font /system/fonts/DroidSansFallback.ttf
+E/Minikin ( 1284): addFont failed to create font /system/fonts/MTLmr3m.ttf
+E/EmojiFactory_jni( 1284): Failed to load libemoji.so: dlopen failed: library "libemoji.so" not found
+E/libEGL  ( 1284): load_driver(/system/lib/egl/libGLES_emulation.so): dlopen failed: library "/system/lib/egl/libGLES_emulation.so" not found
+E/Hyphenator( 1284): error loading hyphenation /system/usr/hyphen-data/hyph-en-us.pat.txt
+E/Hyphenator( 1284): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-en-us.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1284): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1284): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1284): 	... 7 more
+E/Hyphenator( 1284): error loading hyphenation /system/usr/hyphen-data/hyph-eu.pat.txt
+E/Hyphenator( 1284): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-eu.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1284): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1284): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1284): 	... 7 more
+E/Hyphenator( 1284): error loading hyphenation /system/usr/hyphen-data/hyph-hu.pat.txt
+E/Hyphenator( 1284): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-hu.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1284): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1284): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1284): 	... 7 more
+E/Hyphenator( 1284): error loading hyphenation /system/usr/hyphen-data/hyph-hy.pat.txt
+E/Hyphenator( 1284): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-hy.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1284): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1284): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1284): 	... 7 more
+E/Hyphenator( 1284): error loading hyphenation /system/usr/hyphen-data/hyph-nb.pat.txt
+E/Hyphenator( 1284): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-nb.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1284): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1284): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1284): 	... 7 more
+E/Hyphenator( 1284): error loading hyphenation /system/usr/hyphen-data/hyph-nn.pat.txt
+E/Hyphenator( 1284): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-nn.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1284): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1284): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1284): 	... 7 more
+E/Hyphenator( 1284): error loading hyphenation /system/usr/hyphen-data/hyph-sa.pat.txt
+E/Hyphenator( 1284): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-sa.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1284): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1284): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1284): 	... 7 more
+E/Hyphenator( 1284): error loading hyphenation /system/usr/hyphen-data/hyph-und-ethi.pat.txt
+E/Hyphenator( 1284): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-und-ethi.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1284): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1284): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1284): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1284): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1284): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1284): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1284): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1284): 	... 7 more
+E/installd( 1279): eof
+E/installd( 1279): failed to read size
+E/PowerManagerService-JNI( 1569): Couldn't load power module (No such file or directory)
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/art     ( 1569): DexFile_getDexOptNeeded file '/system/framework/org.apache.http.legacy.jar' does not exist
+E/ConsumerIrService( 1569): Can't open consumer IR HW Module, error: -2
+E/EventHub( 1569): could not get driver version for /dev/input/mouse0, Not a typewriter
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/EventHub( 1569): could not get driver version for /dev/input/mice, Not a typewriter
+E/MonoPipe( 1278): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 1278): no wake lock to update!
+E/AudioFlinger( 1278): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 1278): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 1278): couldn't load radio module radio.primary (No such file or directory)
+E/UsbDeviceManager( 1569): failed to write to /sys/class/android_usb/android0/f_rndis/ethaddr
+E/UsbDeviceManagerJNI( 1569): could not open /dev/usb_accessory
+E/FingerprintHal( 1295): Could not load fingerprints from storage at /data/system/users/0/fpdata/emulator_fingerprint_storage.bin; it has not yet been created.
+E/SQLiteLog( 1569): (1) no such table: locksettings
+E/LockSettingsStorage( 1569): Cannot read file java.io.FileNotFoundException: /data/system/gatekeeper.password.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1569): Cannot read file java.io.FileNotFoundException: /data/system/password.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1569): Cannot read file java.io.FileNotFoundException: /data/system/gatekeeper.pattern.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1569): Cannot read file java.io.FileNotFoundException: /data/system/gatekeeper.gesture.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1569): Cannot read file java.io.FileNotFoundException: /data/system/gesture.key: open failed: ENOENT (No such file or directory)
+E/eglCodecCommon( 1569): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 1569): glUtilsParamSize: unknow param 0x00008824
+E/BluetoothAdapter( 1569): Bluetooth binder is null
+E/BluetoothAdapter( 1569): Bluetooth binder is null
+E/BluetoothAdapter( 1569): Bluetooth binder is null
+I/AndroidRuntime( 1785): VM exiting with result code 0, cleanup skipped.
+E/WVMExtractor( 1802): Failed to open libwvm.so: dlopen failed: library "libwvm.so" not found
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/iptables -w -F st_penalty_log 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/ip6tables -w -F st_penalty_log 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/iptables -w -F st_penalty_reject 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/ip6tables -w -F st_penalty_reject 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/iptables -w -F st_clear_caught 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/ip6tables -w -F st_clear_caught 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/iptables -w -F st_clear_detect 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/ip6tables -w -F st_clear_detect 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/iptables -w -X st_penalty_log 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/ip6tables -w -X st_penalty_log 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/iptables -w -X st_penalty_reject 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/ip6tables -w -X st_penalty_reject 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/iptables -w -X st_clear_caught 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/ip6tables -w -X st_clear_caught 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/iptables -w -X st_clear_detect 
+E/Netd    ( 1274): exec() res=0, status=256 for /system/bin/ip6tables -w -X st_clear_detect 
+E/BluetoothAdapter( 1569): Bluetooth binder is null
+E/BluetoothAdapter( 1569): Bluetooth binder is null
+E/InputMethodManagerService( 1569): Ignoring updateSystemUiLocked due to an invalid token. uid:1000 token:null
+E/WVMExtractor( 1569): Failed to open libwvm.so: dlopen failed: library "libwvm.so" not found
+E/LocationManagerService( 1569): no geocoder provider found
+E/FlpHardwareProvider( 1569): Error hw_get_module 'flp': -2
+E/LocationManagerService( 1569): FLP HAL not supported
+E/LocationManagerService( 1569): Unable to bind FLP Geofence proxy.
+E/BluetoothAdapter( 1802): Bluetooth binder is null
+E/ActivityRecognitionHardware( 1569): Error hw_get_module: -2
+E/LocationManagerService( 1569): Hardware Activity-Recognition not supported.
+E/GpsLocationProvider( 1569): no AGPS interface in set_agps_server
+E/CameraService( 1278): getCameraPriorityFromProcState: Received invalid process state -1 from ActivityManagerService!
+E/WVMExtractor( 1278): Failed to open libwvm.so: dlopen failed: library "libwvm.so" not found
+E/CameraService( 1278): disconnect: Disconnect called on already disconnected client for device 0
+E/GpsLocationProvider( 1569): no AGPS interface in set_agps_server
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/eglCodecCommon( 1802): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 1802): glUtilsParamSize: unknow param 0x00008824
+E/DcSwitchStateMachine-0( 2028): DctController is not ready
+E/ConnectivityService( 1569): Failed to find Messenger in unregisterNetworkFactory
+E/BluetoothAdapter( 2028): Bluetooth binder is null
+E/SQLiteLog( 2149): (1) no such table: album_info
+E/PhoneInterfaceManager( 2028): [PhoneIntfMgr] getIccId: No UICC
+E/PhoneInterfaceManager( 2028): [PhoneIntfMgr] getIccId: No UICC
+E/DcSwitchStateMachine-0( 2028): EVENT_DATA_DISALLOWED failed, com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+E/PhoneInterfaceManager( 2028): [PhoneIntfMgr] getIccId: No UICC
+E/PhoneInterfaceManager( 2028): [PhoneIntfMgr] getIccId: No UICC
+E/DcSwitchStateMachine-0( 2028): EVENT_DATA_DISALLOWED failed, com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+E/GpsLocationProvider( 1569): no AGPS interface in set_agps_server
+E/GpsLocationProvider( 1569): no AGPS interface in set_agps_server
+E/GpsLocationProvider( 1569): no AGPS interface in set_agps_server
+E/GpsLocationProvider( 1569): no AGPS interface in set_agps_server
+E/GpsLocationProvider( 1569): no AGPS interface in set_agps_server
+E/CarrierConfigLoader( 2028): java.io.FileNotFoundException: /data/user/0/com.android.phone/files/carrierconfig-com.android.carrierconfig-89014103211118510720.xml: open failed: ENOENT (No such file or directory)
+E/installd( 1279): Unable to unlink boot marker at /data/dalvik-cache/x86/.booting, error=No such file or directory
+E/ActivityManager( 1569): Unable to mark boot complete for abi: x86
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/eglCodecCommon( 2461): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 2461): glUtilsParamSize: unknow param 0x00008824
+E/SQLiteLog( 2149): (1) no such table: files
+E/ActivityThread( 2112): Service com.android.email.service.EmailBroadcastProcessorService has leaked ServiceConnection com.android.emailcommon.service.ServiceProxy$ProxyConnection@11dae04 that was originally bound here
+E/ActivityThread( 2112): android.app.ServiceConnectionLeaked: Service com.android.email.service.EmailBroadcastProcessorService has leaked ServiceConnection com.android.emailcommon.service.ServiceProxy$ProxyConnection@11dae04 that was originally bound here
+E/ActivityThread( 2112): 	at android.app.LoadedApk$ServiceDispatcher.<init>(LoadedApk.java:1092)
+E/ActivityThread( 2112): 	at android.app.LoadedApk.getServiceDispatcher(LoadedApk.java:986)
+E/ActivityThread( 2112): 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:1303)
+E/ActivityThread( 2112): 	at android.app.ContextImpl.bindService(ContextImpl.java:1286)
+E/ActivityThread( 2112): 	at android.content.ContextWrapper.bindService(ContextWrapper.java:604)
+E/ActivityThread( 2112): 	at com.android.emailcommon.service.ServiceProxy.setTask(ServiceProxy.java:181)
+E/ActivityThread( 2112): 	at com.android.emailcommon.service.ServiceProxy.test(ServiceProxy.java:224)
+E/ActivityThread( 2112): 	at com.android.email.service.EmailServiceUtils.isServiceAvailable(EmailServiceUtils.java:160)
+E/ActivityThread( 2112): 	at com.android.email.provider.AccountReconciler.reconcileAccountsInternal(AccountReconciler.java:171)
+E/ActivityThread( 2112): 	at com.android.email.provider.AccountReconciler.reconcileAccounts(AccountReconciler.java:115)
+E/ActivityThread( 2112): 	at com.android.email.service.EmailBroadcastProcessorService.reconcileAndStartServices(EmailBroadcastProcessorService.java:305)
+E/ActivityThread( 2112): 	at com.android.email.service.EmailBroadcastProcessorService.onBootCompleted(EmailBroadcastProcessorService.java:295)
+E/ActivityThread( 2112): 	at com.android.email.service.EmailBroadcastProcessorService.onHandleIntent(EmailBroadcastProcessorService.java:130)
+E/ActivityThread( 2112): 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:66)
+E/ActivityThread( 2112): 	at android.os.Handler.dispatchMessage(Handler.java:102)
+E/ActivityThread( 2112): 	at android.os.Looper.loop(Looper.java:148)
+E/ActivityThread( 2112): 	at android.os.HandlerThread.run(HandlerThread.java:61)
+E/memtrack( 2554): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2554): failed to load memtrack module: -2
+E/MetadataRetrieverClient( 1278): failed to extract an album art
+E/MetadataRetrieverClient( 1278): failed to extract an album art
+E/MetadataRetrieverClient( 1278): failed to extract an album art
+E/MetadataRetrieverClient( 1278): failed to extract an album art
+E/MetadataRetrieverClient( 1278): failed to extract an album art
+E/MetadataRetrieverClient( 1278): failed to extract an album art
+E/memtrack( 2594): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2594): failed to load memtrack module: -2
+E/memtrack( 2603): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2603): failed to load memtrack module: -2
+E/memtrack( 2613): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2613): failed to load memtrack module: -2
+E/memtrack( 2626): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2626): failed to load memtrack module: -2
+I/AndroidRuntime( 2626): VM exiting with result code 0.
+E/memtrack( 2677): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2677): failed to load memtrack module: -2
+E/Surface ( 2461): getSlotFromBufferLocked: unknown buffer: 0xb40bc940
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/eglCodecCommon( 2688): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 2688): glUtilsParamSize: unknow param 0x00008824
+W/StradaI18n( 2688): en	mph
+W/StradaI18n( 2688): en	Android Auto
+W/StradaI18n( 2688): en	CarPlay
+W/StradaI18n( 2688): en	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 2724): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2724): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2744): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2744): failed to load memtrack module: -2
+E/memtrack( 2757): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2757): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2773): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2773): failed to load memtrack module: -2
+E/memtrack( 2782): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2782): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04de2a0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 2796): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2796): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2811): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2811): failed to load memtrack module: -2
+E/memtrack( 2820): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2820): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04de480
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 2833): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2833): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2847): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2847): failed to load memtrack module: -2
+E/memtrack( 2856): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2856): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04de3e0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 2869): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2869): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2883): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2883): failed to load memtrack module: -2
+E/memtrack( 2892): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2892): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 2905): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2905): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/eglCodecCommon( 1992): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 1992): glUtilsParamSize: unknow param 0x00008824
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2931): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2931): failed to load memtrack module: -2
+E/memtrack( 2940): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2940): failed to load memtrack module: -2
+E/Surface ( 1992): getSlotFromBufferLocked: unknown buffer: 0xb40bd5c0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 2953): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2953): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2967): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2967): failed to load memtrack module: -2
+E/memtrack( 2976): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2976): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04df100
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 2989): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2989): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3003): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3003): failed to load memtrack module: -2
+E/memtrack( 3012): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3012): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04ded40
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 3025): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3025): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3040): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3040): failed to load memtrack module: -2
+E/memtrack( 3049): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3049): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 3062): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3062): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3077): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3077): failed to load memtrack module: -2
+E/memtrack( 3090): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3090): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3105): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3105): failed to load memtrack module: -2
+E/memtrack( 3114): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3114): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04de5c0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 3127): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3127): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3143): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3143): failed to load memtrack module: -2
+E/memtrack( 3156): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3156): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3170): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3170): failed to load memtrack module: -2
+E/memtrack( 3179): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3179): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 3192): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3192): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3209): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3209): failed to load memtrack module: -2
+E/memtrack( 3222): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3222): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3236): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3236): failed to load memtrack module: -2
+E/memtrack( 3245): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3245): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 3258): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3258): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3273): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3273): failed to load memtrack module: -2
+E/memtrack( 3286): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3286): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3301): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3301): failed to load memtrack module: -2
+E/memtrack( 3316): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3316): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3331): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3331): failed to load memtrack module: -2
+E/memtrack( 3344): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3344): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3359): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3359): failed to load memtrack module: -2
+E/memtrack( 3370): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3370): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3385): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3385): failed to load memtrack module: -2
+E/memtrack( 3396): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3396): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3411): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3411): failed to load memtrack module: -2
+E/memtrack( 3424): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3424): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3439): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3439): failed to load memtrack module: -2
+E/memtrack( 3448): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3448): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 3463): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3463): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3477): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3477): failed to load memtrack module: -2
+E/memtrack( 3492): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3492): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3506): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3506): failed to load memtrack module: -2
+E/memtrack( 3521): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3521): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3536): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3536): failed to load memtrack module: -2
+E/memtrack( 3551): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3551): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3565): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3565): failed to load memtrack module: -2
+E/memtrack( 3578): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3578): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3592): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3592): failed to load memtrack module: -2
+E/memtrack( 3605): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3605): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xb40bcbc0
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3615): Bluetooth binder is null
+E/eglCodecCommon( 3615): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 3615): glUtilsParamSize: unknow param 0x00008824
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3642): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3642): failed to load memtrack module: -2
+E/Surface ( 3615): getSlotFromBufferLocked: unknown buffer: 0xb40bd3e0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3675): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3675): failed to load memtrack module: -2
+E/memtrack( 3691): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3691): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3705): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3705): failed to load memtrack module: -2
+E/memtrack( 3720): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3720): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3733): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3733): failed to load memtrack module: -2
+E/memtrack( 3748): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3748): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3763): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3763): failed to load memtrack module: -2
+E/memtrack( 3778): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3778): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3792): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3792): failed to load memtrack module: -2
+E/memtrack( 3805): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3805): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3820): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3820): failed to load memtrack module: -2
+E/memtrack( 3833): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3833): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3847): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3847): failed to load memtrack module: -2
+E/memtrack( 3856): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3856): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04df380
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 3869): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3869): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3883): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3883): failed to load memtrack module: -2
+E/memtrack( 3892): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3892): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04df560
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 3907): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3907): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3921): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3921): failed to load memtrack module: -2
+E/memtrack( 3936): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3936): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3950): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3950): failed to load memtrack module: -2
+E/memtrack( 3965): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3965): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3980): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3980): failed to load memtrack module: -2
+E/memtrack( 3995): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3995): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4009): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4009): failed to load memtrack module: -2
+E/memtrack( 4022): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4022): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4036): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4036): failed to load memtrack module: -2
+E/memtrack( 4047): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4047): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4062): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4062): failed to load memtrack module: -2
+E/memtrack( 4073): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4073): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4087): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4087): failed to load memtrack module: -2
+E/memtrack( 4100): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4100): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4116): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4116): failed to load memtrack module: -2
+E/memtrack( 4129): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4129): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4143): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4143): failed to load memtrack module: -2
+E/memtrack( 4156): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4156): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4172): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4172): failed to load memtrack module: -2
+E/memtrack( 4185): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4185): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4199): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4199): failed to load memtrack module: -2
+E/memtrack( 4212): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4212): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4227): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4227): failed to load memtrack module: -2
+E/memtrack( 4240): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4240): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4254): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4254): failed to load memtrack module: -2
+E/memtrack( 4267): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4267): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4282): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4282): failed to load memtrack module: -2
+E/memtrack( 4295): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4295): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4313): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4313): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4330): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4330): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4346): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4346): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4357): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4357): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4372): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4372): failed to load memtrack module: -2
+E/memtrack( 4385): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4385): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4399): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4399): failed to load memtrack module: -2
+E/memtrack( 4410): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4410): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4425): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4425): failed to load memtrack module: -2
+E/memtrack( 4434): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4434): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04dfc40
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4447): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4447): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xb40ba960
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4469): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4469): failed to load memtrack module: -2
+E/memtrack( 4483): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4483): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xb40bbb80
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4494): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4494): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4510): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4510): failed to load memtrack module: -2
+E/memtrack( 4523): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4523): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4537): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4537): failed to load memtrack module: -2
+E/memtrack( 4546): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4546): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04dff60
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4560): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4560): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4574): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4574): failed to load memtrack module: -2
+E/memtrack( 4587): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4587): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4601): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4601): failed to load memtrack module: -2
+E/memtrack( 4610): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4610): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04dfce0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4623): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4623): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4637): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4637): failed to load memtrack module: -2
+E/memtrack( 4650): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4650): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4664): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4664): failed to load memtrack module: -2
+E/memtrack( 4673): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4673): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xb40bbae0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4686): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4686): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4702): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4702): failed to load memtrack module: -2
+E/memtrack( 4715): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4715): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4729): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4729): failed to load memtrack module: -2
+E/memtrack( 4738): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4738): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xb40bbae0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4751): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4751): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4765): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4765): failed to load memtrack module: -2
+E/memtrack( 4778): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4778): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4792): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4792): failed to load memtrack module: -2
+E/memtrack( 4801): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4801): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xa04df060
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4814): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4814): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4829): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4829): failed to load memtrack module: -2
+E/memtrack( 4842): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4842): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4857): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4857): failed to load memtrack module: -2
+E/memtrack( 4870): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4870): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4884): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4884): failed to load memtrack module: -2
+E/memtrack( 4893): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4893): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xb40bbae0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4904): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4904): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4913): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4913): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4922): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4922): failed to load memtrack module: -2
+E/memtrack( 4933): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4933): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4947): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4947): failed to load memtrack module: -2
+E/memtrack( 4956): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4956): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xb40bbb80
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4967): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4967): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 4978): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4978): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4992): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4992): failed to load memtrack module: -2
+E/memtrack( 5001): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5001): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xb40ba960
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5016): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5016): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5030): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5030): failed to load memtrack module: -2
+E/memtrack( 5043): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5043): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5057): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5057): failed to load memtrack module: -2
+E/memtrack( 5068): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5068): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5077): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5077): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5091): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5091): failed to load memtrack module: -2
+E/memtrack( 5102): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5102): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xb40bbf40
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5131): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5131): failed to load memtrack module: -2
+E/memtrack( 5144): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5144): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5158): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5158): failed to load memtrack module: -2
+E/memtrack( 5167): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5167): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0xb40bbf40
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5176): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5176): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5192): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5192): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5202): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5202): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5217): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5217): failed to load memtrack module: -2
+E/memtrack( 5226): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5226): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d7440
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5241): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5241): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5255): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5255): failed to load memtrack module: -2
+E/memtrack( 5268): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5268): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): en	mph
+W/StradaI18n( 2688): en	Android Auto
+W/StradaI18n( 2688): en	CarPlay
+W/StradaI18n( 2688): en	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5284): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5284): failed to load memtrack module: -2
+E/memtrack( 5297): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5297): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): en	StradaOS
+W/StradaI18n( 2688): en	English
+W/StradaI18n( 2688): en	None
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5313): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5313): failed to load memtrack module: -2
+E/memtrack( 5326): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5326): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5340): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5340): failed to load memtrack module: -2
+E/memtrack( 5353): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5353): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): en	— / Bluetooth
+W/StradaI18n( 2688): en	Canción de prueba — StradaOS
+W/StradaI18n( 2688): en	Carátula de internet: apagada
+W/StradaI18n( 2688): en	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): en	Cancion de prueba
+W/StradaI18n( 2688): en	SecurityException
+W/StradaI18n( 2688): en	com.stradaos.launcher.debug
+W/StradaI18n( 2688): en	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): en	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): en	Al encender: vuelta al inicio
+W/StradaI18n( 2688): en	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5368): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5368): failed to load memtrack module: -2
+E/memtrack( 5377): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5377): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d60e0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5390): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5390): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): en	Zoom: 17
+W/StradaI18n( 2688): en	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): en	Cuadros por segundo en movimiento (2D): 39
+W/StradaI18n( 2688): en	OpenTopoMap
+W/StradaI18n( 2688): en	OpenStreetMap
+W/StradaI18n( 2688): en	Android 6.0 (API 23)
+W/StradaI18n( 2688): en	Location permission: yes
+W/StradaI18n( 2688): en	Head unit GPS: on · network location: off
+W/StradaI18n( 2688): en	Last signal: 0 s ago
+W/StradaI18n( 2688): en	Searching for 9 min
+W/StradaI18n( 2688): en	Position: 4.65330, -74.08360
+W/StradaI18n( 2688): en	Offline map: none
+W/StradaI18n( 2688): en	Provider: OSM Germany
+W/StradaI18n( 2688): en	Live traffic: inactive
+W/StradaI18n( 2688): en	Tiles downloaded: 16 · cached: 16
+W/StradaI18n( 2688): en	Errors in a row: 0
+W/StradaI18n( 2688): en	Last error: —
+W/StradaI18n( 2688): en	Sources tried:
+W/StradaI18n( 2688): en	OSM Germany
+W/StradaI18n( 2688): en	• OSM Germany: OK
+W/StradaI18n( 2688): en	OSM France
+W/StradaI18n( 2688): en	not tried
+W/StradaI18n( 2688): en	• OSM France: not tried
+W/StradaI18n( 2688): en	OSM Humanitarian
+W/StradaI18n( 2688): en	• OSM Humanitarian: not tried
+W/StradaI18n( 2688): en	• OpenTopoMap: not tried
+W/StradaI18n( 2688): en	Esri dark gray
+W/StradaI18n( 2688): en	• Esri dark gray: not tried
+W/StradaI18n( 2688): en	• OpenStreetMap: not tried
+W/StradaI18n( 2688): en	TLS ready (TLSv1.2), 118 roots
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5404): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5404): failed to load memtrack module: -2
+E/memtrack( 5413): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5413): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d6220
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5426): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5426): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): en	2.47.1-prueba
+W/StradaI18n( 2688): en	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5440): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5440): failed to load memtrack module: -2
+E/memtrack( 5449): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5449): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d64a0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5462): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5462): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): pt	mph
+W/StradaI18n( 2688): pt	Android Auto
+W/StradaI18n( 2688): pt	CarPlay
+W/StradaI18n( 2688): pt	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5477): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5477): failed to load memtrack module: -2
+E/memtrack( 5490): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5490): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): pt	StradaOS
+W/StradaI18n( 2688): pt	Português
+W/StradaI18n( 2688): pt	Nenhum
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5505): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5505): failed to load memtrack module: -2
+E/memtrack( 5518): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5518): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5532): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5532): failed to load memtrack module: -2
+E/memtrack( 5545): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5545): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): pt	— / Bluetooth
+W/StradaI18n( 2688): pt	Canción de prueba — StradaOS
+W/StradaI18n( 2688): pt	Carátula de internet: apagada
+W/StradaI18n( 2688): pt	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): pt	Cancion de prueba
+W/StradaI18n( 2688): pt	SecurityException
+W/StradaI18n( 2688): pt	com.stradaos.launcher.debug
+W/StradaI18n( 2688): pt	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): pt	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): pt	Al encender: vuelta al inicio
+W/StradaI18n( 2688): pt	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5560): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5560): failed to load memtrack module: -2
+E/memtrack( 5569): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5569): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5280
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5582): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5582): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): pt	Zoom: 17
+W/StradaI18n( 2688): pt	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): pt	Cuadros por segundo en movimiento (2D): 35
+W/StradaI18n( 2688): pt	OpenTopoMap
+W/StradaI18n( 2688): pt	OpenStreetMap
+W/StradaI18n( 2688): pt	Android 6.0 (API 23)
+W/StradaI18n( 2688): pt	Permissão de localização: sim
+W/StradaI18n( 2688): pt	GPS do aparelho: ligado · localização por rede: desligada
+W/StradaI18n( 2688): pt	Último sinal: há 0 s
+W/StradaI18n( 2688): pt	Procurando há 10 min
+W/StradaI18n( 2688): pt	Posição: 4.65330, -74.08360
+W/StradaI18n( 2688): pt	Mapa offline: nenhum
+W/StradaI18n( 2688): pt	Provedor: OSM Alemanha
+W/StradaI18n( 2688): pt	Trânsito ao vivo: inativo
+W/StradaI18n( 2688): pt	Blocos baixados: 16 · em cache: 16
+W/StradaI18n( 2688): pt	Erros seguidos: 0
+W/StradaI18n( 2688): pt	Último erro: —
+W/StradaI18n( 2688): pt	Fontes testadas:
+W/StradaI18n( 2688): pt	OSM Alemanha
+W/StradaI18n( 2688): pt	• OSM Alemanha: OK
+W/StradaI18n( 2688): pt	OSM França
+W/StradaI18n( 2688): pt	não testada
+W/StradaI18n( 2688): pt	• OSM França: não testada
+W/StradaI18n( 2688): pt	OSM Humanitário
+W/StradaI18n( 2688): pt	• OSM Humanitário: não testada
+W/StradaI18n( 2688): pt	• OpenTopoMap: não testada
+W/StradaI18n( 2688): pt	Esri cinza escuro
+W/StradaI18n( 2688): pt	• Esri cinza escuro: não testada
+W/StradaI18n( 2688): pt	• OpenStreetMap: não testada
+W/StradaI18n( 2688): pt	TLS pronto (TLSv1.2), 118 raízes
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5597): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5597): failed to load memtrack module: -2
+E/memtrack( 5606): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5606): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5320
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5619): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5619): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): pt	2.47.1-prueba
+W/StradaI18n( 2688): pt	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5634): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5634): failed to load memtrack module: -2
+E/art     ( 5634): Thread attaching while runtime is shutting down: Binder_3
+I/AndroidRuntime( 5634): NOTE: attach of thread 'Binder_3' failed
+E/memtrack( 5644): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5644): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5640
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5657): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5657): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): it	mph
+W/StradaI18n( 2688): it	Android Auto
+W/StradaI18n( 2688): it	CarPlay
+W/StradaI18n( 2688): it	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5672): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5672): failed to load memtrack module: -2
+E/memtrack( 5685): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5685): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): it	StradaOS
+W/StradaI18n( 2688): it	Italiano
+W/StradaI18n( 2688): it	Nessuna
+W/StradaI18n( 2688): it	Reale
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5699): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5699): failed to load memtrack module: -2
+E/memtrack( 5712): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5712): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5726): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5726): failed to load memtrack module: -2
+E/memtrack( 5739): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5739): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): it	— / Bluetooth
+W/StradaI18n( 2688): it	Canción de prueba — StradaOS
+W/StradaI18n( 2688): it	Carátula de internet: apagada
+W/StradaI18n( 2688): it	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): it	Cancion de prueba
+W/StradaI18n( 2688): it	SecurityException
+W/StradaI18n( 2688): it	com.stradaos.launcher.debug
+W/StradaI18n( 2688): it	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): it	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): it	Al encender: vuelta al inicio
+W/StradaI18n( 2688): it	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5753): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5753): failed to load memtrack module: -2
+E/memtrack( 5762): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5762): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5500
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5775): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5775): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): it	Zoom: 17
+W/StradaI18n( 2688): it	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): it	Cuadros por segundo en movimiento (2D): 42
+W/StradaI18n( 2688): it	OpenTopoMap
+W/StradaI18n( 2688): it	OpenStreetMap
+W/StradaI18n( 2688): it	Android 6.0 (API 23)
+W/StradaI18n( 2688): it	Permesso di posizione: sì
+W/StradaI18n( 2688): it	GPS del dispositivo: acceso · posizione da rete: spenta
+W/StradaI18n( 2688): it	Ultimo segnale: 0 s fa
+W/StradaI18n( 2688): it	In ricerca da 10 min
+W/StradaI18n( 2688): it	Posizione: 4.65330, -74.08360
+W/StradaI18n( 2688): it	Mappa offline: nessuno
+W/StradaI18n( 2688): it	Fornitore: OSM Germania
+W/StradaI18n( 2688): it	Traffico in tempo reale: inattivo
+W/StradaI18n( 2688): it	Tessere scaricate: 16 · in cache: 16
+W/StradaI18n( 2688): it	Errori consecutivi: 0
+W/StradaI18n( 2688): it	Ultimo errore: —
+W/StradaI18n( 2688): it	Fonti provate:
+W/StradaI18n( 2688): it	OSM Germania
+W/StradaI18n( 2688): it	• OSM Germania: OK
+W/StradaI18n( 2688): it	non provata
+W/StradaI18n( 2688): it	• OSM Francia: non provata
+W/StradaI18n( 2688): it	OSM Umanitario
+W/StradaI18n( 2688): it	• OSM Umanitario: non provata
+W/StradaI18n( 2688): it	• OpenTopoMap: non provata
+W/StradaI18n( 2688): it	Esri grigio scuro
+W/StradaI18n( 2688): it	• Esri grigio scuro: non provata
+W/StradaI18n( 2688): it	• OpenStreetMap: non provata
+W/StradaI18n( 2688): it	TLS pronto (TLSv1.2), 118 radici
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5789): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5789): failed to load memtrack module: -2
+E/memtrack( 5798): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5798): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5e60
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5811): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5811): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): it	2.47.1-prueba
+W/StradaI18n( 2688): it	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5826): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5826): failed to load memtrack module: -2
+E/memtrack( 5836): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5836): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5a00
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5849): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5849): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): de	mph
+W/StradaI18n( 2688): de	Android Auto
+W/StradaI18n( 2688): de	CarPlay
+W/StradaI18n( 2688): de	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5864): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5864): failed to load memtrack module: -2
+E/memtrack( 5877): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5877): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): de	StradaOS
+W/StradaI18n( 2688): de	Deutsch
+W/StradaI18n( 2688): de	Keine
+W/StradaI18n( 2688): de	Tatsächlich
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5892): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5892): failed to load memtrack module: -2
+E/memtrack( 5905): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5905): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5919): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5919): failed to load memtrack module: -2
+E/memtrack( 5932): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5932): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): de	— / Bluetooth
+W/StradaI18n( 2688): de	Canción de prueba — StradaOS
+W/StradaI18n( 2688): de	Carátula de internet: apagada
+W/StradaI18n( 2688): de	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): de	Cancion de prueba
+W/StradaI18n( 2688): de	SecurityException
+W/StradaI18n( 2688): de	com.stradaos.launcher.debug
+W/StradaI18n( 2688): de	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): de	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): de	Al encender: vuelta al inicio
+W/StradaI18n( 2688): de	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5946): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5946): failed to load memtrack module: -2
+E/memtrack( 5955): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5955): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5c80
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 5968): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5968): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): de	Zoom: 17
+W/StradaI18n( 2688): de	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): de	Cuadros por segundo en movimiento (2D): 37
+W/StradaI18n( 2688): de	OpenTopoMap
+W/StradaI18n( 2688): de	OpenStreetMap
+W/StradaI18n( 2688): de	Android 6.0 (API 23)
+W/StradaI18n( 2688): de	Standortberechtigung: ja
+W/StradaI18n( 2688): de	GPS des Geräts: an · Netzwerkortung: aus
+W/StradaI18n( 2688): de	Letztes Signal: vor 0 s
+W/StradaI18n( 2688): de	Suche seit 11 min
+W/StradaI18n( 2688): de	Position: 4.65330, -74.08360
+W/StradaI18n( 2688): de	Offline-Karte: keine
+W/StradaI18n( 2688): de	Anbieter: OSM Deutschland
+W/StradaI18n( 2688): de	Live-Verkehr: inaktiv
+W/StradaI18n( 2688): de	Heruntergeladene Kacheln: 16 · im Cache: 16
+W/StradaI18n( 2688): de	Fehler in Folge: 0
+W/StradaI18n( 2688): de	Letzter Fehler: —
+W/StradaI18n( 2688): de	Getestete Quellen:
+W/StradaI18n( 2688): de	OSM Deutschland
+W/StradaI18n( 2688): de	• OSM Deutschland: OK
+W/StradaI18n( 2688): de	OSM Frankreich
+W/StradaI18n( 2688): de	nicht getestet
+W/StradaI18n( 2688): de	• OSM Frankreich: nicht getestet
+W/StradaI18n( 2688): de	OSM Humanitär
+W/StradaI18n( 2688): de	• OSM Humanitär: nicht getestet
+W/StradaI18n( 2688): de	• OpenTopoMap: nicht getestet
+W/StradaI18n( 2688): de	Esri dunkelgrau
+W/StradaI18n( 2688): de	• Esri dunkelgrau: nicht getestet
+W/StradaI18n( 2688): de	• OpenStreetMap: nicht getestet
+W/StradaI18n( 2688): de	TLS bereit (TLSv1.2), 118 Wurzeln
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5982): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5982): failed to load memtrack module: -2
+E/memtrack( 5991): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5991): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5a00
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6004): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6004): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): de	2.47.1-prueba
+W/StradaI18n( 2688): de	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6018): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6018): failed to load memtrack module: -2
+E/memtrack( 6027): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6027): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5640
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6040): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6040): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ms	mph
+W/StradaI18n( 2688): ms	Android Auto
+W/StradaI18n( 2688): ms	CarPlay
+W/StradaI18n( 2688): ms	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6055): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6055): failed to load memtrack module: -2
+E/memtrack( 6068): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6068): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ms	StradaOS
+W/StradaI18n( 2688): ms	Melayu
+W/StradaI18n( 2688): ms	Tiada
+W/StradaI18n( 2688): ms	Sebenar
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6083): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6083): failed to load memtrack module: -2
+E/memtrack( 6096): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6096): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6111): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6111): failed to load memtrack module: -2
+E/memtrack( 6124): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6124): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ms	— / Bluetooth
+W/StradaI18n( 2688): ms	Canción de prueba — StradaOS
+W/StradaI18n( 2688): ms	Carátula de internet: apagada
+W/StradaI18n( 2688): ms	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): ms	Cancion de prueba
+W/StradaI18n( 2688): ms	SecurityException
+W/StradaI18n( 2688): ms	com.stradaos.launcher.debug
+W/StradaI18n( 2688): ms	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): ms	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): ms	Al encender: vuelta al inicio
+W/StradaI18n( 2688): ms	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6138): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6138): failed to load memtrack module: -2
+E/memtrack( 6147): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6147): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d55a0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6160): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6160): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ms	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): ms	Cuadros por segundo en movimiento (2D): 43
+W/StradaI18n( 2688): ms	OpenTopoMap
+W/StradaI18n( 2688): ms	OpenStreetMap
+W/StradaI18n( 2688): ms	Android 6.0 (API 23)
+W/StradaI18n( 2688): ms	Kebenaran lokasi: ya
+W/StradaI18n( 2688): ms	GPS unit: hidup · lokasi rangkaian: mati
+W/StradaI18n( 2688): ms	Isyarat terakhir: 0 s lalu
+W/StradaI18n( 2688): ms	Mencari sejak 11 min
+W/StradaI18n( 2688): ms	Kedudukan: 4.65330, -74.08360
+W/StradaI18n( 2688): ms	Peta luar talian: tiada
+W/StradaI18n( 2688): ms	Pembekal: OSM Jerman
+W/StradaI18n( 2688): ms	Trafik langsung: tidak aktif
+W/StradaI18n( 2688): ms	Jubin dimuat turun: 16 · dalam cache: 16
+W/StradaI18n( 2688): ms	Ralat berturut-turut: 0
+W/StradaI18n( 2688): ms	Ralat terakhir: —
+W/StradaI18n( 2688): ms	Sumber dicuba:
+W/StradaI18n( 2688): ms	OSM Jerman
+W/StradaI18n( 2688): ms	• OSM Jerman: OK
+W/StradaI18n( 2688): ms	OSM Perancis
+W/StradaI18n( 2688): ms	belum dicuba
+W/StradaI18n( 2688): ms	• OSM Perancis: belum dicuba
+W/StradaI18n( 2688): ms	OSM Kemanusiaan
+W/StradaI18n( 2688): ms	• OSM Kemanusiaan: belum dicuba
+W/StradaI18n( 2688): ms	• OpenTopoMap: belum dicuba
+W/StradaI18n( 2688): ms	Esri kelabu gelap
+W/StradaI18n( 2688): ms	• Esri kelabu gelap: belum dicuba
+W/StradaI18n( 2688): ms	• OpenStreetMap: belum dicuba
+W/StradaI18n( 2688): ms	TLS sedia (TLSv1.2), 118 akar
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6173): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6173): failed to load memtrack module: -2
+E/memtrack( 6182): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6182): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5960
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6195): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6195): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ms	2.47.1-prueba
+W/StradaI18n( 2688): ms	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6209): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6209): failed to load memtrack module: -2
+E/memtrack( 6218): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6218): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5e60
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6231): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6231): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ar	mph
+W/StradaI18n( 2688): ar	Android Auto
+W/StradaI18n( 2688): ar	CarPlay
+W/StradaI18n( 2688): ar	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6246): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6246): failed to load memtrack module: -2
+E/memtrack( 6259): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6259): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ar	StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6273): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6273): failed to load memtrack module: -2
+E/memtrack( 6286): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6286): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6300): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6300): failed to load memtrack module: -2
+E/memtrack( 6313): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6313): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ar	— / Bluetooth
+W/StradaI18n( 2688): ar	Canción de prueba — StradaOS
+W/StradaI18n( 2688): ar	Carátula de internet: apagada
+W/StradaI18n( 2688): ar	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): ar	Cancion de prueba
+W/StradaI18n( 2688): ar	SecurityException
+W/StradaI18n( 2688): ar	com.stradaos.launcher.debug
+W/StradaI18n( 2688): ar	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): ar	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): ar	Al encender: vuelta al inicio
+W/StradaI18n( 2688): ar	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6326): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6326): failed to load memtrack module: -2
+E/memtrack( 6335): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6335): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d88e0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6348): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6348): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ar	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): ar	Cuadros por segundo en movimiento (2D): 35
+W/StradaI18n( 2688): ar	OpenTopoMap
+W/StradaI18n( 2688): ar	OpenStreetMap
+W/StradaI18n( 2688): ar	Android 6.0 (API 23)
+W/StradaI18n( 2688): ar	• OpenTopoMap: لم يُجرَّب
+W/StradaI18n( 2688): ar	Esri رمادي داكن
+W/StradaI18n( 2688): ar	• Esri رمادي داكن: لم يُجرَّب
+W/StradaI18n( 2688): ar	• OpenStreetMap: لم يُجرَّب
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6363): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6363): failed to load memtrack module: -2
+E/memtrack( 6372): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6372): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5320
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6385): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6385): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ar	2.47.1-prueba
+W/StradaI18n( 2688): ar	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6399): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6399): failed to load memtrack module: -2
+E/memtrack( 6408): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6408): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5aa0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6421): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6421): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): tr	mph
+W/StradaI18n( 2688): tr	Android Auto
+W/StradaI18n( 2688): tr	CarPlay
+W/StradaI18n( 2688): tr	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6437): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6437): failed to load memtrack module: -2
+E/memtrack( 6450): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6450): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): tr	StradaOS
+W/StradaI18n( 2688): tr	Hiçbiri
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6466): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6466): failed to load memtrack module: -2
+E/memtrack( 6479): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6479): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6493): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6493): failed to load memtrack module: -2
+E/memtrack( 6506): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6506): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): tr	— / Bluetooth
+W/StradaI18n( 2688): tr	Canción de prueba — StradaOS
+W/StradaI18n( 2688): tr	Carátula de internet: apagada
+W/StradaI18n( 2688): tr	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): tr	Cancion de prueba
+W/StradaI18n( 2688): tr	SecurityException
+W/StradaI18n( 2688): tr	com.stradaos.launcher.debug
+W/StradaI18n( 2688): tr	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): tr	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): tr	Al encender: vuelta al inicio
+W/StradaI18n( 2688): tr	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6522): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6522): failed to load memtrack module: -2
+E/memtrack( 6531): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6531): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5640
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6544): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6544): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): tr	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): tr	Cuadros por segundo en movimiento (2D): 42
+W/StradaI18n( 2688): tr	OpenTopoMap
+W/StradaI18n( 2688): tr	OpenStreetMap
+W/StradaI18n( 2688): tr	Android 6.0 (API 23)
+W/StradaI18n( 2688): tr	Konum izni: evet
+W/StradaI18n( 2688): tr	Cihaz GPS'i: açık · ağ konumu: kapalı
+W/StradaI18n( 2688): tr	Son sinyal: 0 sn önce
+W/StradaI18n( 2688): tr	13 dk'dır arıyor
+W/StradaI18n( 2688): tr	Konum: 4.65330, -74.08360
+W/StradaI18n( 2688): tr	Yakınlaştırma: 17
+W/StradaI18n( 2688): tr	Çevrimdışı harita: hiçbiri
+W/StradaI18n( 2688): tr	Sağlayıcı: OSM Almanya
+W/StradaI18n( 2688): tr	Canlı trafik: etkin değil
+W/StradaI18n( 2688): tr	İndirilen döşemeler: 16 · önbellekte: 16
+W/StradaI18n( 2688): tr	Üst üste hatalar: 0
+W/StradaI18n( 2688): tr	Son hata: —
+W/StradaI18n( 2688): tr	Denenen kaynaklar:
+W/StradaI18n( 2688): tr	OSM Almanya
+W/StradaI18n( 2688): tr	• OSM Almanya: OK
+W/StradaI18n( 2688): tr	OSM Fransa
+W/StradaI18n( 2688): tr	denenmedi
+W/StradaI18n( 2688): tr	• OSM Fransa: denenmedi
+W/StradaI18n( 2688): tr	OSM İnsani
+W/StradaI18n( 2688): tr	• OSM İnsani: denenmedi
+W/StradaI18n( 2688): tr	• OpenTopoMap: denenmedi
+W/StradaI18n( 2688): tr	Esri koyu gri
+W/StradaI18n( 2688): tr	• Esri koyu gri: denenmedi
+W/StradaI18n( 2688): tr	• OpenStreetMap: denenmedi
+W/StradaI18n( 2688): tr	TLS hazır (TLSv1.2), 118 kök
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6559): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6559): failed to load memtrack module: -2
+E/art     ( 6559): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime( 6559): NOTE: attach of thread 'Binder_2' failed
+E/memtrack( 6568): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6568): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5e60
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6581): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6581): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): tr	2.47.1-prueba
+W/StradaI18n( 2688): tr	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6595): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6595): failed to load memtrack module: -2
+E/memtrack( 6604): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6604): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5e60
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6617): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6617): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): fr	mph
+W/StradaI18n( 2688): fr	Android Auto
+W/StradaI18n( 2688): fr	CarPlay
+W/StradaI18n( 2688): fr	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6632): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6632): failed to load memtrack module: -2
+E/memtrack( 6645): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6645): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): fr	StradaOS
+W/StradaI18n( 2688): fr	Français
+W/StradaI18n( 2688): fr	Aucune
+W/StradaI18n( 2688): fr	Réel
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6659): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6659): failed to load memtrack module: -2
+E/memtrack( 6672): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6672): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6687): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6687): failed to load memtrack module: -2
+E/memtrack( 6701): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6701): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): fr	— / Bluetooth
+W/StradaI18n( 2688): fr	Canción de prueba — StradaOS
+W/StradaI18n( 2688): fr	Carátula de internet: apagada
+W/StradaI18n( 2688): fr	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): fr	Cancion de prueba
+W/StradaI18n( 2688): fr	SecurityException
+W/StradaI18n( 2688): fr	com.stradaos.launcher.debug
+W/StradaI18n( 2688): fr	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): fr	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): fr	Al encender: vuelta al inicio
+W/StradaI18n( 2688): fr	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6714): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6714): failed to load memtrack module: -2
+E/memtrack( 6723): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6723): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5500
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6736): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6736): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): fr	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): fr	Cuadros por segundo en movimiento (2D): 35
+W/StradaI18n( 2688): fr	OpenTopoMap
+W/StradaI18n( 2688): fr	OpenStreetMap
+W/StradaI18n( 2688): fr	Android 6.0 (API 23)
+W/StradaI18n( 2688): fr	Autorisation de position : oui
+W/StradaI18n( 2688): fr	GPS de l'appareil : activé · position par le réseau : désactivée
+W/StradaI18n( 2688): fr	Dernier signal : il y a 0 s
+W/StradaI18n( 2688): fr	Recherche depuis 13 min
+W/StradaI18n( 2688): fr	Position : 4.65330, -74.08360
+W/StradaI18n( 2688): fr	Zoom : 17
+W/StradaI18n( 2688): fr	Carte hors ligne : aucune
+W/StradaI18n( 2688): fr	Fournisseur : OSM Allemagne
+W/StradaI18n( 2688): fr	Trafic en direct : inactif
+W/StradaI18n( 2688): fr	Tuiles téléchargées : 16 · en cache : 16
+W/StradaI18n( 2688): fr	Erreurs consécutives : 0
+W/StradaI18n( 2688): fr	Dernière erreur : —
+W/StradaI18n( 2688): fr	Sources testées :
+W/StradaI18n( 2688): fr	OSM Allemagne
+W/StradaI18n( 2688): fr	OSM Allemagne 
+W/StradaI18n( 2688): fr	OSM France
+W/StradaI18n( 2688): fr	OSM France 
+W/StradaI18n( 2688): fr	non testée
+W/StradaI18n( 2688): fr	OSM Humanitaire
+W/StradaI18n( 2688): fr	OSM Humanitaire 
+W/StradaI18n( 2688): fr	OpenTopoMap 
+W/StradaI18n( 2688): fr	Esri gris foncé
+W/StradaI18n( 2688): fr	Esri gris foncé 
+W/StradaI18n( 2688): fr	OpenStreetMap 
+W/StradaI18n( 2688): fr	TLS prêt (TLSv1.2), 118 racines
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6751): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6751): failed to load memtrack module: -2
+E/memtrack( 6760): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6760): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5be0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6773): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6773): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): fr	2.47.1-prueba
+W/StradaI18n( 2688): fr	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6787): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6787): failed to load memtrack module: -2
+E/memtrack( 6796): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6796): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5a00
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6809): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6809): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): zh	mph
+W/StradaI18n( 2688): zh	Android Auto
+W/StradaI18n( 2688): zh	CarPlay
+W/StradaI18n( 2688): zh	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6824): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6824): failed to load memtrack module: -2
+E/memtrack( 6837): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6837): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): zh	StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6851): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6851): failed to load memtrack module: -2
+E/memtrack( 6864): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6864): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6878): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6878): failed to load memtrack module: -2
+E/memtrack( 6891): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6891): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): zh	— / Bluetooth
+W/StradaI18n( 2688): zh	Canción de prueba — StradaOS
+W/StradaI18n( 2688): zh	Carátula de internet: apagada
+W/StradaI18n( 2688): zh	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): zh	Cancion de prueba
+W/StradaI18n( 2688): zh	SecurityException
+W/StradaI18n( 2688): zh	com.stradaos.launcher.debug
+W/StradaI18n( 2688): zh	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): zh	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): zh	Al encender: vuelta al inicio
+W/StradaI18n( 2688): zh	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6905): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6905): failed to load memtrack module: -2
+E/memtrack( 6914): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6914): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d9100
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6927): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6927): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): zh	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): zh	Cuadros por segundo en movimiento (2D): 38
+W/StradaI18n( 2688): zh	OpenTopoMap
+W/StradaI18n( 2688): zh	OpenStreetMap
+W/StradaI18n( 2688): zh	Android 6.0 (API 23)
+W/StradaI18n( 2688): zh	• OpenTopoMap：未尝试
+W/StradaI18n( 2688): zh	• Esri 深灰：未尝试
+W/StradaI18n( 2688): zh	• OpenStreetMap：未尝试
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6940): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6940): failed to load memtrack module: -2
+E/memtrack( 6949): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6949): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d9420
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6962): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6962): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): zh	2.47.1-prueba
+W/StradaI18n( 2688): zh	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6975): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6975): failed to load memtrack module: -2
+E/memtrack( 6984): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6984): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d60e0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 6997): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6997): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): hu	mph
+W/StradaI18n( 2688): hu	Android Auto
+W/StradaI18n( 2688): hu	CarPlay
+W/StradaI18n( 2688): hu	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7012): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7012): failed to load memtrack module: -2
+E/memtrack( 7025): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7025): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): hu	StradaOS
+W/StradaI18n( 2688): hu	Magyar
+W/StradaI18n( 2688): hu	Nincs
+W/StradaI18n( 2688): hu	Valós
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7040): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7040): failed to load memtrack module: -2
+E/memtrack( 7053): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7053): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7068): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7068): failed to load memtrack module: -2
+E/memtrack( 7081): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7081): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): hu	— / Bluetooth
+W/StradaI18n( 2688): hu	Canción de prueba — StradaOS
+W/StradaI18n( 2688): hu	Carátula de internet: apagada
+W/StradaI18n( 2688): hu	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): hu	Cancion de prueba
+W/StradaI18n( 2688): hu	SecurityException
+W/StradaI18n( 2688): hu	com.stradaos.launcher.debug
+W/StradaI18n( 2688): hu	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): hu	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): hu	Al encender: vuelta al inicio
+W/StradaI18n( 2688): hu	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7095): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7095): failed to load memtrack module: -2
+E/memtrack( 7104): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7104): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5500
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 7117): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7117): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): hu	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): hu	Cuadros por segundo en movimiento (2D): 34
+W/StradaI18n( 2688): hu	OpenTopoMap
+W/StradaI18n( 2688): hu	OpenStreetMap
+W/StradaI18n( 2688): hu	Android 6.0 (API 23)
+W/StradaI18n( 2688): hu	Helymeghatározási engedély: igen
+W/StradaI18n( 2688): hu	Fejegység GPS: be · hálózati hely: ki
+W/StradaI18n( 2688): hu	Utolsó jel: 0 mp-e
+W/StradaI18n( 2688): hu	15 perce keres
+W/StradaI18n( 2688): hu	Pozíció: 4.65330, -74.08360
+W/StradaI18n( 2688): hu	Nagyítás: 17
+W/StradaI18n( 2688): hu	Offline térkép: nincs
+W/StradaI18n( 2688): hu	Szolgáltató: OSM Németország
+W/StradaI18n( 2688): hu	Élő forgalom: inaktív
+W/StradaI18n( 2688): hu	Letöltött csempék: 16 · gyorsítótárban: 16
+W/StradaI18n( 2688): hu	Egymás utáni hibák: 0
+W/StradaI18n( 2688): hu	Utolsó hiba: —
+W/StradaI18n( 2688): hu	Kipróbált források:
+W/StradaI18n( 2688): hu	OSM Németország
+W/StradaI18n( 2688): hu	• OSM Németország: OK
+W/StradaI18n( 2688): hu	OSM Franciaország
+W/StradaI18n( 2688): hu	nem kipróbált
+W/StradaI18n( 2688): hu	• OSM Franciaország: nem kipróbált
+W/StradaI18n( 2688): hu	OSM Humanitárius
+W/StradaI18n( 2688): hu	• OSM Humanitárius: nem kipróbált
+W/StradaI18n( 2688): hu	• OpenTopoMap: nem kipróbált
+W/StradaI18n( 2688): hu	Esri sötétszürke
+W/StradaI18n( 2688): hu	• Esri sötétszürke: nem kipróbált
+W/StradaI18n( 2688): hu	• OpenStreetMap: nem kipróbált
+W/StradaI18n( 2688): hu	TLS kész (TLSv1.2), 118 gyökér
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7131): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7131): failed to load memtrack module: -2
+E/memtrack( 7140): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7140): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5e60
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 7153): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7153): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): hu	2.47.1-prueba
+W/StradaI18n( 2688): hu	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7167): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7167): failed to load memtrack module: -2
+E/memtrack( 7176): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7176): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5f00
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 7189): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7189): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): pl	mph
+W/StradaI18n( 2688): pl	Android Auto
+W/StradaI18n( 2688): pl	CarPlay
+W/StradaI18n( 2688): pl	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7204): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7204): failed to load memtrack module: -2
+E/memtrack( 7218): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7218): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): pl	StradaOS
+W/StradaI18n( 2688): pl	Polski
+W/StradaI18n( 2688): pl	Brak
+W/StradaI18n( 2688): pl	Rzeczywisty
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7233): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7233): failed to load memtrack module: -2
+E/memtrack( 7246): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7246): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7261): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7261): failed to load memtrack module: -2
+E/memtrack( 7274): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7274): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): pl	— / Bluetooth
+W/StradaI18n( 2688): pl	Canción de prueba — StradaOS
+W/StradaI18n( 2688): pl	Carátula de internet: apagada
+W/StradaI18n( 2688): pl	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): pl	Cancion de prueba
+W/StradaI18n( 2688): pl	SecurityException
+W/StradaI18n( 2688): pl	com.stradaos.launcher.debug
+W/StradaI18n( 2688): pl	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): pl	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): pl	Al encender: vuelta al inicio
+W/StradaI18n( 2688): pl	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7288): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7288): failed to load memtrack module: -2
+E/memtrack( 7297): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7297): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d5d20
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 7310): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7310): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): pl	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): pl	Cuadros por segundo en movimiento (2D): 43
+W/StradaI18n( 2688): pl	OpenTopoMap
+W/StradaI18n( 2688): pl	OpenStreetMap
+W/StradaI18n( 2688): pl	Android 6.0 (API 23)
+W/StradaI18n( 2688): pl	Uprawnienie do lokalizacji: tak
+W/StradaI18n( 2688): pl	GPS jednostki głównej: włączone · lokalizacja na podstawie sieci: wyłączone
+W/StradaI18n( 2688): pl	Ostatni sygnał: 0 s temu
+W/StradaI18n( 2688): pl	Wyszukiwanie trwa 15 min
+W/StradaI18n( 2688): pl	Pozycja: 4.65330, -74.08360
+W/StradaI18n( 2688): pl	Powiększenie: 17
+W/StradaI18n( 2688): pl	Mapa offline: brak
+W/StradaI18n( 2688): pl	Dostawca: OSM Niemcy
+W/StradaI18n( 2688): pl	Ruch na żywo: nieaktywny
+W/StradaI18n( 2688): pl	Pobrane kafelki: 16 · w pamięci podręcznej: 16
+W/StradaI18n( 2688): pl	Kolejne błędy: 0
+W/StradaI18n( 2688): pl	Ostatni błąd: —
+W/StradaI18n( 2688): pl	Sprawdzone źródła:
+W/StradaI18n( 2688): pl	OSM Niemcy
+W/StradaI18n( 2688): pl	• OSM Niemcy: OK
+W/StradaI18n( 2688): pl	OSM Francja
+W/StradaI18n( 2688): pl	nie sprawdzono
+W/StradaI18n( 2688): pl	• OSM Francja: nie sprawdzono
+W/StradaI18n( 2688): pl	OSM Humanitarian
+W/StradaI18n( 2688): pl	• OSM Humanitarian: nie sprawdzono
+W/StradaI18n( 2688): pl	• OpenTopoMap: nie sprawdzono
+W/StradaI18n( 2688): pl	Esri ciemnoszary
+W/StradaI18n( 2688): pl	• Esri ciemnoszary: nie sprawdzono
+W/StradaI18n( 2688): pl	• OpenStreetMap: nie sprawdzono
+W/StradaI18n( 2688): pl	TLS gotowe (TLSv1.2), 118 certyfikatów głównych
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7324): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7324): failed to load memtrack module: -2
+E/memtrack( 7333): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7333): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d64a0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 7346): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7346): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): pl	2.47.1-prueba
+W/StradaI18n( 2688): pl	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7361): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7361): failed to load memtrack module: -2
+E/memtrack( 7370): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7370): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9e1d64a0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 7383): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7383): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ru	mph
+W/StradaI18n( 2688): ru	Android Auto
+W/StradaI18n( 2688): ru	CarPlay
+W/StradaI18n( 2688): ru	Bluetooth
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7399): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7399): failed to load memtrack module: -2
+E/memtrack( 7412): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7412): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ru	StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7426): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7426): failed to load memtrack module: -2
+E/memtrack( 7439): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7439): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7454): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7454): failed to load memtrack module: -2
+E/memtrack( 7467): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7467): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ru	— / Bluetooth
+W/StradaI18n( 2688): ru	Canción de prueba — StradaOS
+W/StradaI18n( 2688): ru	Carátula de internet: apagada
+W/StradaI18n( 2688): ru	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2688): ru	Cancion de prueba
+W/StradaI18n( 2688): ru	SecurityException
+W/StradaI18n( 2688): ru	com.stradaos.launcher.debug
+W/StradaI18n( 2688): ru	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2688): ru	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2688): ru	Al encender: vuelta al inicio
+W/StradaI18n( 2688): ru	Android Auto: Cancion de prueba
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7482): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7482): failed to load memtrack module: -2
+E/memtrack( 7491): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7491): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9d503640
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 7504): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7504): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ru	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 2688): ru	Cuadros por segundo en movimiento (2D): 43
+W/StradaI18n( 2688): ru	OpenTopoMap
+W/StradaI18n( 2688): ru	OpenStreetMap
+W/StradaI18n( 2688): ru	Android 6.0 (API 23)
+W/StradaI18n( 2688): ru	• OpenTopoMap: не проверялось
+W/StradaI18n( 2688): ru	Esri тёмно-серая
+W/StradaI18n( 2688): ru	• Esri тёмно-серая: не проверялось
+W/StradaI18n( 2688): ru	• OpenStreetMap: не проверялось
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7518): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7518): failed to load memtrack module: -2
+E/memtrack( 7527): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7527): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9d503640
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 7540): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7540): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+W/StradaI18n( 2688): ru	2.47.1-prueba
+W/StradaI18n( 2688): ru	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7553): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7553): failed to load memtrack module: -2
+E/memtrack( 7562): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7562): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9d5035a0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 7575): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7575): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7591): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7591): failed to load memtrack module: -2
+E/memtrack( 7604): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7604): failed to load memtrack module: -2
+E/art     ( 7604): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 7604): NOTE: attach of thread 'Binder_1' failed
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7617): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7617): failed to load memtrack module: -2
+E/memtrack( 7630): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7630): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7644): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7644): failed to load memtrack module: -2
+E/memtrack( 7657): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7657): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7671): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7671): failed to load memtrack module: -2
+E/memtrack( 7680): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7680): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9d503820
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 7693): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7693): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7707): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7707): failed to load memtrack module: -2
+E/memtrack( 7716): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7716): failed to load memtrack module: -2
+E/Surface ( 2688): getSlotFromBufferLocked: unknown buffer: 0x9d5038c0
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/memtrack( 7729): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7729): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7743): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7743): failed to load memtrack module: -2
+E/memtrack( 7758): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7758): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7772): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7772): failed to load memtrack module: -2
+E/memtrack( 7785): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7785): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7800): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7800): failed to load memtrack module: -2
+E/memtrack( 7813): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7813): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/BluetoothAdapter( 2688): Bluetooth binder is null
+E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7827): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7827): failed to load memtrack module: -2
+E/BluetoothAdapter( 2688): Bluetooth binder is null
