@@ -1,0 +1,32 @@
+Fuente: —
+Pista: — — —
+Carátula de la fuente: no
+Última búsqueda: —
+
+Android 4.1.2 (API 16)
+Conexión segura: TLS listo (TLSv1.2), 118 raíces
+Fecha de la pantalla: 2026-12-08 17:04 (si está mal, los certificados fallan)
+Sin canción con artista: se prueba con una de ejemplo
+Canción: La Camisa Negra — Juanes
+
+1. MusicBrainz (buscar la canción)
+  musicbrainz.org: SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7ff7b68: Failure in SSL library, usually a protocol error
+error:1407741…
+  → sin cifrar
+  http musicbrainz.org: HTTP 503 (223 ms)
+  ERROR: SocketException: recvfrom failed: ECONNRESET (Connection reset by peer)
+2. Cover Art Archive (bajar la portada)
+  no se probó (sin álbum de MusicBrainz)
+3. iTunes (buscar la canción)
+  itunes.apple.com: SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7e2e888: Failure in SSL library, usually a protocol error
+error:1407741…
+  → sin cifrar
+  http itunes.apple.com: HTTP 302 (27 ms)
+  ERROR: Exception: el servidor exige https y esta pantalla no puede con su cifrado (itunes.apple.com)
+4. iTunes (bajar la portada)
+  no se probó (sin resultado de iTunes)
+5. Deezer (buscar la canción)
+  https api.deezer.com: HTTP 403 (123 ms)
+  ERROR: Exception: HTTP 403
+6. Deezer (bajar la portada)
+  no se probó (sin resultado de Deezer)

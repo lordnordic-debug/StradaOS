@@ -1,0 +1,300 @@
+F/libc    ( 1280): Fatal signal 6 (SIGABRT), code -6 in tid 1625 (FastMixer)
+F/DEBUG   ( 1275): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1275): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1275): Revision: '0'
+F/DEBUG   ( 1275): ABI: 'x86'
+F/DEBUG   ( 1275): pid: 1280, tid: 1625, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1275): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1275): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1275): AM write failed: Broken pipe
+F/DEBUG   ( 1275):     eax 00000000  ebx 00000500  ecx 00000659  edx 00000006
+F/DEBUG   ( 1275):     esi b42bf980  edi 00000000
+F/DEBUG   ( 1275):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1275):     eip b70048d6  ebp 00000659  esp b42bee80  flags 00200206
+F/DEBUG   ( 1275): 
+F/DEBUG   ( 1275): backtrace:
+F/DEBUG   ( 1275):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1275):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1275):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1275):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1275):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1275):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1275):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1275):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1275):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+--
+F/libc    ( 3002): Fatal signal 6 (SIGABRT), code -6 in tid 3008 (FastMixer)
+F/DEBUG   ( 1275): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1275): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1275): Revision: '0'
+F/DEBUG   ( 1275): ABI: 'x86'
+F/DEBUG   ( 1275): pid: 3002, tid: 3008, name: FastMixer  >>> /system/bin/mediaserver <<<
+E/DEBUG   ( 1275): AM write failed: Broken pipe
+F/DEBUG   ( 1275): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1275): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1275):     eax 00000000  ebx 00000bba  ecx 00000bc0  edx 00000006
+F/DEBUG   ( 1275):     esi b427f980  edi 00000000
+F/DEBUG   ( 1275):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1275):     eip b6fb78d6  ebp 00000bc0  esp b427ee80  flags 00200202
+F/DEBUG   ( 1275): 
+F/DEBUG   ( 1275): backtrace:
+F/DEBUG   ( 1275):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1275):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1275):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1275):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1275):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1275):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1275):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1275):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1275):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+--
+F/libc    ( 3046): Fatal signal 6 (SIGABRT), code -6 in tid 3052 (FastMixer)
+F/DEBUG   ( 1275): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1275): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1275): Revision: '0'
+F/DEBUG   ( 1275): ABI: 'x86'
+F/DEBUG   ( 1275): pid: 3046, tid: 3052, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1275): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1275): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1275): AM write failed: Broken pipe
+F/DEBUG   ( 1275):     eax 00000000  ebx 00000be6  ecx 00000bec  edx 00000006
+F/DEBUG   ( 1275):     esi b423f980  edi 00000000
+F/DEBUG   ( 1275):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1275):     eip b6f888d6  ebp 00000bec  esp b423ee80  flags 00200202
+F/DEBUG   ( 1275): 
+F/DEBUG   ( 1275): backtrace:
+F/DEBUG   ( 1275):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1275):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1275):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1275):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1275):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1275):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1275):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1275):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1275):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+--
+F/libc    ( 3084): Fatal signal 6 (SIGABRT), code -6 in tid 3090 (FastMixer)
+F/DEBUG   ( 1275): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1275): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1275): Revision: '0'
+F/DEBUG   ( 1275): ABI: 'x86'
+F/DEBUG   ( 1275): pid: 3084, tid: 3090, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1275): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1275): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1275):     eax 00000000  ebx 00000c0c  ecx 00000c12  edx 00000006
+F/DEBUG   ( 1275):     esi b41ff980  edi 00000000
+F/DEBUG   ( 1275):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1275):     eip b6f388d6  ebp 00000c12  esp b41fee80  flags 00200206
+F/DEBUG   ( 1275): 
+F/DEBUG   ( 1275): backtrace:
+E/DEBUG   ( 1275): AM write failed: Broken pipe
+F/DEBUG   ( 1275):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1275):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1275):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1275):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1275):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1275):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1275):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1275):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1275):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+--
+F/libc    ( 3128): Fatal signal 6 (SIGABRT), code -6 in tid 3134 (FastMixer)
+F/DEBUG   ( 1275): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1275): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1275): Revision: '0'
+F/DEBUG   ( 1275): ABI: 'x86'
+F/DEBUG   ( 1275): pid: 3128, tid: 3134, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1275): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1275): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1275): AM write failed: Broken pipe
+F/DEBUG   ( 1275):     eax 00000000  ebx 00000c38  ecx 00000c3e  edx 00000006
+F/DEBUG   ( 1275):     esi b423f980  edi 00000000
+F/DEBUG   ( 1275):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1275):     eip b6f5c8d6  ebp 00000c3e  esp b423ee80  flags 00200202
+F/DEBUG   ( 1275): 
+F/DEBUG   ( 1275): backtrace:
+F/DEBUG   ( 1275):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1275):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1275):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1275):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1275):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1275):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1275):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1275):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1275):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+--
+F/libc    ( 3167): Fatal signal 6 (SIGABRT), code -6 in tid 3173 (FastMixer)
+F/DEBUG   ( 1275): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1275): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1275): Revision: '0'
+F/DEBUG   ( 1275): ABI: 'x86'
+F/DEBUG   ( 1275): pid: 3167, tid: 3173, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1275): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1275): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1275): AM write failed: Broken pipe
+F/DEBUG   ( 1275):     eax 00000000  ebx 00000c5f  ecx 00000c65  edx 00000006
+F/DEBUG   ( 1275):     esi b42bf980  edi 00000000
+F/DEBUG   ( 1275):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1275):     eip b6ff68d6  ebp 00000c65  esp b42bee80  flags 00200206
+F/DEBUG   ( 1275): 
+F/DEBUG   ( 1275): backtrace:
+F/DEBUG   ( 1275):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1275):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1275):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1275):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1275):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1275):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1275):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1275):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1275):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+--
+F/libc    ( 3210): Fatal signal 6 (SIGABRT), code -6 in tid 3216 (FastMixer)
+F/DEBUG   ( 1275): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1275): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1275): Revision: '0'
+F/DEBUG   ( 1275): ABI: 'x86'
+F/DEBUG   ( 1275): pid: 3210, tid: 3216, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1275): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1275): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1275): AM write failed: Broken pipe
+F/DEBUG   ( 1275):     eax 00000000  ebx 00000c8a  ecx 00000c90  edx 00000006
+F/DEBUG   ( 1275):     esi b42bf980  edi 00000000
+F/DEBUG   ( 1275):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1275):     eip b700c8d6  ebp 00000c90  esp b42bee80  flags 00200202
+F/DEBUG   ( 1275): 
+F/DEBUG   ( 1275): backtrace:
+F/DEBUG   ( 1275):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1275):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1275):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1275):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1275):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1275):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1275):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1275):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1275):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+--
+F/libc    ( 3248): Fatal signal 6 (SIGABRT), code -6 in tid 3254 (FastMixer)
+F/DEBUG   ( 1275): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1275): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1275): Revision: '0'
+F/DEBUG   ( 1275): ABI: 'x86'
+F/DEBUG   ( 1275): pid: 3248, tid: 3254, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1275): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1275): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1275): AM write failed: Broken pipe
+F/DEBUG   ( 1275):     eax 00000000  ebx 00000cb0  ecx 00000cb6  edx 00000006
+F/DEBUG   ( 1275):     esi b42bf980  edi 00000000
+F/DEBUG   ( 1275):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1275):     eip b70008d6  ebp 00000cb6  esp b42bee80  flags 00200202
+F/DEBUG   ( 1275): 
+F/DEBUG   ( 1275): backtrace:
+F/DEBUG   ( 1275):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1275):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1275):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1275):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1275):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1275):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1275):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1275):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1275):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+--
+F/libc    ( 3288): Fatal signal 6 (SIGABRT), code -6 in tid 3294 (FastMixer)
+F/DEBUG   ( 1275): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1275): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1275): Revision: '0'
+F/DEBUG   ( 1275): ABI: 'x86'
+F/DEBUG   ( 1275): pid: 3288, tid: 3294, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1275): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1275): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1275): AM write failed: Broken pipe
+F/DEBUG   ( 1275):     eax 00000000  ebx 00000cd8  ecx 00000cde  edx 00000006
+F/DEBUG   ( 1275):     esi b41ff980  edi 00000000
+F/DEBUG   ( 1275):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1275):     eip b6f4a8d6  ebp 00000cde  esp b41fee80  flags 00200206
+F/DEBUG   ( 1275): 
+F/DEBUG   ( 1275): backtrace:
+F/DEBUG   ( 1275):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1275):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1275):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1275):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1275):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1275):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1275):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1275):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1275):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1275):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+--
+F/libc    ( 3326): Fatal signal 6 (SIGABRT), code -6 in tid 3333 (FastMixer)
+F/DEBUG   ( 1275): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1275): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1275): Revision: '0'
+F/DEBUG   ( 1275): ABI: 'x86'
+F/DEBUG   ( 1275): pid: 3326, tid: 3333, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1275): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1275): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1275): AM write failed: Broken pipe
+F/DEBUG   ( 1275):     eax 00000000  ebx 00000cfe  ecx 00000d05  edx 00000006
+F/DEBUG   ( 1275):     esi b423f980  edi 00000000
+F/DEBUG   ( 1275):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
