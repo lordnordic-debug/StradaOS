@@ -1,0 +1,46 @@
+Current Location Manager state:
+  Location Listeners:
+    Reciever[97116fd8 listener UpdateRecord[gps com.stradaos.launcher.debug(10051) Request[ACCURACY_FINE gps requested=+1s0ms fastest=+1s0ms]]]
+    Reciever[97117420 listener UpdateRecord[network com.stradaos.launcher.debug(10051) Request[POWER_LOW network requested=+10s0ms fastest=+10s0ms]]]
+    Reciever[972f1848 listener UpdateRecord[passive android(1000) Request[POWER_NONE passive fastest=0]]]
+    Reciever[96aea5a8 listener UpdateRecord[passive com.google.android.gms(10019) Request[POWER_NONE passive fastest=0]]]
+    Reciever[96ff3a40 listener UpdateRecord[passive com.google.android.gms(10019) Request[POWER_NONE passive fastest=0]]]
+    Reciever[96970f78 listener UpdateRecord[passive android(1000) Request[POWER_NONE passive fastest=0]]]
+  Records by Provider:
+    passive:
+      UpdateRecord[passive android(1000) Request[POWER_NONE passive fastest=0]]
+      UpdateRecord[passive com.google.android.gms(10019) Request[POWER_NONE passive fastest=0]]
+      UpdateRecord[passive com.google.android.gms(10019) Request[POWER_NONE passive fastest=0]]
+      UpdateRecord[passive android(1000) Request[POWER_NONE passive fastest=0]]
+    gps:
+      UpdateRecord[gps com.stradaos.launcher.debug(10051) Request[ACCURACY_FINE gps requested=+1s0ms fastest=+1s0ms]]
+    network:
+      UpdateRecord[network com.stradaos.launcher.debug(10051) Request[POWER_LOW network requested=+10s0ms fastest=+10s0ms]]
+  Last Known Locations:
+    passive: Location[gps 4.653298,-74.083600 acc=20 et=+9m38s801ms vel=0.0 bear=0.0 {Bundle[{satellites=0}]}]
+    gps: Location[gps 4.653298,-74.083600 acc=20 et=+9m38s801ms vel=0.0 bear=0.0 {Bundle[{satellites=0}]}]
+  Geofences:
+  Enabled Providers:
+    passive
+    fused
+  mWhitelist=[] mBlacklist=[com.google., com.semaphoremobile.zagat.android]
+  fudger: offset: 368, -582 (meters)
+passive Internal State:
+mReportLocation=true
+gps Internal State:
+  mFixInterval=1000
+  mEngineCapabilities=0x0 ()
+nullnetwork Internal State (com.google.android.location):
+REMOTE SERVICE name=network pkg=com.google.android.location version=1
+com.google.android.location
+elapsedRealtime 578992 is time 12-08 18:42:15.645
+NLP-Period is currently 2147483647
+
+fused Internal State (com.android.location.fused):
+REMOTE SERVICE name=fused pkg=com.android.location.fused version=0
+mEnabled=false null
+fused=null
+gps Location[ 0.000000,0.000000 acc=340282346638529000000000000000000000000 t=?!? et=?!?]
+    AVAILABLE ---
+net Location[ 0.000000,0.000000 acc=340282346638529000000000000000000000000 t=?!? et=?!?]
+    UNAVAILABLE ---

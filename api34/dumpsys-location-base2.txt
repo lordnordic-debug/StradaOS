@@ -1,0 +1,443 @@
+Location Manager State:
+  User Info:
+    current users: u[0]
+  Location Settings:
+    Location Setting: true
+    Location Allow/Deny Packages:
+  Location Providers:
+    passive provider:
+      service: registered
+      listeners:
+        1000/android[SensorNotificationService]/01684400 Request[PASSIVE, minUpdateInterval=+30m0s0ms, minUpdateDistance=100000.0, WorkSource{1000 android}]
+      last location=Location[gps 4.653298,-74.083600 hAcc=5.0 et=+1m22s616ms alt=0.0 vAcc=0.5 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+      enabled=true
+      allowed=true
+      identity=1000/android[LocationService]
+      properties=ProviderProperties[powerUsage=Low, accuracy=Fine]
+    fused provider:
+      service: ProviderRequest[OFF]
+      last location=null
+      enabled=true
+      allowed=true
+      identity=1000/com.android.location.fused
+      properties=ProviderProperties[powerUsage=Low, accuracy=Fine, supports=[bearing,speed,altitude]]
+      stationary throttled=false (not idle) (not stationary)
+      target service=1000/com.android.location.fused/.FusedLocationService@0
+      connected=true
+    gps provider:
+      service: ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+      listeners:
+        10141/com.stradaos.launcher.debug/DC56257B Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+      last location=Location[gps 4.653298,-74.083600 hAcc=5.0 et=+1m22s616ms alt=0.0 vAcc=0.5 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+      enabled=true
+      allowed=true
+      identity=1000/android[GnssService]
+      properties=ProviderProperties[powerUsage=High, accuracy=Fine, requires=satellite, supports=[bearing,speed,altitude]]
+      stationary throttled=false (not idle) (not stationary)
+      mStarted=true   (changed +1s19ms ago)
+      mBatchingEnabled=true
+      mBatchingStarted=false
+      mBatchSize=4
+      mFixInterval=1000
+      GNSS_KPI_START
+        KPI logging start time: +18s55ms
+        KPI logging end time: +8m22s249ms
+        Number of location reports: 28
+        Percentage location failure: 0.0
+        Number of TTFF reports: 3
+        TTFF mean (sec): 3.904666666666667
+        TTFF standard deviation (sec): 0.27253175146311553
+        Number of position accuracy reports: 28
+        Position accuracy mean (m): 5.0
+        Position accuracy standard deviation (m): 0.0
+        Number of CN0 reports: 0
+        Total number of sv status messages processed: 0
+        Total number of L5 sv status messages processed: 0
+        Total number of sv status messages processed, where sv is used in fix: 0
+        Total number of L5 sv status messages processed, where sv is used in fix: 0
+        Number of L5 CN0 reports: 0
+        Used-in-fix constellation types: 
+      GNSS_KPI_END
+      Power Metrics
+        Time on battery (min): 0.0
+        Amount of time (while on battery) Top 4 Avg CN0 > 20.0 dB-Hz (min): 0.0
+        Amount of time (while on battery) Top 4 Avg CN0 <= 20.0 dB-Hz (min): 0.0
+        Energy consumed while on battery (mAh): 0.0
+      Hardware Version: 
+  Historical Aggregate Location Provider Data:
+    passive:
+      1000/android[SensorNotificationService]: min/max interval = passive/passive, total/active/foreground duration = +8m1s910ms/+8m1s910ms/+8m1s910ms, locations = 1
+    gps:
+      10141/com.stradaos.launcher.debug: min/max interval = 1s/1s, total/active/foreground duration = +7m32s529ms/+7m32s455ms/+7m32s483ms, locations = 28
+  GNSS Manager:
+    Capabilities: [SCHEDULING TOTAL_POWER SINGLEBAND_TRACKING_POWER MULTIBAND_TRACKING_POWER SINGLEBAND_ACQUISITION_POWER MULTIBAND_ACQUISITION_POWER OTHER_MODES_POWER]
+    GNSS Hardware Model Name: Android Studio Emulator GPS
+    Status Provider:
+      service: unregistered
+    Measurements Provider:
+      service: unregistered
+    Navigation Message Provider:
+      service: unregistered
+    Antenna Info Provider:
+      Antenna Infos: null
+      service: unregistered
+  Geofence Manager:
+    service: unregistered
+  Event Log:
+    12-08 18:32:56.991: gps provider received location[1]
+    12-08 18:32:56.991: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:32:56.991: passive provider delivered location[1] to 1000/android[SensorNotificationService]/01684400
+    12-08 18:32:57.991: gps provider received location[1]
+    12-08 18:32:57.991: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:32:58.991: gps provider received location[1]
+    12-08 18:32:58.991: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:32:59.991: gps provider received location[1]
+    12-08 18:32:59.991: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:00.991: gps provider received location[1]
+    12-08 18:33:00.991: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:01.991: gps provider received location[1]
+    12-08 18:33:01.991: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:02.991: gps provider received location[1]
+    12-08 18:33:02.991: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:03.991: gps provider received location[1]
+    12-08 18:33:03.991: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:04.991: gps provider received location[1]
+    12-08 18:33:04.991: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:05.991: gps provider received location[1]
+    12-08 18:33:05.991: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:06.991: gps provider received location[1]
+    12-08 18:33:06.992: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:07.992: gps provider received location[1]
+    12-08 18:33:07.992: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:08.992: gps provider received location[1]
+    12-08 18:33:08.992: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:09.992: gps provider received location[1]
+    12-08 18:33:09.992: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:10.992: gps provider received location[1]
+    12-08 18:33:10.992: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:11.992: gps provider received location[1]
+    12-08 18:33:11.992: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:12.992: gps provider received location[1]
+    12-08 18:33:12.992: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:13.992: gps provider received location[1]
+    12-08 18:33:13.992: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:14.992: gps provider received location[1]
+    12-08 18:33:14.993: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:15.992: gps provider received location[1]
+    12-08 18:33:15.992: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:16.992: gps provider received location[1]
+    12-08 18:33:16.993: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:17.993: gps provider received location[1]
+    12-08 18:33:17.993: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:18.993: gps provider received location[1]
+    12-08 18:33:18.993: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:19.993: gps provider received location[1]
+    12-08 18:33:19.993: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:20.993: gps provider received location[1]
+    12-08 18:33:20.993: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:21.993: gps provider received location[1]
+    12-08 18:33:21.993: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:25.994: gps provider received location[1]
+    12-08 18:33:25.994: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:33:29.994: gps provider received location[1]
+    12-08 18:33:29.994: gps provider delivered location[1] to 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:12.465: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:12.465: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:12.476: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:12.476: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:13.482: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:13.482: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:13.492: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:13.493: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:14.515: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:14.515: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:14.525: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:14.525: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:15.544: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:15.544: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:15.555: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:15.556: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:16.568: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:16.568: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:16.577: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:16.577: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:17.605: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:17.605: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:17.621: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:17.622: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:18.616: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:18.616: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:18.624: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:18.624: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:19.655: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:19.655: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:19.663: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:19.664: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:20.684: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:20.684: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:20.697: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:20.697: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:21.700: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:21.700: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:21.707: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:21.707: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:22.723: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:22.723: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:22.736: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:22.736: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:23.763: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:23.763: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:23.773: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:23.774: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:24.801: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:24.801: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:24.809: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:24.810: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:25.835: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:25.835: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:25.842: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:25.842: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:26.862: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:26.862: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:26.871: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:26.871: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:27.908: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:27.908: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:27.917: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:27.917: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:28.932: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:28.932: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:28.942: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:28.942: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:29.953: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:29.953: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:29.963: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:29.963: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:30.982: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:30.982: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:30.989: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:30.990: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:32.022: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:32.022: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:32.028: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:32.028: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:33.048: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:33.048: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:33.057: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:33.058: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:34.065: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:34.065: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:34.074: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:34.074: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:35.089: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:35.089: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:35.105: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:35.106: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:36.132: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:36.132: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:36.139: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:36.139: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:37.156: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:37.156: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:37.169: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:37.169: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:38.182: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:38.182: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:38.190: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:38.190: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:39.201: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:39.201: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:39.226: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:39.226: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:40.248: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:40.248: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:40.256: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:40.257: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:41.250: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:41.250: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:41.258: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:41.258: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:42.277: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:42.277: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:42.289: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:42.290: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:43.316: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:43.316: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:43.327: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:43.327: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:44.360: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:44.360: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:44.372: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:44.372: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:45.392: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:45.392: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:45.405: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:45.406: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:46.415: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:46.415: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:46.424: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:46.425: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:47.441: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:47.441: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:47.451: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:47.451: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:48.484: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:48.484: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:48.493: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:48.493: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:49.515: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:49.515: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:49.525: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:49.525: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:50.531: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:50.531: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:50.542: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:50.542: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:51.570: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:51.570: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:51.579: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:51.579: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:52.615: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:52.615: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:52.623: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:52.623: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:53.645: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:53.645: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:53.657: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:53.658: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:54.676: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:54.676: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:54.690: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:54.690: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:55.700: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:55.700: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:55.709: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:55.709: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:56.740: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:56.740: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:56.753: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:56.753: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:57.766: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:57.767: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:57.777: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:57.777: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:58.797: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:58.797: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:58.805: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:58.805: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:59.814: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:39:59.814: gps provider request = ProviderRequest[OFF]
+    12-08 18:39:59.823: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:39:59.824: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:00.851: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:00.851: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:00.858: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:00.858: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:01.873: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:01.873: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:01.886: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:01.886: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:02.898: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:02.898: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:02.909: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:02.910: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:03.931: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:03.931: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:03.941: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:03.941: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:04.950: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:04.950: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:04.958: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:04.958: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:05.977: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:05.977: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:05.988: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:05.989: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:07.009: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:07.009: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:07.019: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:07.019: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:08.039: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:08.039: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:08.052: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:08.053: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:09.076: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:09.076: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:09.094: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:09.095: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:10.115: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:10.115: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:10.125: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:10.125: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:11.148: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:11.148: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:11.156: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:11.157: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:12.147: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:12.147: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:12.154: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:12.154: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:13.186: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:13.186: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:13.194: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:13.194: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:14.214: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:14.214: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:14.223: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:14.223: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:15.227: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:15.227: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:15.234: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:15.235: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:16.247: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:16.248: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:16.256: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:16.256: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:17.291: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:17.291: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:17.297: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:17.298: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:18.315: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:18.315: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:18.324: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:18.324: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:19.335: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:19.335: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:19.347: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:19.347: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:20.365: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:20.365: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:20.374: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:20.375: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:21.404: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:21.404: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:21.414: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:21.415: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:22.431: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:22.431: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:22.441: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:22.442: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:23.444: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:23.444: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:23.450: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:23.451: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:24.468: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:24.468: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:24.490: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:24.490: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:25.509: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:25.509: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:25.520: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:25.520: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:26.543: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:26.543: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:26.554: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:26.554: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:27.569: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:27.569: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:27.582: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:27.582: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:28.598: gps provider -registration 10141/com.stradaos.launcher.debug/DC56257B
+    12-08 18:40:28.598: gps provider request = ProviderRequest[OFF]
+    12-08 18:40:28.607: gps provider +registration 10141/com.stradaos.launcher.debug/DC56257B -> Request[@+1s0ms HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
+    12-08 18:40:28.607: gps provider request = ProviderRequest[@+1s0ms, HIGH_ACCURACY, WorkSource{10141 com.stradaos.launcher.debug}]
