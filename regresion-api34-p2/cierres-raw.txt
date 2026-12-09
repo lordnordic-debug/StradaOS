@@ -1,0 +1,2077 @@
+--------- beginning of kernel
+E/kvm     (    0): no hardware support for 'kvm_intel'
+E/kvm     (    0): no hardware support for 'kvm_amd'
+E/init    (    0): Failed to copy /avb into /metadata/gsi/dsu/avb/: No such file or directory
+E/init    (    0): [libfs_avb] Device path not found: /dev/block/by-name/system
+E/init    (    0): [libfs_avb] Device path not found: /dev/block/by-name/system
+E/init    (    0): Failed to open package /system/etc/selinux/apex/SEPolicy.zip: No such file or directory
+E/selinux (    0): SELinux:  Could not stat /dev/selinux: No such file or directory.
+E/selinux (    0): SELinux: Could not get canonical path for /metadata/ota/rollback-indicator restorecon: No such file or directory.
+E/selinux (    0): SELinux:  Could not stat /metadata/gsi: No such file or directory.
+E/cutils-trace(    0): Error opening trace file: No such file or directory (2)
+E/cutils-trace(    0): Error opening trace file: Permission denied (13)
+E/selinux (    0): SELinux:  setxattr failed: /cache:  Read-only file system
+--------- beginning of main
+E/HidlServiceManagement(  152): Service android.system.suspend@1.0::ISystemSuspend/default must be in VINTF manifest in order to register/get.
+E/dlkm_loader(    0): LoadWithAliases was unable to load vkms
+--------- beginning of system
+E/keystore2(  153): system/security/keystore2/src/error.rs:180 - system/security/keystore2/src/security_level.rs:622
+E/keystore2(  153): 
+E/keystore2(  153): Caused by:
+E/keystore2(  153):     0: system/security/keystore2/src/security_level.rs:620: While generating Key without explicit attestation key.
+E/keystore2(  153):     1: Error::Km(r#ROLLBACK_RESISTANCE_UNAVAILABLE)
+E/vold    (  145): keystore2 Keystore generateKey returned service specific error: -67
+E/vold    (    0): keystore2 Keystore generateKey returned service specific error: -67
+E/init    (    0): Unable to set property 'ro.boottime.init.fsck.data' from uid:0 gid:0 pid:145: Read-only property was already set
+E/init    (    0): Unable to set property 'ro.boottime.init.mount.data' from uid:0 gid:0 pid:145: Read-only property was already set
+E/keystore2(  153): system/security/keystore2/src/error.rs:180 - system/security/keystore2/src/security_level.rs:622
+E/keystore2(  153): 
+E/keystore2(  153): Caused by:
+E/keystore2(  153):     0: system/security/keystore2/src/security_level.rs:620: While generating Key without explicit attestation key.
+E/keystore2(  153):     1: Error::Km(r#ROLLBACK_RESISTANCE_UNAVAILABLE)
+E/vold    (  145): keystore2 Keystore generateKey returned service specific error: -67
+E/vold    (    0): keystore2 Keystore generateKey returned service specific error: -67
+E/init    (    0): Failed to set encryption policy of /data/misc to 5af70b77e500da36aa62f2efd1fc8e1c v2 modes 1/4 flags 0x2: Directory not empty
+E/logwrapper(    0): executing ls failed: Permission denied
+E/logwrapper(    0):  
+E/init    (    0): ls -laZ /data/misc returned failure: 255
+E/init    (    0): Setting 5af70b77e500da36aa62f2efd1fc8e1c policy on /data/misc failed!
+E/init    (    0): Rebooting into recovery
+E/keystore2(  153): system/security/keystore2/src/keystore2_main.rs:69 - [SQLITE3] 17: statement aborts at 28: [CREATE TABLE IF NOT EXISTS persistent.version (
+E/keystore2(  153):                 id INTEGER PRIMARY KEY,
+E/keystore2(  153):                 version INTEGER);] database schema has changed
+E/keystore2(  153): system/security/keystore2/src/maintenance.rs:192 - Call to earlyBootEnded failed for security level STRONGBOX: system/security/keystore2/src/maintenance.rs:167: getting keymint device.
+E/keystore2(  153): system/security/keystore2/src/error.rs:180 - system/security/keystore2/src/maintenance.rs:167: getting keymint device
+E/keystore2(  153): 
+E/keystore2(  153): Caused by:
+E/keystore2(  153):     0: system/security/keystore2/src/globals.rs:335: Cannot connect to Keymint
+E/keystore2(  153):     1: system/security/keystore2/src/globals.rs:246: Trying to get Legacy wrapper.
+E/keystore2(  153):     2: Error::Km(r#HARDWARE_TYPE_UNAVAILABLE)
+E/vold    (  145): keystore2 Keystore earlyBootEnded returned service specific error: -68
+E/vold    (    0): keystore2 Keystore earlyBootEnded returned service specific error: -68
+E/init    (    0): Could not set 'ro.logd.size' to '2M' in /data/local.prop: Read-only property was already set
+E/init    (    0): Could not load single persistent property file, trying legacy directory: Unable to read persistent property file: open() failed: No such file or directory
+E/logd    (    0): Cannot read /data/misc/logd/event-log-tags
+E/logd    (    0): FrameworkListener: read() failed (Connection reset by peer)
+E/keystore2(  153): system/security/keystore2/src/error.rs:180 - system/security/keystore2/src/security_level.rs:622
+E/keystore2(  153): 
+E/keystore2(  153): Caused by:
+E/keystore2(  153):     0: system/security/keystore2/src/security_level.rs:620: While generating Key without explicit attestation key.
+E/keystore2(  153):     1: Error::Km(r#ROLLBACK_RESISTANCE_UNAVAILABLE)
+E/vold    (  145): keystore2 Keystore generateKey returned service specific error: -67
+E/vold    (    0): keystore2 Keystore generateKey returned service specific error: -67
+E/selinux (    0): SELinux:  Could not stat /data/dalvik-cache/arm: No such file or directory.
+E/selinux (    0): SELinux:  Could not stat /data/dalvik-cache/arm64: No such file or directory.
+E/selinux (    0): SELinux:  Could not stat /data/dalvik-cache/riscv64: No such file or directory.
+E/selinux (    0): SELinux:  Could not stat /data/dalvik-cache/x86: No such file or directory.
+E/selinux (    0): SELinux:  Could not stat /data/dalvik-cache/x86_64: No such file or directory.
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/TcUtils (  323): NLMSG_ERROR message return error: -2
+E/ProcessState(  332): vndservicemanager is not started on this device, you can save resources/threads by not initializing ProcessState with /dev/vndbinder.
+E/LegacySupport(  329): Could not get passthrough implementation for android.hardware.soundtrigger@2.3::ISoundTriggerHw/default.
+E/LegacySupport(  329): Could not get passthrough implementation for android.hardware.soundtrigger@2.2::ISoundTriggerHw/default.
+E/LegacySupport(  329): Could not get passthrough implementation for android.hardware.soundtrigger@2.1::ISoundTriggerHw/default.
+E/LegacySupport(  329): Could not get passthrough implementation for android.hardware.soundtrigger@2.0::ISoundTriggerHw/default.
+E/LegacySupport(  329): Could not get passthrough implementation for android.hardware.bluetooth.audio@2.2::IBluetoothAudioProvidersFactory/default.
+E/LegacySupport(  329): Could not get passthrough implementation for android.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default.
+E/LegacySupport(  329): Could not get passthrough implementation for android.hardware.bluetooth.audio@2.0::IBluetoothAudioProvidersFactory/default.
+E/LegacySupport(  329): Could not get passthrough implementation for android.hardware.bluetooth.a2dp@1.0::IBluetoothAudioOffload/default.
+E/audiohalservice(  329): Failed to dlopen android.hardware.audio.sounddose-vendor-impl.so: dlopen failed: library "android.hardware.audio.sounddose-vendor-impl.so" not found
+E/GCH_CameraProvider(  332): Initialize: HWL doesn't support vendor buffer allocation Function not implemented(-38)
+E/SensorsMultiHal(  363): Failed to load subHal config file: /odm/etc/sensors/hals.conf
+I/AndroidRuntime(  324): Using default boot image
+I/AndroidRuntime(  324): Leaving lock profiling enabled
+E/SurfaceFlinger(  387): Unrecognized RenderEngineType ; ignoring!
+E/bootstat(  402): Failed to read /metadata/bootstat/persist.sys.boot.reason: No such file or directory
+E/bootstat(  402): Failed to unlink /metadata/bootstat/persist.sys.boot.reason: No such file or directory
+E/RanchuHwc(  375): loadPersistentKeyValues: persistent key-value store path not available.
+E/RanchuHwc(  375): getPersistentKeyValue: failed to load pmem json
+E/RanchuHwc(  375): getBootConfigId: display:0 failed to get persistent boot config
+E/RanchuHwc(  375): start: failed to set Vsync thread name: Math result not representable
+E/RanchuHwc(  375): start: failed to set Vsync thread priority: Invalid argument
+E/android.hardware.graphics.composer3-service.ranchu(  375): freeBuffer:127 failed with 'Error3::BAD_BUFFER'
+E/Gralloc3(  375): freeBuffer(0x0) failed with 2
+E/android.hardware.graphics.composer3-service.ranchu(  375): freeBuffer:127 failed with 'Error3::BAD_BUFFER'
+E/Gralloc3(  375): freeBuffer(0x0) failed with 2
+E/android.hardware.graphics.composer3-service.ranchu(  375): freeBuffer:127 failed with 'Error3::BAD_BUFFER'
+E/Gralloc3(  375): freeBuffer(0x0) failed with 2
+E/android.hardware.graphics.composer3-service.ranchu(  375): freeBuffer:127 failed with 'Error3::BAD_BUFFER'
+E/Gralloc3(  375): freeBuffer(0x0) failed with 2
+E/android.hardware.graphics.composer3-service.ranchu(  375): freeBuffer:127 failed with 'Error3::BAD_BUFFER'
+E/Gralloc3(  375): freeBuffer(0x0) failed with 2
+E/android.hardware.graphics.composer3-service.ranchu(  375): freeBuffer:127 failed with 'Error3::BAD_BUFFER'
+E/Gralloc3(  375): freeBuffer(0x0) failed with 2
+E/HwcComposer(  387): getPerFrameMetadataKeys failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+E/bt_vhci_forwarder(  433): setTerminalRaw failed /dev/bluetooth0: Inappropriate ioctl for device
+E/HidlServiceManagement(  387): Service android.frameworks.displayservice@1.0::IDisplayService/default must be in VINTF manifest in order to register/get.
+E/SurfaceFlinger(  387): Did not register (deprecated) IDisplayService service.
+E/cutils  (  437): Failed to read /data/misc/installd/layout_version: No such file or directory
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/android.hardware.audio@7.1-impl.ranchu(  329): getPresentationPosition:510 failure: Result::INVALID_STATE
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/android.hardware.audio@7.1-impl.ranchu(  329): getPresentationPosition:510 failure: Result::INVALID_STATE
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/APM_AudioPolicyManager(  384): invalid volume index range
+E/ActivityRecognitionHardware(  324): activity_recognition HAL is deprecated. class_init is effectively a no-op
+E/zygote64(  324): Unable to find pattern file or unable to map it for am
+E/system_server(  504): Not starting debugger since process cannot load the jdwp agent.
+E/HidlServiceManagement(  504): Service android.frameworks.stats@1.0::IStats/default must be in VINTF manifest in order to register/get.
+E/BatteryStatsService(  504): Unable to load Power.Stats.HAL. Setting rail availability to false
+E/BluetoothAdapter(  504): Bluetooth service is null
+E/UserManagerService(  504): No user list file
+E/UserManagerService(  504): userlist.xml not found, fallback to single user
+E/ArtService(  504): Failed to load dex use data
+E/ArtService(  504): java.io.FileNotFoundException: /data/system/package-dex-usage.pb: open failed: ENOENT (No such file or directory)
+E/ArtService(  504): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+E/ArtService(  504): 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+E/ArtService(  504): 	at java.io.FileInputStream.<init>(FileInputStream.java:115)
+E/ArtService(  504): 	at com.android.server.art.DexUseManagerLocal.load(DexUseManagerLocal.java:553)
+E/ArtService(  504): 	at com.android.server.art.DexUseManagerLocal.<init>(DexUseManagerLocal.java:161)
+E/ArtService(  504): 	at com.android.server.art.DexUseManagerLocal.<init>(DexUseManagerLocal.java:153)
+E/ArtService(  504): 	at com.android.server.art.DexUseManagerLocal.createInstance(DexUseManagerLocal.java:147)
+E/ArtService(  504): 	at com.android.server.SystemServer.startBootstrapServices(SystemServer.java:1257)
+E/ArtService(  504): 	at com.android.server.SystemServer.run(SystemServer.java:940)
+E/ArtService(  504): 	at com.android.server.SystemServer.main(SystemServer.java:664)
+E/ArtService(  504): 	at java.lang.reflect.Method.invoke(Native Method)
+E/ArtService(  504): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/ArtService(  504): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:949)
+E/ArtService(  504): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/ArtService(  504): 	at libcore.io.Linux.open(Native Method)
+E/ArtService(  504): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+E/ArtService(  504): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+E/ArtService(  504): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+E/ArtService(  504): 	... 12 more
+E/idmap2d (  435): no resources were overlaid
+E/DeviceStateManagerService(  504): Cannot notify device state info change before the initial state has been committed.
+E/vold    (  145): Error getting bootctrl v1.0 module.
+E/DevicePolicyManager(  504): Error reading version
+E/DevicePolicyManager(  504): java.nio.file.NoSuchFileException: /data/system/device_policies_version
+E/DevicePolicyManager(  504): 	at sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:220)
+E/DevicePolicyManager(  504): 	at java.nio.file.Files.newByteChannel(Files.java:361)
+E/DevicePolicyManager(  504): 	at java.nio.file.Files.newByteChannel(Files.java:407)
+E/DevicePolicyManager(  504): 	at java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:384)
+E/DevicePolicyManager(  504): 	at java.nio.file.Files.newInputStream(Files.java:152)
+E/DevicePolicyManager(  504): 	at java.nio.file.Files.newBufferedReader(Files.java:2784)
+E/DevicePolicyManager(  504): 	at java.nio.file.Files.readAllLines(Files.java:3202)
+E/DevicePolicyManager(  504): 	at com.android.server.devicepolicy.PolicyVersionUpgrader.readVersion(PolicyVersionUpgrader.java:307)
+E/DevicePolicyManager(  504): 	at com.android.server.devicepolicy.PolicyVersionUpgrader.upgradePolicy(PolicyVersionUpgrader.java:71)
+E/DevicePolicyManager(  504): 	at com.android.server.devicepolicy.DevicePolicyManagerService.performPolicyVersionUpgrade(DevicePolicyManagerService.java:3519)
+E/DevicePolicyManager(  504): 	at com.android.server.devicepolicy.DevicePolicyManagerService.<init>(DevicePolicyManagerService.java:2091)
+E/DevicePolicyManager(  504): 	at com.android.server.devicepolicy.DevicePolicyManagerService.<init>(DevicePolicyManagerService.java:2032)
+E/DevicePolicyManager(  504): 	at com.android.server.devicepolicy.DevicePolicyManagerService$Lifecycle.<init>(DevicePolicyManagerService.java:1068)
+E/DevicePolicyManager(  504): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+E/DevicePolicyManager(  504): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+E/DevicePolicyManager(  504): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:218)
+E/DevicePolicyManager(  504): 	at com.android.server.SystemServer.startOtherServices(SystemServer.java:1872)
+E/DevicePolicyManager(  504): 	at com.android.server.SystemServer.run(SystemServer.java:942)
+E/DevicePolicyManager(  504): 	at com.android.server.SystemServer.main(SystemServer.java:664)
+E/DevicePolicyManager(  504): 	at java.lang.reflect.Method.invoke(Native Method)
+E/DevicePolicyManager(  504): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/DevicePolicyManager(  504): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:949)
+E/ScanMetrics(  504): Can't get GMS uid
+E/SoundTriggerMiddlewareImpl(  504): Failed to add a SoundTriggerModule instance
+E/SoundTriggerMiddlewareImpl(  504): java.util.NoSuchElementException
+E/SoundTriggerMiddlewareImpl(  504): 	at android.os.HwBinder.getService(Native Method)
+E/SoundTriggerMiddlewareImpl(  504): 	at android.hardware.soundtrigger.V2_0.ISoundTriggerHw.getService(ISoundTriggerHw.java:57)
+E/SoundTriggerMiddlewareImpl(  504): 	at android.hardware.soundtrigger.V2_0.ISoundTriggerHw.getService(ISoundTriggerHw.java:64)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.server.soundtrigger_middleware.DefaultHalFactory.create(DefaultHalFactory.java:76)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.server.soundtrigger_middleware.SoundTriggerModule.attachToHal(SoundTriggerModule.java:176)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.server.soundtrigger_middleware.SoundTriggerModule.<init>(SoundTriggerModule.java:105)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareImpl.<init>(SoundTriggerMiddlewareImpl.java:86)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareService$Lifecycle.onStart(SoundTriggerMiddlewareService.java:248)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:255)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:233)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.server.SystemServer.startOtherServices(SystemServer.java:2208)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.server.SystemServer.run(SystemServer.java:942)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.server.SystemServer.main(SystemServer.java:664)
+E/SoundTriggerMiddlewareImpl(  504): 	at java.lang.reflect.Method.invoke(Native Method)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/SoundTriggerMiddlewareImpl(  504): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:949)
+E/AS.AudioService(  504): error reading spatial audio device settings
+E/UsbDeviceManager(  504): connectToProxy: usb gadget hidl hal service not found.
+E/UsbDeviceManager(  504): java.util.NoSuchElementException
+E/UsbDeviceManager(  504): 	at android.os.HwBinder.getService(Native Method)
+E/UsbDeviceManager(  504): 	at android.hardware.usb.gadget.V1_0.IUsbGadget.getService(IUsbGadget.java:57)
+E/UsbDeviceManager(  504): 	at android.hardware.usb.gadget.V1_0.IUsbGadget.getService(IUsbGadget.java:64)
+E/UsbDeviceManager(  504): 	at com.android.server.usb.hal.gadget.UsbGadgetHidl.isServicePresent(UsbGadgetHidl.java:132)
+E/UsbDeviceManager(  504): 	at com.android.server.usb.hal.gadget.UsbGadgetHalInstance.getInstance(UsbGadgetHalInstance.java:39)
+E/UsbDeviceManager(  504): 	at com.android.server.usb.UsbDeviceManager.<init>(UsbDeviceManager.java:312)
+E/UsbDeviceManager(  504): 	at com.android.server.usb.UsbService.<init>(UsbService.java:187)
+E/UsbDeviceManager(  504): 	at com.android.server.usb.UsbService$Lifecycle.lambda$onStart$0(UsbService.java:101)
+E/UsbDeviceManager(  504): 	at com.android.server.usb.UsbService$Lifecycle.$r8$lambda$RuGFfXZPzv9JlSTzhIl-GWrBFrQ(UsbService.java:0)
+E/UsbDeviceManager(  504): 	at com.android.server.usb.UsbService$Lifecycle$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+E/UsbDeviceManager(  504): 	at com.android.server.SystemServerInitThreadPool.lambda$submitTask$0(SystemServerInitThreadPool.java:107)
+E/UsbDeviceManager(  504): 	at com.android.server.SystemServerInitThreadPool.$r8$lambda$iar571g8isa6ZrPZMHj1USmyX48(SystemServerInitThreadPool.java:0)
+E/UsbDeviceManager(  504): 	at com.android.server.SystemServerInitThreadPool$$ExternalSyntheticLambda1.run(R8$$SyntheticClass:0)
+E/UsbDeviceManager(  504): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/UsbDeviceManager(  504): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/UsbDeviceManager(  504): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/UsbDeviceManager(  504): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/UsbDeviceManager(  504): 	at com.android.internal.util.ConcurrentUtils$1$1.run(ConcurrentUtils.java:65)
+E/UsbPortManager(  504): USB Gadget HAL AIDL/HIDL not present
+E/UsbDeviceManagerJNI(  504): could not open control for mtp No such file or directory
+E/UsbDeviceManager(  504): Failed to open control for mtp
+E/UsbDeviceManagerJNI(  504): could not open control for ptp No such file or directory
+E/UsbDeviceManager(  504): Failed to open control for ptp
+E/UsbDeviceManagerJNI(  504): could not open /dev/usb_accessory
+E/DisplayPowerController2[0](  504): failed to set up display white-balance: java.lang.IllegalStateException: cannot find sensor com.google.sensor.color
+E/AppWidgetManager(  504): Nofity service of inheritance info
+E/AppWidgetManager(  504): java.lang.IllegalStateException: User 0 must be unlocked for widgets to be available
+E/AppWidgetManager(  504): 	at com.android.server.appwidget.AppWidgetServiceImpl.ensureGroupStateLoadedLocked(AppWidgetServiceImpl.java:650)
+E/AppWidgetManager(  504): 	at com.android.server.appwidget.AppWidgetServiceImpl.ensureGroupStateLoadedLocked(AppWidgetServiceImpl.java:644)
+E/AppWidgetManager(  504): 	at com.android.server.appwidget.AppWidgetServiceImpl.getInstalledProvidersForProfile(AppWidgetServiceImpl.java:1708)
+E/AppWidgetManager(  504): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForProfile(AppWidgetManager.java:923)
+E/AppWidgetManager(  504): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForPackage(AppWidgetManager.java:857)
+E/AppWidgetManager(  504): 	at android.appwidget.AppWidgetManager.lambda$new$3(AppWidgetManager.java:536)
+E/AppWidgetManager(  504): 	at android.appwidget.AppWidgetManager.$r8$lambda$MnZCUjy90wcD58stsygv3SVPbu4(Unknown Source:0)
+E/AppWidgetManager(  504): 	at android.appwidget.AppWidgetManager$$ExternalSyntheticLambda4.run(Unknown Source:2)
+E/AppWidgetManager(  504): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/AppWidgetManager(  504): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/AppWidgetManager(  504): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/AppWidgetManager(  504): 	at android.os.Looper.loop(Looper.java:294)
+E/AppWidgetManager(  504): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/AppIdleHistory(  504): Unable to read app idle file for user 0
+E/AppIdleHistory(  504): java.io.FileNotFoundException: /data/system/users/0/app_idle_stats.xml: open failed: ENOENT (No such file or directory)
+E/AppIdleHistory(  504): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+E/AppIdleHistory(  504): 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+E/AppIdleHistory(  504): 	at android.util.AtomicFile.openRead(AtomicFile.java:260)
+E/AppIdleHistory(  504): 	at com.android.server.usage.AppIdleHistory.readAppIdleTimes(AppIdleHistory.java:715)
+E/AppIdleHistory(  504): 	at com.android.server.usage.AppIdleHistory.getUserHistory(AppIdleHistory.java:384)
+E/AppIdleHistory(  504): 	at com.android.server.usage.AppIdleHistory.reportUsage(AppIdleHistory.java:372)
+E/AppIdleHistory(  504): 	at com.android.server.usage.AppStandbyController.initializeDefaultsForSystemApps(AppStandbyController.java:2335)
+E/AppIdleHistory(  504): 	at com.android.server.usage.AppStandbyController.onBootPhase(AppStandbyController.java:701)
+E/AppIdleHistory(  504): 	at com.android.server.usage.UsageStatsService.onBootPhase(UsageStatsService.java:368)
+E/AppIdleHistory(  504): 	at com.android.server.SystemServiceManager.startBootPhase(SystemServiceManager.java:291)
+E/AppIdleHistory(  504): 	at com.android.server.SystemServer.startOtherServices(SystemServer.java:2747)
+E/AppIdleHistory(  504): 	at com.android.server.SystemServer.run(SystemServer.java:942)
+E/AppIdleHistory(  504): 	at com.android.server.SystemServer.main(SystemServer.java:664)
+E/AppIdleHistory(  504): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AppIdleHistory(  504): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/AppIdleHistory(  504): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:949)
+E/AppIdleHistory(  504): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/AppIdleHistory(  504): 	at libcore.io.Linux.open(Native Method)
+E/AppIdleHistory(  504): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+E/AppIdleHistory(  504): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+E/AppIdleHistory(  504): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+E/AppIdleHistory(  504): 	... 15 more
+E/TestHarnessModeService(  504): Failed to start Test Harness Mode; no implementation of PersistentDataBlockManagerInternal was bound!
+E/SupplicantStaIfaceHalAidlImpl(  504): Can't call setDebugParams, ISupplicant is null
+E/WifiChipAidlImpl(  504): getMode failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+E/android.hardware.wifi-service(  367): Unknown iface name: wlan0
+E/android.hardware.wifi-service(  367): Unknown iface name: wlan0
+E/WifiChipAidlImpl(  504): getMode failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+E/android.hardware.wifi-service(  367): Unknown iface name: wlan0
+E/android.hardware.wifi-service(  367): Unknown iface name: wlan0
+E/android.hardware.wifi-service(  367): Failed to register radio mode change callback
+E/android.hardware.wifi-service(  367): Failed to get SupportedIfaceCombinations matrix from legacy HAL: NOT_SUPPORTED
+E/android.hardware.wifi-service(  367): Failed to set DFS flag; DFS channels may be unavailable.
+E/android.hardware.wifi-service(  367): Failed to get chip capabilities from legacy HAL: NOT_SUPPORTED
+E/WifiChipAidlImpl(  504): getWifiChipCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/SupplicantStaIfaceHalAidlImpl(  504): Can't call getKeyMgmtCapabilities, ISupplicantStaIface is null for iface=wlan0
+E/android.hardware.wifi-service(  367): Failed to get SupportedRadioCombinations matrix from legacy HAL: NOT_SUPPORTED
+E/WifiChipAidlImpl(  504): getSupportedRadioCombinations failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/SupplicantStaIfaceHalAidlImpl(  504): Can't call getWpaDriverCapabilities, ISupplicantStaIface is null for iface=wlan0
+E/WifiChipAidlImpl(  504): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  504): enableStaChannelForPeerNetwork failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  504): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiStaIfaceAidlImpl(  504): getBackgroundScanCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  504): setMultiStaUseCase failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  504): setMultiStaPrimaryConnection failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/DefaultPermGrantPolicy(  504): Package not found: 
+E/DisplayModeDirector(  504): Asked about unknown display, returning empty display mode specs!(id=0)
+E/HealthConnectResContext(  504): Attempted to fetch resources before Health Connect resources APK is loaded!
+E/HealthConnectResContext(  504): java.lang.IllegalStateException
+E/HealthConnectResContext(  504): 	at com.android.server.healthconnect.migration.notification.HealthConnectResourcesContext.resolvePackageInfo(HealthConnectResourcesContext.java:129)
+E/HealthConnectResContext(  504): 	at com.android.server.healthconnect.migration.notification.HealthConnectResourcesContext.initialisePackageNames(HealthConnectResourcesContext.java:87)
+E/HealthConnectResContext(  504): 	at com.android.server.healthconnect.migration.notification.HealthConnectResourcesContext.<init>(HealthConnectResourcesContext.java:83)
+E/HealthConnectResContext(  504): 	at com.android.server.healthconnect.migration.notification.HealthConnectResourcesContext.<init>(HealthConnectResourcesContext.java:70)
+E/HealthConnectResContext(  504): 	at com.android.server.healthconnect.migration.notification.MigrationNotificationFactory.<init>(MigrationNotificationFactory.java:107)
+E/HealthConnectResContext(  504): 	at com.android.server.healthconnect.migration.notification.MigrationNotificationSender.<init>(MigrationNotificationSender.java:60)
+E/HealthConnectResContext(  504): 	at com.android.server.healthconnect.HealthConnectManagerService.<init>(HealthConnectManagerService.java:105)
+E/HealthConnectResContext(  504): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+E/HealthConnectResContext(  504): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+E/HealthConnectResContext(  504): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:218)
+E/HealthConnectResContext(  504): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:142)
+E/HealthConnectResContext(  504): 	at com.android.server.SystemServer.startOtherServices(SystemServer.java:2864)
+E/HealthConnectResContext(  504): 	at com.android.server.SystemServer.run(SystemServer.java:942)
+E/HealthConnectResContext(  504): 	at com.android.server.SystemServer.main(SystemServer.java:664)
+E/HealthConnectResContext(  504): 	at java.lang.reflect.Method.invoke(Native Method)
+E/HealthConnectResContext(  504): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/HealthConnectResContext(  504): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:949)
+E/OmxInfoBuilder(  448): Cannot find an IOmxStore service.
+E/ndroid.systemui(  791): Not starting debugger since process cannot load the jdwp agent.
+E/ssioncontroller(  793): Not starting debugger since process cannot load the jdwp agent.
+E/ReportEncoder(  504): No watchlist hash
+E/Codec2-FilterWrapper(  339): plugin not OK: -19
+E/AppOps  (  504): Bad call made by uid 1000. Package "android" does not belong to uid 1037.
+E/AppOps  (  504): Cannot checkOperation
+E/AppOps  (  504): java.lang.SecurityException: Specified package "android" under uid 1037 but it is not
+E/AppOps  (  504): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3886)
+E/AppOps  (  504): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3746)
+E/AppOps  (  504): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3738)
+E/AppOps  (  504): 	at com.android.server.appop.AppOpsService.checkOperationUnchecked(AppOpsService.java:2417)
+E/AppOps  (  504): 	at com.android.server.appop.AppOpsService.checkOperationImpl(AppOpsService.java:2400)
+E/AppOps  (  504): 	at com.android.server.appop.AppOpsService.-$$Nest$mcheckOperationImpl(AppOpsService.java:0)
+E/AppOps  (  504): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$fx57Sum-uA3sXo7NCFwrI3iq4WM(AppOpsService.java:0)
+E/AppOps  (  504): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda9.apply(R8$$SyntheticClass:0)
+E/AppOps  (  504): 	at com.android.server.policy.AppOpsPolicy.checkOperation(AppOpsPolicy.java:221)
+E/AppOps  (  504): 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.checkOperation(AppOpsService.java:6389)
+E/AppOps  (  504): 	at com.android.server.appop.AppOpsService.checkOperation(AppOpsService.java:2385)
+E/AppOps  (  504): 	at com.android.server.StorageManagerService$StorageManagerInternalImpl.hasExternalStorageAccess(StorageManagerService.java:4717)
+E/AppOps  (  504): 	at com.android.server.am.ProcessList.startProcessLocked(ProcessList.java:1778)
+E/AppOps  (  504): 	at com.android.server.am.ProcessList.startProcessLocked(ProcessList.java:2483)
+E/AppOps  (  504): 	at com.android.server.am.ProcessList.startProcessLocked(ProcessList.java:2628)
+E/AppOps  (  504): 	at com.android.server.am.ActivityManagerService.startIsolatedProcess(ActivityManagerService.java:2894)
+E/AppOps  (  504): 	at com.android.server.am.ActivityManagerService$LocalService.startIsolatedProcess(ActivityManagerService.java:17372)
+E/AppOps  (  504): 	at android.webkit.WebViewLibraryLoader.createRelroFile(WebViewLibraryLoader.java:126)
+E/AppOps  (  504): 	at android.webkit.WebViewLibraryLoader.createRelros(WebViewLibraryLoader.java:170)
+E/AppOps  (  504): 	at android.webkit.WebViewLibraryLoader.prepareNativeLibraries(WebViewLibraryLoader.java:152)
+E/AppOps  (  504): 	at android.webkit.WebViewFactory.onWebViewProviderChanged(WebViewFactory.java:555)
+E/AppOps  (  504): 	at com.android.server.webkit.SystemImpl.onWebViewProviderChanged(SystemImpl.java:174)
+E/AppOps  (  504): 	at com.android.server.webkit.WebViewUpdateServiceImpl.onWebViewProviderChanged(WebViewUpdateServiceImpl.java:351)
+E/AppOps  (  504): 	at com.android.server.webkit.WebViewUpdateServiceImpl.prepareWebViewInSystemServer(WebViewUpdateServiceImpl.java:182)
+E/AppOps  (  504): 	at com.android.server.webkit.WebViewUpdateService.prepareWebViewInSystemServer(WebViewUpdateService.java:129)
+E/AppOps  (  504): 	at com.android.server.SystemServer.lambda$startOtherServices$4(SystemServer.java:2919)
+E/AppOps  (  504): 	at com.android.server.SystemServer.$r8$lambda$t1R-mpe1gQ3l_T3UqaEuPqwZT88(SystemServer.java:0)
+E/AppOps  (  504): 	at com.android.server.SystemServer$$ExternalSyntheticLambda7.run(R8$$SyntheticClass:0)
+E/AppOps  (  504): 	at com.android.server.SystemServerInitThreadPool.lambda$submitTask$0(SystemServerInitThreadPool.java:107)
+E/AppOps  (  504): 	at com.android.server.SystemServerInitThreadPool.$r8$lambda$iar571g8isa6ZrPZMHj1USmyX48(SystemServerInitThreadPool.java:0)
+E/AppOps  (  504): 	at com.android.server.SystemServerInitThreadPool$$ExternalSyntheticLambda1.run(R8$$SyntheticClass:0)
+E/AppOps  (  504): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/AppOps  (  504): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/AppOps  (  504): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/AppOps  (  504): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/AppOps  (  504): 	at com.android.internal.util.ConcurrentUtils$1$1.run(ConcurrentUtils.java:65)
+E/WebViewLoader-x(  888): Not starting debugger since process cannot load the jdwp agent.
+E/LocationManagerService(  504): no geocoder provider found
+E/ActivityRecognitionHardware(  504): activity_recognition HAL is deprecated. is_supported is effectively a no-op
+E/LocationManagerService(  504): unable to bind ActivityRecognitionProxy
+E/LocationManagerService(  504): unable to bind to GeofenceProxy
+E/AppWidgetManager(  791): Nofity service of inheritance info
+E/AppWidgetManager(  791): java.lang.IllegalStateException: User 0 must be unlocked for widgets to be available
+E/AppWidgetManager(  791): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+E/AppWidgetManager(  791): 	at android.os.Parcel.createException(Parcel.java:3041)
+E/AppWidgetManager(  791): 	at android.os.Parcel.readException(Parcel.java:3024)
+E/AppWidgetManager(  791): 	at android.os.Parcel.readException(Parcel.java:2966)
+E/AppWidgetManager(  791): 	at com.android.internal.appwidget.IAppWidgetService$Stub$Proxy.getInstalledProvidersForProfile(IAppWidgetService.java:990)
+E/AppWidgetManager(  791): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForProfile(AppWidgetManager.java:923)
+E/AppWidgetManager(  791): 	at android.appwidget.AppWidgetManager.getInstalledProvidersForPackage(AppWidgetManager.java:857)
+E/AppWidgetManager(  791): 	at android.appwidget.AppWidgetManager.lambda$new$3(AppWidgetManager.java:536)
+E/AppWidgetManager(  791): 	at android.appwidget.AppWidgetManager.$r8$lambda$MnZCUjy90wcD58stsygv3SVPbu4(Unknown Source:0)
+E/AppWidgetManager(  791): 	at android.appwidget.AppWidgetManager$$ExternalSyntheticLambda4.run(Unknown Source:2)
+E/AppWidgetManager(  791): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/AppWidgetManager(  791): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/AppWidgetManager(  791): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/AppWidgetManager(  791): 	at android.os.Looper.loop(Looper.java:294)
+E/AppWidgetManager(  791): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/AppWidgetManager(  791): Caused by: android.os.RemoteException: Remote stack trace:
+E/AppWidgetManager(  791): 	at com.android.server.appwidget.AppWidgetServiceImpl.ensureGroupStateLoadedLocked(AppWidgetServiceImpl.java:650)
+E/AppWidgetManager(  791): 	at com.android.server.appwidget.AppWidgetServiceImpl.ensureGroupStateLoadedLocked(AppWidgetServiceImpl.java:644)
+E/AppWidgetManager(  791): 	at com.android.server.appwidget.AppWidgetServiceImpl.getInstalledProvidersForProfile(AppWidgetServiceImpl.java:1708)
+E/AppWidgetManager(  791): 	at com.android.internal.appwidget.IAppWidgetService$Stub.onTransact(IAppWidgetService.java:510)
+E/AppWidgetManager(  791): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/AppWidgetManager(  791): 
+E/EGL_emulation(  387): eglQueryContext 3100  EGL_BAD_ATTRIBUTE
+E/EGL_emulation(  387): tid 409: eglQueryContext(2146): error 0x3004 (EGL_BAD_ATTRIBUTE)
+I/AndroidRuntime(  888): VM exiting with result code 0, cleanup skipped.
+E/idmap2d (  435): no resources were overlaid
+E/rkstack.process(  946): Not starting debugger since process cannot load the jdwp agent.
+E/SystemServiceRegistry(  946): No service published for: ethernet
+E/SystemServiceRegistry(  946): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  946): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry(  946): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry(  946): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.<init>(Tethering.java:362)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.TetheringService.makeTethering(TetheringService.java:88)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.TetheringService.onCreate(TetheringService.java:78)
+E/SystemServiceRegistry(  946): 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:4651)
+E/SystemServiceRegistry(  946): 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(Unknown Source:0)
+E/SystemServiceRegistry(  946): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2264)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry(  946): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/SystemServiceRegistry(  946): 	at java.lang.reflect.Method.invoke(Native Method)
+E/SystemServiceRegistry(  946): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/SystemServiceRegistry(  946): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/com.android.se(  972): Not starting debugger since process cannot load the jdwp agent.
+E/droid.bluetooth(  967): Not starting debugger since process cannot load the jdwp agent.
+E/keystore2(  153): system/security/keystore2/src/error.rs:180 - system/security/keystore2/src/security_level.rs:681: Trying to call importKey
+E/keystore2(  153): 
+E/keystore2(  153): Caused by:
+E/keystore2(  153):     Error::Km(r#ROLLBACK_RESISTANCE_UNAVAILABLE)
+E/ndroid.settings(  998): Not starting debugger since process cannot load the jdwp agent.
+E/HwcComposer(  387): getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+E/HWComposer(  387): getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+E/m.android.phone(  993): Not starting debugger since process cannot load the jdwp agent.
+E/fingerprint-service.ranchu(  758): openFile:48 open('/data/vendor_de/0/fpdata/sensor0.bin', output=0) failed with errno=2
+E/droid.launcher3( 1038): Not starting debugger since process cannot load the jdwp agent.
+E/CountryDetector(  504): Could not instantiate the custom country detector class
+E/WiredAccessoryManager(  504): No state change.
+E/CarrierIdProvider(  993): read carrier list from ota pb failure: java.io.FileNotFoundException: /data/misc/carrierid/carrier_list.pb: open failed: ENOENT (No such file or directory)
+E/droid.bluetooth(  967): [1209/041938.796137:ERROR:config.cc(106)] config_new: unable to open file '/data/misc/bluedroid/bt_remote_dev_info.conf': No such file or directory
+E/droid.bluetooth(  967): [1209/041938.796163:ERROR:config.cc(106)] config_new: unable to open file '/data/misc/bluedroid/bt_remote_dev_info.bak': No such file or directory
+E/device_iot_config(  967): packages/modules/Bluetooth/system/device/src/device_iot_config_int.cc:89 device_iot_config_module_init: Unable to load bak file; creating empty config.
+E/btaa    (  967): packages/modules/Bluetooth/system/gd/btaa/android/activity_attribution.cc:107 impl: No suspend control service available.
+E/android.hardware.bluetooth.service.default(  368): unable to open /dev/rfkill: Permission denied
+E/android.hardware.bluetooth.service.default(  368): rfkill unavailable
+E/servicemanager(    0): VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+E/bluetooth(  967): packages/modules/Bluetooth/system/gd/storage/legacy_config_file.cc:39 Read: unable to open file '/data/misc/bluedroid/bt_config.conf', error: No such file or directory
+E/bluetooth(  967): packages/modules/Bluetooth/system/gd/storage/legacy_config_file.cc:39 Read: unable to open file '/data/misc/bluedroid/bt_config.bak', error: No such file or directory
+E/OpenGLRenderer(  791): Unable to match the desired swap behavior.
+E/bt_btif_storage(  967): packages/modules/Bluetooth/system/btif/src/btif_storage.cc:622 btif_storage_get_adapter_property: btif_storage_get_adapter_property: Controller not ready! Unable to return Bluetooth Address
+E/BluetoothServiceJni(  967): adapter_properties_callback: Status 1 is incorrect
+E/bt_btif_storage(  967): packages/modules/Bluetooth/system/btif/src/btif_storage.cc:626 btif_storage_get_adapter_property: btif_storage_get_adapter_property: Controller ready!
+E/a2dp_vendor_ldac(  967): packages/modules/Bluetooth/system/stack/a2dp/a2dp_vendor_ldac.cc:1422 init: init: cannot load the decoder
+E/a2dp_vendor_ldac(  967): packages/modules/Bluetooth/system/stack/a2dp/a2dp_vendor_ldac.cc:1422 init: init: cannot load the decoder
+E/a2dp_vendor_ldac(  967): packages/modules/Bluetooth/system/stack/a2dp/a2dp_vendor_ldac.cc:1422 init: init: cannot load the decoder
+E/a2dp_vendor_ldac(  967): packages/modules/Bluetooth/system/stack/a2dp/a2dp_vendor_ldac.cc:1422 init: init: cannot load the decoder
+E/a2dp_vendor_ldac(  967): packages/modules/Bluetooth/system/stack/a2dp/a2dp_vendor_ldac.cc:1422 init: init: cannot load the decoder
+E/a2dp_vendor_ldac(  967): packages/modules/Bluetooth/system/stack/a2dp/a2dp_vendor_ldac.cc:1422 init: init: cannot load the decoder
+E/AvrcpTargetService(  967): Please use AVRCP version 1.6 to enable cover art
+E/SystemServiceRegistry(  946): No service published for: ethernet
+E/SystemServiceRegistry(  946): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  946): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry(  946): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry(  946): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry(  946): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/receiver.module( 1226): Not starting debugger since process cannot load the jdwp agent.
+E/CellBroadcastConfigService( 1226): fails to setCellBroadcastRanges
+E/MmTelFeatureConn [0](  993): ImsRegistrationCallbackAdapter: ImsRegistration is null
+E/oadcastreceiver( 1262): Not starting debugger since process cannot load the jdwp agent.
+E/BluetoothPhonePolicy(  967): autoConnect: most recently active a2dp device is null
+E/SingleInstanceRemoteListener(  791): Failed remote call on null listener
+E/SingleInstanceRemoteListener(  791): Failed remote call on null listener
+E/bt_btif (  967): packages/modules/Bluetooth/system/main/bte_logmsg.cc:105 LogMsg: toggleProfile: Unknown service 255 being enabled
+E/SystemServiceRegistry(  946): No service published for: ethernet
+E/SystemServiceRegistry(  946): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  946): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry(  946): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry(  946): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry(  946): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/RIL     (  457): Error 0 opening logical channel: 0
+E/WifiScanningService(  504): wifi driver loaded received while already loaded
+E/RIL     (  457): Error 0 opening logical channel: 0
+E/CellBroadcastConfigService( 1226): fails to setCellBroadcastRanges, result = 2
+E/WifiDataStall(  504): onDataConnectionStateChanged unexpected State: -1
+E/MboOceController(  504): onDataConnectionStateChanged unexpected State: -1
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/StatsPullAtomService(  504): subInfo of subId 1 is invalid, ignored.
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/StatsPullAtomService(  504): subInfo of subId 1 is invalid, ignored.
+E/SystemServiceRegistry(  946): No service published for: ethernet
+E/SystemServiceRegistry(  946): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  946): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry(  946): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry(  946): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry(  946): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/KeyguardClockSwitch(  791): No clock being shown
+E/d.carrierconfig( 1326): Not starting debugger since process cannot load the jdwp agent.
+E/KeyguardClockSwitch(  791): No clock being shown
+E/InputDispatcher(  504): Received out of order window infos update. Last update vsync id: 126402571951308, current update vsync id: 1016
+E/TestHarnessModeService(  504): Failed to start Test Harness Mode; no implementation of PersistentDataBlockManagerInternal was bound!
+E/WifiChipAidlImpl(  504): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  504): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/id.ext.services( 1359): Not starting debugger since process cannot load the jdwp agent.
+E/WifiChipAidlImpl(  504): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  504): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  504): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiChipAidlImpl(  504): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/ApConfigUtil(  504): Malformed channel value detected: java.lang.NumberFormatException: For input string: ""
+E/WifiChipAidlImpl(  504): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/ApConfigUtil(  504): Malformed channel value detected: java.lang.NumberFormatException: For input string: ""
+E/bootstat( 1373): Failed to read /data/misc/bootstat/last_boot_time_utc: No such file or directory
+E/bootstat( 1373): Failed to parse boot time record: /data/misc/bootstat/last_boot_time_utc
+E/bootstat( 1373): Failed to read /data/misc/bootstat/build_date: No such file or directory
+E/bootstat( 1373): Failed to parse boot time record: /data/misc/bootstat/build_date
+E/WifiChipAidlImpl(  504): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/ApConfigUtil(  504): Malformed channel value detected: java.lang.NumberFormatException: For input string: ""
+E/bootstat( 1373): Failed to read /data/misc/bootstat/factory_reset: No such file or directory
+E/bootstat( 1373): Failed to parse boot time record: /data/misc/bootstat/factory_reset
+E/WifiScoringParams(  504): Invalid frequency(-1), using 5G as default rssi array
+E/putmethod.latin( 1352): Not starting debugger since process cannot load the jdwp agent.
+E/perfetto( 1391):     perfetto_cmd.cc:385 Could not open /data/misc/perfetto-configs/stopboottracetrigger.pbtxt (errno: 2, No such file or directory)
+E/selinux (    0): SELinux: Could not get canonical path for /sys/kernel/debug/tracing/instances/wifi restorecon: No such file or directory.
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/BackupPasswordManager(  504): Unable to read backup pw version
+E/BackupPasswordManager(  504): Unable to read saved backup pw hash
+E/MmTelFeatureConn [0](  993): ImsRegistrationCallbackAdapter: ImsRegistration is null
+E/d.process.acore( 1412): Not starting debugger since process cannot load the jdwp agent.
+E/TaskPersister(  504): restoreTasksForUserLocked: Unable to list files from /data/system_ce/0/recent_tasks
+E/system_server(  504): No package ID 7f found for resource ID 0x7f08025b.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f1315be.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f08025a.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f13067c.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f080259.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f130e50.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f080077.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f110261.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f07009e.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f120096.
+E/RIL     (  457): Error 0 transmitting APDU: 0
+E/SingleInstanceRemoteListener(  791): Failed remote call on null listener
+E/StatsPullAtomService(  504): subInfo of subId 1 is invalid, ignored.
+E/m.android.music( 1455): Not starting debugger since process cannot load the jdwp agent.
+E/dmesgd  ( 1460): /data/misc/dmesgd/sent_reports.txt is empty: No such file or directory
+E/SingleInstanceRemoteListener(  791): Failed remote call on null listener
+E/ndroid.sdksetup( 1456): Not starting debugger since process cannot load the jdwp agent.
+E/or.multidisplay( 1433): Not starting debugger since process cannot load the jdwp agent.
+E/id.printspooler( 1465): Not starting debugger since process cannot load the jdwp agent.
+E/elockcontroller( 1434): Not starting debugger since process cannot load the jdwp agent.
+E/rs.media.module( 1432): Not starting debugger since process cannot load the jdwp agent.
+E/MediaBrowser(  967): onConnectFailed for ComponentInfo{com.android.music/com.android.music.MediaPlaybackService}
+E/WifiConfigManager(  504): Cannot find network with networkId -1 or configKey "AndroidWifi"NONE or upgradable security type check
+E/WifiConfigManager(  504): Cannot find network with networkId -1 or configKey "AndroidWifi"NONE or upgradable security type check
+E/WifiConfigManager(  504): Cannot find network with configKey "AndroidWifi"NONE
+E/AggregateFuture( 1434): Got more than one input Future failure. Logging failures after the first
+E/AggregateFuture( 1434): java.lang.IllegalStateException: Setup parameters does not exist!
+E/AggregateFuture( 1434): 	at com.android.devicelockcontroller.policy.UserRestrictionsPolicyHandler.lambda$retrieveOptionalAlwaysOnRestrictions$4(UserRestrictionsPolicyHandler.java:164)
+E/AggregateFuture( 1434): 	at com.android.devicelockcontroller.policy.UserRestrictionsPolicyHandler.$r8$lambda$hRL-2WryZNUlIlcWmeUJRllU6-Y(UserRestrictionsPolicyHandler.java:0)
+E/AggregateFuture( 1434): 	at com.android.devicelockcontroller.policy.UserRestrictionsPolicyHandler$$ExternalSyntheticLambda5.call(R8$$SyntheticClass:0)
+E/AggregateFuture( 1434): 	at com.google.common.util.concurrent.CombinedFuture$CallableInterruptibleTask.runInterruptibly(CombinedFuture.java:196)
+E/AggregateFuture( 1434): 	at com.google.common.util.concurrent.InterruptibleTask.run(InterruptibleTask.java:74)
+E/AggregateFuture( 1434): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/AggregateFuture( 1434): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/AggregateFuture( 1434): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/AggregateFuture( 1434): 	at android.os.Looper.loop(Looper.java:294)
+E/AggregateFuture( 1434): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/AggregateFuture( 1434): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AggregateFuture( 1434): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/AggregateFuture( 1434): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/ndroid.keychain( 1565): Not starting debugger since process cannot load the jdwp agent.
+E/oid.documentsui( 1538): Not starting debugger since process cannot load the jdwp agent.
+E/SingleInstanceRemoteListener(  791): Failed remote call on null listener
+E/OpenGLRenderer( 1038): Unable to match the desired swap behavior.
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/WifiCarrierInfoManager(  504): Carrier config is missing for: 1
+E/SingleInstanceRemoteListener(  791): Failed remote call on null listener
+E/SystemServiceRegistry(  946): No service published for: ethernet
+E/SystemServiceRegistry(  946): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  946): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry(  946): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry(  946): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.lambda$new$3(Tethering.java:345)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.$r8$lambda$bts3FsOwVdwDhrwMjvAr9kV3Jgs(Tethering.java:0)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering$$ExternalSyntheticLambda7.accept(R8$$SyntheticClass:0)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.util.VersionedBroadcastListener$Receiver.onReceive(VersionedBroadcastListener.java:103)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry(  946): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/StrictMode( 1538): Tried to access the API:LayoutInflater which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@bad4429 The API:LayoutInflater needs a proper configuration. Use UI contexts such as an activity or a context created via createWindowContext(Display, int, Bundle) or  createConfigurationContext(Configuration) with a proper configuration.
+E/StrictMode( 1538): java.lang.IllegalAccessException: Tried to access the API:LayoutInflater which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@bad4429
+E/StrictMode( 1538): 	at android.os.StrictMode.assertConfigurationContext(StrictMode.java:2332)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.<init>(LayoutInflater.java:260)
+E/StrictMode( 1538): 	at com.android.internal.policy.PhoneLayoutInflater.<init>(PhoneLayoutInflater.java:44)
+E/StrictMode( 1538): 	at android.app.SystemServiceRegistry$33.createService(SystemServiceRegistry.java:560)
+E/StrictMode( 1538): 	at android.app.SystemServiceRegistry$33.createService(SystemServiceRegistry.java:557)
+E/StrictMode( 1538): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/StrictMode( 1538): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/StrictMode( 1538): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/StrictMode( 1538): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.from(LayoutInflater.java:288)
+E/StrictMode( 1538): 	at com.android.documentsui.DragShadowBuilder.<init>(DragShadowBuilder.java:49)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:195)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:0)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager.create(DragAndDropManager.java:163)
+E/StrictMode( 1538): 	at com.android.documentsui.DocumentsApplication.onCreate(DocumentsApplication.java:147)
+E/StrictMode( 1538): 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1316)
+E/StrictMode( 1538): 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6998)
+E/StrictMode( 1538): 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+E/StrictMode( 1538): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2236)
+E/StrictMode( 1538): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/StrictMode( 1538): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/StrictMode( 1538): 	at android.os.Looper.loop(Looper.java:294)
+E/StrictMode( 1538): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/StrictMode( 1538): 	at java.lang.reflect.Method.invoke(Native Method)
+E/StrictMode( 1538): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/StrictMode( 1538): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/StrictMode( 1538): Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@bad4429 The API:ViewConfiguration needs a proper configuration. Use UI contexts such as an activity or a context created via createWindowContext(Display, int, Bundle) or  createConfigurationContext(Configuration) with a proper configuration.
+E/StrictMode( 1538): java.lang.IllegalAccessException: Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@bad4429
+E/StrictMode( 1538): 	at android.os.StrictMode.assertConfigurationContext(StrictMode.java:2332)
+E/StrictMode( 1538): 	at android.view.ViewConfiguration.get(ViewConfiguration.java:568)
+E/StrictMode( 1538): 	at android.view.View.<init>(View.java:5493)
+E/StrictMode( 1538): 	at android.view.View.<init>(View.java:5638)
+E/StrictMode( 1538): 	at android.view.ViewGroup.<init>(ViewGroup.java:704)
+E/StrictMode( 1538): 	at android.widget.LinearLayout.<init>(LinearLayout.java:254)
+E/StrictMode( 1538): 	at android.widget.LinearLayout.<init>(LinearLayout.java:250)
+E/StrictMode( 1538): 	at android.widget.LinearLayout.<init>(LinearLayout.java:246)
+E/StrictMode( 1538): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+E/StrictMode( 1538): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createView(LayoutInflater.java:788)
+E/StrictMode( 1538): 	at com.android.internal.policy.PhoneLayoutInflater.onCreateView(PhoneLayoutInflater.java:58)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.onCreateView(LayoutInflater.java:942)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.onCreateView(LayoutInflater.java:962)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1016)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:973)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:667)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:485)
+E/StrictMode( 1538): 	at com.android.documentsui.DragShadowBuilder.<init>(DragShadowBuilder.java:49)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:195)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:0)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager.create(DragAndDropManager.java:163)
+E/StrictMode( 1538): 	at com.android.documentsui.DocumentsApplication.onCreate(DocumentsApplication.java:147)
+E/StrictMode( 1538): 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1316)
+E/StrictMode( 1538): 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6998)
+E/StrictMode( 1538): 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+E/StrictMode( 1538): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2236)
+E/StrictMode( 1538): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/StrictMode( 1538): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/StrictMode( 1538): 	at android.os.Looper.loop(Looper.java:294)
+E/StrictMode( 1538): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/StrictMode( 1538): 	at java.lang.reflect.Method.invoke(Native Method)
+E/StrictMode( 1538): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/StrictMode( 1538): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/StrictMode( 1538): Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@bad4429 The API:ViewConfiguration needs a proper configuration. Use UI contexts such as an activity or a context created via createWindowContext(Display, int, Bundle) or  createConfigurationContext(Configuration) with a proper configuration.
+E/StrictMode( 1538): java.lang.IllegalAccessException: Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@bad4429
+E/StrictMode( 1538): 	at android.os.StrictMode.assertConfigurationContext(StrictMode.java:2332)
+E/StrictMode( 1538): 	at android.view.ViewConfiguration.get(ViewConfiguration.java:568)
+E/StrictMode( 1538): 	at android.view.View.<init>(View.java:5493)
+E/StrictMode( 1538): 	at android.view.View.<init>(View.java:5638)
+E/StrictMode( 1538): 	at android.view.ViewGroup.<init>(ViewGroup.java:704)
+E/StrictMode( 1538): 	at android.widget.LinearLayout.<init>(LinearLayout.java:254)
+E/StrictMode( 1538): 	at android.widget.LinearLayout.<init>(LinearLayout.java:250)
+E/StrictMode( 1538): 	at android.widget.LinearLayout.<init>(LinearLayout.java:246)
+E/StrictMode( 1538): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+E/StrictMode( 1538): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createView(LayoutInflater.java:788)
+E/StrictMode( 1538): 	at com.android.internal.policy.PhoneLayoutInflater.onCreateView(PhoneLayoutInflater.java:58)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.onCreateView(LayoutInflater.java:942)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.onCreateView(LayoutInflater.java:962)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1016)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:973)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1135)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:694)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:485)
+E/StrictMode( 1538): 	at com.android.documentsui.DragShadowBuilder.<init>(DragShadowBuilder.java:49)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:195)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:0)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager.create(DragAndDropManager.java:163)
+E/StrictMode( 1538): 	at com.android.documentsui.DocumentsApplication.onCreate(DocumentsApplication.java:147)
+E/StrictMode( 1538): 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1316)
+E/StrictMode( 1538): 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6998)
+E/StrictMode( 1538): 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+E/StrictMode( 1538): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2236)
+E/StrictMode( 1538): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/StrictMode( 1538): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/StrictMode( 1538): 	at android.os.Looper.loop(Looper.java:294)
+E/StrictMode( 1538): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/StrictMode( 1538): 	at java.lang.reflect.Method.invoke(Native Method)
+E/StrictMode( 1538): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/StrictMode( 1538): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/StrictMode( 1538): Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@bad4429 The API:ViewConfiguration needs a proper configuration. Use UI contexts such as an activity or a context created via createWindowContext(Display, int, Bundle) or  createConfigurationContext(Configuration) with a proper configuration.
+E/StrictMode( 1538): java.lang.IllegalAccessException: Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@bad4429
+E/StrictMode( 1538): 	at android.os.StrictMode.assertConfigurationContext(StrictMode.java:2332)
+E/StrictMode( 1538): 	at android.view.ViewConfiguration.get(ViewConfiguration.java:568)
+E/StrictMode( 1538): 	at android.view.View.<init>(View.java:5493)
+E/StrictMode( 1538): 	at android.view.View.<init>(View.java:5638)
+E/StrictMode( 1538): 	at android.widget.ImageView.<init>(ImageView.java:196)
+E/StrictMode( 1538): 	at android.widget.ImageView.<init>(ImageView.java:191)
+E/StrictMode( 1538): 	at android.widget.ImageView.<init>(ImageView.java:187)
+E/StrictMode( 1538): 	at com.android.documentsui.DropBadgeView.<init>(DropBadgeView.java:40)
+E/StrictMode( 1538): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+E/StrictMode( 1538): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1018)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.parseInclude(LayoutInflater.java:1245)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1131)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1138)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:694)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:485)
+E/StrictMode( 1538): 	at com.android.documentsui.DragShadowBuilder.<init>(DragShadowBuilder.java:49)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:195)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:0)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager.create(DragAndDropManager.java:163)
+E/StrictMode( 1538): 	at com.android.documentsui.DocumentsApplication.onCreate(DocumentsApplication.java:147)
+E/StrictMode( 1538): 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1316)
+E/StrictMode( 1538): 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6998)
+E/StrictMode( 1538): 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+E/StrictMode( 1538): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2236)
+E/StrictMode( 1538): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/StrictMode( 1538): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/StrictMode( 1538): 	at android.os.Looper.loop(Looper.java:294)
+E/StrictMode( 1538): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/StrictMode( 1538): 	at java.lang.reflect.Method.invoke(Native Method)
+E/StrictMode( 1538): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/StrictMode( 1538): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/StrictMode( 1538): Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@bad4429 The API:ViewConfiguration needs a proper configuration. Use UI contexts such as an activity or a context created via createWindowContext(Display, int, Bundle) or  createConfigurationContext(Configuration) with a proper configuration.
+E/StrictMode( 1538): java.lang.IllegalAccessException: Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@bad4429
+E/StrictMode( 1538): 	at android.os.StrictMode.assertConfigurationContext(StrictMode.java:2332)
+E/StrictMode( 1538): 	at android.view.ViewConfiguration.get(ViewConfiguration.java:568)
+E/StrictMode( 1538): 	at android.view.View.<init>(View.java:5493)
+E/StrictMode( 1538): 	at android.view.View.<init>(View.java:5638)
+E/StrictMode( 1538): 	at android.widget.TextView.<init>(TextView.java:1155)
+E/StrictMode( 1538): 	at android.widget.TextView.<init>(TextView.java:1149)
+E/StrictMode( 1538): 	at android.widget.TextView.<init>(TextView.java:1145)
+E/StrictMode( 1538): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+E/StrictMode( 1538): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createView(LayoutInflater.java:788)
+E/StrictMode( 1538): 	at com.android.internal.policy.PhoneLayoutInflater.onCreateView(PhoneLayoutInflater.java:58)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.onCreateView(LayoutInflater.java:942)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.onCreateView(LayoutInflater.java:962)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1016)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:973)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1135)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1138)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:1096)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:694)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+E/StrictMode( 1538): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:485)
+E/StrictMode( 1538): 	at com.android.documentsui.DragShadowBuilder.<init>(DragShadowBuilder.java:49)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:195)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager$RuntimeDragAndDropManager.<init>(DragAndDropManager.java:0)
+E/StrictMode( 1538): 	at com.android.documentsui.DragAndDropManager.create(DragAndDropManager.java:163)
+E/StrictMode( 1538): 	at com.android.documentsui.DocumentsApplication.onCreate(DocumentsApplication.java:147)
+E/StrictMode( 1538): 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1316)
+E/StrictMode( 1538): 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6998)
+E/StrictMode( 1538): 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+E/StrictMode( 1538): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2236)
+E/StrictMode( 1538): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/StrictMode( 1538): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/StrictMode( 1538): 	at android.os.Looper.loop(Looper.java:294)
+E/StrictMode( 1538): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/StrictMode( 1538): 	at java.lang.reflect.Method.invoke(Native Method)
+E/StrictMode( 1538): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/StrictMode( 1538): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/MultiSimSettingController(  993): onCarrierConfigChanged with invalid subId while subId 1 is active and its config is loaded
+E/viceentitlement( 1620): Not starting debugger since process cannot load the jdwp agent.
+E/d.process.media( 1630): Not starting debugger since process cannot load the jdwp agent.
+E/FrameEvents( 1038): updateAcquireFence: Did not find frame.
+E/CellBroadcastConfigService( 1226): fails to setCellBroadcastRanges, result = 2
+E/WifiDataStall(  504): onDataConnectionStateChanged unexpected State: -1
+E/OpenGLRenderer( 1038): Unable to match the desired swap behavior.
+E/FrameEvents( 1038): updateAcquireFence: Did not find frame.
+E/ContextImpl( 1038): Tried to access visual service WindowManager from a non-visual Context:android.app.Application@12ab22d WindowManager should be accessed from Activity or other visual Context. Use an Activity or a Context created with Context#createWindowContext(int, Bundle), which are adjusted to the configuration and visual bounds of an area on screen.
+E/ContextImpl( 1038): java.lang.IllegalAccessException: Tried to access visual service WindowManager from a non-visual Context:android.app.Application@12ab22d
+E/ContextImpl( 1038): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2207)
+E/ContextImpl( 1038): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/ContextImpl( 1038): 	at android.content.Context.getSystemService(Context.java:4420)
+E/ContextImpl( 1038): 	at com.android.launcher3.taskbar.TaskbarActivityContext.<init>(TaskbarActivityContext.java:196)
+E/ContextImpl( 1038): 	at com.android.launcher3.taskbar.TaskbarManager.recreateTaskbar(TaskbarManager.java:390)
+E/ContextImpl( 1038): 	at com.android.launcher3.taskbar.TaskbarManager.onUserUnlocked(TaskbarManager.java:297)
+E/ContextImpl( 1038): 	at com.android.quickstep.TouchInteractionService$$ExternalSyntheticLambda7.run(Unknown Source:2)
+E/ContextImpl( 1038): 	at com.android.quickstep.RecentsAnimationDeviceState.notifyUserUnlocked(RecentsAnimationDeviceState.java:347)
+E/ContextImpl( 1038): 	at com.android.quickstep.RecentsAnimationDeviceState.lambda$new$0(RecentsAnimationDeviceState.java:124)
+E/ContextImpl( 1038): 	at com.android.quickstep.RecentsAnimationDeviceState.$r8$lambda$lzbY9l5EY8tTgxhqwlBXif0gwpI(Unknown Source:0)
+E/ContextImpl( 1038): 	at com.android.quickstep.RecentsAnimationDeviceState$$ExternalSyntheticLambda2.accept(Unknown Source:4)
+E/ContextImpl( 1038): 	at com.android.launcher3.util.SimpleBroadcastReceiver.onReceive(SimpleBroadcastReceiver.java:39)
+E/ContextImpl( 1038): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/ContextImpl( 1038): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/ContextImpl( 1038): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/ContextImpl( 1038): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/ContextImpl( 1038): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/ContextImpl( 1038): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/ContextImpl( 1038): 	at android.os.Looper.loop(Looper.java:294)
+E/ContextImpl( 1038): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/ContextImpl( 1038): 	at java.lang.reflect.Method.invoke(Native Method)
+E/ContextImpl( 1038): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/ContextImpl( 1038): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/CellBroadcastConfigService( 1226): fails to setCellBroadcastRanges, result = 2
+E/externalstorage( 1674): Not starting debugger since process cannot load the jdwp agent.
+E/gedprovisioning( 1662): Not starting debugger since process cannot load the jdwp agent.
+E/OpenGLRenderer( 1038): Unable to match the desired swap behavior.
+E/droid.messaging( 1701): Not starting debugger since process cannot load the jdwp agent.
+E/RIL     (  457): Error 0 transmitting APDU: 0
+E/viders.calendar( 1727): Not starting debugger since process cannot load the jdwp agent.
+E/FrameEvents( 1038): updateAcquireFence: Did not find frame.
+E/MessagingApp( 1701): PhoneUtils.getValidE164Number(): Not able to parse phone number Redacted-0 for country US
+E/MessagingApp( 1701): PhoneUtils.getValidE164Number(): Not able to parse phone number Redacted-0 for country US
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/SystemServiceRegistry(  946): No service published for: ethernet
+E/SystemServiceRegistry(  946): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  946): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry(  946): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry(  946): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering$ActiveDataSubIdListener.onActiveDataSubscriptionIdChanged(Tethering.java:522)
+E/SystemServiceRegistry(  946): 	at android.telephony.PhoneStateListener$IPhoneStateListenerStub.lambda$onActiveDataSubIdChanged$56(PhoneStateListener.java:1621)
+E/SystemServiceRegistry(  946): 	at android.telephony.PhoneStateListener$IPhoneStateListenerStub$$ExternalSyntheticLambda38.run(Unknown Source:4)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry(  946): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/MediaProvider( 1432): Xattr:user.extdbnextrowid0 not found on external storage: android.system.ErrnoException: getxattr failed: ENODATA (No data available)
+E/MediaProvider( 1432): Xattr:user.extdbnextrowid0 not found on external storage: android.system.ErrnoException: getxattr failed: ENODATA (No data available)
+E/OpenGLRenderer( 1038): Unable to match the desired swap behavior.
+E/FrameEvents( 1038): updateAcquireFence: Did not find frame.
+E/ContextImpl( 1038): Tried to access visual service WindowManager from a non-visual Context:android.app.Application@12ab22d WindowManager should be accessed from Activity or other visual Context. Use an Activity or a Context created with Context#createWindowContext(int, Bundle), which are adjusted to the configuration and visual bounds of an area on screen.
+E/ContextImpl( 1038): java.lang.IllegalAccessException: Tried to access visual service WindowManager from a non-visual Context:android.app.Application@12ab22d
+E/ContextImpl( 1038): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2207)
+E/ContextImpl( 1038): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/ContextImpl( 1038): 	at android.content.Context.getSystemService(Context.java:4420)
+E/ContextImpl( 1038): 	at com.android.launcher3.taskbar.TaskbarActivityContext.<init>(TaskbarActivityContext.java:196)
+E/ContextImpl( 1038): 	at com.android.launcher3.taskbar.TaskbarManager.recreateTaskbar(TaskbarManager.java:390)
+E/ContextImpl( 1038): 	at com.android.launcher3.taskbar.TaskbarManager.lambda$new$1(TaskbarManager.java:155)
+E/ContextImpl( 1038): 	at com.android.launcher3.taskbar.TaskbarManager.$r8$lambda$4OeqswCwktN347s6A_YeBoQlyng(Unknown Source:0)
+E/ContextImpl( 1038): 	at com.android.launcher3.taskbar.TaskbarManager$$ExternalSyntheticLambda4.onSettingsChanged(Unknown Source:2)
+E/ContextImpl( 1038): 	at com.android.launcher3.util.SettingsCache.onChange(SettingsCache.java:98)
+E/ContextImpl( 1038): 	at android.database.ContentObserver.onChange(ContentObserver.java:170)
+E/ContextImpl( 1038): 	at android.database.ContentObserver.onChange(ContentObserver.java:188)
+E/ContextImpl( 1038): 	at android.database.ContentObserver.onChange(ContentObserver.java:224)
+E/ContextImpl( 1038): 	at android.database.ContentObserver.lambda$dispatchChange$0(ContentObserver.java:304)
+E/ContextImpl( 1038): 	at android.database.ContentObserver.$r8$lambda$ZTAX5Dz0QB2gJk_nBFGhENlKHoI(Unknown Source:0)
+E/ContextImpl( 1038): 	at android.database.ContentObserver$$ExternalSyntheticLambda0.run(Unknown Source:10)
+E/ContextImpl( 1038): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/ContextImpl( 1038): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/ContextImpl( 1038): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/ContextImpl( 1038): 	at android.os.Looper.loop(Looper.java:294)
+E/ContextImpl( 1038): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/ContextImpl( 1038): 	at java.lang.reflect.Method.invoke(Native Method)
+E/ContextImpl( 1038): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/ContextImpl( 1038): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/OpenGLRenderer( 1038): Unable to match the desired swap behavior.
+E/SystemServiceRegistry(  946): No service published for: ethernet
+E/SystemServiceRegistry(  946): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  946): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry(  946): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry(  946): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry(  946): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/FrameEvents( 1038): updateAcquireFence: Did not find frame.
+E/SystemServiceRegistry(  946): No service published for: ethernet
+E/SystemServiceRegistry(  946): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  946): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry(  946): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry(  946): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry(  946): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/SystemServiceRegistry(  946): No service published for: ethernet
+E/SystemServiceRegistry(  946): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  946): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry(  946): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry(  946): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry(  946): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/StatsPullAtomService(  504): subInfo of subId 1 is invalid, ignored.
+E/TelephonyProvider(  993): internal sim-specific settings backup data file does not exist. Aborting restore
+E/.quicksearchbox( 1815): Not starting debugger since process cannot load the jdwp agent.
+E/TaskPersister(  504): File error accessing recents directory (directory doesn't exist?).
+E/TaskPersister(  504): File error accessing recents directory (directory doesn't exist?).
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/android.traceur( 1834): Not starting debugger since process cannot load the jdwp agent.
+E/OpenGLRenderer( 1038): Unable to match the desired swap behavior.
+E/FrameEvents( 1038): updateAcquireFence: Did not find frame.
+E/OpenGLRenderer( 1038): Unable to match the desired swap behavior.
+E/FrameEvents( 1038): updateAcquireFence: Did not find frame.
+E/OpenGLRenderer( 1038): Unable to match the desired swap behavior.
+E/FrameEvents( 1038): updateAcquireFence: Did not find frame.
+E/wificond(  452): NL80211_CMD_TRIGGER_SCAN failed: Device or resource busy
+E/WificondScannerImpl(  504): Failed to start scan, freqs={2412, 2417, 2422, 2427, 2432, 2437, 2442, 2447, 2452, 2457, 2462, 2467, 2472, 2484, 5180, 5200, 5220, 5240, 5260, 5280, 5300, 5320, 5500, 5520, 5540, 5560, 5580, 5600, 5620, 5640, 5660, 5680, 5700, 5745, 5765, 5785, 5805, 5825} status: -6
+E/NearbyManager(  504): Cannot stop scan with this callback because it is never registered.
+E/Launcher.Workspace( 1038): Failed to add to item at (4,0) to CellLayout
+E/Launcher.Workspace( 1038): Failed to add to item at (5,0) to CellLayout
+E/ndroid.calendar( 1871): Not starting debugger since process cannot load the jdwp agent.
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/android.camera2( 1890): Not starting debugger since process cannot load the jdwp agent.
+E/OpenGLRenderer(  791): Unable to match the desired swap behavior.
+E/ndroid.contacts( 1923): Not starting debugger since process cannot load the jdwp agent.
+E/wificond(  452): NL80211_CMD_TRIGGER_SCAN failed: Device or resource busy
+E/WificondScannerImpl(  504): Failed to start scan, freqs={2412, 2417, 2422, 2427, 2432, 2437, 2442, 2447, 2452, 2457, 2462, 2467, 2472, 2484, 5180, 5200, 5220, 5240, 5260, 5280, 5300, 5320, 5500, 5520, 5540, 5560, 5580, 5600, 5620, 5640, 5660, 5680, 5700, 5745, 5765, 5785, 5805, 5825} status: -6
+E/droid.dynsystem( 1943): Not starting debugger since process cannot load the jdwp agent.
+E/MultiDisplayService( 1433): invalid parameters for add/modify display
+E/.intentresolver( 1973): Not starting debugger since process cannot load the jdwp agent.
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/ystem:dynsystem( 1987): Not starting debugger since process cannot load the jdwp agent.
+E/com.android.nfc( 1990): Not starting debugger since process cannot load the jdwp agent.
+E/ackageinstaller( 2015): Not starting debugger since process cannot load the jdwp agent.
+E/android.rkpdapp( 2029): Not starting debugger since process cannot load the jdwp agent.
+E/m.android.shell( 2050): Not starting debugger since process cannot load the jdwp agent.
+E/tatementservice( 2071): Not starting debugger since process cannot load the jdwp agent.
+E/.localtransport( 2094): Not starting debugger since process cannot load the jdwp agent.
+E/rrierdefaultapp( 2110): Not starting debugger since process cannot load the jdwp agent.
+E/CarrierConfigLoader(  993): Received response for stale request.
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+E/SystemServiceRegistry(  946): No service published for: ethernet
+E/SystemServiceRegistry(  946): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  946): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry(  946): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry(  946): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry(  946): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.lambda$new$3(Tethering.java:345)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering.$r8$lambda$bts3FsOwVdwDhrwMjvAr9kV3Jgs(Tethering.java:0)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.Tethering$$ExternalSyntheticLambda7.accept(R8$$SyntheticClass:0)
+E/SystemServiceRegistry(  946): 	at com.android.networkstack.tethering.util.VersionedBroadcastListener$Receiver.onReceive(VersionedBroadcastListener.java:103)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+E/SystemServiceRegistry(  946): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/SystemServiceRegistry(  946): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry(  946): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry(  946): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/StorageManagerService(  504): Failed to notify volume state changed to the Storage Service
+E/StorageManagerService(  504): com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Virtual SD card
+E/StorageManagerService(  504): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
+E/StorageManagerService(  504): 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
+E/StorageManagerService(  504): 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:158)
+E/StorageManagerService(  504): 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1681)
+E/StorageManagerService(  504): 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
+E/StorageManagerService(  504): 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:804)
+E/StorageManagerService(  504): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/StorageManagerService(  504): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/StorageManagerService(  504): 	at android.os.Looper.loop(Looper.java:294)
+E/StorageManagerService(  504): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/StorageManagerService(  504): Caused by: java.util.concurrent.ExecutionException: android.os.ParcelableException: java.lang.IllegalArgumentException
+E/StorageManagerService(  504): 	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:372)
+E/StorageManagerService(  504): 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2072)
+E/StorageManagerService(  504): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
+E/StorageManagerService(  504): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
+E/StorageManagerService(  504): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
+E/StorageManagerService(  504): 	... 9 more
+E/StorageManagerService(  504): Caused by: android.os.ParcelableException: java.lang.IllegalArgumentException
+E/StorageManagerService(  504): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:82)
+E/StorageManagerService(  504): 	at android.os.ParcelableException$1.createFromParcel(ParcelableException.java:79)
+E/StorageManagerService(  504): 	at android.os.Parcel.readParcelableInternal(Parcel.java:4870)
+E/StorageManagerService(  504): 	at android.os.Parcel.readValue(Parcel.java:4621)
+E/StorageManagerService(  504): 	at android.os.Parcel.readValue(Parcel.java:4390)
+E/StorageManagerService(  504): 	at android.os.Parcel.-$$Nest$mreadValue(Unknown Source:0)
+E/StorageManagerService(  504): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4488)
+E/StorageManagerService(  504): 	at android.os.Parcel$LazyValue.apply(Parcel.java:4447)
+E/StorageManagerService(  504): 	at android.os.BaseBundle.unwrapLazyValueFromMapLocked(BaseBundle.java:415)
+E/StorageManagerService(  504): 	at android.os.BaseBundle.getValueAt(BaseBundle.java:401)
+E/StorageManagerService(  504): 	at android.os.BaseBundle.getValue(BaseBundle.java:381)
+E/StorageManagerService(  504): 	at android.os.BaseBundle.getValue(BaseBundle.java:364)
+E/StorageManagerService(  504): 	at android.os.BaseBundle.get(BaseBundle.java:737)
+E/StorageManagerService(  504): 	at android.os.Bundle.getParcelable(Bundle.java:953)
+E/StorageManagerService(  504): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.setResult(StorageUserConnection.java:448)
+E/StorageManagerService(  504): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.lambda$waitForAsyncVoid$0(StorageUserConnection.java:356)
+E/StorageManagerService(  504): 	at com.android.server.storage.StorageUserConnection$ActiveConnection.$r8$lambda$FEark3qKXdf7J4q76s47jPohPig(StorageUserConnection.java:0)
+E/StorageManagerService(  504): 	at com.android.server.storage.StorageUserConnection$ActiveConnection$$ExternalSyntheticLambda3.onResult(R8$$SyntheticClass:0)
+E/StorageManagerService(  504): 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
+E/StorageManagerService(  504): 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
+E/StorageManagerService(  504): 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
+E/StorageManagerService(  504): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+E/StorageManagerService(  504): 	at android.os.Binder.execTransact(Binder.java:1275)
+E/StorageManagerService(  504): Caused by: java.lang.IllegalArgumentException
+E/StorageManagerService(  504): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+E/StorageManagerService(  504): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+E/StorageManagerService(  504): 	at android.os.ParcelableException.readFromParcel(ParcelableException.java:56)
+E/StorageManagerService(  504): 	... 23 more
+E/wificond(  452): NL80211_CMD_TRIGGER_SCAN failed: Device or resource busy
+E/WificondScannerImpl(  504): Failed to start scan, freqs={2412, 2417, 2422, 2427, 2432, 2437, 2442, 2447, 2452, 2457, 2462, 2467, 2472, 2484, 5180, 5200, 5220, 5240, 5260, 5280, 5300, 5320, 5500, 5520, 5540, 5560, 5580, 5600, 5620, 5640, 5660, 5680, 5700, 5745, 5765, 5785, 5805, 5825} status: -6
+E/WifiStaIfaceAidlImpl(  504): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiStaIfaceAidlImpl(  504): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/Netd    (  323): no such netId 100
+E/Netd    (  323): no such netId 100
+E/WifiStaIfaceAidlImpl(  504): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiStaIfaceAidlImpl(  504): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/Netd    (  323): no such netId 100
+E/ConnectivityService(  504): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+E/Netd    (  323): no such netId 100
+E/ConnectivityService(  504): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+E/WifiStaIfaceAidlImpl(  504): stopRssiMonitoring failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+E/NetlinkEvent(  323): NetlinkEvent::FindParam(): Parameter 'INTERFACE' not found
+E/NetlinkEvent(  323): NetlinkEvent::FindParam(): Parameter 'STATE' not found
+E/NetlinkEvent(  323): NetlinkEvent::FindParam(): Parameter 'TIME_NS' not found
+E/NetlinkEvent(  323): NetlinkEvent::FindParam(): Parameter 'UID' not found
+E/TaskWorkerFactory( 1434): Cannot create worker: com.android.devicelockcontroller.provision.worker.DeviceCheckInWorker
+E/TaskWorkerFactory( 1434): java.lang.NoSuchMethodException: com.android.devicelockcontroller.provision.worker.DeviceCheckInWorker.<init> [class android.content.Context, class androidx.work.WorkerParameters, interface com.google.common.util.concurrent.ListeningExecutorService]
+E/TaskWorkerFactory( 1434): 	at java.lang.Class.getConstructor0(Class.java:3325)
+E/TaskWorkerFactory( 1434): 	at java.lang.Class.getDeclaredConstructor(Class.java:3063)
+E/TaskWorkerFactory( 1434): 	at com.android.devicelockcontroller.policy.TaskWorkerFactory.createWorker(TaskWorkerFactory.java:53)
+E/TaskWorkerFactory( 1434): 	at androidx.work.DelegatingWorkerFactory.createWorker(DelegatingWorkerFactory.java:71)
+E/TaskWorkerFactory( 1434): 	at androidx.work.WorkerFactory.createWorkerWithDefaultFallback(WorkerFactory.java:82)
+E/TaskWorkerFactory( 1434): 	at androidx.work.impl.WorkerWrapper.runWorker(WorkerWrapper.java:240)
+E/TaskWorkerFactory( 1434): 	at androidx.work.impl.WorkerWrapper.run(WorkerWrapper.java:142)
+E/TaskWorkerFactory( 1434): 	at androidx.work.impl.utils.SerialExecutorImpl$Task.run(SerialExecutorImpl.java:96)
+E/TaskWorkerFactory( 1434): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/TaskWorkerFactory( 1434): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/TaskWorkerFactory( 1434): 	at java.lang.Thread.run(Thread.java:1012)
+E/DrmHalHidl( 2029): Failed to find passthrough drm factories
+E/GnssPsdsDownloader(  504): No Long-Term PSDS servers were specified in the GnssConfiguration
+E/clearkey-DrmFactory( 2183): Clearkey Drm HAL: failed to create drm plugin, invalid crypto scheme
+E/DrmHalAidl( 2029): uuid=[edef8ba979d64ace a3c827dcd51d21ed] Failed to make drm plugin: 6
+E/DrmHalHidl( 2029): uuid=[edef8ba979d64ace a3c827dcd51d21ed] No supported hal instance found
+E/StorageManager( 1432): Failed to set extended attributes for /storage/emulated/0/Android to set project id.: Operation not permitted
+E/StorageManager( 1432): Failed to set extended attributes for /storage/emulated/0/Android/media to set project id.: Operation not permitted
+E/RkpdServerInterface( 2029): Server connection failed for url: https://remoteprovisioning.googleapis.com/v1:signCertificates?challenge=AAABolkHYFsBILStY5s_1g1_rSUyMoKleYgZWfk=&request_id=1d70e3c7-4cd8-4974-b0aa-dfc6768ef228, response code: 400
+E/RkpdServerInterface( 2029): Repeated failure count: 1
+E/RkpdServerInterface( 2029): {
+E/RkpdServerInterface( 2029):   "error": {
+E/RkpdServerInterface( 2029):     "code": 400,
+E/RkpdServerInterface( 2029):     "message": "Invalid request payload: vendor_patch_level`0` should be in the format YYYYMMDD or YYYYMM if present.\nRequestId: 1d70e3c7-4cd8-4974-b0aa-dfc6768ef228",
+E/RkpdServerInterface( 2029):     "status": "INVALID_ARGUMENT"
+E/RkpdServerInterface( 2029):   }
+E/RkpdServerInterface( 2029): }
+E/RkpdPeriodicProvisioner( 2029): Error provisioning keys for com.android.rkpdapp.interfaces.SystemInterface{android.hardware.security.keymint.IRemotelyProvisionedComponent/default}
+E/RkpdPeriodicProvisioner( 2029): com.android.rkpdapp.RkpdException: HTTP error status encountered: 400
+E/RkpdPeriodicProvisioner( 2029): 	at com.android.rkpdapp.interfaces.ServerInterface.requestData(ServerInterface.java:341)
+E/RkpdPeriodicProvisioner( 2029): 	at com.android.rkpdapp.interfaces.ServerInterface.connectAndGetData(ServerInterface.java:287)
+E/RkpdPeriodicProvisioner( 2029): 	at com.android.rkpdapp.interfaces.ServerInterface.requestSignedCertificates(ServerInterface.java:121)
+E/RkpdPeriodicProvisioner( 2029): 	at com.android.rkpdapp.provisioner.Provisioner.batchProvision(Provisioner.java:157)
+E/RkpdPeriodicProvisioner( 2029): 	at com.android.rkpdapp.provisioner.Provisioner.fetchCertificates(Provisioner.java:136)
+E/RkpdPeriodicProvisioner( 2029): 	at com.android.rkpdapp.provisioner.Provisioner.provisionKeys(Provisioner.java:89)
+E/RkpdPeriodicProvisioner( 2029): 	at com.android.rkpdapp.provisioner.PeriodicProvisioner.doWork(PeriodicProvisioner.java:110)
+E/RkpdPeriodicProvisioner( 2029): 	at androidx.work.Worker$1.run(Worker.java:82)
+E/RkpdPeriodicProvisioner( 2029): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/RkpdPeriodicProvisioner( 2029): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/RkpdPeriodicProvisioner( 2029): 	at java.lang.Thread.run(Thread.java:1012)
+E/netd    (  323): Error adding route ::/0 -> fe80::2 wlan0 to table 1016: File exists
+E/WifiStaIfaceAidlImpl(  504): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiStaIfaceAidlImpl(  504): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/idmap2d (  435): no resources were overlaid
+E/system_server(  504): No package ID 7f found for resource ID 0x7f08025b.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f1315be.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f08025a.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f13067c.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f080259.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f130e50.
+E/apexd   (    0): Didn't generate uevent for [com.android.apex.cts.shim] removal
+E/apexd   (    0): Didn't generate uevent for [com.android.btservices] removal
+E/apexd   (    0): Didn't generate uevent for [com.android.devicelock] removal
+E/apexd   (    0): Didn't generate uevent for [com.android.healthfitness] removal
+E/apexd   (    0): Didn't generate uevent for [com.android.i18n] removal
+E/apexd   (    0): Didn't generate uevent for [com.android.os.statsd] removal
+E/apexd   (    0): Didn't generate uevent for [com.android.rkpd] removal
+E/apexd   (    0): Didn't generate uevent for [com.android.runtime] removal
+E/apexd   (    0): Didn't generate uevent for [com.android.sdkext] removal
+E/apexd   (    0): Didn't generate uevent for [com.android.tzdata] removal
+E/apexd   (    0): Didn't generate uevent for [com.android.virt] removal
+E/apexd   (    0): Didn't generate uevent for [com.android.vndk.v34] removal
+E/BackupHelper(  793): Could not parse delayed permissions
+E/BackupHelper(  793): java.io.FileNotFoundException: /data/user_de/0/com.android.permissioncontroller/files/delayed_restore_permissions.xml: open failed: ENOENT (No such file or directory)
+E/BackupHelper(  793): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+E/BackupHelper(  793): 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+E/BackupHelper(  793): 	at android.app.ContextImpl.openFileInput(ContextImpl.java:745)
+E/BackupHelper(  793): 	at com.android.permissioncontroller.permission.service.BackupHelper.restoreDelayedState(BackupHelper.java:409)
+E/BackupHelper(  793): 	at com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl.onRestoreDelayedRuntimePermissionsBackup(PermissionControllerServiceImpl.java:426)
+E/BackupHelper(  793): 	at com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl.lambda$onApplyStagedRuntimePermissionBackup$4(PermissionControllerServiceImpl.java:420)
+E/BackupHelper(  793): 	at com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl.$r8$lambda$tLRxnveBSElsWBMXSZfvxMhS6zQ(PermissionControllerServiceImpl.java:0)
+E/BackupHelper(  793): 	at com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl$$ExternalSyntheticLambda10.run(R8$$SyntheticClass:0)
+E/BackupHelper(  793): 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+E/BackupHelper(  793): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/BackupHelper(  793): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/BackupHelper(  793): 	at java.lang.Thread.run(Thread.java:1012)
+E/BackupHelper(  793): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/BackupHelper(  793): 	at libcore.io.Linux.open(Native Method)
+E/BackupHelper(  793): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+E/BackupHelper(  793): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+E/BackupHelper(  793): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+E/BackupHelper(  793): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8063)
+E/BackupHelper(  793): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+E/BackupHelper(  793): 	... 11 more
+E/AppOps  (  504): attributionTag VCN not declared in manifest of android
+W/StradaI18n( 2312): en	mph
+W/StradaI18n( 2312): en	Android Auto
+W/StradaI18n( 2312): en	CarPlay
+W/StradaI18n( 2312): en	Bluetooth
+E/SensorNotificationService(  504): Invalid local geomagnetic field, ignore.
+E/WifiHealthMonitor(  504):  Hit PackageManager exception
+E/WifiHealthMonitor(  504): android.content.pm.PackageManager$NameNotFoundException: No module info for package: com.android.wifi
+E/WifiHealthMonitor(  504): 	at android.app.ApplicationPackageManager.getModuleInfo(ApplicationPackageManager.java:1190)
+E/WifiHealthMonitor(  504): 	at com.android.server.wifi.WifiHealthMonitor.getWifiStackVersion(WifiHealthMonitor.java:367)
+E/WifiHealthMonitor(  504): 	at com.android.server.wifi.WifiHealthMonitor.extractCurrentSoftwareBuildInfo(WifiHealthMonitor.java:588)
+E/WifiHealthMonitor(  504): 	at com.android.server.wifi.WifiHealthMonitor.postBootSwBuildCheck(WifiHealthMonitor.java:523)
+E/WifiHealthMonitor(  504): 	at com.android.server.wifi.WifiHealthMonitor.postBootDetectionHandler(WifiHealthMonitor.java:514)
+E/WifiHealthMonitor(  504): 	at com.android.server.wifi.WifiHealthMonitor.-$$Nest$mpostBootDetectionHandler(WifiHealthMonitor.java:0)
+E/WifiHealthMonitor(  504): 	at com.android.server.wifi.WifiHealthMonitor$2.onAlarm(WifiHealthMonitor.java:190)
+E/WifiHealthMonitor(  504): 	at android.app.AlarmManager$ListenerWrapper.run(AlarmManager.java:375)
+E/WifiHealthMonitor(  504): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/WifiHealthMonitor(  504): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/WifiHealthMonitor(  504): 	at com.android.server.wifi.RunnerHandler.dispatchMessage(RunnerHandler.java:122)
+E/WifiHealthMonitor(  504): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/WifiHealthMonitor(  504): 	at android.os.Looper.loop(Looper.java:294)
+E/WifiHealthMonitor(  504): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/GnssPsdsDownloader(  504): No Long-Term PSDS servers were specified in the GnssConfiguration
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/UserRestrictionsUtils(  504): Unknown restriction queried by uid 1000 (android et al): null
+E/UserRestrictionsUtils(  504): Unknown restriction queried by uid 1000 (android et al): null
+E/UserRestrictionsUtils(  504): Unknown restriction queried by uid 1000 (android et al): null
+E/SystemServiceRegistry(  998): No service published for: ethernet
+E/SystemServiceRegistry(  998): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  998): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+E/SystemServiceRegistry(  998): 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+E/SystemServiceRegistry(  998): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+E/SystemServiceRegistry(  998): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+E/SystemServiceRegistry(  998): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+E/SystemServiceRegistry(  998): 	at android.view.ContextThemeWrapper.getSystemService(ContextThemeWrapper.java:188)
+E/SystemServiceRegistry(  998): 	at android.app.Activity.getSystemService(Activity.java:7365)
+E/SystemServiceRegistry(  998): 	at android.content.Context.getSystemService(Context.java:4420)
+E/SystemServiceRegistry(  998): 	at com.android.settings.network.TetherEnabler.<init>(TetherEnabler.java:157)
+E/SystemServiceRegistry(  998): 	at com.android.settings.network.AllInOneTetherPreferenceController.initEnabler(AllInOneTetherPreferenceController.java:208)
+E/SystemServiceRegistry(  998): 	at com.android.settings.network.NetworkDashboardFragment.onCreatePreferences(NetworkDashboardFragment.java:81)
+E/SystemServiceRegistry(  998): 	at androidx.preference.PreferenceFragmentCompat.onCreate(PreferenceFragmentCompat.java:161)
+E/SystemServiceRegistry(  998): 	at com.android.settingslib.core.lifecycle.ObservablePreferenceFragment.onCreate(ObservablePreferenceFragment.java:61)
+E/SystemServiceRegistry(  998): 	at com.android.settings.SettingsPreferenceFragment.onCreate(SettingsPreferenceFragment.java:138)
+E/SystemServiceRegistry(  998): 	at com.android.settings.dashboard.DashboardFragment.onCreate(DashboardFragment.java:160)
+E/SystemServiceRegistry(  998): 	at androidx.fragment.app.Fragment.performCreate(Fragment.java:3084)
+E/SystemServiceRegistry(  998): 	at androidx.fragment.app.FragmentStateManager.create(FragmentStateManager.java:504)
+E/SystemServiceRegistry(  998): 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:268)
+E/SystemServiceRegistry(  998): 	at androidx.fragment.app.FragmentManager.executeOpsTogether(FragmentManager.java:1938)
+E/SystemServiceRegistry(  998): 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(FragmentManager.java:1835)
+E/SystemServiceRegistry(  998): 	at androidx.fragment.app.FragmentManager.execPendingActions(FragmentManager.java:1778)
+E/SystemServiceRegistry(  998): 	at androidx.fragment.app.FragmentManager.executePendingTransactions(FragmentManager.java:639)
+E/SystemServiceRegistry(  998): 	at com.android.settings.SettingsActivity.switchToFragment(SettingsActivity.java:802)
+E/SystemServiceRegistry(  998): 	at com.android.settings.SettingsActivity.launchSettingFragment(SettingsActivity.java:584)
+E/SystemServiceRegistry(  998): 	at com.android.settings.SettingsActivity.createUiFromIntent(SettingsActivity.java:330)
+E/SystemServiceRegistry(  998): 	at com.android.settings.SettingsActivity.onCreate(SettingsActivity.java:289)
+E/SystemServiceRegistry(  998): 	at android.app.Activity.performCreate(Activity.java:8595)
+E/SystemServiceRegistry(  998): 	at android.app.Activity.performCreate(Activity.java:8573)
+E/SystemServiceRegistry(  998): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+E/SystemServiceRegistry(  998): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3764)
+E/SystemServiceRegistry(  998): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3922)
+E/SystemServiceRegistry(  998): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+E/SystemServiceRegistry(  998): 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+E/SystemServiceRegistry(  998): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+E/SystemServiceRegistry(  998): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+E/SystemServiceRegistry(  998): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SystemServiceRegistry(  998): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/SystemServiceRegistry(  998): 	at android.os.Looper.loop(Looper.java:294)
+E/SystemServiceRegistry(  998): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+E/SystemServiceRegistry(  998): 	at java.lang.reflect.Method.invoke(Native Method)
+E/SystemServiceRegistry(  998): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+E/SystemServiceRegistry(  998): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+E/system_server(  504): No package ID 7f found for resource ID 0x7f08025b.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f1315be.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f08025a.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f13067c.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f080259.
+E/system_server(  504): No package ID 7f found for resource ID 0x7f130e50.
+E/audit   (    0): rate limit exceeded
+E/TaskPersister(  504): File error accessing recents directory (directory doesn't exist?).
+E/audit   (    0): rate limit exceeded
+E/Transition(  504): Trying to add a ready-group twice: Display{#0 state=ON size=1024x600 ROTATION_0}
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/BLASTSyncEngine(  504): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+E/audit   (    0): rate limit exceeded
+E/MediaProvider( 1432): Creating or writing to a non-default top level directory is not allowed!
+E/MediaProvider( 1432): Creating or writing to a non-default top level directory is not allowed!
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): en	mph
+W/StradaI18n( 2312): en	Android Auto
+W/StradaI18n( 2312): en	CarPlay
+W/StradaI18n( 2312): en	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): en	StradaOS
+W/StradaI18n( 2312): en	English
+W/StradaI18n( 2312): en	None
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): en	— / Bluetooth
+W/StradaI18n( 2312): en	Canción de prueba — StradaOS
+W/StradaI18n( 2312): en	Carátula de internet: apagada
+W/StradaI18n( 2312): en	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): en	Cancion de prueba
+W/StradaI18n( 2312): en	SecurityException
+W/StradaI18n( 2312): en	com.stradaos.launcher.debug
+W/StradaI18n( 2312): en	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): en	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): en	Al encender: vuelta al inicio
+W/StradaI18n( 2312): en	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): en	Zoom: 17
+W/StradaI18n( 2312): en	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): en	Cuadros por segundo en movimiento (2D): 32
+W/StradaI18n( 2312): en	OpenTopoMap
+W/StradaI18n( 2312): en	OpenStreetMap
+W/StradaI18n( 2312): en	Android 14 (API 34)
+W/StradaI18n( 2312): en	Location permission: yes
+W/StradaI18n( 2312): en	Head unit GPS: on · network location: off
+W/StradaI18n( 2312): en	Last signal: 0 s ago
+W/StradaI18n( 2312): en	Searching for 10 min
+W/StradaI18n( 2312): en	Satellites: 6 in view · 0 in use
+W/StradaI18n( 2312): en	Position: 4.65330, -74.08360
+W/StradaI18n( 2312): en	Offline map: none
+W/StradaI18n( 2312): en	Provider: OSM Germany
+W/StradaI18n( 2312): en	Live traffic: inactive
+W/StradaI18n( 2312): en	Tiles downloaded: 24 · cached: 24
+W/StradaI18n( 2312): en	Errors in a row: 0
+W/StradaI18n( 2312): en	Last error: —
+W/StradaI18n( 2312): en	Sources tried:
+W/StradaI18n( 2312): en	OSM Germany
+W/StradaI18n( 2312): en	• OSM Germany: OK
+W/StradaI18n( 2312): en	OSM France
+W/StradaI18n( 2312): en	not tried
+W/StradaI18n( 2312): en	• OSM France: not tried
+W/StradaI18n( 2312): en	OSM Humanitarian
+W/StradaI18n( 2312): en	• OSM Humanitarian: not tried
+W/StradaI18n( 2312): en	• OpenTopoMap: not tried
+W/StradaI18n( 2312): en	Esri dark gray
+W/StradaI18n( 2312): en	• Esri dark gray: not tried
+W/StradaI18n( 2312): en	• OpenStreetMap: not tried
+W/StradaI18n( 2312): en	TLS ready (TLSv1.2), 118 roots
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): en	2.47.1-prueba
+W/StradaI18n( 2312): en	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): pt	mph
+W/StradaI18n( 2312): pt	Android Auto
+W/StradaI18n( 2312): pt	CarPlay
+W/StradaI18n( 2312): pt	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): pt	StradaOS
+W/StradaI18n( 2312): pt	Português
+W/StradaI18n( 2312): pt	Nenhum
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): pt	— / Bluetooth
+W/StradaI18n( 2312): pt	Canción de prueba — StradaOS
+W/StradaI18n( 2312): pt	Carátula de internet: apagada
+W/StradaI18n( 2312): pt	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): pt	Cancion de prueba
+W/StradaI18n( 2312): pt	SecurityException
+W/StradaI18n( 2312): pt	com.stradaos.launcher.debug
+W/StradaI18n( 2312): pt	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): pt	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): pt	Al encender: vuelta al inicio
+W/StradaI18n( 2312): pt	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): pt	Zoom: 17
+W/StradaI18n( 2312): pt	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): pt	Cuadros por segundo en movimiento (2D): 33
+W/StradaI18n( 2312): pt	OpenTopoMap
+W/StradaI18n( 2312): pt	OpenStreetMap
+W/StradaI18n( 2312): pt	Android 14 (API 34)
+W/StradaI18n( 2312): pt	Permissão de localização: sim
+W/StradaI18n( 2312): pt	GPS do aparelho: ligado · localização por rede: desligada
+W/StradaI18n( 2312): pt	Último sinal: há 0 s
+W/StradaI18n( 2312): pt	Procurando há 10 min
+W/StradaI18n( 2312): pt	Satélites: 6 visíveis · 0 em uso
+W/StradaI18n( 2312): pt	Posição: 4.65330, -74.08360
+W/StradaI18n( 2312): pt	Mapa offline: nenhum
+W/StradaI18n( 2312): pt	Provedor: OSM Alemanha
+W/StradaI18n( 2312): pt	Trânsito ao vivo: inativo
+W/StradaI18n( 2312): pt	Blocos baixados: 24 · em cache: 24
+W/StradaI18n( 2312): pt	Erros seguidos: 0
+W/StradaI18n( 2312): pt	Último erro: —
+W/StradaI18n( 2312): pt	Fontes testadas:
+W/StradaI18n( 2312): pt	OSM Alemanha
+W/StradaI18n( 2312): pt	• OSM Alemanha: OK
+W/StradaI18n( 2312): pt	OSM França
+W/StradaI18n( 2312): pt	não testada
+W/StradaI18n( 2312): pt	• OSM França: não testada
+W/StradaI18n( 2312): pt	OSM Humanitário
+W/StradaI18n( 2312): pt	• OSM Humanitário: não testada
+W/StradaI18n( 2312): pt	• OpenTopoMap: não testada
+W/StradaI18n( 2312): pt	Esri cinza escuro
+W/StradaI18n( 2312): pt	• Esri cinza escuro: não testada
+W/StradaI18n( 2312): pt	• OpenStreetMap: não testada
+W/StradaI18n( 2312): pt	TLS pronto (TLSv1.2), 118 raízes
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): pt	2.47.1-prueba
+W/StradaI18n( 2312): pt	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): it	mph
+W/StradaI18n( 2312): it	Android Auto
+W/StradaI18n( 2312): it	CarPlay
+W/StradaI18n( 2312): it	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): it	StradaOS
+W/StradaI18n( 2312): it	Italiano
+W/StradaI18n( 2312): it	Nessuna
+W/StradaI18n( 2312): it	Reale
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): it	— / Bluetooth
+W/StradaI18n( 2312): it	Canción de prueba — StradaOS
+W/StradaI18n( 2312): it	Carátula de internet: apagada
+W/StradaI18n( 2312): it	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): it	Cancion de prueba
+W/StradaI18n( 2312): it	SecurityException
+W/StradaI18n( 2312): it	com.stradaos.launcher.debug
+W/StradaI18n( 2312): it	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): it	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): it	Al encender: vuelta al inicio
+W/StradaI18n( 2312): it	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+E/WifiStaIfaceAidlImpl(  504): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+W/StradaI18n( 2312): it	Zoom: 17
+W/StradaI18n( 2312): it	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): it	Cuadros por segundo en movimiento (2D): 20
+W/StradaI18n( 2312): it	OpenTopoMap
+W/StradaI18n( 2312): it	OpenStreetMap
+W/StradaI18n( 2312): it	Android 14 (API 34)
+W/StradaI18n( 2312): it	Permesso di posizione: sì
+W/StradaI18n( 2312): it	GPS del dispositivo: acceso · posizione da rete: spenta
+W/StradaI18n( 2312): it	Ultimo segnale: 1 s fa
+W/StradaI18n( 2312): it	In ricerca da 11 min
+W/StradaI18n( 2312): it	Satelliti: 6 visibili · 0 in uso
+W/StradaI18n( 2312): it	Posizione: 4.65330, -74.08360
+W/StradaI18n( 2312): it	Mappa offline: nessuno
+W/StradaI18n( 2312): it	Fornitore: OSM Germania
+W/StradaI18n( 2312): it	Traffico in tempo reale: inattivo
+W/StradaI18n( 2312): it	Tessere scaricate: 24 · in cache: 24
+W/StradaI18n( 2312): it	Errori consecutivi: 0
+W/StradaI18n( 2312): it	Ultimo errore: —
+W/StradaI18n( 2312): it	Fonti provate:
+W/StradaI18n( 2312): it	OSM Germania
+W/StradaI18n( 2312): it	• OSM Germania: OK
+W/StradaI18n( 2312): it	non provata
+W/StradaI18n( 2312): it	• OSM Francia: non provata
+W/StradaI18n( 2312): it	OSM Umanitario
+W/StradaI18n( 2312): it	• OSM Umanitario: non provata
+W/StradaI18n( 2312): it	• OpenTopoMap: non provata
+W/StradaI18n( 2312): it	Esri grigio scuro
+W/StradaI18n( 2312): it	• Esri grigio scuro: non provata
+W/StradaI18n( 2312): it	• OpenStreetMap: non provata
+W/StradaI18n( 2312): it	TLS pronto (TLSv1.2), 118 radici
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): it	2.47.1-prueba
+W/StradaI18n( 2312): it	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): de	mph
+W/StradaI18n( 2312): de	Android Auto
+W/StradaI18n( 2312): de	CarPlay
+W/StradaI18n( 2312): de	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): de	StradaOS
+W/StradaI18n( 2312): de	Deutsch
+W/StradaI18n( 2312): de	Keine
+W/StradaI18n( 2312): de	Tatsächlich
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): de	— / Bluetooth
+W/StradaI18n( 2312): de	Canción de prueba — StradaOS
+W/StradaI18n( 2312): de	Carátula de internet: apagada
+W/StradaI18n( 2312): de	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): de	Cancion de prueba
+W/StradaI18n( 2312): de	SecurityException
+W/StradaI18n( 2312): de	com.stradaos.launcher.debug
+W/StradaI18n( 2312): de	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): de	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): de	Al encender: vuelta al inicio
+W/StradaI18n( 2312): de	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): de	Zoom: 17
+W/StradaI18n( 2312): de	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): de	Cuadros por segundo en movimiento (2D): 30
+W/StradaI18n( 2312): de	OpenTopoMap
+W/StradaI18n( 2312): de	OpenStreetMap
+W/StradaI18n( 2312): de	Android 14 (API 34)
+W/StradaI18n( 2312): de	Standortberechtigung: ja
+W/StradaI18n( 2312): de	GPS des Geräts: an · Netzwerkortung: aus
+W/StradaI18n( 2312): de	Letztes Signal: vor 0 s
+W/StradaI18n( 2312): de	Suche seit 11 min
+W/StradaI18n( 2312): de	Satelliten: 6 sichtbar · 0 genutzt
+W/StradaI18n( 2312): de	Position: 4.65330, -74.08360
+W/StradaI18n( 2312): de	Offline-Karte: keine
+W/StradaI18n( 2312): de	Anbieter: OSM Deutschland
+W/StradaI18n( 2312): de	Live-Verkehr: inaktiv
+W/StradaI18n( 2312): de	Heruntergeladene Kacheln: 24 · im Cache: 24
+W/StradaI18n( 2312): de	Fehler in Folge: 0
+W/StradaI18n( 2312): de	Letzter Fehler: —
+W/StradaI18n( 2312): de	Getestete Quellen:
+W/StradaI18n( 2312): de	OSM Deutschland
+W/StradaI18n( 2312): de	• OSM Deutschland: OK
+W/StradaI18n( 2312): de	OSM Frankreich
+W/StradaI18n( 2312): de	nicht getestet
+W/StradaI18n( 2312): de	• OSM Frankreich: nicht getestet
+W/StradaI18n( 2312): de	OSM Humanitär
+W/StradaI18n( 2312): de	• OSM Humanitär: nicht getestet
+W/StradaI18n( 2312): de	• OpenTopoMap: nicht getestet
+W/StradaI18n( 2312): de	Esri dunkelgrau
+W/StradaI18n( 2312): de	• Esri dunkelgrau: nicht getestet
+W/StradaI18n( 2312): de	• OpenStreetMap: nicht getestet
+W/StradaI18n( 2312): de	TLS bereit (TLSv1.2), 118 Wurzeln
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): de	2.47.1-prueba
+W/StradaI18n( 2312): de	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ms	mph
+W/StradaI18n( 2312): ms	Android Auto
+W/StradaI18n( 2312): ms	CarPlay
+W/StradaI18n( 2312): ms	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ms	StradaOS
+W/StradaI18n( 2312): ms	Melayu
+W/StradaI18n( 2312): ms	Tiada
+W/StradaI18n( 2312): ms	Sebenar
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ms	— / Bluetooth
+W/StradaI18n( 2312): ms	Canción de prueba — StradaOS
+W/StradaI18n( 2312): ms	Carátula de internet: apagada
+W/StradaI18n( 2312): ms	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): ms	Cancion de prueba
+W/StradaI18n( 2312): ms	SecurityException
+W/StradaI18n( 2312): ms	com.stradaos.launcher.debug
+W/StradaI18n( 2312): ms	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): ms	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): ms	Al encender: vuelta al inicio
+W/StradaI18n( 2312): ms	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ms	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): ms	Cuadros por segundo en movimiento (2D): 26
+W/StradaI18n( 2312): ms	OpenTopoMap
+W/StradaI18n( 2312): ms	OpenStreetMap
+W/StradaI18n( 2312): ms	Android 14 (API 34)
+W/StradaI18n( 2312): ms	Kebenaran lokasi: ya
+W/StradaI18n( 2312): ms	GPS unit: hidup · lokasi rangkaian: mati
+W/StradaI18n( 2312): ms	Isyarat terakhir: 1 s lalu
+W/StradaI18n( 2312): ms	Mencari sejak 12 min
+W/StradaI18n( 2312): ms	Satelit: 6 kelihatan · 0 digunakan
+W/StradaI18n( 2312): ms	Kedudukan: 4.65330, -74.08360
+W/StradaI18n( 2312): ms	Peta luar talian: tiada
+W/StradaI18n( 2312): ms	Pembekal: OSM Jerman
+W/StradaI18n( 2312): ms	Trafik langsung: tidak aktif
+W/StradaI18n( 2312): ms	Jubin dimuat turun: 24 · dalam cache: 24
+W/StradaI18n( 2312): ms	Ralat berturut-turut: 0
+W/StradaI18n( 2312): ms	Ralat terakhir: —
+W/StradaI18n( 2312): ms	Sumber dicuba:
+W/StradaI18n( 2312): ms	OSM Jerman
+W/StradaI18n( 2312): ms	• OSM Jerman: OK
+W/StradaI18n( 2312): ms	OSM Perancis
+W/StradaI18n( 2312): ms	belum dicuba
+W/StradaI18n( 2312): ms	• OSM Perancis: belum dicuba
+W/StradaI18n( 2312): ms	OSM Kemanusiaan
+W/StradaI18n( 2312): ms	• OSM Kemanusiaan: belum dicuba
+W/StradaI18n( 2312): ms	• OpenTopoMap: belum dicuba
+W/StradaI18n( 2312): ms	Esri kelabu gelap
+W/StradaI18n( 2312): ms	• Esri kelabu gelap: belum dicuba
+W/StradaI18n( 2312): ms	• OpenStreetMap: belum dicuba
+W/StradaI18n( 2312): ms	TLS sedia (TLSv1.2), 118 akar
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ms	2.47.1-prueba
+W/StradaI18n( 2312): ms	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ar	mph
+W/StradaI18n( 2312): ar	Android Auto
+W/StradaI18n( 2312): ar	CarPlay
+W/StradaI18n( 2312): ar	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ar	StradaOS
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ar	— / Bluetooth
+W/StradaI18n( 2312): ar	Canción de prueba — StradaOS
+W/StradaI18n( 2312): ar	Carátula de internet: apagada
+W/StradaI18n( 2312): ar	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): ar	Cancion de prueba
+W/StradaI18n( 2312): ar	SecurityException
+W/StradaI18n( 2312): ar	com.stradaos.launcher.debug
+W/StradaI18n( 2312): ar	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): ar	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): ar	Al encender: vuelta al inicio
+W/StradaI18n( 2312): ar	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ar	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): ar	Cuadros por segundo en movimiento (2D): 25
+W/StradaI18n( 2312): ar	OpenTopoMap
+W/StradaI18n( 2312): ar	OpenStreetMap
+W/StradaI18n( 2312): ar	Android 14 (API 34)
+W/StradaI18n( 2312): ar	• OpenTopoMap: لم يُجرَّب
+W/StradaI18n( 2312): ar	Esri رمادي داكن
+W/StradaI18n( 2312): ar	• Esri رمادي داكن: لم يُجرَّب
+W/StradaI18n( 2312): ar	• OpenStreetMap: لم يُجرَّب
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ar	2.47.1-prueba
+W/StradaI18n( 2312): ar	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): tr	mph
+W/StradaI18n( 2312): tr	Android Auto
+W/StradaI18n( 2312): tr	CarPlay
+W/StradaI18n( 2312): tr	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): tr	StradaOS
+W/StradaI18n( 2312): tr	Hiçbiri
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): tr	— / Bluetooth
+W/StradaI18n( 2312): tr	Canción de prueba — StradaOS
+W/StradaI18n( 2312): tr	Carátula de internet: apagada
+W/StradaI18n( 2312): tr	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): tr	Cancion de prueba
+W/StradaI18n( 2312): tr	SecurityException
+W/StradaI18n( 2312): tr	com.stradaos.launcher.debug
+W/StradaI18n( 2312): tr	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): tr	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): tr	Al encender: vuelta al inicio
+W/StradaI18n( 2312): tr	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): tr	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): tr	Cuadros por segundo en movimiento (2D): 33
+W/StradaI18n( 2312): tr	OpenTopoMap
+W/StradaI18n( 2312): tr	OpenStreetMap
+W/StradaI18n( 2312): tr	Android 14 (API 34)
+W/StradaI18n( 2312): tr	Konum izni: evet
+W/StradaI18n( 2312): tr	Cihaz GPS'i: açık · ağ konumu: kapalı
+W/StradaI18n( 2312): tr	Son sinyal: 0 sn önce
+W/StradaI18n( 2312): tr	13 dk'dır arıyor
+W/StradaI18n( 2312): tr	Uydular: 6 görünür · 0 kullanımda
+W/StradaI18n( 2312): tr	Konum: 4.65330, -74.08360
+W/StradaI18n( 2312): tr	Yakınlaştırma: 17
+W/StradaI18n( 2312): tr	Çevrimdışı harita: hiçbiri
+W/StradaI18n( 2312): tr	Sağlayıcı: OSM Almanya
+W/StradaI18n( 2312): tr	Canlı trafik: etkin değil
+W/StradaI18n( 2312): tr	İndirilen döşemeler: 24 · önbellekte: 24
+W/StradaI18n( 2312): tr	Üst üste hatalar: 0
+W/StradaI18n( 2312): tr	Son hata: —
+W/StradaI18n( 2312): tr	Denenen kaynaklar:
+W/StradaI18n( 2312): tr	OSM Almanya
+W/StradaI18n( 2312): tr	• OSM Almanya: OK
+W/StradaI18n( 2312): tr	OSM Fransa
+W/StradaI18n( 2312): tr	denenmedi
+W/StradaI18n( 2312): tr	• OSM Fransa: denenmedi
+W/StradaI18n( 2312): tr	OSM İnsani
+W/StradaI18n( 2312): tr	• OSM İnsani: denenmedi
+W/StradaI18n( 2312): tr	• OpenTopoMap: denenmedi
+W/StradaI18n( 2312): tr	Esri koyu gri
+W/StradaI18n( 2312): tr	• Esri koyu gri: denenmedi
+W/StradaI18n( 2312): tr	• OpenStreetMap: denenmedi
+W/StradaI18n( 2312): tr	TLS hazır (TLSv1.2), 118 kök
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): tr	2.47.1-prueba
+W/StradaI18n( 2312): tr	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): fr	mph
+W/StradaI18n( 2312): fr	Android Auto
+W/StradaI18n( 2312): fr	CarPlay
+W/StradaI18n( 2312): fr	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): fr	StradaOS
+W/StradaI18n( 2312): fr	Français
+W/StradaI18n( 2312): fr	Aucune
+W/StradaI18n( 2312): fr	Réel
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): fr	— / Bluetooth
+W/StradaI18n( 2312): fr	Canción de prueba — StradaOS
+W/StradaI18n( 2312): fr	Carátula de internet: apagada
+W/StradaI18n( 2312): fr	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): fr	Cancion de prueba
+W/StradaI18n( 2312): fr	SecurityException
+W/StradaI18n( 2312): fr	com.stradaos.launcher.debug
+W/StradaI18n( 2312): fr	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): fr	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): fr	Al encender: vuelta al inicio
+W/StradaI18n( 2312): fr	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): fr	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): fr	Cuadros por segundo en movimiento (2D): 32
+W/StradaI18n( 2312): fr	OpenTopoMap
+W/StradaI18n( 2312): fr	OpenStreetMap
+W/StradaI18n( 2312): fr	Android 14 (API 34)
+W/StradaI18n( 2312): fr	Autorisation de position : oui
+W/StradaI18n( 2312): fr	GPS de l'appareil : activé · position par le réseau : désactivée
+W/StradaI18n( 2312): fr	Dernier signal : il y a 0 s
+W/StradaI18n( 2312): fr	Recherche depuis 14 min
+W/StradaI18n( 2312): fr	Satellites : 6 visibles · 0 utilisés
+W/StradaI18n( 2312): fr	Position : 4.65330, -74.08360
+W/StradaI18n( 2312): fr	Zoom : 17
+W/StradaI18n( 2312): fr	Carte hors ligne : aucune
+W/StradaI18n( 2312): fr	Fournisseur : OSM Allemagne
+W/StradaI18n( 2312): fr	Trafic en direct : inactif
+W/StradaI18n( 2312): fr	Tuiles téléchargées : 24 · en cache : 24
+W/StradaI18n( 2312): fr	Erreurs consécutives : 0
+W/StradaI18n( 2312): fr	Dernière erreur : —
+W/StradaI18n( 2312): fr	Sources testées :
+W/StradaI18n( 2312): fr	OSM Allemagne
+W/StradaI18n( 2312): fr	OSM Allemagne 
+W/StradaI18n( 2312): fr	OSM France
+W/StradaI18n( 2312): fr	OSM France 
+W/StradaI18n( 2312): fr	non testée
+W/StradaI18n( 2312): fr	OSM Humanitaire
+W/StradaI18n( 2312): fr	OSM Humanitaire 
+W/StradaI18n( 2312): fr	OpenTopoMap 
+W/StradaI18n( 2312): fr	Esri gris foncé
+W/StradaI18n( 2312): fr	Esri gris foncé 
+W/StradaI18n( 2312): fr	OpenStreetMap 
+W/StradaI18n( 2312): fr	TLS prêt (TLSv1.2), 118 racines
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): fr	2.47.1-prueba
+W/StradaI18n( 2312): fr	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): zh	mph
+W/StradaI18n( 2312): zh	Android Auto
+W/StradaI18n( 2312): zh	CarPlay
+W/StradaI18n( 2312): zh	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): zh	StradaOS
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): zh	— / Bluetooth
+W/StradaI18n( 2312): zh	Canción de prueba — StradaOS
+W/StradaI18n( 2312): zh	Carátula de internet: apagada
+W/StradaI18n( 2312): zh	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): zh	Cancion de prueba
+W/StradaI18n( 2312): zh	SecurityException
+W/StradaI18n( 2312): zh	com.stradaos.launcher.debug
+W/StradaI18n( 2312): zh	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): zh	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): zh	Al encender: vuelta al inicio
+W/StradaI18n( 2312): zh	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): zh	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): zh	Cuadros por segundo en movimiento (2D): 29
+W/StradaI18n( 2312): zh	OpenTopoMap
+W/StradaI18n( 2312): zh	OpenStreetMap
+W/StradaI18n( 2312): zh	Android 14 (API 34)
+W/StradaI18n( 2312): zh	• OpenTopoMap：未尝试
+W/StradaI18n( 2312): zh	• Esri 深灰：未尝试
+W/StradaI18n( 2312): zh	• OpenStreetMap：未尝试
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): zh	2.47.1-prueba
+W/StradaI18n( 2312): zh	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+E/GnssPsdsDownloader(  504): No Long-Term PSDS servers were specified in the GnssConfiguration
+W/StradaI18n( 2312): hu	mph
+W/StradaI18n( 2312): hu	Android Auto
+W/StradaI18n( 2312): hu	CarPlay
+W/StradaI18n( 2312): hu	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): hu	StradaOS
+W/StradaI18n( 2312): hu	Magyar
+W/StradaI18n( 2312): hu	Nincs
+W/StradaI18n( 2312): hu	Valós
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): hu	— / Bluetooth
+W/StradaI18n( 2312): hu	Canción de prueba — StradaOS
+W/StradaI18n( 2312): hu	Carátula de internet: apagada
+W/StradaI18n( 2312): hu	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): hu	Cancion de prueba
+W/StradaI18n( 2312): hu	SecurityException
+W/StradaI18n( 2312): hu	com.stradaos.launcher.debug
+W/StradaI18n( 2312): hu	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): hu	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): hu	Al encender: vuelta al inicio
+W/StradaI18n( 2312): hu	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): hu	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): hu	Cuadros por segundo en movimiento (2D): 33
+W/StradaI18n( 2312): hu	OpenTopoMap
+W/StradaI18n( 2312): hu	OpenStreetMap
+W/StradaI18n( 2312): hu	Android 14 (API 34)
+W/StradaI18n( 2312): hu	Helymeghatározási engedély: igen
+W/StradaI18n( 2312): hu	Fejegység GPS: be · hálózati hely: ki
+W/StradaI18n( 2312): hu	Utolsó jel: 0 mp-e
+W/StradaI18n( 2312): hu	15 perce keres
+W/StradaI18n( 2312): hu	Műholdak: 6 látható · 0 használatban
+W/StradaI18n( 2312): hu	Pozíció: 4.65330, -74.08360
+W/StradaI18n( 2312): hu	Nagyítás: 17
+W/StradaI18n( 2312): hu	Offline térkép: nincs
+W/StradaI18n( 2312): hu	Szolgáltató: OSM Németország
+W/StradaI18n( 2312): hu	Élő forgalom: inaktív
+W/StradaI18n( 2312): hu	Letöltött csempék: 24 · gyorsítótárban: 24
+W/StradaI18n( 2312): hu	Egymás utáni hibák: 0
+W/StradaI18n( 2312): hu	Utolsó hiba: —
+W/StradaI18n( 2312): hu	Kipróbált források:
+W/StradaI18n( 2312): hu	OSM Németország
+W/StradaI18n( 2312): hu	• OSM Németország: OK
+W/StradaI18n( 2312): hu	OSM Franciaország
+W/StradaI18n( 2312): hu	nem kipróbált
+W/StradaI18n( 2312): hu	• OSM Franciaország: nem kipróbált
+W/StradaI18n( 2312): hu	OSM Humanitárius
+W/StradaI18n( 2312): hu	• OSM Humanitárius: nem kipróbált
+W/StradaI18n( 2312): hu	• OpenTopoMap: nem kipróbált
+W/StradaI18n( 2312): hu	Esri sötétszürke
+W/StradaI18n( 2312): hu	• Esri sötétszürke: nem kipróbált
+W/StradaI18n( 2312): hu	• OpenStreetMap: nem kipróbált
+W/StradaI18n( 2312): hu	TLS kész (TLSv1.2), 118 gyökér
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): hu	2.47.1-prueba
+W/StradaI18n( 2312): hu	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): pl	mph
+W/StradaI18n( 2312): pl	Android Auto
+W/StradaI18n( 2312): pl	CarPlay
+W/StradaI18n( 2312): pl	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): pl	StradaOS
+W/StradaI18n( 2312): pl	Polski
+W/StradaI18n( 2312): pl	Brak
+W/StradaI18n( 2312): pl	Rzeczywisty
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): pl	— / Bluetooth
+W/StradaI18n( 2312): pl	Canción de prueba — StradaOS
+W/StradaI18n( 2312): pl	Carátula de internet: apagada
+W/StradaI18n( 2312): pl	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): pl	Cancion de prueba
+W/StradaI18n( 2312): pl	SecurityException
+W/StradaI18n( 2312): pl	com.stradaos.launcher.debug
+W/StradaI18n( 2312): pl	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): pl	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): pl	Al encender: vuelta al inicio
+W/StradaI18n( 2312): pl	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): pl	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): pl	Cuadros por segundo en movimiento (2D): 28
+W/StradaI18n( 2312): pl	OpenTopoMap
+W/StradaI18n( 2312): pl	OpenStreetMap
+W/StradaI18n( 2312): pl	Android 14 (API 34)
+W/StradaI18n( 2312): pl	Uprawnienie do lokalizacji: tak
+W/StradaI18n( 2312): pl	GPS jednostki głównej: włączone · lokalizacja na podstawie sieci: wyłączone
+W/StradaI18n( 2312): pl	Ostatni sygnał: 0 s temu
+W/StradaI18n( 2312): pl	Wyszukiwanie trwa 15 min
+W/StradaI18n( 2312): pl	Satelity: 6 widocznych · 0 w użyciu
+W/StradaI18n( 2312): pl	Pozycja: 4.65330, -74.08360
+W/StradaI18n( 2312): pl	Powiększenie: 17
+W/StradaI18n( 2312): pl	Mapa offline: brak
+W/StradaI18n( 2312): pl	Dostawca: OSM Niemcy
+W/StradaI18n( 2312): pl	Ruch na żywo: nieaktywny
+W/StradaI18n( 2312): pl	Pobrane kafelki: 24 · w pamięci podręcznej: 24
+W/StradaI18n( 2312): pl	Kolejne błędy: 0
+W/StradaI18n( 2312): pl	Ostatni błąd: —
+W/StradaI18n( 2312): pl	Sprawdzone źródła:
+W/StradaI18n( 2312): pl	OSM Niemcy
+W/StradaI18n( 2312): pl	• OSM Niemcy: OK
+W/StradaI18n( 2312): pl	OSM Francja
+W/StradaI18n( 2312): pl	nie sprawdzono
+W/StradaI18n( 2312): pl	• OSM Francja: nie sprawdzono
+W/StradaI18n( 2312): pl	OSM Humanitarian
+W/StradaI18n( 2312): pl	• OSM Humanitarian: nie sprawdzono
+W/StradaI18n( 2312): pl	• OpenTopoMap: nie sprawdzono
+W/StradaI18n( 2312): pl	Esri ciemnoszary
+W/StradaI18n( 2312): pl	• Esri ciemnoszary: nie sprawdzono
+W/StradaI18n( 2312): pl	• OpenStreetMap: nie sprawdzono
+W/StradaI18n( 2312): pl	TLS gotowe (TLSv1.2), 118 certyfikatów głównych
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): pl	2.47.1-prueba
+W/StradaI18n( 2312): pl	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ru	mph
+W/StradaI18n( 2312): ru	Android Auto
+W/StradaI18n( 2312): ru	CarPlay
+W/StradaI18n( 2312): ru	Bluetooth
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ru	StradaOS
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ru	— / Bluetooth
+W/StradaI18n( 2312): ru	Canción de prueba — StradaOS
+W/StradaI18n( 2312): ru	Carátula de internet: apagada
+W/StradaI18n( 2312): ru	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 2312): ru	Cancion de prueba
+W/StradaI18n( 2312): ru	SecurityException
+W/StradaI18n( 2312): ru	com.stradaos.launcher.debug
+W/StradaI18n( 2312): ru	Al encender: ▶ a com.android.settings
+W/StradaI18n( 2312): ru	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 2312): ru	Al encender: vuelta al inicio
+W/StradaI18n( 2312): ru	Android Auto: Cancion de prueba
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ru	Vista: 2D · teselas en el último cuadro: 24
+W/StradaI18n( 2312): ru	Cuadros por segundo en movimiento (2D): 26
+W/StradaI18n( 2312): ru	OpenTopoMap
+W/StradaI18n( 2312): ru	OpenStreetMap
+W/StradaI18n( 2312): ru	Android 14 (API 34)
+W/StradaI18n( 2312): ru	• OpenTopoMap: не проверялось
+W/StradaI18n( 2312): ru	Esri тёмно-серая
+W/StradaI18n( 2312): ru	• Esri тёмно-серая: не проверялось
+W/StradaI18n( 2312): ru	• OpenStreetMap: не проверялось
+E/audit   (    0): rate limit exceeded
+W/StradaI18n( 2312): ru	2.47.1-prueba
+W/StradaI18n( 2312): ru	github.com/lordnordic-debug/StradaOS\nlordnordic-debug.github.io/StradaOS
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
+E/audit   (    0): rate limit exceeded
