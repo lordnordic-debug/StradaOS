@@ -1,0 +1,779 @@
+--------- beginning of /dev/log/main
+I/DEBUG   ( 1143): debuggerd: Dec 18 2019 18:32:46
+--------- beginning of /dev/log/system
+E/AudioMixer( 1148): unable to find downmix effect
+E/SurfaceFlinger( 1145): ro.sf.lcd_density must be defined as a build property
+E/BandwidthController( 1142): runIptablesCmd(): failed /system/bin/iptables -A bw_INPUT -m owner --socket-exists res=256
+E/BandwidthController( 1142): runIptablesCmd(): failed /system/bin/ip6tables -A bw_INPUT -m owner --socket-exists res=256
+I/dalvikvm( 1146): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1146): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1146): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1146): threadid=1: recursive native library load attempt (/system/lib/libwebcore.so)
+E/PhonePolicy( 1146): Could not preload class for phone policy: com.android.internal.policy.impl.PhoneWindow$ContextMenuCallback
+I/dalvikvm( 1146): System server process 1374 has been created
+E/BatteryService( 1374): usbOnlinePath not found
+E/BatteryService( 1374): batteryVoltagePath not found
+E/BatteryService( 1374): batteryTemperaturePath not found
+E/PowerManagerService-JNI( 1374): Couldn't load power module (No such file or directory)
+E/SQLiteLog( 1374): (1) no such table: secure
+E/libsuspend( 1374): Error opening /sys/power/autosleep: No such file or directory
+E/SoundPool( 1374): error loading /system/media/audio/ui/Lock.ogg
+E/SoundPool( 1374): error loading /system/media/audio/ui/Unlock.ogg
+E/EventHub( 1374): could not get driver version for /dev/input/mouse0, Not a typewriter
+E/Trace   ( 1374): error opening trace file: Permission denied (13)
+E/CommandListener( 1142): Failed to open /proc/sys/net/ipv6/conf/wlan0/disable_ipv6: No such file or directory
+E/WifiStateMachine( 1374): Failed to disable IPv6: java.lang.IllegalStateException: command '1 interface ipv6 wlan0 disable' failed with '400 1 Failed to change IPv6 state (No such file or directory)'
+E/MobileDataStateTracker( 1374): default: Ignoring feature request because could not acquire PhoneService
+E/MobileDataStateTracker( 1374): default: Could not enable APN type "default"
+E/EventHub( 1374): could not get driver version for /dev/input/mice, Not a typewriter
+E/SQLiteLog( 1374): (1) no such table: locksettings
+E/Trace   ( 1436): error opening trace file: Permission denied (13)
+E/Trace   ( 1145): error opening trace file: Permission denied (13)
+E/Trace   ( 1449): error opening trace file: Permission denied (13)
+E/Trace   ( 1463): error opening trace file: Permission denied (13)
+E/Trace   ( 1476): error opening trace file: Permission denied (13)
+E/Trace   ( 1490): error opening trace file: Permission denied (13)
+E/ThrottleService( 1374): Error reading data file
+E/Trace   ( 1507): error opening trace file: Permission denied (13)
+E/Trace   ( 1523): error opening trace file: Permission denied (13)
+E/ActivityThread( 1490): Failed to find provider info for com.android.inputmethod.latin.dictionarypack
+E/BinaryDictionaryGetter( 1490): Could not find a dictionary pack
+E/Trace   ( 1543): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/Trace   ( 1576): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/Trace   ( 1590): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/Trace   ( 1608): error opening trace file: Permission denied (13)
+E/Trace   ( 1620): error opening trace file: Permission denied (13)
+E/GoogleSettings( 1590): Can't set key use_location_for_services in content://com.google.settings/partner
+E/GoogleSettings( 1590): java.lang.IllegalArgumentException: Unknown URL content://com.google.settings/partner
+E/GoogleSettings( 1590): 	at android.content.ContentResolver.insert(ContentResolver.java:860)
+E/GoogleSettings( 1590): 	at com.google.android.gsf.GoogleSettingsContract$NameValueTable.putString(GoogleSettingsContract.java:53)
+E/GoogleSettings( 1590): 	at com.google.android.gsf.GoogleSettingsContract$Partner.putString(GoogleSettingsContract.java:124)
+E/GoogleSettings( 1590): 	at com.google.android.gsf.GoogleSettingsContract$Partner.putInt(GoogleSettingsContract.java:136)
+E/GoogleSettings( 1590): 	at com.google.android.gsf.UseLocationForServices.setUseLocationForServices(UseLocationForServices.java:115)
+E/GoogleSettings( 1590): 	at com.android.sdksetup.DefaultActivity.onCreate(DefaultActivity.java:51)
+E/GoogleSettings( 1590): 	at android.app.Activity.performCreate(Activity.java:5008)
+E/GoogleSettings( 1590): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1079)
+E/GoogleSettings( 1590): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2023)
+E/GoogleSettings( 1590): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:2084)
+E/GoogleSettings( 1590): 	at android.app.ActivityThread.access$600(ActivityThread.java:130)
+E/GoogleSettings( 1590): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1195)
+E/GoogleSettings( 1590): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/GoogleSettings( 1590): 	at android.os.Looper.loop(Looper.java:137)
+E/GoogleSettings( 1590): 	at android.app.ActivityThread.main(ActivityThread.java:4745)
+E/GoogleSettings( 1590): 	at java.lang.reflect.Method.invokeNative(Native Method)
+E/GoogleSettings( 1590): 	at java.lang.reflect.Method.invoke(Method.java:511)
+E/GoogleSettings( 1590): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:786)
+E/GoogleSettings( 1590): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:553)
+E/GoogleSettings( 1590): 	at dalvik.system.NativeStart.main(Native Method)
+E/ActivityThread( 1590): Failed to find provider info for com.google.settings
+E/ThrottleService( 1374): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/ThrottleService( 1374): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/ThrottleService( 1374): Error reading data file
+E/ThrottleService( 1374): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/Trace   ( 1683): error opening trace file: Permission denied (13)
+E/Trace   ( 1706): error opening trace file: Permission denied (13)
+E/Trace   ( 1731): error opening trace file: Permission denied (13)
+E/SoundPool( 1374): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1374): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1374): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1374): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1374): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1374): error loading /system/media/audio/ui/KeypressStandard.ogg
+E/SoundPool( 1374): error loading /system/media/audio/ui/KeypressSpacebar.ogg
+E/SoundPool( 1374): error loading /system/media/audio/ui/KeypressDelete.ogg
+E/SoundPool( 1374): error loading /system/media/audio/ui/KeypressReturn.ogg
+E/Trace   ( 1742): error opening trace file: Permission denied (13)
+E/Trace   ( 1773): error opening trace file: Permission denied (13)
+E/Trace   ( 1799): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SQLiteLog( 1706): (1) no such table: files
+E/WVMExtractor( 1148): Failed to open libwvm.so
+E/WVMExtractor( 1148): Failed to open libwvm.so
+E/Trace   ( 1840): error opening trace file: Permission denied (13)
+E/WVMExtractor( 1148): Failed to open libwvm.so
+E/MetadataRetrieverClient( 1148): failed to extract an album art
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SQLiteLog( 1706): (1) no such table: album_info
+E/MediaScannerService( 1706): Exception in handleMessage
+E/MediaScannerService( 1706): android.database.sqlite.SQLiteConstraintException: column time is not unique (code 19)
+E/MediaScannerService( 1706): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForChangedRowCount(Native Method)
+E/MediaScannerService( 1706): 	at android.database.sqlite.SQLiteConnection.executeForChangedRowCount(SQLiteConnection.java:727)
+E/MediaScannerService( 1706): 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:754)
+E/MediaScannerService( 1706): 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:64)
+E/MediaScannerService( 1706): 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:1665)
+E/MediaScannerService( 1706): 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:1644)
+E/MediaScannerService( 1706): 	at com.android.providers.media.MediaProvider.logToDb(MediaProvider.java:1738)
+E/MediaScannerService( 1706): 	at com.android.providers.media.MediaProvider.delete(MediaProvider.java:3744)
+E/MediaScannerService( 1706): 	at android.content.ContentProvider$Transport.delete(ContentProvider.java:228)
+E/MediaScannerService( 1706): 	at android.content.ContentResolver.delete(ContentResolver.java:956)
+E/MediaScannerService( 1706): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:109)
+E/MediaScannerService( 1706): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:49)
+E/MediaScannerService( 1706): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:261)
+E/MediaScannerService( 1706): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/MediaScannerService( 1706): 	at android.os.Looper.loop(Looper.java:137)
+E/MediaScannerService( 1706): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:183)
+E/MediaScannerService( 1706): 	at java.lang.Thread.run(Thread.java:856)
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 1861): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 1879): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 1891): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/Trace   ( 1926): error opening trace file: Permission denied (13)
+I/dalvikvm( 1939): DexOpt: access denied from Lcom/stradaos/launcher/NotifArt; to field Landroid/app/Notification;.extras
+I/AndroidRuntime( 1917): NOTE: attach of thread 'Binder_3' failed
+E/Trace   ( 1941): error opening trace file: Permission denied (13)
+I/AndroidRuntime( 1960): NOTE: attach of thread 'Binder_1' failed
+E/Trace   ( 1968): error opening trace file: Permission denied (13)
+I/dalvikvm( 1968): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupRestore
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 4784: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1968): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupSave
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 4784: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1968): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.btExport
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 4784: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1968): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.chooseMapToDownload
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 4784: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/dalvikvm( 1968): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.gpsState
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 4784: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+W/dalvikvm( 1968): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (193)
+W/dalvikvm( 1968): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+E/dalvikvm( 1968): Could not find class 'com.stradaos.launcher.MediaListener', referenced from method com.stradaos.launcher.Main.notifAccessAdb
+W/dalvikvm( 1968): VFY: unable to resolve const-class 1314 (Lcom/stradaos/launcher/MediaListener;) in Lcom/stradaos/launcher/Main;
+I/dalvikvm( 1968): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.pickMapFile
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 4784: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+W/dalvikvm( 1968): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (193)
+W/dalvikvm( 1968): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1968): VFY: unable to resolve static field 3254 (connected) in Lcom/stradaos/launcher/MediaListener;
+W/dalvikvm( 1968): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (193)
+W/dalvikvm( 1968): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1968): VFY: unable to resolve static field 3254 (connected) in Lcom/stradaos/launcher/MediaListener;
+I/dalvikvm( 1968): Could not find method android.widget.FrameLayout.setElevation, referenced from method com.stradaos.launcher.Main.videoMode
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 884: Landroid/widget/FrameLayout;.setElevation (F)V
+W/dalvikvm( 1968): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (193)
+W/dalvikvm( 1968): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1968): VFY: unable to resolve static field 3254 (connected) in Lcom/stradaos/launcher/MediaListener;
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/dalvikvm( 1968): Could not find method android.os.StatFs.getAvailableBytes, referenced from method com.stradaos.launcher.MapDownload.free
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 624: Landroid/os/StatFs;.getAvailableBytes ()J
+I/dalvikvm( 1968): DexOpt: access denied from Lcom/stradaos/launcher/NotifArt; to field Landroid/app/Notification;.extras
+W/dalvikvm( 1968): VFY: unable to resolve instance field 11
+I/dalvikvm( 1968): Could not find method android.speech.tts.TextToSpeech.speak, referenced from method com.stradaos.launcher.Nav.doSpeak
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 649: Landroid/speech/tts/TextToSpeech;.speak (Ljava/lang/CharSequence;ILandroid/os/Bundle;Ljava/lang/String;)I
+I/dalvikvm( 1968): Could not find method android.content.Context.getExternalFilesDirs, referenced from method com.stradaos.launcher.Backup.appDirs
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 116: Landroid/content/Context;.getExternalFilesDirs (Ljava/lang/String;)[Ljava/io/File;
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+W/StradaI18n( 1968): en	mph
+W/StradaI18n( 1968): en	Android Auto
+W/StradaI18n( 1968): en	CarPlay
+E/SurfaceFlinger( 1145): GL error 0x0502
+W/StradaI18n( 1968): en	Bluetooth
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 2027): NOTE: attach of thread 'Binder_3' failed
+I/dalvikvm( 1968): Could not find method android.app.NotificationManager.getNotificationChannel, referenced from method com.stradaos.launcher.ObdService.build
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 63: Landroid/app/NotificationManager;.getNotificationChannel (Ljava/lang/String;)Landroid/app/NotificationChannel;
+I/dalvikvm( 1968): Could not find method android.content.Context.startForegroundService, referenced from method com.stradaos.launcher.ObdService.start
+W/dalvikvm( 1968): VFY: unable to resolve virtual method 128: Landroid/content/Context;.startForegroundService (Landroid/content/Intent;)Landroid/content/ComponentName;
+E/ThrottleService( 1374): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+I/AndroidRuntime( 2054): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2133): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2163): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2176): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2206): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2219): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2264): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2310): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2340): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2353): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2382): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2395): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2416): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 2427): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2440): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2464): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2508): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2531): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2553): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2576): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2599): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2621): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 2655): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 2690): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2716): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2736): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2760): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2824): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 2858): NOTE: attach of thread 'Binder_3' failed
+E/WifiStateMachine( 1374): Error! unhandled message{ what=131157 when=0 }
+I/AndroidRuntime( 2884): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2916): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2938): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2967): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 3000): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 3014): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 3032): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3054): NOTE: attach of thread 'Binder_1' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3082): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3112): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 3156): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3178): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3266): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3288): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 3310): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3332): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3362): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3384): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3414): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3436): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3458): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3510): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3532): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3562): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3592): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3623): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3645): NOTE: attach of thread 'Binder_1' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 3659): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 3677): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 3693): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 3711): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3742): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3764): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3795): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3818): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3847): NOTE: attach of thread 'Binder_1' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3898): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3920): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 3951): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 3982): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 4035): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4057): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4080): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 4109): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4132): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 4155): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 4184): NOTE: attach of thread 'Binder_1' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 4325): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 4356): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 4387): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+E/ThrottleService( 1374): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 4510): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 4557): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 4586): NOTE: attach of thread 'Binder_3' failed
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+I/AndroidRuntime( 4617): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/OMXNodeInstance( 1968): OMX_GetExtensionIndex failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 4648): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4670): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4692): NOTE: attach of thread 'Binder_3' failed
+E/WifiStateMachine( 1374): Error! unhandled message{ what=131156 when=0 }
+I/AndroidRuntime( 4715): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 4738): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4780): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4798): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4821): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4844): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4867): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4913): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4936): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4959): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 4982): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5016): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5039): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5085): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5154): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5177): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5200): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5221): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5242): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5288): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5309): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5332): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5353): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 5395): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5418): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5441): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5464): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5487): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5510): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 5566): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5588): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+E/SurfaceFlinger( 1145): GL error 0x0502
+I/AndroidRuntime( 5644): NOTE: attach of thread 'Binder_3' failed
