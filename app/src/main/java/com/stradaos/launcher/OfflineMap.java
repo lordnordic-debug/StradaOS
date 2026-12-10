@@ -369,7 +369,50 @@ public class OfflineMap {
 
     private static final class Data {
         final ArrayList<W> ways = new ArrayList<W>();
-        final ArrayList<Object[]> places = new ArrayList<Object[]>();   // {nombre, x, y, rango}
+        final ArrayList<Object[]> places = new ArrayList<Object[]>();   // {nombre, x, y, rango, esPoi}
+    }
+
+    static final class RoadLabel {
+        final String name;
+        final int roadClass;
+        final float[] pts;   // coordenadas normalizadas [0..1] de la tesela (x0,y0,x1,y1...)
+        RoadLabel(String name, int roadClass, float[] pts) {
+            this.name = name;
+            this.roadClass = roadClass;
+            this.pts = pts;
+        }
+    }
+
+    static final class PlaceLabel {
+        final String name;
+        final float x, y;    // coordenadas normalizadas [0..1] de la tesela
+        final int rank;
+        final boolean isPoi;
+        PlaceLabel(String name, float x, float y, int rank, boolean isPoi) {
+            this.name = name;
+            this.x = x;
+            this.y = y;
+            this.rank = rank;
+            this.isPoi = isPoi;
+        }
+    }
+
+    static final class TileLabels {
+        final RoadLabel[] roads;
+        final PlaceLabel[] places;
+        TileLabels(RoadLabel[] roads, PlaceLabel[] places) {
+            this.roads = roads;
+            this.places = places;
+        }
+    }
+
+    static final class RenderResult {
+        final Bitmap bitmap;
+        final TileLabels labels;
+        RenderResult(Bitmap bitmap, TileLabels labels) {
+            this.bitmap = bitmap;
+            this.labels = labels;
+        }
     }
 
     private Data read(int z, int x, int y, float size) throws IOException {
@@ -423,13 +466,15 @@ public class OfflineMap {
         firstWay += b.p;
         if (firstWay > b.d.length) return;
         int[] tagIds = new int[16];
-        // POI: solo nombres de lugares (ciudad, barrio…)
+        // POI: lugares (ciudad, barrio…) y POIs principales
         for (int i = 0; i < pois; i++) {
             if (debug) b.str(32);
             double la = tLat + b.svar() / 1e6, lo = tLon + b.svar() / 1e6;
             int sp = b.byte8();
             int nt = sp & 0x0f;
             int rank = 0;
+            int poiRank = 0;
+            int poiMinZ = 0;
             for (int t = 0; t < nt; t++) {
                 int id = b.uvar();
                 if (id < 0 || id >= poiK.length) return;
@@ -437,20 +482,39 @@ public class OfflineMap {
             }
             for (int t = 0; t < nt; t++) {
                 int id = tagIds[t];
-                skipVarValue(b, poiV[id], poiK[id]);
-                if ("place".equals(poiK[id])) {
-                    String v = poiV[id];
+                String k = poiK[id], v = poiV[id];
+                skipVarValue(b, v, k);
+                if ("place".equals(k)) {
                     rank = "city".equals(v) ? 5 : "town".equals(v) ? 4 : "village".equals(v) || "suburb".equals(v) ? 3
                             : "neighbourhood".equals(v) || "quarter".equals(v) ? 2 : "hamlet".equals(v) ? 1 : 0;
+                } else if (rank == 0) {
+                    if (("amenity".equals(k) && ("hospital".equals(v) || "fuel".equals(v)
+                            || "place_of_worship".equals(v) || "university".equals(v) || "college".equals(v)))
+                            || ("shop".equals(k) && ("mall".equals(v) || "supermarket".equals(v)))
+                            || ("leisure".equals(k) && ("park".equals(v) || "stadium".equals(v) || "garden".equals(v)))) {
+                        poiRank = 1;
+                        poiMinZ = 15;
+                    } else if (poiMinZ == 0 && (("amenity".equals(k) && ("school".equals(v) || "restaurant".equals(v)
+                            || "cafe".equals(v) || "fast_food".equals(v) || "bank".equals(v) || "pharmacy".equals(v)
+                            || "cinema".equals(v) || "police".equals(v)))
+                            || ("shop".equals(k) && "department_store".equals(v))
+                            || ("tourism".equals(k) && ("hotel".equals(v) || "attraction".equals(v) || "museum".equals(v))))) {
+                        poiRank = 0;
+                        poiMinZ = 16;
+                    }
                 }
             }
             int fb = b.byte8();
             String name = (fb & 0x80) != 0 ? local(b.str()) : null;
             if ((fb & 0x40) != 0) b.str();
             if ((fb & 0x20) != 0) b.svar();
-            if (rank > 0 && name != null) {
-                int minZ = rank >= 4 ? 0 : rank == 3 ? 13 : 15;
-                if (z >= minZ) out.places.add(new Object[]{name, (float) ((lonX(lo, z) - x) * size), (float) ((latY(la, z) - y) * size), rank});
+            if (name != null) {
+                if (rank > 0) {
+                    int minZ = rank >= 4 ? 0 : rank == 3 ? 13 : 15;
+                    if (z >= minZ) out.places.add(new Object[]{name, (float) ((lonX(lo, z) - x) * size), (float) ((latY(la, z) - y) * size), rank, Boolean.FALSE});
+                } else if (poiMinZ > 0 && z >= poiMinZ) {
+                    out.places.add(new Object[]{name, (float) ((lonX(lo, z) - x) * size), (float) ((latY(la, z) - y) * size), poiRank, Boolean.TRUE});
+                }
             }
         }
         if (b.p > firstWay) return;
@@ -632,6 +696,26 @@ public class OfflineMap {
         long t0 = System.currentTimeMillis();
         Data d = read(z, x, y, size);
         Palette pal = palette(light, bright);
+        Bitmap bmp = renderGeometry(d, z, size, pal);
+        drawLabels(new Canvas(bmp), d, z, size, size / 256f, pal);
+        rendered++;
+        renderMs += System.currentTimeMillis() - t0;
+        return bmp;
+    }
+
+    /** Dibuja la geometría en mapa de bits y devuelve etiquetas vectoriales para pantalla. */
+    RenderResult renderWithLabels(int z, int x, int y, int size, boolean light, int bright) throws IOException {
+        long t0 = System.currentTimeMillis();
+        Data d = read(z, x, y, size);
+        Palette pal = palette(light, bright);
+        Bitmap bmp = renderGeometry(d, z, size, pal);
+        TileLabels labels = buildTileLabels(d, z, size);
+        rendered++;
+        renderMs += System.currentTimeMillis() - t0;
+        return new RenderResult(bmp, labels);
+    }
+
+    private Bitmap renderGeometry(Data d, int z, int size, Palette pal) {
         Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.RGB_565);
         Canvas c = new Canvas(bmp);
         c.drawColor(pal.land);
@@ -706,11 +790,89 @@ public class OfflineMap {
             i = j;
         }
         line.setAlpha(255);
-
-        drawLabels(c, d, z, size, k, pal);
-        rendered++;
-        renderMs += System.currentTimeMillis() - t0;
         return bmp;
+    }
+
+    private TileLabels buildTileLabels(Data d, int z, int size) {
+        float inv = 1f / size;
+        ArrayList<RoadLabel> roadList = new ArrayList<RoadLabel>();
+        if (z >= 14) {
+            final ArrayList<Object[]> cands = new ArrayList<Object[]>(); // {name, roadClass, len, pts}
+            float minB = -0.15f * size, maxB = 1.15f * size;
+            float minLen = 0.14f * size;
+            for (W w : d.ways) {
+                if (w.kind < ROAD || w.name == null) continue;
+                int rc = w.kind - ROAD;
+                if (z < 15 && rc < 6) continue;
+                for (float[] p : w.pts) {
+                    if (p.length < 4) continue;
+                    float len = 0f;
+                    int nPts = p.length / 2;
+                    for (int q = 1; q < nPts; q++) {
+                        float x0 = p[q * 2 - 2], y0 = p[q * 2 - 1];
+                        float x1 = p[q * 2], y1 = p[q * 2 + 1];
+                        boolean in0 = x0 >= minB && x0 <= maxB && y0 >= minB && y0 <= maxB;
+                        boolean in1 = x1 >= minB && x1 <= maxB && y1 >= minB && y1 <= maxB;
+                        if (in0 || in1) len += (float) Math.hypot(x1 - x0, y1 - y0);
+                    }
+                    if (len >= minLen) cands.add(new Object[]{w.name, rc, len, p});
+                }
+            }
+            Collections.sort(cands, new Comparator<Object[]>() {
+                public int compare(Object[] a, Object[] b) {
+                    int rcDiff = (Integer) b[1] - (Integer) a[1];
+                    if (rcDiff != 0) return rcDiff;
+                    return Float.compare((Float) b[2], (Float) a[2]);
+                }
+            });
+            HashMap<String, Integer> counts = new HashMap<String, Integer>();
+            for (Object[] cnd : cands) {
+                String name = (String) cnd[0];
+                Integer cnt = counts.get(name);
+                int n = cnt == null ? 0 : cnt;
+                if (n >= 2) continue;
+                counts.put(name, n + 1);
+                float[] raw = (float[]) cnd[3];
+                float[] norm = new float[raw.length];
+                for (int q = 0; q < raw.length; q++) norm[q] = raw[q] * inv;
+                roadList.add(new RoadLabel(name, (Integer) cnd[1], norm));
+            }
+        }
+
+        ArrayList<PlaceLabel> placeList = new ArrayList<PlaceLabel>();
+        for (Object[] pl : d.places) {
+            float px = (Float) pl[1], py = (Float) pl[2];
+            if (px < 0f || px >= size || py < 0f || py >= size) continue;
+            boolean isPoi = pl.length > 4 && Boolean.TRUE.equals(pl[4]);
+            placeList.add(new PlaceLabel((String) pl[0], px * inv, py * inv, (Integer) pl[3], isPoi));
+        }
+        if (z >= 15) {
+            float minSpan = 0.08f * size;
+            for (W w : d.ways) {
+                if (w.kind != GREEN || w.name == null || w.pts.length == 0 || w.pts[0].length < 6) continue;
+                float[] ring = w.pts[0];
+                float minx = Float.MAX_VALUE, miny = Float.MAX_VALUE, maxx = -Float.MAX_VALUE, maxy = -Float.MAX_VALUE;
+                for (int q = 0; q < ring.length; q += 2) {
+                    float vx = ring[q], vy = ring[q + 1];
+                    if (vx < minx) minx = vx;
+                    if (vx > maxx) maxx = vx;
+                    if (vy < miny) miny = vy;
+                    if (vy > maxy) maxy = vy;
+                }
+                if (maxx - minx < minSpan && maxy - miny < minSpan) continue;
+                float cx = (minx + maxx) * 0.5f, cy = (miny + maxy) * 0.5f;
+                if (cx >= 0f && cx < size && cy >= 0f && cy < size) {
+                    placeList.add(new PlaceLabel(w.name, cx * inv, cy * inv, 1, true));
+                }
+            }
+        }
+        Collections.sort(placeList, new Comparator<PlaceLabel>() {
+            public int compare(PlaceLabel a, PlaceLabel b) {
+                if (a.isPoi != b.isPoi) return a.isPoi ? 1 : -1;
+                return b.rank - a.rank;
+            }
+        });
+        return new TileLabels(roadList.toArray(new RoadLabel[0]), placeList.toArray(new PlaceLabel[0]));
     }
 
     private static void addPoly(Path path, float[] p, boolean close) {
@@ -796,6 +958,7 @@ public class OfflineMap {
         Paint bhalo = new Paint(halo);
         bhalo.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         for (Object[] pl : d.places) {
+            if (pl.length > 4 && Boolean.TRUE.equals(pl[4])) continue;
             String name = (String) pl[0];
             float px = (Float) pl[1], py = (Float) pl[2];
             int rank = (Integer) pl[3];
