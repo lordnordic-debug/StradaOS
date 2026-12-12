@@ -75,6 +75,7 @@ public class Main extends Activity {
     static boolean LIGHT;
     /** #86: modo del mapa (Ajustes → Mapa y clima → «Modo del mapa»); de fábrica igual que la interfaz. */
     static boolean MAP_LIGHT;
+    static int MAP_STYLE;   // 2.50 (#100): estilo del mapa que se ve ahora (MapStyle), el de día o el de noche
     static int RED_DARK = 0xFF2A1416;
 
     static final String PKG_HUR = "com.andrerinas.headunitrevived";
@@ -183,6 +184,8 @@ public class Main extends Activity {
     private long btPosMs = -1, btPosAt;
     private boolean posKnown;
     private String curOrigin;
+    private long otherAt;
+    static int btSameSkips;   // Diagnóstico del reproductor   // 2.50 (#103): última pista aceptada de una fuente que no es Bluetooth
     private BtBridge bt;
     private View gpsDot;
     private ImageView playIc;
@@ -1124,6 +1127,14 @@ public class Main extends Activity {
                 }
                 else if ("ocultar-limpiar".equals(v)) { prefs.edit().remove("hidden_apps").apply(); closeDrawer(); }
                 else if ("navegar-aqui".equals(v)) askNavHere(4.6097, -74.0817);   // 2.37: ventana del toque largo (PR #69)
+                else if (v.startsWith("estilo-mapa:")) {   // 2.50 (#100): estilo-mapa:DÍA:NOCHE (0 Clásico, 1 Limpio, 2 Medianoche, 3 Contraste)
+                    String[] stA = v.substring(12).split(":");
+                    SharedPreferences.Editor stEd = prefs.edit();
+                    try { stEd.putInt("map_style_day", Integer.parseInt(stA[0])); } catch (Throwable ignored) { }
+                    try { if (stA.length > 1) stEd.putInt("map_style_night", Integer.parseInt(stA[1])); } catch (Throwable ignored) { }
+                    stEd.apply();
+                    applyThemeNow(); applyAccent(); rebuild();
+                }
                 else if (v.startsWith("carro:")) {   // carro:abajo | carro:centro (#68)
                     boolean low = "abajo".equals(v.substring(6));
                     prefs.edit().putInt("map_car_pos", low ? 1 : 0).apply(); LiveMapView.carLow = low;
@@ -1229,7 +1240,8 @@ public class Main extends Activity {
                 else if (v.startsWith("vel-alerta:")) {
                     // «vel-alerta:100:110» = alerta a 100 km/h y velocidad simulada 110 (0 = quitar la simulación)
                     String[] a = v.substring(11).split(":");
-                    prefs.edit().putFloat("speed_warn_kmh", Float.parseFloat(a[0])).putBoolean("speed_warn_sound", false).apply();
+                    prefs.edit().putFloat("speed_warn_kmh", Float.parseFloat(a[0])).putBoolean("speed_warn_sound", false)
+                        .putInt("speed_warn_hide", a.length > 2 ? Integer.parseInt(a[2]) : 0).apply();   // 2.50: «vel-alerta:L:V:SEG»
                     float sim = a.length > 1 ? Float.parseFloat(a[1]) : 0;
                     speedSim = sim > 0 ? sim : Float.NaN;   // el GPS del emulador no la pisa mientras dure la prueba
                     showSpeed();
@@ -10726,11 +10738,20 @@ public class Main extends Activity {
     // sale arriba al centro un aviso rojo, encima de cualquier tema, y suena un pitido (si está activado) al pasarla y
     // cada 15 s mientras siga por encima. Se quita al bajar 3 por debajo. Es la velocidad que se ve (con la corrección
     // del velocímetro); no depende de la navegación ni de internet.
-    static final int[] WARN_KMH = {0, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130};
-    static final int[] WARN_MPH = {0, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80};
+    // 2.50 (#121, AL3MDHz): de 20 a 165 km/h (antes 40-130) y de 15 a 100 mph, de 5 en 5
+    static final int[] WARN_KMH = steps(20, 165);
+    static final int[] WARN_MPH = steps(15, 100);
+    // 2.50 (#121): la alerta se puede quitar sola (y deja de pitar) tras 30 s o 1 min por encima; vuelve al bajar y pasarla otra vez
+    static final int[] WARN_HIDE_S = {0, 30, 60};
     private TextView speedWarnTv;
-    private boolean speedWarnOn;
-    private long speedWarnBeepAt;
+    private boolean speedWarnOn, speedWarnGone;
+    private long speedWarnBeepAt, speedWarnSince;
+
+    private static int[] steps(int from, int to) {
+        int[] r = new int[(to - from) / 5 + 2];
+        for (int i = 1; i < r.length; i++) r[i] = from + (i - 1) * 5;
+        return r;
+    }
 
     /** Límite elegido en la unidad que se muestra (0 = apagada). Se guarda en km/h. */
     private int speedWarnLimit() {
@@ -10744,6 +10765,17 @@ public class Main extends Activity {
         boolean over = lim > 0 && (speedWarnOn ? v >= lim - 3 : v >= lim);
         if (!over) {
             speedWarnOn = false;
+            speedWarnGone = false;
+            if (speedWarnTv != null) speedWarnTv.setVisibility(View.GONE);
+            return;
+        }
+        long now0 = SystemClock.elapsedRealtime();
+        if (!speedWarnOn) speedWarnSince = now0;
+        int hideS = prefs.getInt("speed_warn_hide", 0);
+        if (speedWarnGone || (hideS > 0 && now0 - speedWarnSince > hideS * 1000L)) {
+            // ya se quitó sola: sin aviso ni pitido hasta que baje y la pase otra vez
+            speedWarnGone = true;
+            speedWarnOn = true;
             if (speedWarnTv != null) speedWarnTv.setVisibility(View.GONE);
             return;
         }
@@ -11060,6 +11092,18 @@ public class Main extends Activity {
             boolean aaPaused = Boolean.FALSE.equals(NotifArt.lastPlaying) || now - NotifArt.lastAt > 60000;
             if (t.clear || !aaPaused || !Boolean.TRUE.equals(t.playing)) return;
         }
+        // 2.50 (#103, RGalindo2004: pantalla HCN con Open Headunit): la pantalla avisa la canción de Android Auto (fuente
+        // «hcn») y el celular manda la misma por Bluetooth (AVRCP) cada segundo. La etiqueta saltaba entre «Open Headunit»
+        // y «Bluetooth». Si otra fuente ya muestra esa misma canción hace poco, Bluetooth solo aporta tiempo y estado.
+        if (!aaOwns && "bt".equals(t.origin) && !t.clear && curOrigin != null && !"bt".equals(curOrigin)
+                && t.title != null && sameTitle(t.title, curTitle) && now - otherAt < 60000) {
+            if (t.polled && Boolean.FALSE.equals(t.playing)) t.playing = null;
+            t.title = null;
+            t.source = null;
+            t.artist = null;
+            hasContent = false;
+            btSameSkips++;
+        }
         if (aaOwns && "bt".equals(t.origin)) {
             if (t.clear) return;
             if (t.polled && Boolean.FALSE.equals(t.playing)) t.playing = null; // estado local del servicio, no el real
@@ -11077,7 +11121,7 @@ public class Main extends Activity {
                 h.postDelayed(aaWait, 5000);
             }
         }
-        if (hasContent && !t.clear) curOrigin = t.origin;
+        if (hasContent && !t.clear) { curOrigin = t.origin; if (!"bt".equals(t.origin)) otherAt = now; }
         if (t.clear) {
             curOrigin = null;
             curTitle = curArtist = curSource = null;
@@ -11344,6 +11388,7 @@ public class Main extends Activity {
                 + "\nBluetooth del sistema (AVRCP): " + (NowPlaying.avrcpAt == 0 ? "ningún aviso"
                     : NowPlaying.avrcpCount + " avisos, el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.avrcpAt) / 1000)
                     + " s: " + NowPlaying.avrcpLast)
+                + (btSameSkips > 0 ? "\nBluetooth con la misma canción de otra fuente: " + btSameSkips : "")
                 + "\nApp Bluetooth conectada: " + (bt != null && bt.isConnected() ? "sí" : "no")
                 + "\nAudio Bluetooth automático: " + (clwBt ? (btAutoOn() ? "activado" : "desactivado") : "no aplica (otra marca)")
                 + (clwBt ? "" : "\nApp de música Bluetooth: " + (btMusicApp() != null ? btMusicApp().getPackageName() : "no encontrada")
@@ -11772,6 +11817,7 @@ public class Main extends Activity {
 
     private void applyAccent() {
         RED = prefs.getInt("accent", 0xFFFE3211);
+        Cobalto.acc = prefs.getBoolean("cobalto_accent", false) ? RED : 0;   // 2.50 (#130)
         int r = (RED >> 16) & 255, g = (RED >> 8) & 255, b = RED & 255;
         int br = (BG >> 16) & 255, bgc = (BG >> 8) & 255, bb = BG & 255, pct = LIGHT ? 16 : 18;
         RED_DARK = 0xFF000000 | ((r * pct / 100 + br * (100 - pct) / 100) << 16) | ((g * pct / 100 + bgc * (100 - pct) / 100) << 8) | (b * pct / 100 + bb * (100 - pct) / 100);
@@ -12286,6 +12332,7 @@ public class Main extends Activity {
         String mode = prefs.getString("theme", "dark");
         LIGHT = !themeDark(mode);
         MAP_LIGHT = mapLight();
+        MAP_STYLE = MAP_LIGHT ? MapStyle.day(prefs) : MapStyle.night(prefs);
         if (LIGHT) {
             BG = 0xFFE9ECF1; CARD = 0xFFFFFFFF; INNER = 0xFFF1F3F7; BTN = 0xFFE2E6EC; DOCK = 0xFFDDE1E8;
             TEXT = 0xFF14161B; MUTED = 0xFF6B7280; SOFT = 0xFF3A404C; CIRCLE = 0xFFFFFFFF; ICON = 0xFF2B303A;
@@ -12319,7 +12366,7 @@ public class Main extends Activity {
     }
 
     /** Lo que se ve ahora (interfaz y mapa): si cambia algo, se vuelve a armar la pantalla. */
-    private int themeKey() { return (LIGHT ? 1 : 0) | (MAP_LIGHT ? 2 : 0); }
+    private int themeKey() { return (LIGHT ? 1 : 0) | (MAP_LIGHT ? 2 : 0) | (MAP_STYLE << 2); }
 
     /** ¿La interfaz o el mapa usan este modo («system», «auto»…)? */
     private boolean themeUses(String mode) {
@@ -13389,6 +13436,14 @@ public class Main extends Activity {
         if (warnNow > 0)
             toggle(un, "Sonido de la alerta", "Un pitido al pasarla y cada 15 s mientras sigas por encima", prefs.getBoolean("speed_warn_sound", true),
                 new IntCb() { public void on(int i) { prefs.edit().putBoolean("speed_warn_sound", i == 1).apply(); showSettings(settingsCat); }});
+        if (warnNow > 0) {
+            int hs = prefs.getInt("speed_warn_hide", 0);
+            choice(un, "Quitar la alerta", "Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y la pasas otra vez",
+                new String[]{"No, mientras sigas por encima", "A los 30 s", "Al minuto"},
+                Math.max(0, java.util.Arrays.asList(30, 60).indexOf(hs) + 1), new IntCb() { public void on(int i) {
+                    prefs.edit().putInt("speed_warn_hide", WARN_HIDE_S[i]).apply(); showSettings(settingsCat);
+                }});
+        }
         // Equipo: marca de la pantalla. Automático detecta FYT (com.syu.ms); con FYT se ofrecen las luces y los datos del carro
         LinearLayout eq = section(body, "Equipo");
         final String[] hws = {"auto", "generic", "fyt"};
@@ -13599,6 +13654,12 @@ public class Main extends Activity {
             }});
         }
         r.addView(dots);
+        // 2.50 (#130): Cobalto también puede tomar el color de acento (apagado = el azul cobalto de siempre)
+        if (Prem.cob())
+            toggle(a, "Cobalto con tu color de acento", "El brillo, el vidrio de las tarjetas y la barra toman este color en vez del azul",
+                prefs.getBoolean("cobalto_accent", false), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("cobalto_accent", i == 1).apply(); applyAccent(); rebuild(); showSettings(settingsCat);
+                }});
         LinearLayout tx = section(body, "Texto");
         segmented(tx, "Tamaño de la letra", "Para leer mejor de lejos o que quepa más", new String[]{"S", "M", "L", "XL"}, prefs.getInt("font_size", 1), new IntCb() { public void on(int i) {
             prefs.edit().putInt("font_size", i).apply(); rebuild(); showSettings(settingsCat);
@@ -14092,6 +14153,17 @@ public class Main extends Activity {
                 askDarkTime("dark_end", 6 * 60, "Mapa claro desde");
             }});
         }
+        // 2.50 (#100): estilos propios (sin CARTO ni licencias); uno para el mapa claro y otro para el oscuro
+        choice(m, "Estilo del mapa de día", "Cuando el mapa está claro. Limpio: casi sin colores. Contraste: calles y nombres más marcados",
+            MapStyle.DAY_NAMES, MapStyle.index(MapStyle.day(prefs), MapStyle.DAY), new IntCb() { public void on(int i) {
+                prefs.edit().putInt("map_style_day", MapStyle.DAY[i]).apply();
+                applyThemeNow(); rebuild(); showSettings(settingsCat);
+            }});
+        choice(m, "Estilo del mapa de noche", "Cuando el mapa está oscuro. Medianoche: casi negro, sin brillos. Contraste: calles y nombres más marcados",
+            MapStyle.NIGHT_NAMES, MapStyle.index(MapStyle.night(prefs), MapStyle.NIGHT), new IntCb() { public void on(int i) {
+                prefs.edit().putInt("map_style_night", MapStyle.NIGHT[i]).apply();
+                applyThemeNow(); rebuild(); showSettings(settingsCat);
+            }});
         segmented(m, "Brillo del mapa", "Solo en modo oscuro", new String[]{"Bajo", "Medio", "Alto"}, prefs.getInt("map_bright", 1), new IntCb() { public void on(int i) {
             prefs.edit().putInt("map_bright", i).apply(); rebuild();
         }});
@@ -14823,6 +14895,18 @@ public class Main extends Activity {
                 prefs.getBoolean("welcome_voice", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("welcome_voice", i == 1).apply(); showSettings(settingsCat);
                 }});
+            // 2.50 (#118, zer0bytz): en algunas pantallas la voz no suena como música; como navegación va por otro canal
+            if (prefs.getBoolean("welcome_voice", true) && android.os.Build.VERSION.SDK_INT >= 21) {
+                String vs = Welcome.Voice.lastState;
+                String vsub = vs == null ? "Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»"
+                    : I18n.t("Última vez: {}").replace("{}", I18n.t(vs)
+                        + (Welcome.Voice.lastEndAt > Welcome.Voice.lastStartAt && Welcome.Voice.lastStartAt > 0
+                            ? " (" + Math.max(1, Math.round((Welcome.Voice.lastEndAt - Welcome.Voice.lastStartAt) / 1000f)) + " s)" : ""));
+                choice(hm, "Sonido del saludo", vsub, new String[]{"Como la música", "Como la navegación"},
+                    prefs.getInt("welcome_voice_route", 0) == 1 ? 1 : 0, new IntCb() { public void on(int i) {
+                        prefs.edit().putInt("welcome_voice_route", i).apply(); showSettings(settingsCat);
+                    }});
+            }
             row(hm, "Ver la bienvenida", prefs.getString("user_name", "").trim().length() == 0
                     ? "Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre" : null, null,
                 new Runnable() { public void run() { showWelcome(-1); } });
@@ -15107,6 +15191,7 @@ public class Main extends Activity {
         w.freezeAt = freeze;
         if (freeze < 0 && prefs.getBoolean("welcome_voice", true)) {
             try { if (welcomeVoice != null) welcomeVoice.shutdown(); } catch (Throwable ignored) { }
+            Welcome.Voice.route = prefs.getInt("welcome_voice_route", 0);   // 2.50 (#118)
             final Welcome.Voice v = new Welcome.Voice(this, g + ".", I18n.loc);
             welcomeVoice = v;
             w.voice = v;

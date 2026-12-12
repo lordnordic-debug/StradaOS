@@ -311,7 +311,7 @@ public class LiveMapView extends View {
         deleteOld(new File(c.getCacheDir(), "tiles"));
         deleteOld(new File(c.getCacheDir(), "tiles_v2"));
         bright = c.getSharedPreferences("launcher", 0).getInt("map_bright", 1);
-        grid.setColor(Main.MAP_LIGHT ? 0xFFD5D9E0 : 0xFF22252C);
+        grid.setColor(MapStyle.now() == MapStyle.MIDNIGHT ? 0xFF1C1D20 : MapStyle.now() == MapStyle.CLEAN ? 0xFFE4E4E2 : Main.MAP_LIGHT ? 0xFFD5D9E0 : 0xFF22252C);
         grid.setStrokeWidth(Math.max(1, s));
         text.setColor(Main.MAP_LIGHT ? 0x99000000 : 0x99FFFFFF);
         text.setTextSize(10 * s);
@@ -319,11 +319,11 @@ public class LiveMapView extends View {
         routeOut.setStyle(Paint.Style.STROKE);
         routeOut.setStrokeCap(Paint.Cap.ROUND);
         routeOut.setStrokeJoin(Paint.Join.ROUND);
-        routeOut.setStrokeWidth(11 * s);
+        routeOut.setStrokeWidth(11 * s * MapStyle.routeK());
         routeIn.setStyle(Paint.Style.STROKE);
         routeIn.setStrokeCap(Paint.Cap.ROUND);
         routeIn.setStrokeJoin(Paint.Join.ROUND);
-        routeIn.setStrokeWidth(6 * s);
+        routeIn.setStrokeWidth(6 * s * MapStyle.routeK());
         routeBack.setStyle(Paint.Style.STROKE);
         routeBack.setStrokeCap(Paint.Cap.ROUND);
         routeBack.setStrokeWidth(3.5f * s);
@@ -428,11 +428,11 @@ public class LiveMapView extends View {
         float px = Math.max(l, Math.min(r - pw, x - pw / 2f));
         roadR.set(px, py, px + pw, py + ph);
         boolean light = Main.MAP_LIGHT;
-        roadBg.setColor(light ? 0xF2FFFFFF : 0xEB1C1E23);
+        roadBg.setColor(MapStyle.panel(light));
         c.drawRoundRect(roadR, ph / 2f, ph / 2f, roadBg);
-        roadBg.setColor(light ? 0x22000000 : 0x33FFFFFF);
+        roadBg.setColor(MapStyle.labelEdge(light));
         roadBg.setStyle(Paint.Style.STROKE);
-        roadBg.setStrokeWidth(Math.max(1, s));
+        roadBg.setStrokeWidth(Math.max(1, s * (MapStyle.contrast() ? 1.6f : 1f)));
         c.drawRoundRect(roadR, ph / 2f, ph / 2f, roadBg);
         roadBg.setStyle(Paint.Style.FILL);
         roadTxt.setColor(light ? 0xFF1A1D24 : 0xFFFFFFFF);
@@ -505,15 +505,15 @@ public class LiveMapView extends View {
             if (a < 1f) fadingIn = true;
             int al = Math.round(a * 255);
             crossBg.setStyle(Paint.Style.FILL);
-            crossBg.setColor(light ? 0xFFFFFFFF : 0xFF2A2D33);
+            crossBg.setColor(MapStyle.now() == MapStyle.MIDNIGHT ? 0xFF1E1F23 : MapStyle.contrast() && !light ? 0xFF000000 : light ? 0xFFFFFFFF : 0xFF2A2D33);
             crossBg.setAlpha(Math.round(al * 0.95f));
             c.drawRoundRect(crossR, 6 * s, 6 * s, crossBg);
             crossBg.setStyle(Paint.Style.STROKE);
-            crossBg.setStrokeWidth(Math.max(1, s));
+            crossBg.setStrokeWidth(Math.max(1, s * (MapStyle.contrast() ? 1.6f : 1f)));
             crossBg.setColor(light ? 0x33000000 : 0x40FFFFFF);
-            crossBg.setAlpha(Math.round(al * (light ? 0.2f : 0.25f)));
+            crossBg.setAlpha(Math.round(al * (MapStyle.contrast() ? 0.6f : light ? 0.2f : 0.25f)));
             c.drawRoundRect(crossR, 6 * s, 6 * s, crossBg);
-            crossTxt.setColor(light ? 0xFF3C4043 : 0xFFE8EAED);
+            crossTxt.setColor(MapStyle.contrast() ? (light ? 0xFF000000 : 0xFFFFFFFF) : light ? 0xFF3C4043 : 0xFFE8EAED);
             crossTxt.setAlpha(al);
             Paint.FontMetrics fm = crossTxt.getFontMetrics();
             c.drawText(t, x0 + padX, y0 + ph / 2f - (fm.ascent + fm.descent) / 2f, crossTxt);
@@ -569,7 +569,9 @@ public class LiveMapView extends View {
     /** Clave de una tesela: capa, estilo (claro/oscuro y brillo), fuente, zoom, x, y. */
     private long key(int layer, int pv, int z, int x, int y) {
         int style = (Main.MAP_LIGHT ? 4 : 0) | (bright & 3);
-        return ((long) layer << 61) | ((long) style << 58) | ((long) pv << 55) | ((long) z << 48) | ((long) x << 24) | (long) y;
+        // 2.50 (#100): el estilo del mapa en los bits 53-54 (el zoom usa solo 5 bits: 48-52)
+        return ((long) layer << 61) | ((long) style << 58) | ((long) pv << 55) | ((long) MapStyle.now() << 53)
+                | ((long) z << 48) | ((long) x << 24) | (long) y;
     }
 
     /** Tesela guardada de cualquier fuente (sin internet vale cualquiera). Devuelve {bitmap, fuente} o null. */
@@ -1178,7 +1180,7 @@ public class LiveMapView extends View {
             float bx = row ? x0 - side * i * (b + gap) : x0, by = row ? y0 : y0 + i * (b + gap);
             if (side > 0) btn[i].set(bx - b, by, bx, by + b); else btn[i].set(bx, by, bx + b, by + b);
         }
-        btnBg.setColor(Main.MAP_LIGHT ? 0xF2FFFFFF : 0xEB1C1E23);
+        btnBg.setColor(MapStyle.panel(Main.MAP_LIGHT));
         int fg = Main.MAP_LIGHT ? 0xFF1A1D24 : 0xFFFFFFFF;
         btnFg.setStrokeWidth(2.4f * s);
         btnFg.setStrokeCap(Paint.Cap.ROUND);
@@ -1212,7 +1214,7 @@ public class LiveMapView extends View {
         float w = getWidth(), h = getHeight();
         boolean bd = syncBackdrop();
         if (bd) c.drawRect(0, 0, w, h, back);
-        else c.drawColor(Main.MAP_LIGHT ? 0xFFE8EBF0 : 0xFF15171C);
+        else c.drawColor(MapStyle.background(Main.MAP_LIGHT));
         long now = SystemClock.uptimeMillis();
         if (lastDrawAt > 0 && now - lastDrawAt < 250) {   // cuadro seguido del anterior: cuenta para la fluidez
             int k = viewTilt ? 1 : 0;
@@ -1272,7 +1274,9 @@ public class LiveMapView extends View {
             }
             // eligiendo entre varias rutas (Nav.altRoutes) todavía no se navega: el carro baja al elegir una
             // 2.47.2 (#124): también sin ruta, manejando con el mapa según tu dirección (antes solo navegando)
-            if (carLow && !ex) cy = lowCy(cy, rot && Nav.altRoutes == null, h, now);
+            // 2.50 (#124, fotos de animatrix999): también parado al encender, antes del primer rumbo del GPS (sin rumbo el
+            // mapa queda con el norte arriba, pero el carro ya baja: antes se quedaba en el centro hasta empezar a andar)
+            if (carLow && !ex) cy = lowCy(cy, headingUp && Nav.altRoutes == null, h, now);
             // 2.43 (#62): vista inclinada solo siguiendo al carro (explorando, plana al instante: el dedo mueve el mapa plano)
             float tv;
             if (ex) { tiltV = 0; tiltMoving = false; tv = 0; }
@@ -1587,7 +1591,7 @@ public class LiveMapView extends View {
 
     /** Degradado arriba: del color del fondo del mapa (con la opacidad a) a transparente, en el 30 % de arriba. */
     private void drawHorizon(Canvas c, float l, float top, float r, float h, float a) {
-        int col = Main.MAP_LIGHT ? 0xFFE8EBF0 : 0xFF15171C;
+        int col = MapStyle.background(Main.MAP_LIGHT);
         int hh = Math.round(h * 0.30f);
         if (col != horizonColor || hh != horizonH || horizon.getShader() == null) {
             horizonColor = col; horizonH = hh;
@@ -1730,7 +1734,7 @@ public class LiveMapView extends View {
                 lastY = sy;
             }
         }
-        routeOut.setColor(Main.MAP_LIGHT ? 0x66000000 : 0xCC0D0E11);
+        routeOut.setColor(MapStyle.routeEdge(Main.MAP_LIGHT));
         routeIn.setColor(Main.RED);
         c.drawPath(routePath, routeOut);
         c.drawPath(routePath, routeIn);
@@ -1873,7 +1877,7 @@ public class LiveMapView extends View {
                 try {
                     if (layer == L_FILE) {
                         OfflineMap fm = fileMap;
-                        if (fm != null) b = fm.render(z, x, y, fileTile, Main.MAP_LIGHT, bright);
+                        if (fm != null) b = fm.render(z, x, y, fileTile, Main.MAP_LIGHT, bright, MapStyle.now());
                     } else if (layer == L_TRAFFIC) {
                         b = fetchTrafficTile(z, x, y);
                     } else {
@@ -1902,7 +1906,7 @@ public class LiveMapView extends View {
                                     if (any != null) {
                                         netErrors++;
                                         netOffline = netErrors >= 3;
-                                        final Bitmap ab = DARKEN[(Integer) any[1]] && !Main.MAP_LIGHT ? darken((Bitmap) any[0], bright) : (Bitmap) any[0];
+                                        final Bitmap ab = DARKEN[(Integer) any[1]] ? MapStyle.apply((Bitmap) any[0], Main.MAP_LIGHT, bright) : (Bitmap) any[0];
                                         final long fk0 = k;
                                         ui.post(new Runnable() { public void run() {
                                             synchronized (queue) { pending.remove(fk0); }
@@ -1930,7 +1934,7 @@ public class LiveMapView extends View {
                                 netOffline = false;
                             }
                         }
-                        if (b != null && DARKEN[pv] && layer == 0 && !Main.MAP_LIGHT) b = darken(b, bright);
+                        if (b != null && DARKEN[pv] && layer == 0) b = MapStyle.apply(b, Main.MAP_LIGHT, bright);   // 2.50: estilo del mapa (#100)
                     }
                 } catch (Throwable e) {
                     if (layer != L_FILE && layer != L_TRAFFIC) { netErrors++; netOffline = netErrors >= 3; }

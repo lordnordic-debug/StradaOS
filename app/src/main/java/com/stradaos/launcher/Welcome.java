@@ -284,6 +284,11 @@ final class Welcome extends View {
          * animación), reintenta una vez y pide el sonido (foco de audio) mientras habla.
          */
         private static final long WAIT_MS = 20000;
+        /** 2.50 (#118): 0 = como la música (de siempre), 1 = como la navegación (Android 5+). Lo fija Main. */
+        static int route;
+        /** 2.50 (#118): qué pasó con la última voz (para Ajustes): empezó, terminó, error… */
+        static volatile String lastState;
+        static volatile long lastStartAt, lastEndAt;
 
         Voice(Context c, String text, Locale loc) {
             this.text = text;
@@ -346,7 +351,24 @@ final class Welcome extends View {
                 } catch (Throwable ignored) { }
                 HashMap<String, String> p = new HashMap<String, String>();
                 p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
-                tts.speak(text, TextToSpeech.QUEUE_FLUSH, p);
+                if (route == 1 && android.os.Build.VERSION.SDK_INT >= 21) {
+                    try { VoiceModern.nav(tts); } catch (Throwable ignored) { }
+                }
+                try {
+                    tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                        public void onStart(String id) { if ("saludo".equals(id)) { lastState = "empezó"; lastStartAt = System.currentTimeMillis(); } }
+                        public void onDone(String id) { if ("saludo".equals(id)) { lastState = "terminó"; lastEndAt = System.currentTimeMillis(); } }
+                        public void onError(String id) { if ("saludo".equals(id)) lastState = "error del motor de voz"; }
+                    });
+                } catch (Throwable ignored) { }
+                lastState = "enviada al motor de voz, sin respuesta";
+                lastStartAt = lastEndAt = 0;
+                // 2.50 (#118, AC8227L): medio segundo de silencio antes, como con los pitidos de la 2.49: algunas
+                // pantallas cambian de canal de audio al pedir el sonido y se comían el saludo entero
+                tts.playSilence(450, TextToSpeech.QUEUE_FLUSH, p);
+                HashMap<String, String> ps = new HashMap<String, String>(p);
+                ps.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, "saludo");
+                tts.speak(text, TextToSpeech.QUEUE_ADD, ps);
                 // un silencio detrás: en algunas radios el sonido se corta al terminar y se comía el final del nombre
                 tts.playSilence(900, TextToSpeech.QUEUE_ADD, p);
             } catch (Throwable ignored) { }

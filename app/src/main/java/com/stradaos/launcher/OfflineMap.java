@@ -591,9 +591,55 @@ public class OfflineMap {
     static final class Palette {
         int land, sea, urban, green, forest, building, rail, text, halo, casing, minor;
         int[] road = new int[ROADS.length];
+        float wk = 1f, tk = 1f, hk = 1f;   // 2.50: ancho de las vías, tamaño de los nombres y de su borde (×)
     }
 
-    static Palette palette(boolean light, int bright) {
+    static Palette palette(boolean light, int bright) { return palette(light, bright, MapStyle.CLASSIC); }
+
+    /** 2.50 (#100): paleta de cada estilo. Clásico = la de siempre (sin cambios). */
+    static Palette palette(boolean light, int bright, int style) {
+        if (style == MapStyle.CLEAN && light) {
+            // Limpio (día): gris muy claro, calles blancas, agua gris azulada, casi sin color (idea de Positron)
+            Palette p = new Palette();
+            p.land = 0xFFF6F6F4; p.sea = 0xFFD3DCE0; p.urban = 0xFFF0F0EE; p.green = 0xFFE7ECE4; p.forest = 0xFFDFE6DC;
+            p.building = 0xFFE6E5E2; p.rail = 0xFFC2C2C2; p.text = 0xFF4E535A; p.halo = 0xF2FFFFFF; p.casing = 0xFFDCDCD8;
+            p.road = new int[]{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+                    0xFFFFFFFF, 0xFFFFFFFF, 0xFFFDFBF6, 0xFFFBF6EC, 0xFFF8F0E2};
+            p.minor = p.road[0];
+            return p;
+        }
+        if (style == MapStyle.MIDNIGHT && !light) {
+            // Medianoche (noche): casi negro, calles grises, nombres gris claro, sin brillos (idea de Dark Matter)
+            Palette p = new Palette();
+            p.land = 0xFF111214; p.sea = 0xFF1B2026; p.urban = 0xFF141518; p.green = 0xFF141816; p.forest = 0xFF131715;
+            p.building = 0xFF1A1B1E; p.rail = 0xFF33353A; p.text = 0xFFA9ADB3; p.halo = 0xE60A0B0C; p.casing = 0xFF0A0B0C;
+            int[] r = {0xFF26282C, 0xFF2A2C31, 0xFF2E3035, 0xFF33363B, 0xFF33363B, 0xFF33363B,
+                    0xFF3D4046, 0xFF454950, 0xFF4E525A, 0xFF575B63, 0xFF60656D};
+            p.road = r;
+            lift(p, bright);
+            p.minor = p.road[0];
+            return p;
+        }
+        if (style == MapStyle.CONTRAST) {
+            // Contraste (día y noche): calles más gruesas y marcadas, nombres más grandes, para pantallas baratas
+            Palette p = new Palette();
+            p.wk = 1.35f; p.tk = 1.2f; p.hk = 1.25f;
+            if (light) {
+                p.land = 0xFFEFECE6; p.sea = 0xFF8EC3DA; p.urban = 0xFFE6E1D9; p.green = 0xFFB9DFA6; p.forest = 0xFF9ACB86;
+                p.building = 0xFFD2C7BD; p.rail = 0xFF6E6E6E; p.text = 0xFF000000; p.halo = 0xFFFFFFFF; p.casing = 0xFF7A808A;
+                p.road = new int[]{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+                        0xFFFFFFFF, 0xFFFFF27A, 0xFFFFC266, 0xFFFF9A7A, 0xFFF0708A};
+            } else {
+                p.land = 0xFF0C0E12; p.sea = 0xFF163652; p.urban = 0xFF12151A; p.green = 0xFF142A1C; p.forest = 0xFF12281A;
+                p.building = 0xFF22262E; p.rail = 0xFF6A717D; p.text = 0xFFFFFFFF; p.halo = 0xF5000000; p.casing = 0xFF000000;
+                int[] r = {0xFF4A505B, 0xFF545B67, 0xFF5E6573, 0xFF68707E, 0xFF68707E, 0xFF68707E,
+                        0xFF828A99, 0xFF9AA2B0, 0xFFC99A50, 0xFFE0A048, 0xFFF0AE45};
+                p.road = r;
+                lift(p, bright);
+            }
+            p.minor = p.road[0];
+            return p;
+        }
         Palette p = new Palette();
         if (light) {
             p.land = 0xFFF2EFE9; p.sea = 0xFFAAD3DF; p.urban = 0xFFE9E5DF; p.green = 0xFFCDEBC0; p.forest = 0xFFB5D9A4;
@@ -618,6 +664,15 @@ public class OfflineMap {
         return p;
     }
 
+    /** Brillo del mapa oscuro (0 bajo, 1 medio, 2 alto), como en Clásico. */
+    private static void lift(Palette p, int bright) {
+        float lift = bright <= 0 ? 0f : bright == 1 ? 0.06f : 0.13f;
+        if (lift <= 0) return;
+        p.land = mix(p.land, lift); p.urban = mix(p.urban, lift); p.green = mix(p.green, lift); p.forest = mix(p.forest, lift);
+        p.building = mix(p.building, lift); p.sea = mix(p.sea, lift);
+        for (int i = 0; i < p.road.length; i++) p.road[i] = mix(p.road[i], lift * 1.6f);
+    }
+
     private static int mix(int c, float t) {
         int r = (c >> 16) & 0xff, g = (c >> 8) & 0xff, b = c & 0xff;
         r += (int) ((255 - r) * t); g += (int) ((255 - g) * t); b += (int) ((255 - b) * t);
@@ -629,9 +684,14 @@ public class OfflineMap {
 
     /** Dibuja la tesela z/x/y en un mapa de bits de size×size. */
     Bitmap render(int z, int x, int y, int size, boolean light, int bright) throws IOException {
+        return render(z, x, y, size, light, bright, MapStyle.CLASSIC);
+    }
+
+    /** 2.50 (#100): con el estilo del mapa. */
+    Bitmap render(int z, int x, int y, int size, boolean light, int bright, int style) throws IOException {
         long t0 = System.currentTimeMillis();
         Data d = read(z, x, y, size);
-        Palette pal = palette(light, bright);
+        Palette pal = palette(light, bright, style);
         Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.RGB_565);
         Canvas c = new Canvas(bmp);
         c.drawColor(pal.land);
@@ -688,11 +748,11 @@ public class OfflineMap {
                 for (int q = i; q < j; q++) {
                     W w = roads.get(q);
                     int rc = w.kind - ROAD;
-                    float wd = Math.max(rc <= 1 ? 0.8f : 1.1f, ROAD_W[rc] * k * zf);
+                    float wd = Math.max(rc <= 1 ? 0.8f : 1.1f, ROAD_W[rc] * k * zf * pal.wk);
                     if (pass == 0) {
                         if (rc == 0) continue;   // las trochas van sin borde
                         line.setColor(pal.casing);
-                        line.setStrokeWidth(wd + Math.max(1.2f, 1.6f * k));
+                        line.setStrokeWidth(wd + Math.max(1.2f, 1.6f * k * pal.hk));
                     } else {
                         line.setColor(pal.road[rc]);
                         line.setStrokeWidth(wd);
@@ -731,9 +791,9 @@ public class OfflineMap {
 
         // nombres de calles, siguiendo la vía (solo si caben enteros dentro de la tesela)
         if (z >= 14) {
-            txt.setTextSize((z >= 16 ? 11f : 10f) * k);
+            txt.setTextSize((z >= 16 ? 11f : 10f) * k * pal.tk);
             halo.setTextSize(txt.getTextSize());
-            halo.setStrokeWidth(3f * k);
+            halo.setStrokeWidth(3f * k * pal.hk);
             HashSet<String> done = new HashSet<String>();
             ArrayList<W> named = new ArrayList<W>();
             for (W w : d.ways) if (w.kind >= ROAD && w.name != null && (z >= 15 || w.kind - ROAD >= 6)) named.add(w);
@@ -799,8 +859,8 @@ public class OfflineMap {
             String name = (String) pl[0];
             float px = (Float) pl[1], py = (Float) pl[2];
             int rank = (Integer) pl[3];
-            float ts = (rank >= 5 ? 15f : rank == 4 ? 13.5f : rank == 3 ? 12f : 11f) * k;
-            bold.setTextSize(ts); bhalo.setTextSize(ts); bhalo.setStrokeWidth(3.5f * k);
+            float ts = (rank >= 5 ? 15f : rank == 4 ? 13.5f : rank == 3 ? 12f : 11f) * k * pal.tk;
+            bold.setTextSize(ts); bhalo.setTextSize(ts); bhalo.setStrokeWidth(3.5f * k * pal.hk);
             float tw = bold.measureText(name);
             RectF box = new RectF(px - tw / 2 - 2 * k, py - ts, px + tw / 2 + 2 * k, py + ts * 0.35f);
             if (box.left < pad || box.top < pad || box.right > size - pad || box.bottom > size - pad) continue;
