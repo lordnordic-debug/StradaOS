@@ -112,6 +112,8 @@ final class MapStyle {
         }
         ColorMatrix m = nightBase();
         if (st == CONTRAST) {
+            // menos color que el oscuro de siempre (los parques y las vías salían chillones) y más contraste
+            m.postConcat(sat(0.55f));
             m.postConcat(lin(1.5f, -18f + lift * 0.55f, 2f));
             return m;
         }

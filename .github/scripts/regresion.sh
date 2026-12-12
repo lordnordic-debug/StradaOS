@@ -297,6 +297,8 @@ if part 1; then
   step estilo-sin-premium tema-premium: 6
   step estilo-ajustes ajustes:7 4
   scroll; shot "$(printf %03d $N)-estilo-ajustes-abajo"
+  scroll; shot "$(printf %03d $N)-estilo-ajustes-abajo-2"
+  scroll; shot "$(printf %03d $N)-estilo-ajustes-abajo-3"
   step estilo-clasico estilo-mapa:0:0 5
   # PR #107 a prueba: sin .map no cambia nada, pero no debe cerrarse
   step nombres-derecho-on nombres-derecho:1 3
