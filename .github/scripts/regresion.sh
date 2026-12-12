@@ -270,6 +270,11 @@ if part 1; then
   step cruces-3d mapa-3d:1 4
   step cruces-3d-rumbo rumbo:1 5
   step cruces-3d-abajo carro:abajo 4
+  # 2.50 (Andrés, Picanto): con Cobalto (difuminado abajo) y «Abajo», la píldora del nombre va DEBAJO del carro y no tapa los globitos
+  step cruces-3d-abajo-cobalto tema-premium:cobalto 6
+  step cruces-2d-abajo-cobalto mapa-3d:0 3
+  step cruces-3d-abajo-cobalto-otra-vez mapa-3d:1 3
+  step cruces-3d-abajo-clasico tema-premium: 6
   step cruces-centro carro:centro 2
   step cruces-2d mapa-3d:0 3
   step cruces-norte rumbo:0 3

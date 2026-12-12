@@ -381,7 +381,34 @@ public class OfflineMap {
         final String name;
         final int roadClass;
         final float[] pts;   // coordenadas normalizadas [0..1] de la tesela (x0,y0,x1,y1...)
+        // 2.50: punto fijo del nombre sobre la vía (tramo ak, fracción af): la mitad del trozo que cae dentro de la
+        // tesela. Así el nombre queda pegado a la calle y no «camina» por ella al avanzar.
+        int ak = -2;
+        float af;
         RoadLabel(String name, int roadClass, float[] pts) { this.name = name; this.roadClass = roadClass; this.pts = pts; }
+
+        void anchor() {
+            if (ak != -2) return;
+            int n = pts.length / 2;
+            float total = 0;
+            float[] len = new float[Math.max(1, n - 1)];
+            boolean[] in = new boolean[Math.max(1, n - 1)];
+            for (int q = 0; q + 1 < n; q++) {
+                float x0 = pts[q * 2], y0 = pts[q * 2 + 1], x1 = pts[q * 2 + 2], y1 = pts[q * 2 + 3];
+                float mx = (x0 + x1) * 0.5f, my = (y0 + y1) * 0.5f;
+                len[q] = (float) Math.hypot(x1 - x0, y1 - y0);
+                in[q] = mx >= 0f && mx <= 1f && my >= 0f && my <= 1f;
+                if (in[q]) total += len[q];
+            }
+            if (total <= 0) { ak = -1; return; }
+            float half = total * 0.5f, acc = 0;
+            for (int q = 0; q + 1 < n; q++) {
+                if (!in[q]) continue;
+                if (acc + len[q] >= half) { ak = q; af = len[q] > 0 ? (half - acc) / len[q] : 0f; return; }
+                acc += len[q];
+            }
+            ak = -1;
+        }
     }
 
     static final class PlaceLabel {
