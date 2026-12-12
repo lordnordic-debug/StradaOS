@@ -1,0 +1,2815 @@
+--------- beginning of main
+--------- beginning of system
+E/cutils  ( 1283): Failed to read /data/.layout_version: No such file or directory
+E/        ( 1281): batterystats service unavailable!
+E/        ( 1281): batterystats service unavailable!
+E/        ( 1281): batterystats service unavailable!
+E/        ( 1281): batterystats service unavailable!
+E/EmulatedCamera_Factory( 1281): 1 cameras are being emulated. 0 of them are fake cameras.
+E/libEGL  ( 1248): load_driver(/system/lib/egl/libGLES_emulation.so): dlopen failed: library "/system/lib/egl/libGLES_emulation.so" not found
+E/perfprofd( 1300): unable to open configuration file /data/data/com.google.android.gms/files/perfprofd.conf
+E/eglCodecCommon( 1248): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 1248): glUtilsParamSize: unknow param 0x00008824
+E/memtrack( 1286): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 1286): failed to load memtrack module: -2
+E/Netd    ( 1275): exec() res=0, status=768 for /system/bin/iptables -w -t nat -N oem_nat_pre 
+E/Netd    ( 1275): exec() res=0, status=768 for /system/bin/iptables -w -t nat -A PREROUTING -j oem_nat_pre 
+E/Netd    ( 1275): exec() res=0, status=768 for /system/bin/iptables -w -t nat -N natctrl_nat_POSTROUTING 
+E/Netd    ( 1275): exec() res=0, status=768 for /system/bin/iptables -w -t nat -A POSTROUTING -j natctrl_nat_POSTROUTING 
+E/Minikin ( 1286): addFont failed to create font /system/fonts/NanumGothic.ttf
+E/Minikin ( 1286): addFont failed to create font /system/fonts/DroidSansFallback.ttf
+E/Minikin ( 1286): addFont failed to create font /system/fonts/MTLmr3m.ttf
+E/EmojiFactory_jni( 1286): Failed to load libemoji.so: dlopen failed: library "libemoji.so" not found
+E/Netd    ( 1275): cannot find interface dummy0
+E/libEGL  ( 1286): load_driver(/system/lib/egl/libGLES_emulation.so): dlopen failed: library "/system/lib/egl/libGLES_emulation.so" not found
+E/Hyphenator( 1286): error loading hyphenation /system/usr/hyphen-data/hyph-en-us.pat.txt
+E/Hyphenator( 1286): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-en-us.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1286): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1286): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1286): 	... 7 more
+E/Hyphenator( 1286): error loading hyphenation /system/usr/hyphen-data/hyph-eu.pat.txt
+E/Hyphenator( 1286): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-eu.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1286): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1286): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1286): 	... 7 more
+E/Hyphenator( 1286): error loading hyphenation /system/usr/hyphen-data/hyph-hu.pat.txt
+E/Hyphenator( 1286): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-hu.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1286): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1286): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1286): 	... 7 more
+E/Hyphenator( 1286): error loading hyphenation /system/usr/hyphen-data/hyph-hy.pat.txt
+E/Hyphenator( 1286): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-hy.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1286): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1286): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1286): 	... 7 more
+E/Hyphenator( 1286): error loading hyphenation /system/usr/hyphen-data/hyph-nb.pat.txt
+E/Hyphenator( 1286): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-nb.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1286): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1286): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1286): 	... 7 more
+E/Hyphenator( 1286): error loading hyphenation /system/usr/hyphen-data/hyph-nn.pat.txt
+E/Hyphenator( 1286): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-nn.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1286): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1286): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1286): 	... 7 more
+E/Hyphenator( 1286): error loading hyphenation /system/usr/hyphen-data/hyph-sa.pat.txt
+E/Hyphenator( 1286): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-sa.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1286): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1286): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1286): 	... 7 more
+E/Hyphenator( 1286): error loading hyphenation /system/usr/hyphen-data/hyph-und-ethi.pat.txt
+E/Hyphenator( 1286): java.io.FileNotFoundException: /system/usr/hyphen-data/hyph-und-ethi.pat.txt: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:452)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils$FileReader.<init>(IoUtils.java:207)
+E/Hyphenator( 1286): 	at libcore.io.IoUtils.readFileAsString(IoUtils.java:114)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.loadHyphenator(Hyphenator.java:96)
+E/Hyphenator( 1286): 	at android.text.Hyphenator.init(Hyphenator.java:154)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preloadTextResources(ZygoteInit.java:207)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.preload(ZygoteInit.java:186)
+E/Hyphenator( 1286): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:593)
+E/Hyphenator( 1286): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Hyphenator( 1286): 	at libcore.io.Posix.open(Native Method)
+E/Hyphenator( 1286): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/Hyphenator( 1286): 	at libcore.io.IoBridge.open(IoBridge.java:438)
+E/Hyphenator( 1286): 	... 7 more
+E/installd( 1283): eof
+E/installd( 1283): failed to read size
+E/PowerManagerService-JNI( 1572): Couldn't load power module (No such file or directory)
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/art     ( 1572): DexFile_getDexOptNeeded file '/system/framework/org.apache.http.legacy.jar' does not exist
+E/CameraService( 1281): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/ConsumerIrService( 1572): Can't open consumer IR HW Module, error: -2
+E/EventHub( 1572): could not get driver version for /dev/input/mouse0, Not a typewriter
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/VoldConnector( 1572): Error handling '662 /cache -1 -1': java.lang.NullPointerException: Attempt to invoke virtual method 'void android.os.DropBoxManager.addText(java.lang.String, java.lang.String)' on a null object reference
+E/EventHub( 1572): could not get driver version for /dev/input/mice, Not a typewriter
+E/VoldConnector( 1572): Error handling '662 /data -1 -1': java.lang.NullPointerException: Attempt to invoke virtual method 'void android.os.DropBoxManager.addText(java.lang.String, java.lang.String)' on a null object reference
+E/MonoPipe( 1281): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 1281): no wake lock to update!
+E/AudioFlinger( 1281): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 1281): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 1281): couldn't load radio module radio.primary (No such file or directory)
+E/UsbDeviceManager( 1572): failed to write to /sys/class/android_usb/android0/f_rndis/ethaddr
+E/UsbDeviceManagerJNI( 1572): could not open /dev/usb_accessory
+E/eglCodecCommon( 1572): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 1572): glUtilsParamSize: unknow param 0x00008824
+E/FingerprintHal( 1301): Could not load fingerprints from storage at /data/system/users/0/fpdata/emulator_fingerprint_storage.bin; it has not yet been created.
+E/SQLiteLog( 1572): (1) no such table: locksettings
+E/LockSettingsStorage( 1572): Cannot read file java.io.FileNotFoundException: /data/system/gatekeeper.password.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1572): Cannot read file java.io.FileNotFoundException: /data/system/password.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1572): Cannot read file java.io.FileNotFoundException: /data/system/gatekeeper.pattern.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1572): Cannot read file java.io.FileNotFoundException: /data/system/gatekeeper.gesture.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1572): Cannot read file java.io.FileNotFoundException: /data/system/gesture.key: open failed: ENOENT (No such file or directory)
+E/BluetoothAdapter( 1572): Bluetooth binder is null
+E/BluetoothAdapter( 1572): Bluetooth binder is null
+E/BluetoothAdapter( 1572): Bluetooth binder is null
+I/AndroidRuntime( 1786): VM exiting with result code 0, cleanup skipped.
+E/WVMExtractor( 1808): Failed to open libwvm.so: dlopen failed: library "libwvm.so" not found
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/iptables -w -F st_penalty_log 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/ip6tables -w -F st_penalty_log 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/iptables -w -F st_penalty_reject 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/ip6tables -w -F st_penalty_reject 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/iptables -w -F st_clear_caught 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/ip6tables -w -F st_clear_caught 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/iptables -w -F st_clear_detect 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/ip6tables -w -F st_clear_detect 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/iptables -w -X st_penalty_log 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/ip6tables -w -X st_penalty_log 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/iptables -w -X st_penalty_reject 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/ip6tables -w -X st_penalty_reject 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/iptables -w -X st_clear_caught 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/ip6tables -w -X st_clear_caught 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/iptables -w -X st_clear_detect 
+E/Netd    ( 1275): exec() res=0, status=256 for /system/bin/ip6tables -w -X st_clear_detect 
+E/BluetoothAdapter( 1572): Bluetooth binder is null
+E/BluetoothAdapter( 1572): Bluetooth binder is null
+E/InputMethodManagerService( 1572): Ignoring updateSystemUiLocked due to an invalid token. uid:1000 token:null
+E/WVMExtractor( 1572): Failed to open libwvm.so: dlopen failed: library "libwvm.so" not found
+E/LocationManagerService( 1572): no geocoder provider found
+E/FlpHardwareProvider( 1572): Error hw_get_module 'flp': -2
+E/LocationManagerService( 1572): FLP HAL not supported
+E/LocationManagerService( 1572): Unable to bind FLP Geofence proxy.
+E/ActivityRecognitionHardware( 1572): Error hw_get_module: -2
+E/LocationManagerService( 1572): Hardware Activity-Recognition not supported.
+E/GpsLocationProvider( 1572): no AGPS interface in set_agps_server
+E/BluetoothAdapter( 1808): Bluetooth binder is null
+E/GpsLocationProvider( 1572): no AGPS interface in set_agps_server
+E/CameraService( 1281): getCameraPriorityFromProcState: Received invalid process state -1 from ActivityManagerService!
+E/WVMExtractor( 1281): Failed to open libwvm.so: dlopen failed: library "libwvm.so" not found
+E/CameraService( 1281): disconnect: Disconnect called on already disconnected client for device 0
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/eglCodecCommon( 1808): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 1808): glUtilsParamSize: unknow param 0x00008824
+E/SQLiteLog( 2103): (1) no such table: album_info
+E/DcSwitchStateMachine-0( 2010): DctController is not ready
+E/ConnectivityService( 1572): Failed to find Messenger in unregisterNetworkFactory
+E/BluetoothAdapter( 2010): Bluetooth binder is null
+E/PhoneInterfaceManager( 2010): [PhoneIntfMgr] getIccId: No UICC
+E/PhoneInterfaceManager( 2010): [PhoneIntfMgr] getIccId: No UICC
+E/DcSwitchStateMachine-0( 2010): EVENT_DATA_DISALLOWED failed, com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+E/DcSwitchStateMachine-0( 2010): EVENT_DATA_DISALLOWED failed, com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+E/PhoneInterfaceManager( 2010): [PhoneIntfMgr] getIccId: No UICC
+E/PhoneInterfaceManager( 2010): [PhoneIntfMgr] getIccId: No UICC
+E/DcSwitchStateMachine-0( 2010): EVENT_DATA_DISALLOWED failed, com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+E/GpsLocationProvider( 1572): no AGPS interface in set_agps_server
+E/GpsLocationProvider( 1572): no AGPS interface in set_agps_server
+E/GpsLocationProvider( 1572): no AGPS interface in set_agps_server
+E/GpsLocationProvider( 1572): no AGPS interface in set_agps_server
+E/GpsLocationProvider( 1572): no AGPS interface in set_agps_server
+E/CarrierConfigLoader( 2010): java.io.FileNotFoundException: /data/user/0/com.android.phone/files/carrierconfig-com.android.carrierconfig-89014103211118510720.xml: open failed: ENOENT (No such file or directory)
+E/installd( 1283): Unable to unlink boot marker at /data/dalvik-cache/x86/.booting, error=No such file or directory
+E/ActivityManager( 1572): Unable to mark boot complete for abi: x86
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/eglCodecCommon( 2442): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 2442): glUtilsParamSize: unknow param 0x00008824
+E/ActivityThread( 2201): Service com.android.email.service.EmailBroadcastProcessorService has leaked ServiceConnection com.android.emailcommon.service.ServiceProxy$ProxyConnection@2dcd075 that was originally bound here
+E/ActivityThread( 2201): android.app.ServiceConnectionLeaked: Service com.android.email.service.EmailBroadcastProcessorService has leaked ServiceConnection com.android.emailcommon.service.ServiceProxy$ProxyConnection@2dcd075 that was originally bound here
+E/ActivityThread( 2201): 	at android.app.LoadedApk$ServiceDispatcher.<init>(LoadedApk.java:1092)
+E/ActivityThread( 2201): 	at android.app.LoadedApk.getServiceDispatcher(LoadedApk.java:986)
+E/ActivityThread( 2201): 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:1303)
+E/ActivityThread( 2201): 	at android.app.ContextImpl.bindService(ContextImpl.java:1286)
+E/ActivityThread( 2201): 	at android.content.ContextWrapper.bindService(ContextWrapper.java:604)
+E/ActivityThread( 2201): 	at com.android.emailcommon.service.ServiceProxy.setTask(ServiceProxy.java:181)
+E/ActivityThread( 2201): 	at com.android.emailcommon.service.ServiceProxy.test(ServiceProxy.java:224)
+E/ActivityThread( 2201): 	at com.android.email.service.EmailServiceUtils.isServiceAvailable(EmailServiceUtils.java:160)
+E/ActivityThread( 2201): 	at com.android.email.provider.AccountReconciler.reconcileAccountsInternal(AccountReconciler.java:171)
+E/ActivityThread( 2201): 	at com.android.email.provider.AccountReconciler.reconcileAccounts(AccountReconciler.java:115)
+E/ActivityThread( 2201): 	at com.android.email.service.EmailBroadcastProcessorService.reconcileAndStartServices(EmailBroadcastProcessorService.java:305)
+E/ActivityThread( 2201): 	at com.android.email.service.EmailBroadcastProcessorService.onBootCompleted(EmailBroadcastProcessorService.java:295)
+E/ActivityThread( 2201): 	at com.android.email.service.EmailBroadcastProcessorService.onHandleIntent(EmailBroadcastProcessorService.java:130)
+E/ActivityThread( 2201): 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:66)
+E/ActivityThread( 2201): 	at android.os.Handler.dispatchMessage(Handler.java:102)
+E/ActivityThread( 2201): 	at android.os.Looper.loop(Looper.java:148)
+E/ActivityThread( 2201): 	at android.os.HandlerThread.run(HandlerThread.java:61)
+E/SQLiteLog( 2103): (1) no such table: files
+E/MetadataRetrieverClient( 1281): failed to extract an album art
+E/MetadataRetrieverClient( 1281): failed to extract an album art
+E/MetadataRetrieverClient( 1281): failed to extract an album art
+E/MetadataRetrieverClient( 1281): failed to extract an album art
+E/memtrack( 2555): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2555): failed to load memtrack module: -2
+E/MetadataRetrieverClient( 1281): failed to extract an album art
+E/MetadataRetrieverClient( 1281): failed to extract an album art
+E/memtrack( 2568): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2568): failed to load memtrack module: -2
+E/memtrack( 2577): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2577): failed to load memtrack module: -2
+E/memtrack( 2587): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2587): failed to load memtrack module: -2
+E/memtrack( 2600): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2600): failed to load memtrack module: -2
+I/AndroidRuntime( 2600): VM exiting with result code 0.
+E/memtrack( 2652): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2652): failed to load memtrack module: -2
+E/Surface ( 2442): getSlotFromBufferLocked: unknown buffer: 0xb403d840
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/eglCodecCommon( 2662): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 2662): glUtilsParamSize: unknow param 0x00008824
+W/StradaI18n( 2662): en	mph
+W/StradaI18n( 2662): en	Android Auto
+W/StradaI18n( 2662): en	CarPlay
+W/StradaI18n( 2662): en	Bluetooth
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 2701): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2701): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2720): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2720): failed to load memtrack module: -2
+E/memtrack( 2734): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2734): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2756): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2756): failed to load memtrack module: -2
+E/memtrack( 2769): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2769): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2783): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2783): failed to load memtrack module: -2
+E/memtrack( 2792): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2792): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 2805): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2805): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2819): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2819): failed to load memtrack module: -2
+E/memtrack( 2830): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2830): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 2839): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2839): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 2850): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2850): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2864): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2864): failed to load memtrack module: -2
+E/memtrack( 2875): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2875): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 2884): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2884): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 2895): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2895): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2909): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2909): failed to load memtrack module: -2
+E/memtrack( 2920): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2920): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 2929): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2929): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 2940): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2940): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 2957): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2957): failed to load memtrack module: -2
+E/memtrack( 2968): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2968): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 2977): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2977): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 2988): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2988): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+F/AudioTrackShared( 1281): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+--------- beginning of crash
+F/libc    ( 1281): Fatal signal 6 (SIGABRT), code -6 in tid 1624 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 1281, tid: 1624, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000501  ecx 00000658  edx 00000006
+F/DEBUG   ( 1276):     esi b41ff980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f378d6  ebp 00000658  esp b41fee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_00
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3002): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3002): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3002): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3002): no wake lock to update!
+E/AudioFlinger( 3002): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3002): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3002): couldn't load radio module radio.primary (No such file or directory)
+E/AudioService( 1572): Media server started.
+E/AudioFlinger( 3002): no wake lock to update!
+E/AudioFlinger( 3002): no wake lock to update!
+F/AudioTrackShared( 3002): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3002): Fatal signal 6 (SIGABRT), code -6 in tid 3011 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3002, tid: 3011, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000bba  ecx 00000bc3  edx 00000006
+F/DEBUG   ( 1276):     esi b423f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f818d6  ebp 00000bc3  esp b423ee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_01
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/AudioService( 1572): Media server died.
+E/memtrack( 3026): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3026): failed to load memtrack module: -2
+E/memtrack( 3037): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3037): failed to load memtrack module: -2
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3046): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3046): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3046): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3046): no wake lock to update!
+E/AudioFlinger( 3046): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3046): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3046): couldn't load radio module radio.primary (No such file or directory)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3046): no wake lock to update!
+E/FastThread( 3046): did not receive expected priority boost
+E/AudioFlinger( 3046): no wake lock to update!
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0xa158efa0
+E/AudioService( 1572): Media server started.
+E/AudioFlinger( 3046): no wake lock to update!
+F/AudioTrackShared( 3046): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3046): Fatal signal 6 (SIGABRT), code -6 in tid 3052 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3046, tid: 3052, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000be6  ecx 00000bec  edx 00000006
+F/DEBUG   ( 1276):     esi b41ff980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f288d6  ebp 00000bec  esp b41fee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_02
+E/AudioService( 1572): Media server died.
+E/memtrack( 3067): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3067): failed to load memtrack module: -2
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/memtrack( 3078): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3078): failed to load memtrack module: -2
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0xa15903a0
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3087): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3087): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3087): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3087): no wake lock to update!
+E/AudioFlinger( 3087): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3087): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3087): couldn't load radio module radio.primary (No such file or directory)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioService( 1572): Media server started.
+E/AudioFlinger( 3087): no wake lock to update!
+F/AudioTrackShared( 3087): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3087): Fatal signal 6 (SIGABRT), code -6 in tid 3093 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3087, tid: 3093, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000c0f  ecx 00000c15  edx 00000006
+F/DEBUG   ( 1276):     esi b427f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6fd68d6  ebp 00000c15  esp b427ee80  flags 00200206
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_03
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/memtrack( 3111): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3111): failed to load memtrack module: -2
+E/memtrack( 3122): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3122): failed to load memtrack module: -2
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3131): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3131): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3131): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3131): no wake lock to update!
+E/AudioFlinger( 3131): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3131): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3131): couldn't load radio module radio.primary (No such file or directory)
+E/AudioService( 1572): Media server started.
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3131): no wake lock to update!
+F/AudioTrackShared( 3131): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3131): Fatal signal 6 (SIGABRT), code -6 in tid 3137 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3131, tid: 3137, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000c3b  ecx 00000c41  edx 00000006
+F/DEBUG   ( 1276):     esi b423f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f978d6  ebp 00000c41  esp b423ee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_04
+E/AudioService( 1572): Media server died.
+E/memtrack( 3150): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3150): failed to load memtrack module: -2
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/memtrack( 3161): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3161): failed to load memtrack module: -2
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3170): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3170): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3170): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3170): no wake lock to update!
+E/AudioFlinger( 3170): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3170): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3170): couldn't load radio module radio.primary (No such file or directory)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioService( 1572): Media server started.
+E/AudioFlinger( 3170): no wake lock to update!
+F/AudioTrackShared( 3170): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3170): Fatal signal 6 (SIGABRT), code -6 in tid 3176 (FastMixer)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3170, tid: 3176, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000c62  ecx 00000c68  edx 00000006
+F/DEBUG   ( 1276):     esi b427f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6fd98d6  ebp 00000c68  esp b427ee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_05
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3194): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3194): failed to load memtrack module: -2
+E/AudioService( 1572): Media server died.
+E/memtrack( 3205): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3205): failed to load memtrack module: -2
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3214): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3214): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3214): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3214): no wake lock to update!
+E/AudioFlinger( 3214): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3214): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3214): couldn't load radio module radio.primary (No such file or directory)
+E/AudioService( 1572): Media server started.
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3214): no wake lock to update!
+F/AudioTrackShared( 3214): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3214): Fatal signal 6 (SIGABRT), code -6 in tid 3220 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3214, tid: 3220, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000c8e  ecx 00000c94  edx 00000006
+F/DEBUG   ( 1276):     esi b41ff980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f568d6  ebp 00000c94  esp b41fee80  flags 00200206
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_06
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/memtrack( 3233): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3233): failed to load memtrack module: -2
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/memtrack( 3244): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3244): failed to load memtrack module: -2
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3253): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3253): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3253): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3253): no wake lock to update!
+E/AudioFlinger( 3253): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3253): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3253): couldn't load radio module radio.primary (No such file or directory)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3253): no wake lock to update!
+E/FastThread( 3253): did not receive expected priority boost
+F/AudioTrackShared( 3253): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3253): Fatal signal 6 (SIGABRT), code -6 in tid 3259 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3253, tid: 3259, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000cb5  ecx 00000cbb  edx 00000006
+F/DEBUG   ( 1276):     esi b427f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6fc08d6  ebp 00000cbb  esp b427ee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_07
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3274): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3274): failed to load memtrack module: -2
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/memtrack( 3285): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3285): failed to load memtrack module: -2
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3294): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3294): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3294): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3294): no wake lock to update!
+E/AudioFlinger( 3294): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3294): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3294): couldn't load radio module radio.primary (No such file or directory)
+E/AudioService( 1572): Media server started.
+E/AudioFlinger( 3294): no wake lock to update!
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3294): no wake lock to update!
+F/AudioTrackShared( 3294): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3294): Fatal signal 6 (SIGABRT), code -6 in tid 3300 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3294, tid: 3300, name: FastMixer  >>> /system/bin/mediaserver <<<
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000cde  ecx 00000ce4  edx 00000006
+F/DEBUG   ( 1276):     esi b41ff980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f418d6  ebp 00000ce4  esp b41fee80  flags 00200206
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_08
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/memtrack( 3312): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3312): failed to load memtrack module: -2
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3325): 1 cameras are being emulated. 0 of them are fake cameras.
+E/memtrack( 3323): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3323): failed to load memtrack module: -2
+E/CameraService( 3325): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3325): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3325): no wake lock to update!
+E/AudioFlinger( 3325): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3325): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3325): couldn't load radio module radio.primary (No such file or directory)
+E/AudioService( 1572): Media server started.
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3325): no wake lock to update!
+F/AudioTrackShared( 3325): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3325): Fatal signal 6 (SIGABRT), code -6 in tid 3336 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3325, tid: 3336, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000cfd  ecx 00000d08  edx 00000006
+F/DEBUG   ( 1276):     esi b423f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f428d6  ebp 00000d08  esp b423ee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_09
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3354): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3354): failed to load memtrack module: -2
+E/ToneGenerator( 2662): --- Delayed start timed out, status -110
+E/AudioService( 1572): Media server died.
+E/memtrack( 3367): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3367): failed to load memtrack module: -2
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3376): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3376): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3376): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3376): no wake lock to update!
+E/AudioFlinger( 3376): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3376): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3376): couldn't load radio module radio.primary (No such file or directory)
+E/AudioService( 1572): Media server started.
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3376): no wake lock to update!
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3376): no wake lock to update!
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3395): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3395): failed to load memtrack module: -2
+E/memtrack( 3408): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3408): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3376): no wake lock to update!
+E/AudioFlinger( 3376): no wake lock to update!
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3423): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3423): failed to load memtrack module: -2
+E/memtrack( 3436): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3436): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3453): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3453): failed to load memtrack module: -2
+E/memtrack( 3466): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3466): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3376): no wake lock to update!
+F/AudioTrackShared( 3376): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3376): Fatal signal 6 (SIGABRT), code -6 in tid 3382 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3376, tid: 3382, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000d30  ecx 00000d36  edx 00000006
+F/DEBUG   ( 1276):     esi b423f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f8a8d6  ebp 00000d36  esp b423ee80  flags 00200206
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_00
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3480): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3480): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3480): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3480): no wake lock to update!
+E/AudioFlinger( 3480): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3480): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3480): couldn't load radio module radio.primary (No such file or directory)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioService( 1572): Media server started.
+E/AudioFlinger( 3480): no wake lock to update!
+E/AudioFlinger( 3480): no wake lock to update!
+F/AudioTrackShared( 3480): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3480): Fatal signal 6 (SIGABRT), code -6 in tid 3486 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3480, tid: 3486, name: FastMixer  >>> /system/bin/mediaserver <<<
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000d98  ecx 00000d9e  edx 00000006
+F/DEBUG   ( 1276):     esi b423f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f5f8d6  ebp 00000d9e  esp b423ee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_01
+E/AudioService( 1572): Media server died.
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3504): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3504): failed to load memtrack module: -2
+E/AudioService( 1572): Media server died.
+E/memtrack( 3517): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3517): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3527): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3527): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3527): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3527): no wake lock to update!
+E/AudioFlinger( 3527): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3527): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3527): couldn't load radio module radio.primary (No such file or directory)
+E/AudioService( 1572): Media server started.
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3543): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3543): failed to load memtrack module: -2
+E/AudioFlinger( 3527): no wake lock to update!
+F/AudioTrackShared( 3527): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3527): Fatal signal 6 (SIGABRT), code -6 in tid 3533 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3527, tid: 3533, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000dc7  ecx 00000dcd  edx 00000006
+F/DEBUG   ( 1276):     esi b423f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f638d6  ebp 00000dcd  esp b423ee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+E/memtrack( 3556): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3556): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_02
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3572): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3572): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3572): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3572): no wake lock to update!
+E/AudioFlinger( 3572): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3572): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3572): couldn't load radio module radio.primary (No such file or directory)
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3588): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3588): failed to load memtrack module: -2
+E/AudioService( 1572): Media server started.
+E/memtrack( 3601): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3601): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3572): no wake lock to update!
+F/AudioTrackShared( 3572): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3572): Fatal signal 6 (SIGABRT), code -6 in tid 3578 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3572, tid: 3578, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000df4  ecx 00000dfa  edx 00000006
+F/DEBUG   ( 1276):     esi b423f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f9a8d6  ebp 00000dfa  esp b423ee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_03
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3616): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3616): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3616): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3616): no wake lock to update!
+E/AudioFlinger( 3616): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3616): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3616): couldn't load radio module radio.primary (No such file or directory)
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioService( 1572): Media server started.
+E/memtrack( 3633): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3633): failed to load memtrack module: -2
+E/memtrack( 3646): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3646): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3616): no wake lock to update!
+F/AudioTrackShared( 3616): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3616): Fatal signal 6 (SIGABRT), code -6 in tid 3622 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3616, tid: 3622, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000e20  ecx 00000e26  edx 00000006
+F/DEBUG   ( 1276):     esi b427f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6fbc8d6  ebp 00000e26  esp b427ee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_04
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3663): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3663): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3663): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3663): no wake lock to update!
+E/AudioFlinger( 3663): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3663): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3663): couldn't load radio module radio.primary (No such file or directory)
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3679): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3679): failed to load memtrack module: -2
+E/AudioService( 1572): Media server started.
+E/memtrack( 3688): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3688): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3663): no wake lock to update!
+F/AudioTrackShared( 3663): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3663): Fatal signal 6 (SIGABRT), code -6 in tid 3669 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3663, tid: 3669, name: FastMixer  >>> /system/bin/mediaserver <<<
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000e4f  ecx 00000e55  edx 00000006
+F/DEBUG   ( 1276):     esi b423f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f898d6  ebp 00000e55  esp b423ee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_05
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/memtrack( 3709): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3709): failed to load memtrack module: -2
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3718): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3718): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3718): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3718): no wake lock to update!
+E/AudioFlinger( 3718): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3718): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3718): couldn't load radio module radio.primary (No such file or directory)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioService( 1572): Media server started.
+E/AudioFlinger( 3718): no wake lock to update!
+F/AudioTrackShared( 3718): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3718): Fatal signal 6 (SIGABRT), code -6 in tid 3724 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+F/DEBUG   ( 1276): pid: 3718, tid: 3724, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000e86  ecx 00000e8c  edx 00000006
+F/DEBUG   ( 1276):     esi b423f980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f788d6  ebp 00000e8c  esp b423ee80  flags 00200202
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_06
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3742): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3742): failed to load memtrack module: -2
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/memtrack( 3751): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3751): failed to load memtrack module: -2
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3761): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3761): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3761): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3761): no wake lock to update!
+E/AudioFlinger( 3761): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3761): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3761): couldn't load radio module radio.primary (No such file or directory)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0xa1590d00
+E/AudioService( 1572): Media server started.
+E/AudioFlinger( 3761): no wake lock to update!
+F/AudioTrackShared( 3761): Assertion failed: buffer == NULL || buffer->mFrameCount == 0
+F/libc    ( 3761): Fatal signal 6 (SIGABRT), code -6 in tid 3767 (FastMixer)
+F/DEBUG   ( 1276): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1276): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:6.0/MASTER/4174734:userdebug/test-keys'
+F/DEBUG   ( 1276): Revision: '0'
+F/DEBUG   ( 1276): ABI: 'x86'
+E/DEBUG   ( 1276): AM write failed: Broken pipe
+F/DEBUG   ( 1276): pid: 3761, tid: 3767, name: FastMixer  >>> /system/bin/mediaserver <<<
+F/DEBUG   ( 1276): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1276): Abort message: 'Assertion failed: buffer == NULL || buffer->mFrameCount == 0'
+F/DEBUG   ( 1276):     eax 00000000  ebx 00000eb1  ecx 00000eb7  edx 00000006
+F/DEBUG   ( 1276):     esi b41ff980  edi 00000000
+F/DEBUG   ( 1276):     xcs 00000073  xds 0000007b  xes 0000007b  xfs 00000000  xss 0000007b
+F/DEBUG   ( 1276):     eip b6f428d6  ebp 00000eb7  esp b41fee80  flags 00200206
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): backtrace:
+F/DEBUG   ( 1276):     #00 pc 000838d6  /system/lib/libc.so (tgkill+22)
+F/DEBUG   ( 1276):     #01 pc 000815f8  /system/lib/libc.so (pthread_kill+70)
+F/DEBUG   ( 1276):     #02 pc 00027205  /system/lib/libc.so (raise+36)
+F/DEBUG   ( 1276):     #03 pc 000209e4  /system/lib/libc.so (abort+80)
+F/DEBUG   ( 1276):     #04 pc 0000cbc3  /system/lib/libcutils.so (__android_log_assert+128)
+F/DEBUG   ( 1276):     #05 pc 0008353d  /system/lib/libmedia.so (android::ServerProxy::obtainBuffer(android::Proxy::Buffer*, bool)+669)
+F/DEBUG   ( 1276):     #06 pc 00053af7  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #07 pc 00066155  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #08 pc 0002630a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #09 pc 00026d42  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #10 pc 00025e93  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #11 pc 0006c19a  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #12 pc 0006d88f  /system/lib/libaudioflinger.so
+F/DEBUG   ( 1276):     #13 pc 00014aac  /system/lib/libutils.so (android::Thread::_threadLoop(void*)+418)
+F/DEBUG   ( 1276):     #14 pc 000141cf  /system/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+122)
+F/DEBUG   ( 1276):     #15 pc 00080aa3  /system/lib/libc.so (__pthread_start(void*)+56)
+F/DEBUG   ( 1276):     #16 pc 00021952  /system/lib/libc.so (__start_thread+25)
+F/DEBUG   ( 1276):     #17 pc 000170b6  /system/lib/libc.so (__bionic_clone+70)
+F/DEBUG   ( 1276): 
+F/DEBUG   ( 1276): Tombstone written to: /data/tombstones/tombstone_07
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/memtrack( 3783): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3783): failed to load memtrack module: -2
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/AudioService( 1572): Media server died.
+E/CameraManagerGlobal( 1808): Camera service is unavailable
+E/AudioService( 1572): Media server died.
+E/EmulatedCamera_Factory( 3792): 1 cameras are being emulated. 0 of them are fake cameras.
+E/CameraService( 3792): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/MonoPipe( 3792): Failed to fetch local time frequency when constructing a MonoPipe (res = -32).  getNextWriteTimestamp calls will be non-functional
+E/AudioFlinger( 3792): no wake lock to update!
+E/AudioFlinger( 3792): int android::load_audio_interface(const char*, audio_hw_device_t**) couldn't load audio hw module audio.r_submix (No such file or directory)
+E/SoundTriggerHwService( 3792): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/RadioService( 3792): couldn't load radio module radio.primary (No such file or directory)
+E/AudioService( 1572): Media server started.
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ToneGenerator( 2662): --- Delayed start timed out, status -110
+E/AudioFlinger( 3792): no wake lock to update!
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3792): createTrack_l() mismatched strategy; expected 3 but found 0
+E/AudioTrack( 2662): AudioFlinger could not create track, status: -22
+E/ToneGenerator( 2662): AudioTrack->initCheck failed
+E/AudioFlinger( 3792): no wake lock to update!
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3792): no wake lock to update!
+E/AudioFlinger( 3792): no wake lock to update!
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3815): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3815): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 3828): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3828): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3842): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3842): failed to load memtrack module: -2
+E/memtrack( 3855): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3855): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3792): no wake lock to update!
+E/AudioFlinger( 3792): no wake lock to update!
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3792): no wake lock to update!
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3792): no wake lock to update!
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3792): no wake lock to update!
+E/AudioFlinger( 3792): no wake lock to update!
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3874): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3874): failed to load memtrack module: -2
+E/memtrack( 3887): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3887): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/AudioFlinger( 3792): no wake lock to update!
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3901): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3901): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 3914): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3914): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/art     ( 3914): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 3914): NOTE: attach of thread 'Binder_1' failed
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3927): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3927): failed to load memtrack module: -2
+E/memtrack( 3940): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3940): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3954): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3954): failed to load memtrack module: -2
+E/memtrack( 3967): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3967): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 3983): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3983): failed to load memtrack module: -2
+E/memtrack( 3992): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3992): failed to load memtrack module: -2
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0xa158e820
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0xa1590620
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 4007): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4007): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/WifiStateMachine( 1572): Error! unhandled message{ when=0 what=131157 target=com.android.internal.util.StateMachine$SmHandler }
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4025): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4025): failed to load memtrack module: -2
+E/memtrack( 4038): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4038): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4052): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4052): failed to load memtrack module: -2
+E/memtrack( 4061): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4061): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 4074): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4074): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4088): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4088): failed to load memtrack module: -2
+E/memtrack( 4101): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4101): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4119): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4119): failed to load memtrack module: -2
+E/memtrack( 4132): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4132): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4148): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4148): failed to load memtrack module: -2
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 4514): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4514): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4661): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4661): failed to load memtrack module: -2
+E/memtrack( 4682): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4682): failed to load memtrack module: -2
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0xa1592240
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 4766): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4766): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/art     ( 4766): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime( 4766): NOTE: attach of thread 'Binder_2' failed
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 4973): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 4973): failed to load memtrack module: -2
+E/memtrack( 5000): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5000): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/art     ( 5000): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 5000): NOTE: attach of thread 'Binder_1' failed
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5181): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5181): failed to load memtrack module: -2
+E/memtrack( 5206): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5206): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5391): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5391): failed to load memtrack module: -2
+E/memtrack( 5416): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5416): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5573): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5573): failed to load memtrack module: -2
+E/memtrack( 5597): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5597): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5696): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5696): failed to load memtrack module: -2
+E/memtrack( 5720): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5720): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5818): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5818): failed to load memtrack module: -2
+E/memtrack( 5841): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5841): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 5915): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5915): failed to load memtrack module: -2
+E/memtrack( 5938): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 5938): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6012): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6012): failed to load memtrack module: -2
+E/memtrack( 6036): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6036): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6109): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6109): failed to load memtrack module: -2
+E/art     ( 6109): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime( 6109): NOTE: attach of thread 'Binder_2' failed
+E/memtrack( 6132): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6132): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6231): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6231): failed to load memtrack module: -2
+E/memtrack( 6254): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6254): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6353): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6353): failed to load memtrack module: -2
+E/memtrack( 6377): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6377): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6474): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6474): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 6579): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6579): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6668): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6668): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 6784): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6784): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 6969): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6969): failed to load memtrack module: -2
+E/memtrack( 6994): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 6994): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/art     ( 6994): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 6994): NOTE: attach of thread 'Binder_1' failed
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7110): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7110): failed to load memtrack module: -2
+E/memtrack( 7135): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7135): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7320): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7320): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 7434): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7434): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7522): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7522): failed to load memtrack module: -2
+E/memtrack( 7549): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7549): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7636): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7636): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 7752): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7752): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 7842): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 7842): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 8080): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 8080): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 8288): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 8288): failed to load memtrack module: -2
+E/memtrack( 8314): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 8314): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 8432): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 8432): failed to load memtrack module: -2
+E/memtrack( 8457): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 8457): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 8642): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 8642): failed to load memtrack module: -2
+E/art     ( 8642): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime( 8642): NOTE: attach of thread 'Binder_2' failed
+E/memtrack( 8668): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 8668): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 8851): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 8851): failed to load memtrack module: -2
+E/memtrack( 8879): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 8879): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 8995): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 8995): failed to load memtrack module: -2
+E/memtrack( 9021): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 9021): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 9198): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 9198): failed to load memtrack module: -2
+E/memtrack( 9224): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 9224): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 9371): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 9371): failed to load memtrack module: -2
+E/memtrack( 9392): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 9392): failed to load memtrack module: -2
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0xa1592100
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 9477): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 9477): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 9654): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 9654): failed to load memtrack module: -2
+E/memtrack( 9674): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 9674): failed to load memtrack module: -2
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0xa1592600
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack( 9760): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 9760): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 9875): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 9875): failed to load memtrack module: -2
+E/memtrack( 9902): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 9902): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(10080): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10080): failed to load memtrack module: -2
+E/memtrack(10109): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10109): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(10226): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10226): failed to load memtrack module: -2
+E/memtrack(10252): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10252): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(10316): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10316): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(10329): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10329): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(10486): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10486): failed to load memtrack module: -2
+E/memtrack(10511): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10511): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(10659): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10659): failed to load memtrack module: -2
+E/memtrack(10685): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10685): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(10893): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10893): failed to load memtrack module: -2
+E/memtrack(10920): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(10920): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(11128): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(11128): failed to load memtrack module: -2
+E/memtrack(11155): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(11155): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(11332): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(11332): failed to load memtrack module: -2
+E/memtrack(11359): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(11359): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0xa1592ba0
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(11593): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(11593): failed to load memtrack module: -2
+E/memtrack(11618): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(11618): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(11825): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(11825): failed to load memtrack module: -2
+E/memtrack(11852): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(11852): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0xa1592c40
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(12088): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12088): failed to load memtrack module: -2
+E/memtrack(12113): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12113): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(12378): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12378): failed to load memtrack module: -2
+E/memtrack(12405): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12405): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(12469): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12469): failed to load memtrack module: -2
+E/memtrack(12482): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12482): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/art     (12482): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime(12482): NOTE: attach of thread 'Binder_2' failed
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(12696): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12696): failed to load memtrack module: -2
+E/memtrack(12723): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12723): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(12787): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12787): failed to load memtrack module: -2
+E/memtrack(12800): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12800): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0x9f1db320
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(12816): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12816): failed to load memtrack module: -2
+E/memtrack(12829): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12829): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(12968): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12968): failed to load memtrack module: -2
+E/memtrack(12995): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(12995): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/art     (12995): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime(12995): NOTE: attach of thread 'Binder_1' failed
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(13117): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(13117): failed to load memtrack module: -2
+E/memtrack(13143): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(13143): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(13349): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(13349): failed to load memtrack module: -2
+E/memtrack(13374): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(13374): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(13563): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(13563): failed to load memtrack module: -2
+E/memtrack(13590): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(13590): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/art     (13590): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime(13590): NOTE: attach of thread 'Binder_2' failed
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(13870): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(13870): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(14079): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(14079): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/art     (14079): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime(14079): NOTE: attach of thread 'Binder_1' failed
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(14291): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(14291): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(14319): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(14319): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(14597): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(14597): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(14622): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(14622): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(14896): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(14896): failed to load memtrack module: -2
+E/memtrack(14922): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(14922): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(15199): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(15199): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(15409): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(15409): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(15622): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(15622): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(15648): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(15648): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(15897): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(15897): failed to load memtrack module: -2
+E/memtrack(15922): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(15922): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(16143): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16143): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(16169): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16169): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0x9f1dc4a0
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(16235): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16235): failed to load memtrack module: -2
+E/memtrack(16248): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16248): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(16263): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16263): failed to load memtrack module: -2
+E/memtrack(16276): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16276): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(16431): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16431): failed to load memtrack module: -2
+E/memtrack(16456): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16456): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(16687): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16687): failed to load memtrack module: -2
+E/memtrack(16715): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16715): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/ACodec  ( 2662): [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+E/OMXNodeInstance( 2662): setConfig(1:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0x9f1dcd60
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(16920): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16920): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(16945): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16945): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(16960): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16960): failed to load memtrack module: -2
+E/memtrack(16973): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16973): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(16987): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(16987): failed to load memtrack module: -2
+E/memtrack(17002): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17002): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/WifiStateMachine( 1572): Error! unhandled message{ when=-1ms what=131156 target=com.android.internal.util.StateMachine$SmHandler }
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17016): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17016): failed to load memtrack module: -2
+E/memtrack(17029): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17029): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0x9f1dcc20
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17045): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17045): failed to load memtrack module: -2
+E/memtrack(17058): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17058): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17077): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17077): failed to load memtrack module: -2
+E/memtrack(17090): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17090): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17105): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17105): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(17114): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17114): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(17129): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17129): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17144): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17144): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(17159): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17159): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17173): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17173): failed to load memtrack module: -2
+E/memtrack(17188): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17188): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17205): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17205): failed to load memtrack module: -2
+E/memtrack(17220): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17220): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17234): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17234): failed to load memtrack module: -2
+E/memtrack(17249): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17249): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17264): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17264): failed to load memtrack module: -2
+E/memtrack(17279): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17279): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17293): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17293): failed to load memtrack module: -2
+E/memtrack(17308): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17308): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17322): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17322): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(17335): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17335): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17352): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17352): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(17365): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17365): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17379): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17379): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(17388): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17388): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(17401): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17401): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17417): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17417): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(17432): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17432): failed to load memtrack module: -2
+E/art     (17432): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime(17432): NOTE: attach of thread 'Binder_2' failed
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17446): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17446): failed to load memtrack module: -2
+E/memtrack(17461): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17461): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17476): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17476): failed to load memtrack module: -2
+E/memtrack(17491): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17491): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17505): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17505): failed to load memtrack module: -2
+E/memtrack(17520): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17520): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17534): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17534): failed to load memtrack module: -2
+E/memtrack(17549): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17549): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17563): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17563): failed to load memtrack module: -2
+E/memtrack(17578): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17578): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17593): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17593): failed to load memtrack module: -2
+E/memtrack(17606): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17606): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17622): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17622): failed to load memtrack module: -2
+E/memtrack(17637): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17637): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17651): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17651): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(17664): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17664): failed to load memtrack module: -2
+E/art     (17664): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime(17664): NOTE: attach of thread 'Binder_1' failed
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17678): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17678): failed to load memtrack module: -2
+E/memtrack(17693): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17693): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17707): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17707): failed to load memtrack module: -2
+E/memtrack(17722): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17722): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17737): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17737): failed to load memtrack module: -2
+E/memtrack(17752): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17752): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17766): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17766): failed to load memtrack module: -2
+E/memtrack(17781): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17781): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17796): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17796): failed to load memtrack module: -2
+E/memtrack(17811): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17811): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17825): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17825): failed to load memtrack module: -2
+E/memtrack(17840): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17840): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/art     (17840): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime(17840): NOTE: attach of thread 'Binder_1' failed
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17853): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17853): failed to load memtrack module: -2
+E/memtrack(17868): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17868): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17882): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17882): failed to load memtrack module: -2
+E/memtrack(17897): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17897): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17911): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17911): failed to load memtrack module: -2
+E/memtrack(17926): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17926): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17940): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17940): failed to load memtrack module: -2
+E/memtrack(17955): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17955): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17969): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17969): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(17984): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17984): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(17998): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(17998): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(18013): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18013): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(18027): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18027): failed to load memtrack module: -2
+E/memtrack(18040): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18040): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(18054): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18054): failed to load memtrack module: -2
+E/art     (18054): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime(18054): NOTE: attach of thread 'Binder_2' failed
+E/memtrack(18067): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18067): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(18081): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18081): failed to load memtrack module: -2
+E/memtrack(18090): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18090): failed to load memtrack module: -2
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0x9f1dd620
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(18103): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18103): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(18117): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18117): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(18130): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18130): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(18144): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18144): failed to load memtrack module: -2
+E/memtrack(18153): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18153): failed to load memtrack module: -2
+E/Surface ( 2662): getSlotFromBufferLocked: unknown buffer: 0x9f1dd620
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(18166): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18166): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(18181): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18181): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/memtrack(18194): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18194): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/BluetoothAdapter( 2662): Bluetooth binder is null
+E/SurfaceFlinger( 1248): ro.sf.lcd_density must be defined as a build property
+E/memtrack(18208): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug(18208): failed to load memtrack module: -2
+E/BluetoothAdapter( 2662): Bluetooth binder is null
