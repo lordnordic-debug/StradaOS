@@ -462,7 +462,7 @@ public class OfflineMap {
             int sp = b.byte8();
             int nt = sp & 0x0f;
             int rank = 0, poiRank = 0, poiMinZ = 0;
-            boolean pois = wantPois;
+            boolean withPois = wantPois;
             for (int t = 0; t < nt; t++) {
                 int id = b.uvar();
                 if (id < 0 || id >= poiK.length) return;
@@ -475,7 +475,7 @@ public class OfflineMap {
                     String v = poiV[id];
                     rank = "city".equals(v) ? 5 : "town".equals(v) ? 4 : "village".equals(v) || "suburb".equals(v) ? 3
                             : "neighbourhood".equals(v) || "quarter".equals(v) ? 2 : "hamlet".equals(v) ? 1 : 0;
-                } else if (pois && rank == 0) {   // PR #107: POI principales (solo con los nombres al derecho)
+                } else if (withPois && rank == 0) {   // PR #107: POI principales (solo con los nombres al derecho)
                     String k = poiK[id], v = poiV[id];
                     if (("amenity".equals(k) && ("hospital".equals(v) || "fuel".equals(v)
                             || "place_of_worship".equals(v) || "university".equals(v) || "college".equals(v)))
