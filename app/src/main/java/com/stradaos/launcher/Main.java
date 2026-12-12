@@ -1184,6 +1184,16 @@ public class Main extends Activity {
                     CrossNames.demo(v.endsWith("1"), wLat, wLon, LiveMapView.headingUp ? 90f : 0f);
                     if (liveMap != null) liveMap.invalidate();
                 }
+                else if (v.startsWith("cobalto-acento:")) {   // 2.50 (#130)
+                    prefs.edit().putBoolean("cobalto_accent", v.endsWith("1")).apply(); applyAccent(); rebuild();
+                }
+                else if (v.startsWith("voz-saludo:")) {   // 2.50 (#118): 0 como la música, 1 como la navegación
+                    prefs.edit().putInt("welcome_voice_route", v.endsWith("1") ? 1 : 0).apply();
+                }
+                else if (v.startsWith("nombres-derecho:")) {   // 2.50: PR #107 a prueba
+                    boolean on = v.endsWith("1");
+                    prefs.edit().putBoolean("map_upright_names", on).apply(); LiveMapView.setScreenLabels(on);
+                }
                 else if (v.startsWith("mapa-respaldo:")) {
                     boolean on = v.endsWith("1");
                     prefs.edit().putBoolean("map_file_backup", on).apply(); LiveMapView.fileBackup = on;
@@ -14197,6 +14207,12 @@ public class Main extends Activity {
                 prefs.getBoolean("map_file_backup", false), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("map_file_backup", i == 1).apply(); LiveMapView.fileBackup = i == 1;
                     LiveMapView.redrawAll(); showSettings(settingsCat);
+                }});
+            // 2.50: PR #107 de small2cats, a prueba (apagado de fábrica): el Diagnóstico del mapa dice cuánto cuesta por cuadro
+            toggle(off, "Nombres siempre al derecho", "Calles, barrios y lugares se leen derechos al girar o inclinar el mapa. Si la pantalla va lenta, apágalo",
+                prefs.getBoolean("map_upright_names", false), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("map_upright_names", i == 1).apply(); LiveMapView.setScreenLabels(i == 1);
+                    showSettings(settingsCat);
                 }});
         }
         row(off, "Descargar un mapa", "Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet", null,

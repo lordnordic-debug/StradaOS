@@ -84,6 +84,11 @@ if part 1; then
   # ── temas y apariencias ──
   for t in tema:oscuro tema:claro tema:sistema tema:oscuro; do step tema "$t" 5; done
   for t in faro aurora cobalto; do step "premium-$t" "tema-premium:$t" 6; step "premium-$t-pista" pista-demo:Night_Drive 3; done
+  # 2.50 (#130): Cobalto con el color de acento (el de fábrica, rojo StradaOS) y de vuelta al azul
+  step cobalto-acento cobalto-acento:1 6
+  step cobalto-acento-claro tema:claro 5
+  step cobalto-acento-oscuro tema:oscuro 5
+  step cobalto-azul cobalto-acento:0 6
   # ── 2.39: Premium Cards (reproductor escondido y la barra de apps en sus tres lugares) ──
   step premium-cards tema-premium:cards 6
   step premium-cards-pista pista-demo:Night_Drive 3
@@ -274,6 +279,28 @@ if part 1; then
   step cruces-calle-fin calle-demo: 2
   step cruces-off cruces:0 2
   step cruces-on cruces:1 2
+  # ── 2.50 (#100): estilos de mapa propios (día: Clásico/Limpio/Contraste; noche: Clásico/Medianoche/Contraste) ──
+  step estilo-claro tema:claro 5
+  step estilo-limpio estilo-mapa:1:2 6
+  step estilo-limpio-nav nav-demo 8
+  step estilo-contraste-dia estilo-mapa:3:3 6
+  step estilo-contraste-nav-salir nav-salir 3
+  step estilo-oscuro-contraste tema:oscuro 6
+  step estilo-medianoche estilo-mapa:1:2 6
+  step estilo-medianoche-calle calle-demo:Calle_16 3
+  step estilo-medianoche-cruces cruces-demo:1 3
+  step estilo-medianoche-3d mapa-3d:1 4
+  step estilo-medianoche-2d mapa-3d:0 3
+  step estilo-cruces-fin cruces-demo:0 2
+  step estilo-calle-fin calle-demo: 2
+  for t in faro cobalto cards; do step "estilo-medianoche-$t" "tema-premium:$t" 6; done
+  step estilo-sin-premium tema-premium: 6
+  step estilo-ajustes ajustes:7 4
+  scroll; shot "$(printf %03d $N)-estilo-ajustes-abajo"
+  step estilo-clasico estilo-mapa:0:0 5
+  # PR #107 a prueba: sin .map no cambia nada, pero no debe cerrarse
+  step nombres-derecho-on nombres-derecho:1 3
+  step nombres-derecho-off nombres-derecho:0 3
   # 2.49 r2: alejar con la velocidad (0 automático, 1 siempre, 2 nunca)
   step zoom-vel-nunca zoom-velocidad:2 3
   step zoom-vel-siempre zoom-velocidad:1 3
@@ -368,6 +395,9 @@ if part 2; then
   step vel-alerta-mph unidad:mph 5
   step vel-alerta-mph-aviso vel-alerta:100:110 3
   step vel-alerta-km unidad:auto 5
+  # 2.50 (#121): la alerta se quita sola a los 30 s (la captura, a los 34 s, ya no debe tenerla)
+  step vel-alerta-sola vel-alerta:120:150:30 3
+  step vel-alerta-sola-quitada inicio 31
   step vel-alerta-quitar vel-alerta:0:0 3
   # ── 2.48 (#93, #96, #101): límite de la vía y alertas de vía. «vias-real» baja de verdad la tesela de OpenStreetMap
   # (Overpass) del punto del emulador y la anota en vias.txt; los demás pasos usan datos de prueba ──
@@ -439,6 +469,13 @@ if part 2; then
   sleep 6; shot "$(printf %03d $N)-bienvenida-completa-fin"
   step bienvenida-tocar bienvenida 1
   adb shell input tap 512 300; sleep 2; shot "$(printf %03d $N)-bienvenida-saltada"
+  # 2.50 (#118): saludo como la navegación (Android 5+), y el estado de la última voz en Ajustes → Sistema
+  step bienvenida-voz-nav voz-saludo:1 2
+  step bienvenida-voz-nav-ver bienvenida 12
+  step ajustes-sistema-voz ajustes:9 4
+  scroll; shot "$(printf %03d $N)-ajustes-sistema-voz-medio"
+  adb shell input keyevent 4; sleep 2
+  step bienvenida-voz-musica voz-saludo:0 2
   # ── 2.38 (#79): exportar la app Bluetooth de fábrica (lista y exportar todas a la memoria de la pantalla) ──
   step exportar-bt exportar-bt 4 1
   step exportar-bt-todas exportar-bt-todas 30
@@ -450,6 +487,12 @@ if part 2; then
   # el aviso del Bluetooth del sistema solo se puede simular hasta Android 7 (después Android lo protege)
   [ "$API" -ge 21 ] && [ "$API" -lt 26 ] && MUS="$MUS avrcp-sim:Cancion_de_prueba,StradaOS,3,10,200"
   for m in $MUS; do step "musica-${m%%:*}" "$m" 4; step "diag-${m%%:*}" diag-reproductor 5 1; done
+  # 2.50 (#103): pantalla HCN con una canción y el Bluetooth mandando la misma: la fuente sigue siendo la de la pantalla
+  if [ "$API" -ge 21 ] && [ "$API" -lt 26 ]; then
+    step hcn-bt-misma "hcn-sim:/sdcard/Music/prueba.mp3,start,10,200" 4
+    for k in 1 2 3; do step "hcn-bt-avrcp-$k" "avrcp-sim:prueba,Otro,3,$((20+k)),200" 2; done
+    step hcn-bt-diag diag-reproductor 5 1
+  fi
   step musica-hcn-off "hcn-sim:,stop,0,0" 3
   step musica-aa-off aa-simular:0 3
   step diag-final diag-reproductor 5 1
