@@ -698,6 +698,18 @@ public class OfflineMap {
             p.minor = p.road[0];
             return p;
         }
+        if (style == MapStyle.AZUL && !light) {
+            // Azul Negro (noche): la paleta azul oscura de Aauto, disponible ahora para todos los temas
+            Palette p = new Palette();
+            p.land = 0xFF1B2433; p.sea = 0xFF04060B; p.urban = 0xFF212C3B; p.green = 0xFF183840; p.forest = 0xFF203840;
+            p.building = 0xFF343F4F; p.rail = 0xFF46566A; p.text = 0xFFC4C8CC; p.halo = 0xE61B2433; p.casing = 0xFF0E131A;
+            int[] r = {0xFF293747, 0xFF303D4D, 0xFF354354, 0xFF3B4A5B, 0xFF3B4A5B, 0xFF3B4A5B,
+                    0xFF46566A, 0xFF50617A, 0xFF5A6D87, 0xFF627895, 0xFF6B83A2};
+            p.road = r;
+            lift(p, bright);
+            p.minor = p.road[0];
+            return p;
+        }
         if (style == MapStyle.CONTRAST) {
             // Contraste (día y noche): calles más gruesas y marcadas, nombres más grandes, para pantallas baratas
             Palette p = new Palette();

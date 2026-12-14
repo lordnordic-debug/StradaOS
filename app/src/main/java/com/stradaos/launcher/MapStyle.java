@@ -17,16 +17,24 @@ import android.graphics.Paint;
 final class MapStyle {
     private MapStyle() { }
 
-    static final int CLASSIC = 0, CLEAN = 1, MIDNIGHT = 2, CONTRAST = 3;
+    static final int CLASSIC = 0, CLEAN = 1, MIDNIGHT = 2, CONTRAST = 3, AZUL = 4;
 
-    /** Opciones de cada lista (código del estilo) y sus nombres. */
+    /** Opciones de cada lista (código del estilo) y sus nombres. AZUL = la paleta azul oscura de Aauto,
+     * disponible para todos los temas en el mapa de noche. */
     static final int[] DAY = {CLASSIC, CLEAN, CONTRAST};
-    static final int[] NIGHT = {CLASSIC, MIDNIGHT, CONTRAST};
+    static final int[] NIGHT = {CLASSIC, MIDNIGHT, CONTRAST, AZUL};
     static final String[] DAY_NAMES = {"Clásico", "Limpio", "Contraste"};
-    static final String[] NIGHT_NAMES = {"Clásico", "Medianoche", "Contraste"};
+    static final String[] NIGHT_NAMES = {"Clásico", "Medianoche", "Contraste", "Azul Negro"};
 
+    static final int UNSET = -1;
     static int day(SharedPreferences p) { return valid(p.getInt("map_style_day", CLASSIC), DAY); }
-    static int night(SharedPreferences p) { return valid(p.getInt("map_style_night", CLASSIC), NIGHT); }
+
+    /** Noche: si el usuario aún no eligió (UNSET), Aauto arranca en Azul Negro y el resto en Clásico; al elegir uno, se respeta. */
+    static int night(SharedPreferences p) {
+        int v = p.getInt("map_style_night", UNSET);
+        if (v == UNSET) return Prem.aauto() ? AZUL : CLASSIC;
+        return valid(v, NIGHT);
+    }
 
     private static int valid(int v, int[] opts) {
         for (int o : opts) if (o == v) return v;
@@ -38,8 +46,8 @@ final class MapStyle {
         return 0;
     }
 
-    /** Estilo que se ve ahora (lo fija Main.applyTheme según el modo del mapa). */
-    static int now() { return Main.MAP_STYLE & 3; }
+    /** Estilo que se ve ahora (lo fija Main.applyTheme según el modo del mapa). 3 bits: 5 estilos. */
+    static int now() { return Main.MAP_STYLE & 7; }
 
     static boolean contrast() { return now() == CONTRAST; }
 
@@ -49,6 +57,7 @@ final class MapStyle {
             case CLEAN: return 0xFFF4F4F2;
             case MIDNIGHT: return 0xFF111214;
             case CONTRAST: return light ? 0xFFF0EEEA : 0xFF0C0E12;
+            case AZUL: return 0xFF1B2433;
             default: return light ? 0xFFE8EBF0 : 0xFF15171C;
         }
     }
@@ -110,6 +119,13 @@ final class MapStyle {
             m.postConcat(lin(0.62f, lift * 0.45f + 6f, 0f));
             return m;
         }
+        if (st == AZUL) {
+            // azul oscuro apagado (la paleta de Aauto): sobrio y con tinte azul
+            ColorMatrix m = nightBase();
+            m.postConcat(sat(0.4f));
+            m.postConcat(lin(0.78f, lift * 0.4f + 4f, 22f));
+            return m;
+        }
         ColorMatrix m = nightBase();
         if (st == CONTRAST) {
             // menos color que el oscuro de siempre (los parques y las vías salían chillones) y más contraste
@@ -147,6 +163,7 @@ final class MapStyle {
     static int panel(boolean light) {
         switch (now()) {
             case MIDNIGHT: return 0xEB18191C;
+            case AZUL: return 0xEB1B2433;
             case CONTRAST: return light ? 0xFFFFFFFF : 0xF5000000;
             default: return light ? 0xF2FFFFFF : 0xEB1C1E23;
         }
@@ -163,6 +180,12 @@ final class MapStyle {
     }
 
     static String name(int st) {
-        return st == CLEAN ? "Limpio" : st == MIDNIGHT ? "Medianoche" : st == CONTRAST ? "Contraste" : "Clásico";
+        switch (st) {
+            case CLEAN: return "Limpio";
+            case MIDNIGHT: return "Medianoche";
+            case CONTRAST: return "Contraste";
+            case AZUL: return "Azul Negro";
+            default: return "Clásico";
+        }
     }
 }
