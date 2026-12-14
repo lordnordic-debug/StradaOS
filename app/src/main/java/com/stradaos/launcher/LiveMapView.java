@@ -695,11 +695,11 @@ public class LiveMapView extends View {
     /** Clave de una tesela: capa, estilo (claro/oscuro y brillo), fuente, zoom, x, y. */
     private long key(int layer, int pv, int z, int x, int y) {
         int style = (Main.MAP_LIGHT ? 4 : 0) | (bright & 3);
-        // 2.50 (#100): el estilo del mapa en los bits 53-54 (el zoom usa solo 5 bits: 48-52)
+        // 2.50 (#100): el estilo del mapa en 3 bits (5 estilos, 52-54); el zoom en 47-51; x usa 23 bits (zoom<=18)
         // PR #107: con los nombres al derecho, la tesela del .map va sin nombres (bit 63)
         long up = layer == L_FILE && screenLabels ? 1L << 63 : 0L;
-        return up | ((long) layer << 61) | ((long) style << 58) | ((long) pv << 55) | ((long) MapStyle.now() << 53)
-                | ((long) z << 48) | ((long) x << 24) | (long) y;
+        return up | ((long) layer << 61) | ((long) style << 58) | ((long) pv << 55) | ((long) MapStyle.now() << 52)
+                | ((long) z << 47) | ((long) x << 24) | (long) y;
     }
 
     /** Tesela guardada de cualquier fuente (sin internet vale cualquiera). Devuelve {bitmap, fuente} o null. */
@@ -2329,8 +2329,8 @@ public class LiveMapView extends View {
                     k = queue.removeFirst();
                 }
                 Bitmap b = null;
-                int layer = (int) (k >>> 61) & 3, pv = (int) (k >>> 55) & 7, z = (int) (k >>> 48) & 31;
-                int x = (int) (k >>> 24) & 0xFFFFFF, y = (int) k & 0xFFFFFF;
+                int layer = (int) (k >>> 61) & 3, pv = (int) (k >>> 55) & 7, z = (int) (k >>> 47) & 31;
+                int x = (int) (k >>> 24) & 0x7FFFFF, y = (int) k & 0xFFFFFF;
                 try {
                     if (layer == L_FILE) {
                         OfflineMap fm = fileMap;
