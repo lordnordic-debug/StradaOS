@@ -12,6 +12,8 @@ on:
 
 jobs:
   deploy:
+    # Solo se publica cuando el repositorio activa la variable DEPLOY_ENABLED.
+    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -22,10 +24,16 @@ jobs:
         with:
           node-version: 22
       - name: Revisar secretos
+        id: secretos
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Faltan los secretos CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID"; exit 1; fi
+            echo "::notice::Faltan los secretos CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID; no se publica el servicio."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: KV de las pruebas
+        if: steps.secretos.outputs.ok == 'true'
         working-directory: worker
         run: |
           npm i -g wrangler@4 >/dev/null 2>&1
@@ -37,6 +45,7 @@ jobs:
           echo "KV: $ID"
           sed -i "s/KV_ID/$ID/" wrangler.toml
       - name: Instalar el servicio
+        if: steps.secretos.outputs.ok == 'true'
         working-directory: worker
         env:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
@@ -47,6 +56,7 @@ jobs:
           echo "### Servicio instalado" >> $GITHUB_STEP_SUMMARY
           grep -o 'https://[a-z0-9.-]*workers.dev' deploy.txt | head -1 >> $GITHUB_STEP_SUMMARY || true
       - name: Probar
+        if: steps.secretos.outputs.ok == 'true'
         run: |
           sleep 8
           URL=https://stradaos-pruebas.stradaoslauncher.workers.dev
