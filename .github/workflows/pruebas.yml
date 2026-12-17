@@ -75,7 +75,7 @@ jobs:
           path: capturas/
 
   publicar:
-    needs: emulador
+    needs: [build, emulador]
     # Solo se publica cuando el repositorio activa la variable DEPLOY_ENABLED.
     if: always() && vars.DEPLOY_ENABLED == 'true' && needs.build.result == 'success'
     runs-on: ubuntu-latest
