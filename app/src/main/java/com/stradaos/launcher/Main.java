@@ -319,6 +319,11 @@ public class Main extends Activity {
             sf.addAction(Intent.ACTION_SCREEN_ON);
             registerReceiver(screenReceiver, sf);
         } catch (Throwable ignored) { }
+        // motohoras: con la pantalla encendida o con el escáner OBD y el motor en marcha (EngineHours)
+        screenOn = screenAwake();
+        try { EngineHours.tick(this, screenOn); } catch (Throwable ignored) { }
+        h.removeCallbacks(hoursTick);
+        h.postDelayed(hoursTick, 10000);
         maybeWelcomeAtBoot();
         maybeBootApp();
         Dlg.open = 0;
@@ -515,6 +520,8 @@ public class Main extends Activity {
         try { lm.removeUpdates(odoListener); } catch (Throwable ignored) { }
         odoRunning = false;
         if (odoPending > 0) prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
+        h.removeCallbacks(hoursTick);
+        try { EngineHours.flush(prefs); } catch (Throwable ignored) { }
         Nav.shutdownTts();
         try { LinkServer.stop(); } catch (Throwable ignored) { }
         Guard.stopWatchdog();
@@ -745,6 +752,7 @@ public class Main extends Activity {
         h.postDelayed(gpsStopRun, 4000);   // 2.47.2: no se apaga al instante (ver startGps)
         h.removeCallbacks(ticker);
         h.removeCallbacks(progressTick);
+        try { EngineHours.tick(this, screenOn); EngineHours.flush(prefs); } catch (Throwable ignored) { }
     }
 
     @Override
@@ -1632,6 +1640,10 @@ public class Main extends Activity {
                 if (was != themeKey()) { applyAccent(); rebuild(); }
                 maybeWeather();
             }
+            try {
+                EngineHours.tick(Main.this, screenOn);
+                if (themeTick % 30 == 0 && (oilByH() || hoursNeeded())) updateOilBadge();
+            } catch (Throwable ignored) { }
             h.postDelayed(this, 2000);
         }
     };
@@ -2345,7 +2357,45 @@ public class Main extends Activity {
 
     private float odoKm() { return prefs.getFloat("odo_base_km", 0) + prefs.getFloat("odo_gps_m", 0) / 1000f; }
     private boolean oilOn() { return prefs.getBoolean("oil_on", false); }
-    private float oilNextKm() { return prefs.getFloat("oil_last_km", 0) + prefs.getFloat("oil_interval_km", 5000); }
+    private float oilIntervalKm() {
+        if (prefs.contains("oil_interval_km")) return prefs.getFloat("oil_interval_km", 0);
+        // instalaciones anteriores al intervalo por motohoras: el aceite iba cada 5000 km
+        return oilOn() && !prefs.contains("oil_interval_h") ? 5000f : 0f;
+    }
+    private float oilIntervalH() { return prefs.getFloat("oil_interval_h", 0); }
+    private boolean oilByKm() { return oilIntervalKm() > 0; }
+    private boolean oilByH() { return oilIntervalH() > 0; }
+    private float oilNextKm() { return prefs.getFloat("oil_last_km", 0) + oilIntervalKm(); }
+    private float oilNextH() { return prefs.getFloat("oil_last_h", 0) + oilIntervalH(); }
+    private float engineH() { return EngineHours.hours(this); }
+    /** Fracción que falta del aceite (1 = recién hecho, ≤0 = ya toca); km y/o motohoras, lo que llegue primero. */
+    private double oilFrac() {
+        if (!oilOn()) return 9;
+        double f = 9;
+        if (oilByKm() && prefs.contains("odo_base_km"))
+            f = Math.min(f, (oilNextKm() - odoKm()) / Math.max(1f, oilIntervalKm()));
+        if (oilByH())
+            f = Math.min(f, (oilNextH() - engineH()) / Math.max(0.1f, oilIntervalH()));
+        return f;
+    }
+    /** Separador de los dos valores (km · horas) cuando el mantenimiento avisa por km y por motohoras a la vez. */
+    private static final String BOTH_SEP = " · ";
+
+    /**
+     * Lo que falta para el cambio de aceite, según «Cada cuánto» (km, motohoras o lo que llegue primero).
+     * Por km y por motohoras a la vez («lo que llegue primero») se muestran los dos: «2 300 km · 45 h».
+     */
+    private String oilLeftText() {
+        if (!oilOn()) return I18n.t("Configurar");
+        if (oilFrac() <= 0) return I18n.t("¡Ya toca!");
+        boolean byKm = oilByKm() && prefs.contains("odo_base_km");
+        boolean byH = oilByH();
+        float kmLeft = oilNextKm() - odoKm(), hLeft = oilNextH() - engineH();
+        if (byKm && byH) return fmtDist(kmLeft) + BOTH_SEP + EngineHours.fmt(hLeft);
+        if (byKm) return fmtDist(kmLeft);
+        if (byH) return EngineHours.fmt(hLeft);
+        return I18n.t("Configurar");
+    }
     // Unidad de los mantenimientos (aceite, tareas, kilometraje del tablero). Todo se guarda en km; esto es lo que se
     // muestra y se pide. #87 (RGalindo2004): puede ser distinta de la de la velocidad (carro importado que marca millas).
     private float toUnit(float km) { return maintMiles() ? km * 0.621371f : km; }
@@ -2454,6 +2504,7 @@ public class Main extends Activity {
     }
 
     private void buildOilBadge(FrameLayout box, float oy, float ox) {
+        oilBadgeTight = true;
         View sep = new View(this);
         sep.setBackgroundColor(BTN);
         place(box, sep, 166 + ox, 40 + oy, 1, 62);
@@ -2487,6 +2538,7 @@ public class Main extends Activity {
 
     /** Barrita del mantenimiento debajo del velocímetro analógico o mixto (2.20.1): ícono, nombre, lo que falta y la barra. */
     private void buildOilStrip(FrameLayout box, float x, float y, float w, float h) {
+        oilBadgeTight = false;
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setBackground(round(BTN, 9));
@@ -2520,6 +2572,22 @@ public class Main extends Activity {
         updateOilBadge();
     }
 
+    /** Recuadro estrecho del inicio (88 de ancho): los dos valores (km y horas) no caben en una línea. */
+    private boolean oilBadgeTight;
+
+    /** Texto del recuadro del mantenimiento; en el recuadro estrecho, km y horas van en dos líneas. */
+    private void setOilVal(String txt) {
+        if (oilValTv == null) return;
+        boolean two = oilBadgeTight && txt.contains(BOTH_SEP);
+        if (oilBadgeTight) {
+            oilValTv.setSingleLine(!two);
+            oilValTv.setMaxLines(two ? 2 : 1);
+            oilValTv.setTextSize(TypedValue.COMPLEX_UNIT_PX, (two ? 12 : 14) * s * FONT);
+            oilValTv.setPadding(0, (int) ((two ? 1 : 5) * s), 0, (int) ((two ? 1 : 6) * s));
+        }
+        oilValTv.setText(two ? txt.replace(BOTH_SEP, "\n") : txt);
+    }
+
     private void updateOilBadge() {
         startOdo();
         renderFaroMaint();
@@ -2529,31 +2597,29 @@ public class Main extends Activity {
         if (ni >= 0) { showTaskBadge(ni); return; }
         if (oilLblTv != null) { oilLblTv.setText(I18n.t("Aceite")); oilIc.setImageBitmap(asset("ic/water_drop.png")); }
         setTopIcon("water_drop");
+        double of = oilFrac();
+        String ol = oilLeftText();
         if (topOilTv != null) {
-            float l = oilNextKm() - odoKm();
-            float iv = Math.max(1, prefs.getFloat("oil_interval_km", 5000));
             if (!oilOn()) { topOilTv.setText(I18n.t("Aceite: configurar")); topOilTv.setTextColor(MUTED); }
-            else if (Math.round(toUnit(l)) <= 0) { topOilTv.setText(I18n.t("¡Cambiar aceite!")); topOilTv.setTextColor(RED); }
-            else { topOilTv.setText(I18n.t("Aceite: " + fmtDist(l))); topOilTv.setTextColor(l < iv * 0.1f ? RED : TEXT); }
+            else if (of <= 0) { topOilTv.setText(I18n.t("¡Cambiar aceite!")); topOilTv.setTextColor(RED); }
+            else { topOilTv.setText(I18n.t("Aceite: " + ol)); topOilTv.setTextColor(of < 0.1 ? RED : TEXT); }
         }
         if (oilValTv == null) return;
         if (!oilOn()) {
-            oilValTv.setText(I18n.t("Configurar"));
+            setOilVal(I18n.t("Configurar"));
             oilValTv.setTextColor(MUTED);
             oilBarBg.setVisibility(View.INVISIBLE);
             return;
         }
-        float left = oilNextKm() - odoKm();
-        float interval = Math.max(1, prefs.getFloat("oil_interval_km", 5000));
         oilBarBg.setVisibility(View.VISIBLE);
-        if (Math.round(toUnit(left)) <= 0) {          // también si falta menos de medio km (no mostrar «0 km»)
-            oilValTv.setText(I18n.t("¡Cambiar!"));
+        if (of <= 0) {
+            setOilVal(I18n.t("¡Cambiar!"));
             oilValTv.setTextColor(RED);
         } else {
-            oilValTv.setText(fmtDist(left));
-            oilValTv.setTextColor(left < interval * 0.1f ? RED : TEXT);
+            setOilVal(ol);
+            oilValTv.setTextColor(of < 0.1 ? RED : TEXT);
         }
-        final float used = Math.max(0, Math.min(1, 1 - left / interval));
+        final float used = (float) Math.max(0, Math.min(1, 1 - of));
         oilBarBg.post(new Runnable() { public void run() {
             ViewGroup.LayoutParams lp = oilBar.getLayoutParams();
             lp.width = Math.max((int) (2 * s), (int) (oilBarBg.getWidth() * used));
@@ -2565,53 +2631,63 @@ public class Main extends Activity {
     /** Toca el recuadro de aceite (o Ajustes → Tu vehículo). */
     private void oilMenu() {
         if (!oilOn()) { oilSetup(); return; }
-        float left = oilNextKm() - odoKm();
-        String head = (odoFromCar() ? I18n.t("Kilometraje del auto (escáner OBD)") + ": " : I18n.t("Kilometraje estimado") + ": ≈ ")
-            + fmtDist(odoKm()) + "\n"
-            + I18n.t("Último cambio") + ": " + fmtDist(prefs.getFloat("oil_last_km", 0)) + "\n"
-            + I18n.t("Próximo cambio") + ": " + fmtDist(oilNextKm())
-            + "\n" + (Math.round(toUnit(left)) > 0 ? I18n.t("Faltan " + fmtDist(left)) : I18n.t("¡Ya toca!"));
+        StringBuilder head = new StringBuilder();
+        if (oilByKm() && prefs.contains("odo_base_km"))
+            head.append(odoFromCar() ? I18n.t("Kilometraje del auto (escáner OBD)") + ": " : I18n.t("Kilometraje estimado") + ": ≈ ")
+                .append(fmtDist(odoKm())).append("\n")
+                .append(I18n.t("Último cambio")).append(": ").append(fmtDist(prefs.getFloat("oil_last_km", 0))).append("\n")
+                .append(I18n.t("Próximo cambio")).append(": ").append(fmtDist(oilNextKm()));
+        if (oilByH()) {
+            if (head.length() > 0) head.append("\n");
+            head.append(I18n.t("Motohoras")).append(": ").append(EngineHours.fmt(engineH())).append("\n")
+                .append(I18n.t("Último cambio")).append(": ").append(EngineHours.fmt(prefs.getFloat("oil_last_h", 0))).append("\n")
+                .append(I18n.t("Próximo cambio")).append(": ").append(EngineHours.fmt(oilNextH()));
+        }
+        head.append("\n").append(oilFrac() > 0 ? I18n.t("Faltan " + oilLeftText()) : I18n.t("¡Ya toca!"));
         LinearLayout ht = new LinearLayout(this);
         ht.setOrientation(LinearLayout.VERTICAL);
         int hp = (int) (22 * s);
         ht.setPadding(hp, hp, hp, (int) (6 * s));
         ht.addView(tv("Cambio de aceite", 19, TEXT, true));
-        TextView hs = tv(head, 14, MUTED, false);
+        TextView hs = tv(head.toString(), 14, MUTED, false);
         hs.setSingleLine(false);
         hs.setMaxLines(5);
         hs.setLineSpacing(3 * s, 1f);
         hs.setPadding(0, (int) (6 * s), 0, 0);
         ht.addView(hs);
+        java.util.ArrayList<String> opts = new java.util.ArrayList<String>();
+        opts.add("Ya hice el cambio de aceite");
+        if (oilByKm()) opts.add("Corregir el kilometraje actual");
+        opts.add("Corregir el último cambio");
+        opts.add("Cambiar cada cuánto se hace");
+        opts.add("Desactivar el recordatorio");
+        final String[] items = opts.toArray(new String[opts.size()]);
         new TB(this, dlg())
             .setCustomTitle(ht)
-            .setItems(new String[]{"Ya hice el cambio de aceite", "Corregir el kilometraje actual", "Corregir el último cambio", "Cambiar cada cuánto se hace", "Desactivar el recordatorio"},
-                new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                    if (w == 0) oilDone();
-                    else if (w == 1) askOdo(null);
-                    else if (w == 2) askLast(null);
-                    else if (w == 3) askInterval(null);
-                    else { prefs.edit().putBoolean("oil_on", false).apply(); updateOilBadge(); if (settingsView != null) showSettings(settingsCat); }
-                }})
+            .setItems(items, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                String it = items[w];
+                if ("Ya hice el cambio de aceite".equals(it)) oilDone();
+                else if ("Corregir el kilometraje actual".equals(it)) askOdo(null);
+                else if ("Corregir el último cambio".equals(it)) askOilLastAll(null);
+                else if ("Cambiar cada cuánto se hace".equals(it)) askInterval(null);
+                else { prefs.edit().putBoolean("oil_on", false).apply(); updateOilBadge(); if (settingsView != null) showSettings(settingsCat); }
+            }})
             .setNegativeButton("Cerrar", null)
             .show();
     }
 
-    /** Primera vez: kilometraje actual, cada cuánto y cuándo fue el último cambio. */
+    /** Primera vez: cada cuánto (km y/o motohoras) y la última vez. */
     private void oilSetup() {
         new TB(this, dlg())
             .setTitle("Recordatorio de cambio de aceite")
-            .setMessage("StradaOS no puede leer el kilometraje del tablero del carro. Escríbelo una vez y StradaOS le irá sumando lo que recorras con el GPS, para avisarte cuando toque el cambio.\n\nDe vez en cuando puedes corregirlo con el valor real del tablero.")
+            .setMessage("Puedes avisar por kilómetros, por motohoras (tiempo con el motor en marcha) o por lo que llegue primero. Las motohoras se suman con el escáner OBD o, si no hay escáner, mientras la pantalla está encendida.")
             .setPositiveButton("Empezar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                askOilUnit(new Runnable() { public void run() {
-                    askOdo(new Runnable() { public void run() {
-                        askInterval(new Runnable() { public void run() {
-                            askLast(new Runnable() { public void run() {
-                                prefs.edit().putBoolean("oil_on", true).apply();
-                                updateOilBadge();
-                                toast(I18n.t("Próximo cambio") + ": " + fmtDist(oilNextKm()));
-                                if (settingsView != null) showSettings(settingsCat);
-                            }});
-                        }});
+                askInterval(new Runnable() { public void run() {
+                    askOilLastAll(new Runnable() { public void run() {
+                        prefs.edit().putBoolean("oil_on", true).apply();
+                        updateOilBadge();
+                        toast(I18n.t("Próximo cambio") + ": " + oilLeftText());
+                        if (settingsView != null) showSettings(settingsCat);
                     }});
                 }});
             }})
@@ -2676,25 +2752,90 @@ public class Main extends Activity {
     }
 
     private void askInterval(final Runnable next) {
-        float def = prefs.contains("oil_interval_km") ? toUnit(prefs.getFloat("oil_interval_km", 5000)) : (maintMiles() ? 3000 : 5000);
-        askNumber(I18n.t("¿Cada cuántos " + unit() + " cambias el aceite?"), def, new NumCb() { public void on(float v) {
-            if (v < 100) { toast("Escribe un número válido"); return; }
-            prefs.edit().putFloat("oil_interval_km", fromUnit(v)).putFloat("oil_snooze_km", 0).apply();
-            updateOilBadge();
-            if (next != null) next.run(); else if (settingsView != null) showSettings(settingsCat);
-        }});
+        float ik = oilIntervalKm(), ih = oilIntervalH();
+        int sel = ik > 0 && ih > 0 ? 2 : ih > 0 ? 1 : 0;
+        String[] opts = {I18n.t("Por kilómetros"), I18n.t("Por horas de motor"), I18n.t("Lo que llegue primero")};
+        new TB(this, dlg()).raw()
+            .setTitle(I18n.t("¿Cada cuánto cambias el aceite?"))
+            .setSingleChoiceItems(opts, sel, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, final int w) {
+                d.dismiss();
+                final Runnable askH = new Runnable() { public void run() {
+                    if (w == 0) {
+                        prefs.edit().putFloat("oil_interval_h", 0).putFloat("oil_snooze_h", 0).apply();
+                        if (next != null) next.run(); else if (settingsView != null) showSettings(settingsCat);
+                        return;
+                    }
+                    float defH = ih > 0 ? ih : 200;
+                    askNumber(I18n.t("¿Cada cuántas horas de motor?"), defH, new NumCb() { public void on(float v) {
+                        if (v < 1) { toast("Escribe un número válido"); return; }
+                        prefs.edit().putFloat("oil_interval_h", v).putFloat("oil_snooze_h", 0).apply();
+                        updateOilBadge();
+                        if (next != null) next.run(); else if (settingsView != null) showSettings(settingsCat);
+                    }});
+                }};
+                if (w == 1) {
+                    prefs.edit().putFloat("oil_interval_km", 0).putFloat("oil_snooze_km", 0).apply();
+                    askH.run(); return;
+                }
+                final Runnable askKm = new Runnable() { public void run() {
+                    float def = ik > 0 ? toUnit(ik) : (maintMiles() ? 3000 : 5000);
+                    askNumber(I18n.t("¿Cada cuántos " + unit() + " cambias el aceite?"), def, new NumCb() { public void on(float v) {
+                        if (v < 100) { toast("Escribe un número válido"); return; }
+                        prefs.edit().putFloat("oil_interval_km", fromUnit(v)).putFloat("oil_snooze_km", 0).apply();
+                        updateOilBadge();
+                        askH.run();
+                    }});
+                }};
+                if (!prefs.contains("odo_base_km")) {
+                    askOilUnit(new Runnable() { public void run() { askOdo(askKm); } });
+                } else askKm.run();
+            }})
+            .setNegativeButton("Cancelar", null)
+            .show();
     }
 
-    /** «Ya lo hice»: confirma el kilometraje real y reinicia el conteo. */
+    /** Última vez del aceite: km y/o motohoras según el intervalo. */
+    private void askOilLastAll(final Runnable next) {
+        final Runnable done = new Runnable() { public void run() {
+            if (next != null) next.run();
+            else {
+                toast(I18n.t("Próximo cambio") + ": " + oilLeftText());
+                if (settingsView != null) showSettings(settingsCat);
+            }
+        }};
+        final Runnable askH = new Runnable() { public void run() {
+            if (!oilByH()) { done.run(); return; }
+            askEngineHours(I18n.t("¿A cuántas horas de motor fue el último cambio?"), prefs.contains("oil_last_h") ? prefs.getFloat("oil_last_h", 0) : engineH(), new NumCb() { public void on(float v) {
+                prefs.edit().putFloat("oil_last_h", Math.max(0, v)).putFloat("oil_snooze_h", 0).apply();
+                updateOilBadge();
+                done.run();
+            }});
+        }};
+        if (oilByKm()) askLast(askH); else askH.run();
+    }
+
+    /** «Ya lo hice»: confirma el kilometraje / motohoras y reinicia el conteo. */
     private void oilDone() {
-        askNumber(I18n.t("Kilometraje del tablero al hacer el cambio") + " (" + unit() + ")", toUnit(odoKm()), new NumCb() { public void on(float v) {
-            float km = fromUnit(v);
-            prefs.edit().putFloat("odo_base_km", km).putFloat("odo_gps_m", 0).putFloat("oil_last_km", km).putFloat("oil_snooze_km", 0).apply();
-            odoPending = 0;
+        final Runnable finish = new Runnable() { public void run() {
             updateOilBadge();
-            toast(I18n.t("Próximo cambio") + ": " + fmtDist(oilNextKm()));
+            toast(I18n.t("Próximo cambio") + ": " + oilLeftText());
             if (settingsView != null) showSettings(settingsCat);
-        }});
+        }};
+        final Runnable saveH = new Runnable() { public void run() {
+            if (!oilByH()) { finish.run(); return; }
+            askEngineHours(I18n.t("Motohoras al hacer el cambio"), engineH(), new NumCb() { public void on(float v) {
+                prefs.edit().putFloat("oil_last_h", Math.max(0, v)).putFloat("oil_snooze_h", 0).apply();
+                finish.run();
+            }});
+        }};
+        if (oilByKm()) {
+            askNumber(I18n.t("Kilometraje del tablero al hacer el cambio") + " (" + unit() + ")", toUnit(odoKm()), new NumCb() { public void on(float v) {
+                float km = fromUnit(v);
+                prefs.edit().putFloat("odo_base_km", km).putFloat("odo_gps_m", 0).putFloat("oil_last_km", km).putFloat("oil_snooze_km", 0).apply();
+                odoPending = 0;
+                saveH.run();
+            }});
+        } else saveH.run();
     }
 
     /** Aviso en el inicio cuando toca el cambio. «Aún no» lo vuelve a mostrar tras 100 km (60 mi). */
@@ -2703,16 +2844,25 @@ public class Main extends Activity {
 
     private boolean oilAlert() {
         if (oilLater || (oilDlg != null && oilDlg.isShowing())) return false;
-        if (!oilOn() || !prefs.contains("odo_base_km")) return false;
-        float now = odoKm();
-        if (now < oilNextKm() || now < prefs.getFloat("oil_snooze_km", 0)) return false;
+        if (!oilOn() || oilFrac() > 0) return false;
+        if (oilByKm() && prefs.getFloat("oil_snooze_km", 0) > odoKm()) return false;
+        if (oilByH() && prefs.getFloat("oil_snooze_h", 0) > engineH()) return false;
+        if (!oilByKm() && !oilByH()) return false;
+        String every = oilByKm() && oilByH()
+            ? fmtDist(oilIntervalKm()) + " · " + EngineHours.fmt(oilIntervalH())
+            : oilByKm() ? fmtDist(oilIntervalKm()) : EngineHours.fmt(oilIntervalH());
+        String msg = oilByKm() && prefs.contains("odo_base_km")
+            ? I18n.t((odoFromCar() ? "El kilometraje del auto es " : "El kilometraje estimado es ≈ ") + fmtDist(odoKm()) + " y ya toca el cambio de aceite (cada " + every + ").")
+            : I18n.t("Ya toca el cambio de aceite (cada " + every + "). Motohoras: " + EngineHours.fmt(engineH()) + ".");   // patrón: «Ya toca el cambio de aceite (cada {}). Motohoras: {}.»
         oilDlg = new TB(this, dlg())
             .setTitle("Es hora del cambio de aceite")
-            .setMessage(I18n.t((odoFromCar() ? "El kilometraje del auto es " : "El kilometraje estimado es ≈ ") + fmtDist(now) + " y ya toca el cambio de aceite (cada " + fmtDist(prefs.getFloat("oil_interval_km", 5000)) + ").")
-                + "\n\n" + I18n.t("¿Ya lo hiciste?"))
+            .setMessage(msg + "\n\n" + I18n.t("¿Ya lo hiciste?"))
             .setPositiveButton("Ya lo hice", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { oilDone(); } })
             .setNegativeButton("Aún no", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                prefs.edit().putFloat("oil_snooze_km", odoKm() + (maintMiles() ? 60 / 0.621371f : 100)).apply();
+                SharedPreferences.Editor e = prefs.edit();
+                if (oilByKm()) e.putFloat("oil_snooze_km", odoKm() + (maintMiles() ? 60 / 0.621371f : 100));
+                if (oilByH()) e.putFloat("oil_snooze_h", engineH() + 5);
+                e.apply();
             }})
             .setOnCancelListener(new DialogInterface.OnCancelListener() { public void onCancel(DialogInterface d) { oilLater = true; } })
             .show();
@@ -2724,6 +2874,7 @@ public class Main extends Activity {
     // «maint»: t (plantilla) o n (nombre propio), km (intervalo, 0 = no), mo (meses, 0 = no), lkm (km de la última
     // vez), ld (fecha de la última vez, ms), sz / sd (aviso pospuesto hasta ese km / esa fecha).
     // 2.20.1: también cada N días o semanas: dd (intervalo en días) y tu ("d" o "w"); en ese caso mo = 0.
+    // Motohoras: hh (intervalo en horas de motor, 0 = no), lhh (motohoras de la última vez), sh (aviso pospuesto).
     // Por meses se sigue guardando en «mo» como antes, así que lo ya configurado no cambia.
     // En las plantillas, la columna de tiempo es meses ("12") o lleva unidad ("2w" = cada 2 semanas, "10d").
 
@@ -2818,12 +2969,19 @@ public class Main extends Activity {
 
     /** El odómetro estimado se necesita para el aceite o para alguna tarea por kilómetros. */
     private boolean odoNeeded() {
-        if (oilOn()) return true;
+        if (oilOn() && oilByKm()) return true;
         for (org.json.JSONObject o : maint()) if (o.optDouble("km", 0) > 0) return true;
         return false;
     }
 
+    private boolean hoursNeeded() {
+        if (oilOn() && oilByH()) return true;
+        for (org.json.JSONObject o : maint()) if (o.optDouble("hh", 0) > 0) return true;
+        return false;
+    }
+
     private double taskKmLeft(org.json.JSONObject o) { return o.optDouble("lkm", 0) + o.optDouble("km", 0) - odoKm(); }
+    private double taskHLeft(org.json.JSONObject o) { return o.optDouble("lhh", 0) + o.optDouble("hh", 0) - engineH(); }
     private double taskDaysLeft(org.json.JSONObject o) {
         return (o.optLong("ld", 0) + taskDays(o) * 86400000d - System.currentTimeMillis()) / 86400000d;
     }
@@ -2863,33 +3021,54 @@ public class Main extends Activity {
         return n == 1 ? "cada mes" : "cada " + n + " meses";
     }
 
-    /** Qué tan cerca está (1 = recién hecho, 0 o menos = ya toca), por km o por fecha, lo que llegue primero. */
+    /** Qué tan cerca está (1 = recién hecho, 0 o menos = ya toca), por km, motohoras o fecha, lo que llegue primero. */
     private double taskFrac(org.json.JSONObject o) {
         double f = 9;
-        double km = o.optDouble("km", 0), days = taskDays(o);
+        double km = o.optDouble("km", 0), hh = o.optDouble("hh", 0), days = taskDays(o);
         if (km > 0 && prefs.contains("odo_base_km")) f = Math.min(f, taskKmLeft(o) / km);
+        if (hh > 0) f = Math.min(f, taskHLeft(o) / hh);
         if (days > 0) f = Math.min(f, taskDaysLeft(o) / days);
         return f;
     }
 
     private String taskLeftText(org.json.JSONObject o) {
-        double km = o.optDouble("km", 0), days = taskDays(o);
+        double km = o.optDouble("km", 0), hh = o.optDouble("hh", 0), days = taskDays(o);
         boolean byKm = km > 0 && prefs.contains("odo_base_km");
-        boolean useKm = byKm && (days <= 0 || taskKmLeft(o) / km <= taskDaysLeft(o) / days);
+        boolean byH = hh > 0;
         if (taskFrac(o) <= 0) return I18n.t("¡Ya toca!");
-        if (useKm) return fmtDist((float) taskKmLeft(o));
-        long d = Math.round(Math.ceil(taskDaysLeft(o)));
-        if (d >= 60) return I18n.t(I18n.integer(Math.round(d / 30.44)) + " meses");
-        return I18n.t(I18n.integer(d) + (d == 1 ? " día" : " días"));
+        double best = 9; String left = "";
+        if (byKm) { double r = taskKmLeft(o) / km; if (r < best) { best = r; left = fmtDist((float) taskKmLeft(o)); } }
+        if (byH) { double r = taskHLeft(o) / hh; if (r < best) { best = r; left = EngineHours.fmt((float) taskHLeft(o)); } }
+        // por km y por motohoras a la vez («lo que llegue primero»): se muestran los dos
+        if (byKm && byH) left = fmtDist((float) taskKmLeft(o)) + BOTH_SEP + EngineHours.fmt((float) taskHLeft(o));
+        if (days > 0) {
+            double r = taskDaysLeft(o) / days;
+            if (r < best) {
+                long d = Math.round(Math.ceil(taskDaysLeft(o)));
+                left = d >= 60 ? I18n.t(I18n.integer(Math.round(d / 30.44)) + " meses")
+                    : I18n.t(I18n.integer(d) + (d == 1 ? " día" : " días"));
+            }
+        }
+        return left.length() > 0 ? left : I18n.t("¡Ya toca!");
     }
 
     private String taskEvery(org.json.JSONObject o) {
-        double km = o.optDouble("km", 0);
+        double km = o.optDouble("km", 0), hh = o.optDouble("hh", 0);
         String a = km > 0 ? I18n.t("Cada " + fmtDist((float) km)) : "";
+        String c = hh > 0 ? I18n.t("Cada " + EngineHours.fmt((float) hh)) : "";
         long tn = taskTimeN(o);
         String b = taskDays(o) > 0 ? I18n.t(timeText(tn, taskUnit(o)).replace(String.valueOf(tn), I18n.integer(tn))) : "";
-        if (a.length() > 0 && b.length() > 0) return a + " · " + b + " " + I18n.t("(lo primero)");
-        return a.length() > 0 ? a : b.length() > 0 ? Character.toUpperCase(b.charAt(0)) + b.substring(1) : "";
+        int n = (a.length() > 0 ? 1 : 0) + (c.length() > 0 ? 1 : 0) + (b.length() > 0 ? 1 : 0);
+        StringBuilder sb = new StringBuilder();
+        if (a.length() > 0) sb.append(a);
+        if (c.length() > 0) { if (sb.length() > 0) sb.append(" · "); sb.append(c); }
+        if (b.length() > 0) {
+            if (sb.length() > 0) sb.append(" · ");
+            else b = Character.toUpperCase(b.charAt(0)) + b.substring(1);
+            sb.append(b);
+        }
+        if (n > 1) sb.append(" ").append(I18n.t("(lo primero)"));
+        return sb.toString();
     }
 
     /**
@@ -2899,7 +3078,7 @@ public class Main extends Activity {
     private int nearestMaint() {
         List<org.json.JSONObject> l = maint();
         if (l.isEmpty()) return -1;
-        double best = oilOn() ? (oilNextKm() - odoKm()) / Math.max(1, prefs.getFloat("oil_interval_km", 5000)) : 99;
+        double best = oilOn() ? oilFrac() : 99;
         int bi = -1;
         for (int i = 0; i < l.size(); i++) {
             double f = taskFrac(l.get(i));
@@ -2932,7 +3111,7 @@ public class Main extends Activity {
         if (oilValTv == null) return;
         oilLblTv.setText(taskName(o));
         oilIc.setImageBitmap(asset("ic/" + taskIcon(o) + ".png"));
-        oilValTv.setText(left);
+        setOilVal(left);
         oilValTv.setTextColor(warn ? RED : TEXT);
         oilBarBg.setVisibility(View.VISIBLE);
         final float used = (float) Math.max(0, Math.min(1, 1 - f));
@@ -2958,7 +3137,7 @@ public class Main extends Activity {
         for (int i = 0; i < l.size(); i++) {
             final org.json.JSONObject o = l.get(i);
             if (taskFrac(o) > 0) continue;
-            if (o.optDouble("sz", 0) > odoKm() || o.optLong("sd", 0) > now) continue;
+            if (o.optDouble("sz", 0) > odoKm() || o.optLong("sd", 0) > now || o.optDouble("sh", 0) > engineH()) continue;
             final int idx = i;
             oilDlg = new TB(this, dlg())
                 .setTitle(I18n.t("Es hora de: " + taskName(o)))
@@ -2968,7 +3147,8 @@ public class Main extends Activity {
                     try {
                         List<org.json.JSONObject> l2 = maint();
                         org.json.JSONObject t = l2.get(idx);
-                        t.put("sz", odoKm() + (maintMiles() ? 60 / 0.621371f : 100));
+                        if (t.optDouble("km", 0) > 0) t.put("sz", odoKm() + (maintMiles() ? 60 / 0.621371f : 100));
+                        if (t.optDouble("hh", 0) > 0) t.put("sh", engineH() + 5);
                         t.put("sd", System.currentTimeMillis() + 7 * 86400000L);
                         saveMaint(l2);
                     } catch (Throwable ignored) { }
@@ -2989,7 +3169,7 @@ public class Main extends Activity {
             org.json.JSONObject o = l.get(i);
             rowIc(m, taskIcon(o), taskName(o), taskEvery(o), taskLeftText(o), new Runnable() { public void run() { taskMenu(idx); } });
         }
-        rowIc(m, "add_circle", "Agregar mantenimiento", "Filtros, bujías, frenos, correa, SOAT… Avisa por kilómetros, por tiempo o lo que llegue primero", null,
+        rowIc(m, "add_circle", "Agregar mantenimiento", "Filtros, bujías, frenos, correa, SOAT… Avisa por kilómetros, motohoras, por tiempo o lo que llegue primero", null,
             new Runnable() { public void run() { addTask(); } });
     }
 
@@ -3026,33 +3206,50 @@ public class Main extends Activity {
             .show();
     }
 
-    /** Cada cuánto: por km, por tiempo o lo que llegue primero; después, la última vez. idx = -1 si es nueva. */
+    /** Cada cuánto: por km, tiempo, motohoras o lo que llegue primero; después, la última vez. idx = -1 si es nueva. */
     private void taskSchedule(final org.json.JSONObject o, final int idx) {
-        final double km0 = o.optDouble("km", 0), mo0 = taskDays(o);
+        final double km0 = o.optDouble("km", 0), hh0 = o.optDouble("hh", 0), mo0 = taskDays(o);
         final long n0 = taskTimeN(o);
         final char u0 = taskUnit(o);
-        int sel = km0 > 0 && mo0 > 0 ? 2 : mo0 > 0 ? 1 : 0;
-        String[] opts = {I18n.t("Por kilómetros"), I18n.t("Por tiempo"), I18n.t("Lo que llegue primero")};
+        int nModes = (km0 > 0 ? 1 : 0) + (hh0 > 0 ? 1 : 0) + (mo0 > 0 ? 1 : 0);
+        int sel = nModes > 1 ? 3 : hh0 > 0 ? 2 : mo0 > 0 ? 1 : 0;
+        String[] opts = {I18n.t("Por kilómetros"), I18n.t("Por tiempo"), I18n.t("Por horas de motor"), I18n.t("Lo que llegue primero")};
         new TB(this, dlg()).raw()
             .setTitle(taskName(o))
             .setSingleChoiceItems(opts, sel, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, final int w) {
                 d.dismiss();
+                final boolean wantKm = w == 0 || w == 3;
+                final boolean wantTime = w == 1 || w == 3;
+                final boolean wantH = w == 2 || w == 3;
                 final Runnable askMonths = new Runnable() { public void run() {
-                    if (w == 0) { setTaskTime(o, 0, 'm'); taskLast(o, idx); return; }
+                    if (!wantTime) { setTaskTime(o, 0, 'm'); taskLast(o, idx); return; }
                     askTime(I18n.t("¿Cada cuánto tiempo?"), mo0 > 0 ? n0 : 12, mo0 > 0 ? u0 : 'm', new TimeCb() { public void on(long n, char u) {
                         setTaskTime(o, n, u);
                         taskLast(o, idx);
                     }});
                 }};
-                if (w == 1) { try { o.put("km", 0); } catch (Throwable ignored) { } askMonths.run(); return; }
+                final Runnable askH = new Runnable() { public void run() {
+                    if (!wantH) {
+                        try { o.put("hh", 0); } catch (Throwable ignored) { }
+                        askMonths.run(); return;
+                    }
+                    askNumber(I18n.t("¿Cada cuántas horas de motor?"), hh0 > 0 ? (float) hh0 : 200, new NumCb() { public void on(float v) {
+                        if (v < 1) { toast("Escribe un número válido"); return; }
+                        try { o.put("hh", v); } catch (Throwable ignored) { }
+                        askMonths.run();
+                    }});
+                }};
+                if (!wantKm) {
+                    try { o.put("km", 0); } catch (Throwable ignored) { }
+                    askH.run(); return;
+                }
                 final Runnable askKm = new Runnable() { public void run() {
                     askNumber(I18n.t("¿Cada cuántos " + unit() + "?"), km0 > 0 ? toUnit((float) km0) : (maintMiles() ? 6000 : 10000), new NumCb() { public void on(float v) {
                         if (v < 100) { toast("Escribe un número válido"); return; }
                         try { o.put("km", fromUnit(v)); } catch (Throwable ignored) { }
-                        askMonths.run();
+                        askH.run();
                     }});
                 }};
-                // las tareas por km necesitan el kilometraje del tablero (el mismo del aceite)
                 if (!prefs.contains("odo_base_km")) {
                     new TB(Main.this, dlg())
                         .setTitle("Kilometraje del tablero")
@@ -3067,14 +3264,14 @@ public class Main extends Activity {
             .show();
     }
 
-    /** Última vez: kilometraje (si va por km) y fecha (si va por tiempo). */
+    /** Última vez: kilometraje, motohoras y/o fecha según el intervalo. */
     private void taskLast(final org.json.JSONObject o, final int idx) {
         // En Android 4.x el selector de fecha avisa dos veces (al tocar Listo y al cerrarse): se guarda una sola vez
         final boolean[] saved = {false};
         final Runnable finish = new Runnable() { public void run() {
             if (saved[0]) return;
             saved[0] = true;
-            try { o.remove("sz"); o.remove("sd"); } catch (Throwable ignored) { }
+            try { o.remove("sz"); o.remove("sd"); o.remove("sh"); } catch (Throwable ignored) { }
             List<org.json.JSONObject> l = maint();
             if (idx >= 0 && idx < l.size()) l.set(idx, o); else l.add(o);
             saveMaint(l);
@@ -3088,13 +3285,21 @@ public class Main extends Activity {
                 finish.run();
             }});
         }};
+        final Runnable askH = new Runnable() { public void run() {
+            if (o.optDouble("hh", 0) <= 0) { askDate.run(); return; }
+            float def = o.has("lhh") ? (float) o.optDouble("lhh", 0) : engineH();
+            askEngineHours(I18n.t("¿A cuántas horas de motor fue la última vez?"), def, new NumCb() { public void on(float v) {
+                try { o.put("lhh", Math.max(0, v)); } catch (Throwable ignored) { }
+                askDate.run();
+            }});
+        }};
         if (o.optDouble("km", 0) > 0) {
             float def = o.has("lkm") ? toUnit((float) o.optDouble("lkm", 0)) : toUnit(odoKm());
             askNumber(I18n.t("¿A cuántos " + unit() + " fue la última vez?"), def, new NumCb() { public void on(float v) {
                 try { o.put("lkm", fromUnit(v)); } catch (Throwable ignored) { }
-                askDate.run();
+                askH.run();
             }});
-        } else askDate.run();
+        } else askH.run();
     }
 
     private void taskMenu(final int idx) {
@@ -3102,9 +3307,14 @@ public class Main extends Activity {
         if (idx < 0 || idx >= l.size()) return;
         final org.json.JSONObject o = l.get(idx);
         StringBuilder head = new StringBuilder(taskEvery(o));
-        if (o.optDouble("km", 0) > 0) head.append("\n").append(I18n.t("Última vez")).append(": ").append(fmtDist((float) o.optDouble("lkm", 0)));
+        boolean hasLast = false;
+        if (o.optDouble("km", 0) > 0) { head.append("\n").append(I18n.t("Última vez")).append(": ").append(fmtDist((float) o.optDouble("lkm", 0))); hasLast = true; }
+        if (o.optDouble("hh", 0) > 0) {
+            head.append(hasLast ? " · " : "\n" + I18n.t("Última vez") + ": ").append(EngineHours.fmt((float) o.optDouble("lhh", 0)));
+            hasLast = true;
+        }
         if (taskDays(o) > 0 && o.optLong("ld", 0) > 0)
-            head.append(o.optDouble("km", 0) > 0 ? " · " : "\n" + I18n.t("Última vez") + ": ").append(I18n.sdf("d MMM yyyy").format(new Date(o.optLong("ld", 0))));
+            head.append(hasLast ? " · " : "\n" + I18n.t("Última vez") + ": ").append(I18n.sdf("d MMM yyyy").format(new Date(o.optLong("ld", 0))));
         head.append("\n").append(taskFrac(o) <= 0 ? I18n.t("¡Ya toca!") : I18n.t("Faltan " + taskLeftText(o)));
         LinearLayout ht = new LinearLayout(this);
         ht.setOrientation(LinearLayout.VERTICAL);
@@ -3153,18 +3363,28 @@ public class Main extends Activity {
             .show();
     }
 
-    /** «Ya lo hice»: si va por km confirma el kilometraje; la fecha es hoy. */
+    /** «Ya lo hice»: confirma km / motohoras si aplica; la fecha es hoy. */
     private void taskDone(final int idx, final Runnable next) {
         final List<org.json.JSONObject> l = maint();
         if (idx < 0 || idx >= l.size()) return;
         final org.json.JSONObject o = l.get(idx);
         final Runnable save = new Runnable() { public void run() {
-            try { o.put("ld", System.currentTimeMillis()); o.remove("sz"); o.remove("sd"); } catch (Throwable ignored) { }
+            try {
+                o.put("ld", System.currentTimeMillis());
+                o.remove("sz"); o.remove("sd"); o.remove("sh");
+            } catch (Throwable ignored) { }
             l.set(idx, o);
             saveMaint(l);
             toast(taskName(o) + ": " + taskLeftText(o));
             if (settingsView != null) showSettings(settingsCat);
             if (next != null) next.run();
+        }};
+        final Runnable saveH = new Runnable() { public void run() {
+            if (o.optDouble("hh", 0) <= 0) { save.run(); return; }
+            askEngineHours(I18n.t("Motohoras al hacerlo"), engineH(), new NumCb() { public void on(float v) {
+                try { o.put("lhh", Math.max(0, v)); } catch (Throwable ignored) { }
+                save.run();
+            }});
         }};
         if (o.optDouble("km", 0) > 0) {
             askNumber(I18n.t("Kilometraje del tablero al hacerlo") + " (" + unit() + ")", toUnit(odoKm()), new NumCb() { public void on(float v) {
@@ -3173,9 +3393,9 @@ public class Main extends Activity {
                 // de paso corrige el kilometraje estimado con el real del tablero
                 prefs.edit().putFloat("odo_base_km", km).putFloat("odo_gps_m", 0).apply();
                 odoPending = 0;
-                save.run();
+                saveH.run();
             }});
-        } else save.run();
+        } else saveH.run();
     }
 
     interface NumCb { void on(float v); }
@@ -3260,6 +3480,47 @@ public class Main extends Activity {
             .setPositiveButton("Guardar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                 try {
                     float v = Float.parseFloat(et.getText().toString().replaceAll("[^0-9]", ""));
+                    if (v < 0 || v > 5000000) throw new NumberFormatException();
+                    cb.on(v);
+                } catch (Throwable e) { toast("Escribe un número válido"); }
+            }})
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    /** Horas de motor con minutos (dos casillas: h y min): el contador tiene precisión de minutos. */
+    private void askEngineHours(String title, float def, final NumCb cb) {
+        long total = Math.round(Math.max(0f, def) * 60f);
+        final android.widget.EditText fh = field(), fm = field();
+        for (android.widget.EditText e : new android.widget.EditText[]{fh, fm}) {
+            e.setSingleLine(true);
+            e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        }
+        fh.setText(String.valueOf(total / 60));
+        fm.setText(String.valueOf(total % 60));
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(fh, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView uh = tv("h", 15, MUTED, false);
+        uh.setPadding((int) (6 * s), 0, (int) (12 * s), 0);
+        row.addView(uh);
+        row.addView(fm, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView um = tv("min", 15, MUTED, false);
+        um.setPadding((int) (6 * s), 0, 0, 0);
+        row.addView(um);
+        FrameLayout wrap = new FrameLayout(this);
+        int pad = (int) (20 * s);
+        wrap.setPadding(pad, pad / 2, pad, 0);
+        wrap.addView(row);
+        new TB(this, dlg())
+            .setTitle(title)
+            .setView(wrap)
+            .setPositiveButton("Guardar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                try {
+                    String a = fh.getText().toString().replaceAll("[^0-9]", "");
+                    String b = fm.getText().toString().replaceAll("[^0-9]", "");
+                    float v = (a.length() == 0 ? 0 : Float.parseFloat(a)) + (b.length() == 0 ? 0 : Float.parseFloat(b)) / 60f;
                     if (v < 0 || v > 5000000) throw new NumberFormatException();
                     cb.on(v);
                 } catch (Throwable e) { toast("Escribe un número válido"); }
@@ -5579,7 +5840,7 @@ public class Main extends Activity {
         faroMaintBox.removeAllViews();
         final List<org.json.JSONObject> l = maint();
         List<double[]> items = new ArrayList<double[]>();   // {lo que falta, índice} (índice -1 = aceite)
-        if (oilOn()) items.add(new double[]{(oilNextKm() - odoKm()) / Math.max(1, prefs.getFloat("oil_interval_km", 5000)), -1});
+        if (oilOn()) items.add(new double[]{oilFrac(), -1});
         for (int i = 0; i < l.size(); i++) items.add(new double[]{taskFrac(l.get(i)), i});
         java.util.Collections.sort(items, new java.util.Comparator<double[]>() {
             public int compare(double[] a, double[] b) { return Double.compare(a[0], b[0]); }
@@ -5605,9 +5866,8 @@ public class Main extends Activity {
             final int idx = (int) items.get(k)[1];
             String name, left, ic;
             if (idx < 0) {
-                float lk = oilNextKm() - odoKm();
                 name = I18n.t("Cambio de aceite");
-                left = Math.round(toUnit(lk)) <= 0 ? I18n.t("¡Ya toca!") : fmtDist(lk);
+                left = oilLeftText();
                 ic = "water_drop";
             } else {
                 org.json.JSONObject o = l.get(idx);
@@ -6551,7 +6811,7 @@ public class Main extends Activity {
         final List<org.json.JSONObject> l = maint();
         double best = Double.MAX_VALUE;
         int idx0 = -2;
-        if (oilOn()) { best = (oilNextKm() - odoKm()) / Math.max(1, prefs.getFloat("oil_interval_km", 5000)); idx0 = -1; }
+        if (oilOn()) { best = oilFrac(); idx0 = -1; }
         for (int i = 0; i < l.size(); i++) {
             double f = taskFrac(l.get(i));
             if (f < best) { best = f; idx0 = i; }
@@ -6578,9 +6838,8 @@ public class Main extends Activity {
         } else {
             String name, left, ic;
             if (idx < 0) {
-                float lk = oilNextKm() - odoKm();
                 name = I18n.t("Cambio de aceite");
-                left = Math.round(toUnit(lk)) <= 0 ? I18n.t("¡Ya toca!") : fmtDist(lk);
+                left = oilLeftText();
                 ic = "water_drop";
             } else {
                 org.json.JSONObject o = l.get(idx);
@@ -8251,9 +8510,8 @@ public class Main extends Activity {
             final int idx = (int) items.get(k)[1];
             String name, left, ic;
             if (idx < 0) {
-                float lk = oilNextKm() - odoKm();
                 name = I18n.t("Cambio de aceite");
-                left = Math.round(toUnit(lk)) <= 0 ? I18n.t("¡Ya toca!") : fmtDist(lk);
+                left = oilLeftText();
                 ic = "water_drop";
             } else {
                 org.json.JSONObject o = l.get(idx);
@@ -9022,9 +9280,8 @@ public class Main extends Activity {
         }
         String name, left, ic;
         if (idx < 0) {
-            float lk = oilNextKm() - odoKm();
             name = I18n.t("Cambio de aceite");
-            left = Math.round(toUnit(lk)) <= 0 ? I18n.t("¡Ya toca!") : fmtDist(lk);
+            left = oilLeftText();
             ic = "water_drop";
         } else {
             org.json.JSONObject o = l.get(idx);
@@ -10101,7 +10358,7 @@ public class Main extends Activity {
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_MAINT); } });
         final List<org.json.JSONObject> l = maint();
         List<double[]> items = new ArrayList<double[]>();   // {lo que falta, índice} (índice -1 = aceite)
-        if (oilOn()) items.add(new double[]{(oilNextKm() - odoKm()) / Math.max(1, prefs.getFloat("oil_interval_km", 5000)), -1});
+        if (oilOn()) items.add(new double[]{oilFrac(), -1});
         for (int i = 0; i < l.size(); i++) items.add(new double[]{taskFrac(l.get(i)), i});
         java.util.Collections.sort(items, new java.util.Comparator<double[]>() {
             public int compare(double[] a, double[] b) { return Double.compare(a[0], b[0]); }
@@ -10122,9 +10379,8 @@ public class Main extends Activity {
             final int idx = (int) items.get(k)[1];
             String name, left;
             if (idx < 0) {
-                float lk = oilNextKm() - odoKm();
                 name = I18n.t("Cambio de aceite");
-                left = Math.round(toUnit(lk)) <= 0 ? I18n.t("¡Ya toca!") : fmtDist(lk);
+                left = oilLeftText();
             } else {
                 org.json.JSONObject o = l.get(idx);
                 name = taskName(o);
@@ -10516,7 +10772,7 @@ public class Main extends Activity {
         carbMaintBox.removeAllViews();
         final List<org.json.JSONObject> l = maint();
         List<double[]> items = new ArrayList<double[]>();   // {lo que falta, índice} (índice -1 = aceite)
-        if (oilOn()) items.add(new double[]{(oilNextKm() - odoKm()) / Math.max(1, prefs.getFloat("oil_interval_km", 5000)), -1});
+        if (oilOn()) items.add(new double[]{oilFrac(), -1});
         for (int i = 0; i < l.size(); i++) items.add(new double[]{taskFrac(l.get(i)), i});
         java.util.Collections.sort(items, new java.util.Comparator<double[]>() {
             public int compare(double[] a, double[] b) { return Double.compare(a[0], b[0]); }
@@ -10549,9 +10805,8 @@ public class Main extends Activity {
             final int idx = (int) items.get(k)[1];
             String name, left, ic;
             if (idx < 0) {
-                float lk = oilNextKm() - odoKm();
                 name = I18n.t("Cambio de aceite");
-                left = Math.round(toUnit(lk)) <= 0 ? I18n.t("¡Ya toca!") : fmtDist(lk);
+                left = oilLeftText();
                 ic = "water_drop";
             } else {
                 org.json.JSONObject o = l.get(idx);
@@ -11095,6 +11350,7 @@ public class Main extends Activity {
 
     /** Mantenimiento más próximo dentro de la tarjeta del vehículo: ícono, nombre, lo que falta y la barra. */
     private void premOilStrip(FrameLayout card, float x, float y, float w, float h) {
+        oilBadgeTight = false;
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setBackground(round(Prem.soft(LIGHT), 11));
@@ -16075,7 +16331,15 @@ public class Main extends Activity {
         row(mt, "Aceite, filtros, SOAT y más", "Ahora están en su propia sección", null, new Runnable() { public void run() { showSettings(C_MAINT); } });
     }
 
-    /** Mantenimientos (2.20): el kilometraje, el aceite de siempre (sin perder lo configurado) y los demás. */
+    /** Texto de «cada cuánto» del aceite (km y/o motohoras). */
+    private String oilEveryText() {
+        String a = oilByKm() ? fmtDist(oilIntervalKm()) : "";
+        String b = oilByH() ? EngineHours.fmt(oilIntervalH()) : "";
+        if (a.length() > 0 && b.length() > 0) return a + " · " + b + " " + I18n.t("(lo primero)");
+        return a.length() > 0 ? a : b;
+    }
+
+    /** Mantenimientos (2.20): el kilometraje, motohoras, el aceite y los demás. */
     private void catMaint(LinearLayout body) {
         LinearLayout k = section(body, "Kilometraje");
         if (prefs.contains("odo_base_km"))
@@ -16084,15 +16348,38 @@ public class Main extends Activity {
         else
             rowIc(k, "speed", "Kilometraje del tablero", "Escríbelo una vez y StradaOS le suma lo que recorras con el GPS", I18n.t("Configurar"),
                 new Runnable() { public void run() { askOilUnit(new Runnable() { public void run() { askOdo(null); } }); } });
+        LinearLayout eh = section(body, "Motohoras");
+        String src = EngineHours.engineOnObd() ? I18n.t("Contando con el escáner OBD (motor en marcha)")
+            : screenOn ? I18n.t("Contando por pantalla encendida (sin OBD en vivo)")
+            : (Obd.running() && Obd.status == Obd.LIVE) ? I18n.t("Escáner conectado: motor apagado")
+            : I18n.t("En pausa");
+        rowIc(eh, "autorenew", "Motohoras acumuladas", "Con el motor en marcha (OBD) o con la pantalla encendida", EngineHours.fmt(engineH()),
+            new Runnable() { public void run() {
+                askEngineHours(I18n.t("Motohoras del vehículo"), engineH(), new NumCb() { public void on(float v) {
+                    EngineHours.setHours(prefs, v);
+                    updateOilBadge();
+                    if (settingsView != null) showSettings(settingsCat);
+                }});
+            }});
+        row(eh, "Cómo se cuentan", src, null, null);
+        addIcon(eh, 0, "autorenew");
         LinearLayout o = section(body, "Cambio de aceite");
-        toggle(o, "Recordatorio de cambio de aceite", "Avisa cuando toca el cambio", oilOn(), new IntCb() { public void on(int i) {
-            if (i == 1 && !prefs.contains("odo_base_km")) { oilSetup(); return; }
+        toggle(o, "Recordatorio de cambio de aceite", "Avisa por kilómetros, motohoras o lo que llegue primero", oilOn(), new IntCb() { public void on(int i) {
+            if (i == 1 && !oilByKm() && !oilByH()) { oilSetup(); return; }
             prefs.edit().putBoolean("oil_on", i == 1).apply(); updateOilBadge(); showSettings(settingsCat);
         }});
         if (oilOn()) {
-            row(o, "Cada cuánto", null, fmtDist(prefs.getFloat("oil_interval_km", 5000)), new Runnable() { public void run() { askInterval(null); } });
-            row(o, "Último cambio", "Kilometraje del tablero cuando se hizo", fmtDist(prefs.getFloat("oil_last_km", 0)), new Runnable() { public void run() { askLast(null); } });
-            row(o, "Próximo cambio", null, fmtDist(oilNextKm()), new Runnable() { public void run() { oilMenu(); } });
+            row(o, "Cada cuánto", null, oilEveryText(), new Runnable() { public void run() { askInterval(null); } });
+            if (oilByKm())
+                row(o, "Último cambio (km)", "Kilometraje del tablero cuando se hizo", fmtDist(prefs.getFloat("oil_last_km", 0)), new Runnable() { public void run() { askLast(null); } });
+            if (oilByH())
+                row(o, "Último cambio (horas)", "Motohoras cuando se hizo", EngineHours.fmt(prefs.getFloat("oil_last_h", 0)), new Runnable() { public void run() {
+                    askEngineHours(I18n.t("¿A cuántas horas de motor fue el último cambio?"), prefs.getFloat("oil_last_h", engineH()), new NumCb() { public void on(float v) {
+                        prefs.edit().putFloat("oil_last_h", Math.max(0, v)).putFloat("oil_snooze_h", 0).apply();
+                        updateOilBadge(); if (settingsView != null) showSettings(settingsCat);
+                    }});
+                }});
+            row(o, "Próximo cambio", null, oilLeftText(), new Runnable() { public void run() { oilMenu(); } });
             row(o, "Ya hice el cambio de aceite", null, null, new Runnable() { public void run() { oilDone(); } });
         }
         addIcon(o, 0, "oil_barrel");
@@ -17819,9 +18106,39 @@ public class Main extends Activity {
      * (el carro estuvo apagado) también cuenta como «encender», si StradaOS es lo que está a la vista.
      */
     private long screenOffAt;
+    /** Pantalla encendida: se usa para las motohoras cuando no hay escáner OBD en vivo. */
+    private boolean screenOn = true;
+
+    @SuppressWarnings("deprecation")
+    private boolean screenAwake() {
+        try {
+            android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+            if (pm != null) return SDK >= 20 ? pm.isInteractive() : pm.isScreenOn();
+        } catch (Throwable ignored) { }
+        return true;
+    }
+
+    /** Motohoras cada 10 s: siguen contando aunque StradaOS quede detrás de otra app (pantalla encendida). */
+    private final Runnable hoursTick = new Runnable() {
+        public void run() {
+            try {
+                screenOn = screenAwake();
+                EngineHours.tick(Main.this, screenOn);
+            } catch (Throwable ignored) { }
+            h.postDelayed(this, 10000);
+        }
+    };
+
     private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
         public void onReceive(Context c, Intent i) {
-            if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); return; }
+            if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) {
+                screenOn = false;
+                screenOffAt = SystemClock.elapsedRealtime();
+                try { EngineHours.tick(Main.this, false); EngineHours.flush(prefs); } catch (Throwable ignored) { }
+                return;
+            }
+            screenOn = true;
+            try { EngineHours.tick(Main.this, true); } catch (Throwable ignored) { }
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) winBoot(1500);
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L && hasWindowFocus()) {
                 if (welcomeOn()) showWelcome(-1);
@@ -19907,6 +20224,7 @@ public class Main extends Activity {
     private final Obd.Listener obdWatch = new Obd.Listener() { public void onObd() {
         if (obdDlg != null) obdDlg.onObd();
         try { odoFromObd(); } catch (Throwable ignored) { }
+        try { EngineHours.tick(Main.this, screenOn); } catch (Throwable ignored) { }
         if (speedFromObd || !Float.isNaN(obdKmh())) showSpeed();   // velocímetro del inicio con la velocidad del escáner
         showRpm();
         crTickObd();

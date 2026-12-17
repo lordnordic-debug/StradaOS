@@ -39,6 +39,7 @@ public class ObdService extends Service implements Obd.Listener {
     }
 
     @Override public void onDestroy() {
+        try { EngineHours.flush(this); } catch (Throwable ignored) { }
         Obd.removeListener(this);
         Obd.stop();
         super.onDestroy();
@@ -47,6 +48,7 @@ public class ObdService extends Service implements Obd.Listener {
     @Override public IBinder onBind(Intent intent) { return null; }
 
     @Override public void onObd() {
+        try { EngineHours.tick(this, false); } catch (Throwable ignored) { }   // motohoras solo con el motor (RPM)
         long now = System.currentTimeMillis();
         if (now - lastNotif < 3000) return;      // la notificación no necesita cada lectura
         lastNotif = now;
