@@ -46,7 +46,7 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 <div class="wrap">
 <div class="top">
 <a class="home" href="./"><img alt="" src="img/logo-192.png"/><b>StradaOS</b></a>
-<div class="lang"><button data-set="es" type="button">Español</button><button data-set="en" type="button">English</button></div>
+<div class="lang"><button data-set="es" type="button">Español</button><button data-set="en" type="button">English</button><button data-set="tr" type="button">Türkçe</button></div>
 </div>
 
 <!-- ───────────────────────── ESPAÑOL ───────────────────────── -->
@@ -186,12 +186,81 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 <h2>Changes</h2>
 <p>If this policy changes, the new version is posted on this same page with its date. StradaOS is open source: <a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">github.com/lordnordic-debug/StradaOS</a>.</p>
 </main>
+<main data-l="tr">
+<h1>StradaOS ve StradaOS Link için Gizlilik Politikası</h1>
+<p class="muted">Son güncelleme: 12 Aralık 2026</p>
+
+<div class="box">
+<p><b>Kısaca:</b> StradaOS ve StradaOS Link'in hesabı, reklamı, izleyicisi veya analitiği yoktur ve kişisel verilerinizi kendi sunucularımıza göndermezler. Tek istisna isteğe bağlıdır: bir reklam izleyerek tema denemek isterseniz, deneme hizmetimiz ekranın anonim kimliğini ve temayı alır (aşağıda açıklanmıştır). Veri satmayız veya reklam amacıyla paylaşmayız. Kaydedilenler cihazınızda kalır.</p>
+</div>
+
+<p>Bu politika şunlar için geçerlidir: <b>StradaOS</b> uygulaması (Android araç ekranları için başlatıcı, paket <code>com.stradaos.launcher</code>) ve <b>StradaOS Link</b> uygulaması (telefon ekranınızı StradaOS üzerinde gösterir); hem Google Play hem GitHub sürümleri. Yayıncı: <b>StradaOS</b>, Kolombiya'da yapılmış bağımsız bir proje. İletişim: <a href="mailto:stradaoslauncher@gmail.com">stradaoslauncher@gmail.com</a>.</p>
+
+<h2>StradaOS</h2>
+<h3>Neyi kullanır, neden ve cihazdan çıkıyor mu</h3>
+<table class="tbl">
+<thead><tr><th>Veri</th><th>Neden</th><th>Cihazdan çıkıyor mu?</th></tr></thead>
+<tbody>
+<tr><td>Konum (GPS)</td><td>Hız göstergesi, harita, navigasyon, sokak adı, hava durumu ve açarsanız yağ değişimi hatırlatıcısı (yalnızca sürülen mesafe saklanır, yerler değil).</td><td>Evet, yalnızca her özelliğin ihtiyaç duyduğu kadar: harita sunucuları çizilecek alanı alır (her web haritası gibi); Open-Meteo hava durumu için enlem ve boylamı alır; BigDataCloud, cihaz bilmiyorsa şehir adını; Photon (Komoot), sokak adı için konumu; OpenStreetMap'in Overpass sunucuları, hız sınırı ve yol uyarıları için indirilecek sokak alanını; ve rota sunucuları (OSRM, routing.openstreetmap.de), rota istediğinizde başlangıç ve varış noktasını. Konum geçmişi saklanmaz.</td></tr>
+<tr><td>Aradığınız hedefler</td><td>Rehberli navigasyon (isteğe bağlı).</td><td>Evet: yazdığınız metin, yeri bulmak için Photon (Komoot) ve Nominatim (OpenStreetMap) sunucularına gönderilir.</td></tr>
+<tr><td>Çalan şarkı</td><td>Oynatıcıda başlık, sanatçı ve kapak resmini göster.</td><td>Hayır, şunu açmadıkça: <i>Ayarlar → Müzik → Albüm kapağını internetten bul</i>sonra, bir şarkının kapağı yoksa başlığı ve sanatçısı MusicBrainz'e gönderilir; orada bulunamazsa iTunes (Apple) ve Deezer'a gönderilir.</td></tr>
+<tr><td>Araç fotoğrafı, duvar kağıtları ve simgeler</td><td>Ana ekranı özelleştirin.</td><td>Hayır. Cihazda saklanır.</td></tr>
+<tr><td>Yüklü uygulamaların listesi</td><td>Kısayollar ve uygulama çekmecesi.</td><td>Hayır.</td></tr>
+<tr><td>Motor verileri (OBD-II), VIN ve arıza kodları</td><td>"Araç" ekranı ve sesli uyarılar; bir tarayıcı bağlarsanız.</td><td>Hayır, kendi anahtarınızla bir yapay zeka kurmadıkça: bir kodu açıklarken kod, girdiğiniz araç ve o andaki motor verileri o sağlayıcıya gönderilir (Anthropic, OpenAI, Google Gemini, Groq, OpenRouter veya girdiğiniz adres). VIN yalnızca bunu açarsanız gönderilir. Konumunuz asla gönderilmez.</td></tr>
+<tr><td>TomTom trafiği</td><td>Trafik ve olaylar (isteğe bağlı).</td><td>Yalnızca kendi TomTom anahtarınızı girerseniz: harita alanı ve rotalar TomTom'da aranır.</td></tr>
+<tr><td>Tema satın alımları (Google Play sürümü)</td><td>Ücretli temaların kilidini açın.</td><td>Ödeme Google Play tarafından işlenir. StradaOS yalnızca Google'dan hangi temayı satın aldığınızın onayını alır; kart bilgilerinizi asla görmez. <a href="https://policies.google.com/privacy" rel="noopener">Google'ın gizlilik politikası</a> geçerlidir.</td></tr>
+<tr><td>Tanılama</td><td><i>Ayarlar → Sistem → Tanılamayı dışa aktar</i>, sorunları bildirmek için.</td><td>Hayır. Cihazda (StradaDiag klasörü) saklanır ve yalnızca siz isterseniz paylaşılır.</td></tr>
+<tr><td>Yedek</td><td>Ayarlarınızı kaydedin ve geri yükleyin.</td><td>Hayır. Cihazda veya bir USB sürücüsünde bir dosyadır; hiçbir şey yüklenmez.</td></tr>
+</tbody>
+</table>
+<p><b>Telefon ekranı (StradaOS Link):</b> bunu açarsanız StradaOS yerel ağınızda (Wi-Fi) kendini duyurur ve StradaOS Link ile bağlandığınız telefondan görüntüyü alır. Her şey ağınızın içinde kalır: internetten veya herhangi bir sunucudan geçmez, hiçbir şey kaydedilmez.</p>
+<p><b>Reklam izleyerek ücretli bir temayı deneme (isteğe bağlı):</b> Bir temada "Try" düğmesine dokunursanız ekran bir QR kodu gösterir. Telefonunuz stradaos.org/probar adresini açar, burada Google ödüllü bir reklam gösterir. Reklam bitince sayfa deneme hizmetimize (Cloudflare üzerinde) ekranın kimliğini (cihazda üretilen 8 rastgele karakter; isim veya iletişim bilgisi yok), temayı ve tek kullanımlık bir numarayı gönderir; ekran da kodu aynı hizmetten ister. Hizmet bu verileri yalnızca denemeleri tema başına günde 1 ile sınırlamak için tutar: 20 saat sonra kendini siler (kod ise 30 dakika sonra). StradaOS uygulaması reklam göstermez ve içinde reklam kodu yoktur: reklam yalnızca telefonunuzda ve yalnızca siz isterseniz görünür.</p>
+<p><b>Güncellemeler (yalnızca GitHub sürümü):</b> GitHub'ı (api.github.com, raw.githubusercontent.com) ve jsDelivr'ı yeni sürüm için kontrol eder. Google Play sürümünü Google Play günceller.</p>
+
+<h3>StradaOS izinleri</h3>
+<ul>
+<li><b>Konum:</b> hız göstergesi, harita, navigasyon ve hava durumu.</li>
+<li><b>Yakındaki cihazlar / Bluetooth:</b> OBD-II tarayıcısını bağlar ve Bluetooth durumunu gösterir.</li>
+<li><b>Bildirimler:</b> OBD-II tarayıcı hizmeti bağlıyken gösterilen bildirim.</li>
+<li><b>Bildirim erişimi</b> (isteğe bağlı): yalnızca çalan şarkıyı okumak için.</li>
+<li><b>Fotoğraflar, videolar ve dosyalar:</b> Android seçicisiyle seçilir (çevrimdışı harita, videolar, araç fotoğrafı, yedekler). StradaOS yalnızca sizin seçtiklerinizi okur.</li>
+<li><b>Erişilebilirlik</b> (isteğe bağlı, yalnızca GitHub sürümü): Open Headunit bildirimlerinden kapak görselini okur.</li>
+</ul>
+
+<h2>StradaOS Link</h2>
+<ul>
+<li><b>Ekran yakalama:</b> yayını başlatıp Android'in istemini kabul ettiğinizde telefon ekranınızın görüntüsü gönderilir <b>yalnızca yerel Wi-Fi ağınız üzerinden</b> seçtiğiniz StradaOS ekranına. İnternetten veya herhangi bir sunucudan geçmez, kaydedilmez ve saklanmaz. Ses her zamanki gibi aracın Bluetooth'u üzerinden gelmeye devam eder.</li>
+<li><b>Erişilebilirlik ile dokunmatik kontrol</b> (isteğe bağlı): StradaOS Link, Android Erişilebilirlik hizmetini yalnızca yayın sırasında araç ekranından yaptığınız dokunuşları, kaydırmaları ve Geri, Ana ekran ile Son kullanılanlar düğmelerini telefonda uygulamak için kullanır. Ekranda ne olduğunu veya ne yazdığınızı okumaz ya da kaydetmez, veri toplamaz veya paylaşmaz. Uygulamadan ya da Erişilebilirlik ayarlarından istediğiniz zaman kapatabilirsiniz.</li>
+<li><b>Diğer uygulamaların üzerinde göster</b> (isteğe bağlı): yalnızca araç ekranından istediğinizde telefonu yatay konuma çevirmek için.</li>
+<li><b>Bildirimler:</b> yayın bildirimi ve onu durdurmak için bir düğme.</li>
+</ul>
+
+<h2>Bu web sitesi (stradaos.org)</h2>
+<p>Sitede hesap veya form yoktur. Projeyi desteklemek için şunları gösterebilir <b>Google AdSense</b> ads. Google ve iş ortakları, bu ve diğer sitelerdeki ziyaretlerinize dayanarak reklam göstermek, bunları ölçmek ve izin verirseniz kişiselleştirmek için çerez veya tanımlayıcı kullanır. Kişiselleştirilmiş reklamları şuradan kapatabilirsiniz: <a href="https://adssettings.google.com" rel="noopener">Google reklam ayarları</a> ve Google'ın verileri nasıl kullandığını şurada görebilirsiniz: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">bu sayfa</a>. Yasaların gerektirdiği ülkelerde site, bu çerezleri kullanmadan önce size sorar. Site GitHub Pages tarafından sunulur ve güvenlik için teknik ziyaret verilerini (IP adresi gibi) günlüğe kaydeder; StradaOS bu günlükleri almaz. İndirme düğmeleri en son sürümü bulmak için GitHub API'sine sorgu gönderir.</p>
+
+<h2>Çocuklar</h2>
+<p>Uygulamalar 13 yaşından küçük çocuklara yönelik değildir ve çocuklara ait verileri bilerek toplamaz.</p>
+
+<h2>Saklama ve silme</h2>
+<p>Uygulamaların kaydettiği her şey (ayarlar, araç fotoğrafı, kilometre, bakım, kapaklar, tanılama) cihazınızda kalır. Silmek için şunu kullanın: <i>Android Ayarlar → Uygulamalar → StradaOS (veya StradaOS Link) → Depolama → Verileri temizle</i>, ya da uygulamayı kaldırın. Silinecek sunucularda sizin verilerinizi tutmuyoruz; sorunuz varsa şu adrese yazın: <a href="mailto:stradaoslauncher@gmail.com">stradaoslauncher@gmail.com</a>.</p>
+
+<h2>Güvenlik</h2>
+<p>İnternet bağlantıları şifrelenir (HTTPS). Google Play sürümü asla şifresiz bağlantı kullanmaz. GitHub sürümünde, güvenli bağlantı kuramayan Android 4.x ekranlarında hava durumu, kapaklar ve rotalar şifresiz yeniden deneyebilir (hava durumu konumu yaklaşık 10 km'ye yuvarlanır).</p>
+
+<h2>Üçüncü taraf hizmetleri</h2>
+<p>Her hizmetin kendi politikası vardır: <a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo</a>, <a href="https://www.bigdatacloud.com/privacy-policy" rel="noopener">BigDataCloud</a>, <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OpenStreetMap</a> (haritalar, Nominatim), <a href="https://www.komoot.com/privacy" rel="noopener">Komoot (Photon)</a>, <a href="https://opentopomap.org/about" rel="noopener">OpenTopoMap</a>, <a href="https://www.esri.com/en-us/privacy/overview" rel="noopener">Esri</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google Play</a> ve yalnızca siz açarsanız MusicBrainz, Apple (iTunes), Deezer, TomTom ve kurduğunuz yapay zeka sağlayıcısı.</p>
+
+<h2>Değişiklikler</h2>
+<p>Bu politika değişirse yeni sürüm aynı sayfada tarihiyle yayınlanır. StradaOS açık kaynaktır: <a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">github.com/lordnordic-debug/StradaOS</a>.</p>
+</main>
 </div>
 <script>
 (function(){
-  var q=(location.search.match(/[?&]lang=(es|en)/)||[])[1];
-  var l=q||((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en');
-  function set(x){document.documentElement.lang=x;document.title=x==='es'?'Política de privacidad · StradaOS y StradaOS Link':'Privacy policy · StradaOS and StradaOS Link';
+  var q=(location.search.match(/[?&]lang=(es|en|tr)/)||[])[1];
+  var sv=null;try{sv=localStorage.getItem('lang')}catch(e){}
+  var nv=(navigator.language||'es').toLowerCase();
+  var l=q||(sv==='tr'||sv==='en'||sv==='es'?sv:(nv.indexOf('tr')===0?'tr':nv.indexOf('es')===0?'es':'en'));
+  function set(x){document.documentElement.lang=x;document.title=x==='es'?'Política de privacidad · StradaOS y StradaOS Link':x==='tr'?'Gizlilik Politikası – StradaOS ve StradaOS Link':'Privacy policy · StradaOS and StradaOS Link';try{localStorage.setItem('lang',x)}catch(e){}
     var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-set')===x?'on':'';}
   set(l);
   var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].onclick=function(){set(this.getAttribute('data-set'));};
