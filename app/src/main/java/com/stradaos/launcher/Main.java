@@ -4099,6 +4099,23 @@ public class Main extends Activity {
     /** Pruebas: «calle-demo:texto» fija el nombre de la calle (las lecturas del GPS no lo cambian hasta «calle-demo:»). */
     private boolean roadDemo;
 
+    /** Anti-parpadeo: rumbo con banda muerta y suavizado exponencial. El rumbo del GPS oscila 1°–2°
+     *  en cada tick y eso haría temblar la rotación del mapa y la selección de calle; a baja velocidad el
+     *  rumbo es ruido, así que se mantiene el último válido. Por debajo de 1,5° no se mueve (jitter puro);
+     *  entre 1,5° y 4,5° se acerca despacio (15%) para converger siempre a la dirección real; por encima,
+     *  rápido (35%). */
+    private float stableBr = Float.NaN;
+
+    private float filterBearing(float raw, float kmh) {
+        if (Float.isNaN(raw) || kmh < 6f) return stableBr;
+        if (Float.isNaN(stableBr)) { stableBr = raw; return stableBr; }
+        float diff = ((raw - stableBr + 540f) % 360f) - 180f;
+        if (Math.abs(diff) < 1.5f) return stableBr;
+        float a = Math.abs(diff) < 4.5f ? 0.15f : 0.35f;
+        stableBr = (stableBr + diff * a + 360f) % 360f;
+        return stableBr;
+    }
+
     private void feedMap(Location l) {
         if (l != null && !validLoc(l)) return;
         if (l != null) {
@@ -4121,9 +4138,10 @@ public class Main extends Activity {
         }
         if (liveMap == null || l == null) return;
         float kmh = l.hasSpeed() ? l.getSpeed() * 3.6f : 0;
-        liveMap.setPosition(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
+        float br = filterBearing(l.hasBearing() ? l.getBearing() : Float.NaN, kmh);
+        liveMap.setPosition(l.getLatitude(), l.getLongitude(), br, kmh);
         // 2.43 (#85): nombre de la calle debajo de la flecha (del archivo .map o por internet, con calma)
-        if (LiveMapView.roadLabel && !roadDemo) RoadName.update(this, l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN);
+        if (LiveMapView.roadLabel && !roadDemo) RoadName.update(this, l.getLatitude(), l.getLongitude(), br);
         // 2.49: calles que cruzan (globitos como en Google Maps)
         CrossNames.update(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
         liveMap.setVisibility(View.VISIBLE);
