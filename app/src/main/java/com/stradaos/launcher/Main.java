@@ -4113,6 +4113,7 @@ public class Main extends Activity {
         if (l != null && !validLoc(l)) return;
         if (l != null) {
             wLat = l.getLatitude(); wLon = l.getLongitude();
+            Nav.noteFix(l);   // rumbo del carro: las rutas pedidas desde aquí salen hacia adelante
             if (Nav.active != null) {
                 Nav.onLocation(this, l, useMph(), new Runnable() {
                     public void run() {
