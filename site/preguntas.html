@@ -21,9 +21,9 @@
 <div class="wrap">
 <div class="top">
 <a class="home" href="./"><img alt="" src="img/logo-192.png"/><b>StradaOS</b></a>
-<div class="lang"><button data-set="es" type="button">Español</button><button data-set="en" type="button">English</button></div>
+<div class="lang"><button data-set="es" type="button">Español</button><button data-set="en" type="button">English</button><button data-set="tr" type="button">Türkçe</button></div>
 </div>
-<nav class="nav"><a href="./"><span data-l="es">Inicio</span><span data-l="en">Home</span></a><a href="guia.html"><span data-l="es">Guía</span><span data-l="en">Guide</span></a><a href="preguntas.html" class="on"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a><a href="novedades.html"><span data-l="es">Novedades</span><span data-l="en">What's new</span></a><a href="acerca.html"><span data-l="es">Acerca de</span><span data-l="en">About</span></a><a href="privacidad.html"><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></a></nav>
+<nav class="nav"><a href="./"><span data-l="es">Inicio</span><span data-l="en">Home</span><span data-l="tr">Ana Sayfa</span></a><a href="guia.html"><span data-l="es">Guía</span><span data-l="en">Guide</span><span data-l="tr">Rehber</span></a><a href="preguntas.html" class="on"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span><span data-l="tr">SSS</span></a><a href="novedades.html"><span data-l="es">Novedades</span><span data-l="en">What's new</span><span data-l="tr">Yenilikler</span></a><a href="acerca.html"><span data-l="es">Acerca de</span><span data-l="en">About</span><span data-l="tr">Hakkında</span></a><a href="privacidad.html"><span data-l="es">Privacidad</span><span data-l="en">Privacy</span><span data-l="tr">Gizlilik</span></a></nav>
 
 <!-- ───────────────────────── ESPAÑOL ───────────────────────── -->
 <main data-l="es">
@@ -122,18 +122,67 @@
 <details><summary>How do I report a problem or request a feature?</summary><p>Open a <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">report on GitHub</a> with your screen's model, Android version and, if you can, the folder from <i>Settings → System → Export diagnostics</i>. We also read Reddit and Facebook.</p></details>
 <details><summary>Can I help translate it?</summary><p>Yes. StradaOS is in 13 languages thanks to people from the community. Translations live in the repository and are accepted by pull request.</p></details>
 </main>
+<main data-l="tr">
+<h1>Sıkça sorulan sorular</h1>
+<p class="muted">GitHub, Reddit ve Facebook'ta bize en çok sorulanlar. Sorunuz burada yoksa, <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">GitHub'da bize sorun</a>.</p>
+
+<h2>Temel bilgiler</h2>
+<details><summary>StradaOS nedir?</summary><p>Bir başlatıcı: aracınızın Android ekran ünitesinin ana ekranı, açıldığında ilk gördüğünüz şey. Harita, müzik, hız göstergesi, hava durumu, Android Auto ve CarPlay kısayolları ve kendi tasarladığınız bir ana ekran getirir. Diğer uygulamalar gibi yüklenir; sistemi değiştirmez.</p></details>
+<details><summary>Gerçekten ücretsiz mi?</summary><p>Evet. Uygulamanın tüm özellikleri ücretsiz; uygulama içinde reklam yok, hesap yok ve "pro" sürüm yok. GPL-3.0 lisansıyla açık kaynak. Birkaç ekstra tema ücretli; projeyi desteklemek isteyenler için, ama bunlara hiçbir şey için ihtiyacınız yok.</p></details>
+<details><summary>Bir işletim sistemi değilse neden adı StradaOS?</summary><p>"OS" kısaltması şu anlama gelir: <b>"Open Source" (Açık Kaynak)</b>. "Strada", İtalyancada "yol" anlamına gelir. StradaOS, Android'in yerini almaz: yalnızca ekranda gördüklerinizi değiştirir.</p></details>
+<details><summary>Nereden güvenle indirebilirim?</summary><p>Yalnızca <b>stradaos.org</b> veya <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a>. Bizim olmayan ve var olmayan bir "StradaOS Pro" için ücret alan stradaos.com adlı bir site var. StradaOS için sizden ücret alındıysa bunu biz yapmadık: bize bildirin.</p></details>
+<details><summary>Ekranımın sistemine bir şey yapar mı?</summary><p>Hayır. Herhangi bir uygulama gibi yüklenir; flash veya root gerekmez. Kaldırırsanız ekran tam olduğu gibi kalır.</p></details>
+
+<h2>Uyumluluk</h2>
+<details><summary>Ekranım Android 6 (veya 10 ya da 13) diyor. Neden normal uygulamaları yüklemiyor?</summary><p>Birçok Çin üretimi ekran ünitesi sahte bir sürüm gösterir: içeride Android 4.2 veya 4.4 çalıştırırlar ve yeni uygulamalar artık orada çalışmaz. StradaOS çalışır, çünkü Android 4.1 ve üzeri için yapılmıştır. StradaOS'un <i>Ayarlar → Hakkında</i> bölümünde ekranınızın gerçek API numarasını görebilirsiniz.</p></details>
+<details><summary>Modelimde çalışır mı?</summary><p>Ekranınız Android 4.1 veya üzerini çalıştırıyorsa ve APK dosyalarını yüklemenize izin veriyorsa, neredeyse kesinlikle evet. 1024×600 Autochips ekranlarda, Android 10 ve 12 tabletlerde ve modern telefonlarda test ediyoruz. Android olmayan "MP5" ekranlar çalışmaz.</p></details>
+<details><summary>Play Store geri gelecek mi?</summary><p>Hayır. Google o Android sürümlerinde Play Store desteğini durdurdu ve hiçbir uygulama onu geri getiremez.</p></details>
+<details><summary>Dikey veya ultra geniş ekranlarda çalışır mı?</summary><p>Evet. StradaOS; dikey (Tesla tarzı) ekranlara ve 1280×480 gibi çok geniş ekranlara uyum sağlar; normal, kompakt veya yan düğme çubuğu seçenekleriyle.</p></details>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2>Kullanımı</h2>
+<details><summary>Açılışta karşınıza fabrika menüsü gelir, StradaOS değil</summary><p>StradaOS'u ana ekran olarak ayarlayın: Ana ekran'a dokunun ve seçin <b>StradaOS → Her zaman</b>. Ekranınız her açılışta kendi menüsüne dönüyorsa şunu açın: <b>Ayarlar → Sistem → Açılışta StradaOS'u aç</b>.</p></details>
+<details><summary>Bluetooth müziği kesiliyor ya da çalmıyor</summary><p>Bluetooth uygulamasından çıkışı şöyle yapın: <b>Ana ekran</b>, Geri değil. Şunu kontrol edin: <i>Ayarlar → Müzik → Bluetooth sesi</i>; "Bluetooth müziği kesiliyor ya da görünmüyor mu?" yardımı da orada bulunur.</p></details>
+<details><summary>Bluetooth müzikte neden albüm kapağı yok?</summary><p>Bluetooth üzerinden telefon yalnızca başlık, sanatçı ve süreyi gönderir, resmi göndermez. Albüm kapağı; Android Auto'da, ekranda yüklü müzik uygulamalarında veya <i>Ayarlar → Müzik</i>bölümünde açarsanız internetten aranarak gösterilir.</p></details>
+<details><summary>Telefonum "Bu USB aksesuarıyla hiçbir uygulama çalışmıyor" diyor</summary><p>Kablolu Android Auto'da bu normaldir: önce ekrandaki bağlantı uygulamasını açın (örneğin Open Headunit), sonra kabloyu takın. Yalnızca şarj kablosu değil, USB veri kablosu kullanın.</p></details>
+<details><summary>Adaptör olmadan CarPlay alabilir miyim?</summary><p>Hayır. Apple, ekranın içinde bir kimlik doğrulama çipi şart koşar. Ekranınızda bu çip yoksa USB CarPlay adaptörü gerekir.</p></details>
+<details><summary>Harita yüklenmiyor ya da konumum görünmüyor</summary><p>Canlı harita internet ister, örneğin telefonunuzun hotspot bağlantısını. İnternet olmadan kullanmak için ülkenizin haritasını <i>Ayarlar → Harita &amp; hava durumu → Çevrimdışı harita</i>bölümünden indirin. "GPS sinyali yok" yazıyorsa ana ünitenin GPS anteninin bağlı olduğunu kontrol edin. Tanılama bilgilerini görmek için haritaya uzun basın.</p></details>
+<details><summary>StradaOS ekranımda yavaş</summary><p>Neredeyse her zaman sebep head unit'in işlemcisi ya da düşük bellek. Classic temasını deneyin, animasyonları ve kesişen sokak adlarını kapatın, internetli haritadan daha az kaynak kullanan çevrimdışı haritayı kullanın.</p></details>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2>Ücretli temalar</h2>
+<details><summary>Hangi temalar ücretsiz?</summary><p>Classic (10 renk ile), Aurora ve Cobalto. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass ve Cristal ücretli.</p></details>
+<details><summary>Ücretli bir temanın kilidini nasıl açarım?</summary><p>GitHub sürümünde, <i>Ayarlar → Kişiselleştirme</i> dokunun: <b>Kilidi Aç</b>: tek tema için Ko-fi üzerinden 5 USD veya iki tema için 8 USD bağış yapın, mesaja ekranınızın kimliğini yazın, size bir kod gönderelim <code>STRD-XXXX-XXXX</code>, genellikle aynı gün. Google Play sürümünde her tema Google Play ile satın alınır.</p></details>
+<details><summary>Ko-fi'da bir tema satın aldım ve Google Play sürümüne geçmek istiyorum: temayı kaybeder miyim?</summary><p>Hayır. Temalarınızı ve ayarlarınızı kaybetmeden geçmenin iki yolu var:</p><p><b>1. Kaldırmadan (en kolayı):</b> Google Play'de StradaOS'un sizinkinden daha yeni bir sürümü olduğunda, ekranda Google Play'de bulup dokunun: <b>Güncelle</b>. Mevcut sürümünüzün üzerine kurulur ve her şey aynı kalır.</p><p><b>2. Kaldırmayı tercih ederseniz:</b></p><ol><li>Şu anki sürümünüzde şuraya gidin: <i>Ayarlar → Sistem → Yedek</i> ve dokunun: <b>Yedek kaydet</b> (ekrana ya da USB belleğe).</li><li>StradaOS'u kaldırın.</li><li>Aynı ekranda Google Play'den kurun.</li><li>Şuraya gidin: <i>Ayarlar → Sistem → Yedek</i>‚ dokunun <b>Yedeği geri yükle</b> ve dosyayı seçin. Temalarınız kendiliğinden geri gelir.</li></ol><p><b>Yedek almadan mı kaldırdınız ya da ekranı mı değiştirdiniz?</b> Ko-fi bağışınızın adını veya e-postasını bize yazın; temanız için size ücretsiz bir Google Play kodu gönderelim. Kodu Google Play'de kullanın (fotoğrafınız → <i>Ödemeler &amp; abonelikler</i> → <i>Kodu kullan</i>) ve ardından StradaOS'ta şuna dokunun <b>Google Play satın alımlarını geri yükle</b> içinde <i>Ayarlar → Kişiselleştirme</i>.</p></details>
+<details><summary>Araç ünitemi değiştirdim veya sıfırladım. Temayı kaybeder miyim?</summary><p>Hayır. Bize ekranın yeni ID'sini yazın, size ücretsiz yeni bir kod gönderelim.</p></details>
+<details><summary>Hiçbir şey ödemeden kullanabilir miyim?</summary><p>Evet, tamamen. Ücretli temalar yalnızca projeyi desteklemenin bir yoludur; her özellik (harita, navigasyon, müzik, OBD-II, Android Auto…) herkes için ücretsizdir.</p></details>
+
+<h2>Gizlilik ve güvenlik</h2>
+<details><summary>Hangi verileri topluyor?</summary><p>Uygulama bizim için hiçbir veri toplamaz: StradaOS içinde hesap, reklam veya analiz yoktur. Konumunuz ekranda harita, hız göstergesi ve hava durumu için kullanılır. Bu web sitesi çerez kullanan Google reklamları gösterebilir. Ayrıntılar <a href="privacidad.html?lang=en">Gizlilik Politikası'nda yer alır.</a>.</p></details>
+<details><summary>Play Store dışından gelen bir APK'yı yüklemek güvenli mi?</summary><p>StradaOS'un kodu GitHub'da herkese açıktır; her sürüm orada otomatik olarak derlenir ve her zaman aynı anahtarla imzalanır, bu yüzden kurcalanmış bir sürüm sizinkinin üzerine kurulamaz. Yalnızca stradaos.org veya GitHub'dan indirin.</p></details>
+<details><summary>StradaOS'u sürüş sırasında kullanabilir miyim?</summary><p>Önemli şeyler bir bakışta görünsün diye büyük düğmelerle tasarlandı. Yine de kurulumu park halindeyken yapın ve sürüş sırasında ekranla ilgilenmeyin.</p></details>
+
+<h2>Daha fazla</h2>
+<details><summary>StradaOS'u kullanmayı nasıl bırakırım?</summary><p>Şuradan: <i>Ayarlar → Sistem</i> bölümünden fabrika menüsüne dönebilir veya kaldırabilirsiniz. Ekran karardıysa RES düğmesiyle ya da aracı kapatıp açarak yeniden başlatın.</p></details>
+<details><summary>Bir sorunu nasıl bildiririm veya nasıl bir özellik talep ederim?</summary><p>Açın <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">GitHub üzerinde bir bildirim</a> ekranınızın modeli, Android sürümü ve mümkünse şu klasörden aldığınız bilgilerle: <i>Ayarlar → Sistem → Tanılama verilerini dışa aktar</i>. Reddit ve Facebook'u da okuyoruz.</p></details>
+<details><summary>Çeviriye yardımcı olabilir miyim?</summary><p>Evet. StradaOS, topluluktan gelen kişiler sayesinde 13 dilde kullanılabiliyor. Çeviriler depoda bulunur ve pull request ile kabul edilir.</p></details>
+</main>
 
 <div class="foot">
-<p><span data-l="es">StradaOS es gratis, de código abierto (GPL-3.0) y no se vende. Descárgalo solo desde esta página o desde <a href="https://github.com/lordnordic-debug/StradaOS/releases">GitHub</a>. Hecho en Colombia 🇨🇴.</span><span data-l="en">StradaOS is free, open source (GPL-3.0) and not for sale. Only download it from this site or from <a href="https://github.com/lordnordic-debug/StradaOS/releases">GitHub</a>. Made in Colombia 🇨🇴.</span></p>
-<p><span data-l="es">Proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante. Android Auto es marca de Google LLC y CarPlay, de Apple Inc.</span><span data-l="en">Independent project, not affiliated with Google, Apple or any manufacturer. Android Auto is a trademark of Google LLC and CarPlay of Apple Inc.</span></p>
+<p><span data-l="es">StradaOS es gratis, de código abierto (GPL-3.0) y no se vende. Descárgalo solo desde esta página o desde <a href="https://github.com/lordnordic-debug/StradaOS/releases">GitHub</a>. Hecho en Colombia 🇨🇴.</span><span data-l="en">StradaOS is free, open source (GPL-3.0) and not for sale. Only download it from this site or from <a href="https://github.com/lordnordic-debug/StradaOS/releases">GitHub</a>. Made in Colombia 🇨🇴.</span><span data-l="tr">StradaOS ücretsizdir, açık kaynaktır (GPL-3.0) ve satılmaz. Yalnızca bu siteden veya <a href="https://github.com/lordnordic-debug/StradaOS/releases">GitHub</a>'dan indirin. Kolombiya'da yapıldı 🇨🇴.</span></p>
+<p><span data-l="es">Proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante. Android Auto es marca de Google LLC y CarPlay, de Apple Inc.</span><span data-l="en">Independent project, not affiliated with Google, Apple or any manufacturer. Android Auto is a trademark of Google LLC and CarPlay of Apple Inc.</span><span data-l="tr">Bağımsız proje; Google, Apple ya da herhangi bir üreticiyle bağlantılı değildir. Android Auto, Google LLC'nin; CarPlay, Apple Inc.'in tescilli markasıdır.</span></p>
 </div>
 </div>
 <script>
 (function(){
-  var T={"es": "Preguntas frecuentes · StradaOS", "en": "Frequently asked questions · StradaOS"};
-  var q=(location.search.match(/[?&]lang=(es|en)/)||[])[1];
-  var l=q||((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en');
-  function set(x){document.documentElement.lang=x;document.title=T[x];
+  var T={"es": "Preguntas frecuentes · StradaOS", "en": "Frequently asked questions · StradaOS", "tr": "Sıkça sorulan sorular – StradaOS"};
+  var q=(location.search.match(/[?&]lang=(es|en|tr)/)||[])[1];
+  var sv=null;try{sv=localStorage.getItem('lang')}catch(e){}
+  var nv=(navigator.language||'es').toLowerCase();
+  var l=q||(sv==='tr'||sv==='en'||sv==='es'?sv:(nv.indexOf('tr')===0?'tr':nv.indexOf('es')===0?'es':'en'));
+  function set(x){document.documentElement.lang=x;document.title=T[x];try{localStorage.setItem('lang',x)}catch(e){}
     var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-set')===x?'on':'';}
   set(l);
   var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].onclick=function(){set(this.getAttribute('data-set'));};
