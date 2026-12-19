@@ -2,6 +2,8 @@
 
 Hay tres niveles de prueba, del más rápido al más real.
 
+Los pasos que publican (rama `pruebas`, Release `prueba`, página y servicio) solo corren si el repositorio tiene la variable `DEPLOY_ENABLED` con valor `true`.
+
 ## 1. Pruebas automáticas en emuladores (en cada cambio)
 
 Cada push a `main` que toca `app/` corre el workflow **«Pruebas en emuladores»** (`.github/workflows/pruebas.yml`):
