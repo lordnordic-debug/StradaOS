@@ -1,0 +1,101 @@
+name: Soporte (2.54)
+
+# 2.54: ventana tardía, OBD que se reconecta solo, caja de apps (antes y después con 60 apps), Bluetooth NWD y
+# exportador. Resultados en la rama «soporte-capturas» (resumen.txt por Android).
+on:
+  workflow_dispatch:
+  push:
+    branches: [ wip-2.54 ]
+    paths: [ '.github/workflows/soporte.yml', '.github/scripts/soporte.sh', 'app/src/main/java/**' ]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: soporte
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar la de antes (main) y la de ahora, con el mismo medidor en la caja de apps
+        run: |
+          git fetch -q --depth 1 origin main && git worktree add -q ../antes FETCH_HEAD
+          cat > /tmp/mide.py <<'PY'
+          import sys
+          p = sys.argv[1] + '/app/src/main/java/com/stradaos/launcher/Main.java'
+          s = open(p, encoding='utf-8').read()
+          a = 'try { openDrawer0(); } finally { s = keep; }'
+          assert s.count(a) == 1
+          s = s.replace(a, 'final long t0 = SystemClock.elapsedRealtime(); ' + a + ' final long t1 = SystemClock.elapsedRealtime(); '
+              'h.post(new Runnable() { public void run() { android.util.Log.i("StradaMide", "caja creada en " + (t1 - t0) + " ms, en pantalla en " + (SystemClock.elapsedRealtime() - t0) + " ms"); } });')
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+          python3 /tmp/mide.py ../antes; python3 /tmp/mide.py .
+          ./gradlew --no-daemon assembleDebug && cp app/build/outputs/apk/debug/*.apk ahora.apk
+          (cd ../antes && ./gradlew --no-daemon assembleDebug) && cp ../antes/app/build/outputs/apk/debug/*.apk antes.apk
+          bash .github/scripts/apps-relleno.sh 60 relleno
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: |
+            ahora.apk
+            antes.apk
+            relleno/
+
+  emulador:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 17, arch: x86, part: 1 }
+          - { api: 17, arch: x86, part: 2 }
+          - { api: 23, arch: x86, part: 1 }
+          - { api: 23, arch: x86, part: 2 }
+          - { api: 34, arch: x86_64, part: 1 }
+          - { api: 34, arch: x86_64, part: 2 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks }
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: ${{ matrix.arch }}
+          target: default
+          sdcard-path-or-size: 256M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
+          emulator-boot-timeout: 900
+          script: bash .github/scripts/soporte.sh ${{ matrix.api }} ahora.apk antes.apk relleno out/api${{ matrix.api }}-p${{ matrix.part }} ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'soporte-api${{ matrix.api }}-p${{ matrix.part }}', path: out/ }
+
+  publicar:
+    needs: emulador
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'soporte-*', path: out, merge-multiple: true }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out && git init -q -b soporte-capturas
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -q -m "Soporte (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" soporte-capturas

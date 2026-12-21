@@ -85,6 +85,9 @@ public class Guard {
         watchdog = null;
     }
 
+    /** Algo que se resolvió solo: queda en el registro de Android, no en fallos.txt (ahí van solo las fallas). */
+    static void note(String msg) { try { android.util.Log.w("StradaOS", msg); } catch (Throwable ignored) { } }
+
     /** Agrega una línea al registro (archivo interno y, si se puede, StradaDiag/fallos.txt). */
     static synchronized void log(String msg) {
         if (app == null) return;

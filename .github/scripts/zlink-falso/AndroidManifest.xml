@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.falso.zlink" android:versionCode="1" android:versionName="1">
+<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="28"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+<application android:label="ZLINK5">
+<activity android:name=".Z" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+<service android:name=".Z$S" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+</application></manifest>

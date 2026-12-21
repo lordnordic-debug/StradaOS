@@ -226,7 +226,7 @@ Monetizar → Productos → Productos únicos. Precio: **5 USD** cada uno (Play 
 | tema_cards | Tema Premium Cards | Tema premium de tarjetas limpias en versión clara y oscura, con tu color de acento. |
 | tema_cockpit | Tema Sport Cockpit | Tema premium tipo cabina deportiva, con tablero en píldora y reproductor a la izquierda. |
 | tema_mirage | Tema Mirage Glass | Tema premium de vidrio translúcido con la ventana del celular y fondos elegibles. |
-| tema_cristal | Tema Cristal | Tema Cristal para StradaOS: mapa a pantalla completa, paneles de vidrio, reproductor grande y velocímetro de rayas. En pantallas compatibles, abre tu app de mapas dentro del inicio. Claro y oscuro. (creado y activo el 16 dic.) |
+| tema_cristal | Tema Cristal | Tema Cristal para StradaOS: mapa a pantalla completa, paneles de vidrio, reproductor grande y velocímetro de rayas. En Android 9+, tu app de mapas va en una ventana junto al panel. Claro y oscuro. (creado y activo el 16 dic.; texto cambiado en la 2.54 por la TS10: hay que pegarlo en Play Console) |
 
 Después: copiar la **clave de licencia** (Monetizar → Configuración de monetización → Licencias) a `PLAY_KEY` y agregar el correo de Andrés como **tester de licencias** (Configuración → Pruebas de licencias).
 

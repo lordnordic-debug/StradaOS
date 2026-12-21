@@ -28,6 +28,8 @@ adb logcat -v time -s StradaVentana:I StradaCristal:I ActivityManager:E > "$OUT/
 RC=$!
 estado() { adb logcat -d -s StradaVentana:I | tr -d '\r' | grep 'estado ' | tail -1 | sed 's/.*estado //'; }
 marco() { adb shell dumpsys window windows | tr -d '\r' | grep -A40 "Window{.*$MAPS/" | grep -oE "(mFrame|frame)=(Rect\()?\[?[0-9-]+, ?[0-9-]+[^ ]*( - [0-9-]+, [0-9-]+)?" | head -1; }
+# r3: ¿quedó sacada por la esquina de abajo a la derecha (pantalla de 1280 x 720)?
+esq() { marco | grep -qE "=(Rect\()?\[?1[12][0-9][0-9], ?[67][0-9][0-9]"; }
 arriba() { adb shell dumpsys activity activities | tr -d '\r' | grep -E "ResumedActivity" | head -1 | grep -oE "[a-z.]+/[A-Za-z.]+" | head -1; }
 paso() { hook ventana:info 3; foto "$1" 1; echo "$1 | $(estado) | app: $(marco) | arriba: $(arriba)" | tee -a "$OUT/resumen.txt"; }
 vivo() { adb shell pidof $P >/dev/null || echo "CIERRE en $1" | tee -a "$OUT/resumen.txt"; }
@@ -91,6 +93,40 @@ deja true
 lados g4-recuperada
 echo "cuadran: $(grep -c ^BIEN "$OUT/cuadra.txt") · fallan: $(grep -c ^FALLA "$OUT/cuadra.txt")" | tee -a "$OUT/resumen.txt"
 vivo g
+corto() { adb shell dumpsys activity activities | tr -d '\r' | grep -E "^ +\* Task\{" | grep -E "$MAPS|stradaos" | head -1 | grep -q stradaos && echo nuestro || echo app; }
+# 2.54 r2 (comprador de Cristal con una TS10 / UIS7862): marca que NO está en la lista (flota=0) y la ventana siempre
+# encima. Se abre Ajustes, el cajón o un diálogo SIN tocar nada más: la app no debe quedar a la vista. Antes del arreglo
+# StradaOS la daba por escondida (Android no avisa) y solo se corregía con el siguiente toque.
+if [ "$API" -ge 31 ] && [ "$API" -lt 35 ] && [ -f encima.jar ]; then
+  adb push encima.jar /data/local/tmp/encima.jar >/dev/null
+  adb shell "CLASSPATH=/data/local/tmp/encima.jar nohup app_process / Encima $MAPS > /data/local/tmp/encima-ts10.txt 2>&1 &" &
+  sleep 5
+  go ventana:boton=0.5,0.9 3; go ventana:flota=0 3
+  # primero como la 2.53 (debe reproducir el fallo: «ANTES»; no cuenta en cuadra.txt) y después con el arreglo
+  go ventana:arreglo=0 3; deja true; paso t-antes-app
+  go ajustes:8 6; foto t-antes-ajustes 0; echo "ANTES (2.53) | TS10 ajustes sin tocar: arriba $(corto) | app: $(marco)" | tee -a "$OUT/resumen.txt"
+  go inicio 5; go ventana:arreglo=1 3; go ventana:flota=0 3; deja true; paso t0-ts10-app
+  ts10() { r=$(corto); m=$(marco); v=FALLA; esq && v="BIEN (esquina)"; [ "$v" = FALLA ] && [ "$r" = nuestro ] && v=BIEN; echo "$v | TS10 $1 sin tocar: arriba $r | app: $m | $(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -E 'escondida|sigue' | tail -1 | sed 's/.*StradaVentana: //')" | tee -a "$OUT/cuadra.txt"; }
+  for k in 1 2 3; do
+    go ajustes:8 6; foto t$k-ts10-ajustes 0; ts10 "ajustes $k"
+    go inicio 5; deja true
+  done
+  go cajon 5; foto t4-ts10-cajon 0; ts10 cajón; go inicio 5; deja true
+  go ventana:elegir 5; foto t5-ts10-dialogo 0; ts10 diálogo; adb shell input keyevent 4; sleep 5; deja true
+  hook ventana:info 3; echo "TS10 al final | $(estado)" | tee -a "$OUT/resumen.txt"
+  adb shell cat /data/local/tmp/encima-ts10.txt | tr -d '\r' | sort | uniq -c > "$OUT/encima-ts10.txt"
+  adb shell pkill -f Encima; sleep 2
+  go ventana:flota=-1 3
+fi
+# 2.54 r2: una marca fuera de la lista y SIN ventana siempre encima (como un emulador normal): sigue escondiéndose igual
+if [ "$API" -ge 29 ] && [ "$API" -lt 35 ]; then
+  go ventana:flota=0 3; deja true
+  go ajustes:8 6; foto n1-normal-ajustes 0; r=$(corto); v=FALLA; esq && v="BIEN (esquina)"; [ "$v" = FALLA ] && [ "$r" = nuestro ] && v=BIEN
+  echo "$v | normal ajustes sin tocar: arriba $r | app: $(marco)" | tee -a "$OUT/cuadra.txt"
+  go cajon 5; foto n1b-normal-cajon 0; v=FALLA; esq && v="BIEN (esquina)"; [ "$v" = FALLA ] && [ "$(corto)" = nuestro ] && v=BIEN; echo "$v | normal cajón sin tocar | app: $(marco)" | tee -a "$OUT/cuadra.txt"
+  go inicio 5; deja true; cuadra n2-normal-vuelve
+  go ventana:flota=-1 3
+fi
 # como en Samsung: la ventana siempre encima
 if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
   adb push encima.jar /data/local/tmp/encima.jar >/dev/null
@@ -103,7 +139,6 @@ if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
   hook ventana:info 3; boton 6; paso f3-vuelve-la-app
   go ventana:flota=1 3   # en Android 14 no siempre lo aprende solo: sin esto no se probaba la forma de Samsung
   # 12 cambios seguidos con el botón, sin nada más de por medio
-  corto() { adb shell dumpsys activity activities | tr -d '\r' | grep -E "^ +\* Task\{" | grep -E "$MAPS|stradaos" | head -1 | grep -q stradaos && echo nuestro || echo app; }
   hook ventana:info 3; B=$(estado | grep -oE "boton=[0-9]+,[0-9]+" | cut -d= -f2); A0=$(corto); ok=0
   for k in $(seq 1 12); do
     adb logcat -c; adb shell input tap ${B%,*} ${B#*,}; sleep 9; A1=$(corto)   # el emulador tarda ~5 s en volver a armar la pantalla
