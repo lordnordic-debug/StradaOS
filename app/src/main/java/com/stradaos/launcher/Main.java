@@ -16399,7 +16399,7 @@ public class Main extends Activity {
 
     private void maybeWeather() {
         if (!prefs.getBoolean("weather_on", true) || Double.isNaN(wLat)) { showWeather(); return; }
-        if (SystemClock.elapsedRealtime() - weatherAt < 30 * 60 * 1000L && weatherNow != null) return;
+        if (!weatherFetchDue()) return;
         weatherAt = SystemClock.elapsedRealtime();
         Weather.fetch(this, wLat, wLon, new Weather.Listener() {
             public void onWeather(final Weather.Now n, String err) {
@@ -16411,6 +16411,11 @@ public class Main extends Activity {
                 }});
             }
         });
+    }
+
+    // Devuelve true cuando pasaron 30 min desde el último intento de clima.
+    private boolean weatherFetchDue() {
+        return SystemClock.elapsedRealtime() - weatherAt >= 30 * 60 * 1000L;
     }
 
     private void refreshWeatherNow() { weatherAt = 0; weatherNow = null; maybeWeather(); }
