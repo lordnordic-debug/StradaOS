@@ -1173,6 +1173,7 @@ public class Main extends Activity {
                     else if (an) crShow(a);
                     else crSelect(a, false);
                 }
+                else if (v.startsWith("halo-sin:")) prefs.edit().putInt("hl_skip", Integer.parseInt(v.substring(9))).commit();
                 else if (v.startsWith("halo:")) {
                     // halo:a=<paquete|map> · b=… · ver=0|1 · dos · lado · orden · elegir=0|1 · cerrar · info
                     String a = v.substring(5);
@@ -8977,6 +8978,7 @@ public class Main extends Activity {
             c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (hlObd()) openVehiclePanel(); } });
             c.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { hlDataMenu(); return true; } });
         }
+        Halo.skip = prefs.getInt("hl_skip", 0);
         hlWheel = new Halo.Wheel(this, s);
         hlWheel.setTheme(LIGHT);
         hlWheel.setTexts(I18n.t("Próximo mantenimiento"), I18n.t("Sin mantenimientos programados"));

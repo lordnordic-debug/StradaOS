@@ -12,11 +12,10 @@ vivo() { [ "$(timeout 15 adb shell echo si 2>/dev/null | tr -d '\r')" = si ]; }
 go() { timeout 25 adb shell am start -n $ACT --es prueba "'$1'" >/dev/null 2>&1; sleep "${2:-2}"; }
 fin() { echo "$1" | tee "$OUT/estres.txt"; kill $RC $GEO; tail -400 "$OUT/logcat.txt" > "$OUT/final.txt"; grep -E "FATAL EXCEPTION|at com.strada" "$OUT/logcat.txt" | head -20 >> "$OUT/estres.txt"; rm "$OUT/logcat.txt"; exit 0; }
 adb shell am start -n $ACT --es prueba saltar >/dev/null; sleep 14
-go idioma:es 6; go unidad:kmh 3; go tema:oscuro 4; go demo-aceite 3; go demo-mant 3
-go tema-premium:$T 9; go inicio 3; go pista-demo:Night_Drive 3; go vel:88 4
-if [ "$T" = halo ]; then PASOS="halo:elegir=1 halo:cerrar halo:dos halo:a=map halo:lado halo:elegir=0 halo:cerrar halo:lado halo:dos halo:rueda"
-else PASOS="cristal:maint cristal:ocultar cristal:mostrar cristal:apps cristal:der+ cristal:car cristal:izq+ cristal:wx ajustes:11 inicio"; fi
+go idioma:es 6; go unidad:kmh 3; go tema:oscuro 4; go demo-aceite 3; go demo-mant 3; go pista-demo:Night_Drive 3
+go halo-sin:$T 2
 for n in $(seq 1 $N); do
-  for x in $PASOS; do go $x 2; vivo || { sleep 10; vivo || fin "SE CAYÓ | $T | vuelta $n, paso $x"; }; done
+  for x in tema-premium:halo:5 vel:88:3 halo:elegir=1:3 halo:cerrar:2 vel:0:3 tema-premium::4; do go ${x%:*} ${x##*:}; vivo || { sleep 10; vivo || fin "SE CAYÓ | sin $T | vuelta $n, paso $x"; }; done
+  timeout 15 adb shell am force-stop $P; sleep 1; timeout 20 adb shell am start -n $ACT >/dev/null; sleep 6
 done
-fin "BIEN | $T | $N vueltas"
+fin "BIEN | sin $T | $N vueltas"
