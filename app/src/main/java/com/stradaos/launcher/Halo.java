@@ -13,7 +13,6 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
@@ -268,7 +267,7 @@ final class Halo {
         float max() { return mph ? 140 : 220; }
 
         @Override protected void onDraw(Canvas c) {
-            if (now == null || (skip & 64) != 0) return;
+            if (now == null) return;
             long tm = SystemClock.uptimeMillis();
             float dt = last == 0 ? 16 : Math.min(60, tm - last);
             last = tm;
@@ -303,7 +302,7 @@ final class Halo {
             p.setStyle(Paint.Style.FILL);
             p.setShader(null);
             p.setColor(txt);
-            for (int i = 0; i < hm.length() && (skip & 1) == 0; i++) {
+            for (int i = 0; i < hm.length(); i++) {
                 char ch = hm.charAt(i);
                 int g = ch == ':' ? 10 : Character.digit(ch, 10);
                 if (g < 0 || g > 10) continue;
@@ -329,7 +328,7 @@ final class Halo {
             c.drawArc(o, a0, sw, false, p);
             if (v > 0.5f) {
                 float on = v / max * sw;
-                if (!light && (skip & 2) == 0) {
+                if (!light) {
                     for (int i = 0; i < 3; i++) {
                         p.setStrokeWidth(gro * (i == 0 ? 5.5f : i == 1 ? 3.8f : 2.3f));
                         p.setColor(Aurora.a(accent, i == 0 ? 0.05f : i == 1 ? 0.08f : 0.16f));
@@ -397,7 +396,7 @@ final class Halo {
         }
 
         private void ticks(Canvas c, int pass, float r, int n) {
-            if (n == 0 || (skip & 4) != 0) return;
+            if (n == 0) return;
             p.setColor(pass == 2 ? txt : Aurora.a(accent, pass == 0 ? 1f : 0.42f));
             p.setStrokeWidth(pass == 2 ? Math.max(1.6f, r * 0.013f) : Math.max(1, r * 0.0075f));
             c.drawLines(pts, 0, n, p);
@@ -428,7 +427,6 @@ final class Halo {
             e.setShader(new LinearGradient(a.left, a.top, a.right, a.bottom, new int[]{e1, e2, e2, e3}, new float[]{0, 0.3f, 0.72f, 1}, Shader.TileMode.CLAMP));
         }
         @Override public void draw(Canvas c) {
-            if ((skip & 8) != 0) return;
             float k = Math.min(r, Math.min(b.width(), b.height()) / 2);
             c.drawRoundRect(b, k, k, f);
             c.drawRoundRect(b, k, k, e);
@@ -453,7 +451,7 @@ final class Halo {
      */
     static class Wheel extends View {
         private final float s;
-        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), fade = new Paint();
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private List<Item> l = new ArrayList<Item>();
         private boolean light, wheel;
         private int txt;
@@ -463,7 +461,7 @@ final class Halo {
         private String title = "", none = "";
         private final Typeface thin = Typeface.create("sans-serif-light", Typeface.NORMAL), med = Typeface.create("sans-serif", Typeface.BOLD), reg = Typeface.create("sans-serif", Typeface.NORMAL);
 
-        Wheel(Context c, float scale) { super(c); s = scale; fade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN)); }
+        Wheel(Context c, float scale) { super(c); s = scale; }
 
         void setTheme(boolean lg) { light = lg; txt = text(lg); }
         void setTexts(String t, String n) { title = t; none = n; }
@@ -572,7 +570,10 @@ final class Halo {
                 p.setTypeface(reg); p.setTextSize(17);
                 c.drawText(title, W - 28, 16, p);
                 float top = 34, hh = 204, R = W - 28;
-                int sv = (skip & 16) != 0 ? c.save() : c.saveLayer(0, top, W, top + hh, null, Canvas.ALL_SAVE_FLAG);
+                // Los números se desvanecen arriba y abajo con un degradado en la misma letra. Con una capa aparte (saveLayer), el
+                // emulador de Android 14 se caía entero al abrir la lista de apps; así, además, dibuja menos en las pantallas baratas
+                c.save();
+                c.clipRect(0, top, W, top + hh);
                 int near = Math.round(at);
                 for (int i = near - 1; i <= near + 1; i++) {
                     if (l.size() == 1 && i != near) continue;
@@ -587,14 +588,15 @@ final class Halo {
                     float ts = nw + uw > room ? Math.max(26, 88 * (room - uw) / nw) : 88;
                     p.setTextSize(ts);
                     if (p.measureText(a.value) > room) p.setTextSize(ts * room / p.measureText(a.value));
-                    p.setColor(Aurora.a(a.due ? 0xFFE5483B : txt, al));
+                    int col = a.due ? 0xFFE5483B : txt;
+                    p.setColor(Aurora.a(col, al));
+                    p.setShader(new LinearGradient(0, top, 0, top + hh, new int[]{col & 0x00FFFFFF, col, col, col & 0x00FFFFFF}, new float[]{0, 0.27f, 0.73f, 1}, Shader.TileMode.CLAMP));
                     c.drawText(a.value, R, y + p.getTextSize() * 0.36f, p);
                     nw = p.measureText(a.value);
                     if (a.unit.length() > 0) { p.setTypeface(reg); p.setTextSize(20); c.drawText(a.unit, R - nw - 12, y - 6, p); }
                 }
-                fade.setShader(new LinearGradient(0, top, 0, top + hh, new int[]{0, 0xFF000000, 0xFF000000, 0}, new float[]{0, 0.27f, 0.73f, 1}, Shader.TileMode.CLAMP));
-                if ((skip & 16) == 0) c.drawRect(0, top, W, top + hh, fade);
-                c.restoreToCount(sv);
+                p.setShader(null);
+                c.restore();
                 p.setColor(line(light));
                 c.drawRect(W - 7, 46, W - 6, 226, p);
                 float ky = l.size() < 2 ? 115 : 46 + 138f * (((at % l.size()) + l.size()) % l.size()) / (l.size() - 1);
@@ -711,7 +713,7 @@ final class Halo {
                 case G_PLUS: l(12, 5, 12, 19); l(5, 12, 19, 12); break;
                 default: l(6, 6, 18, 18); l(18, 6, 6, 18);
             }
-            if ((skip & 32) == 0) c.drawPath(a, p);
+            c.drawPath(a, p);
             c.restore();
         }
     }
