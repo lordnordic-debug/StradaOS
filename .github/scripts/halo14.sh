@@ -16,7 +16,7 @@ go idioma:es 6; go unidad:kmh 3; go tema:oscuro 4; go demo-aceite 3; go demo-man
 PASOS="halo:elegir=1:3 halo:cerrar:1"
 [ $T = cristal ] && PASOS="cristal:ocultar:2 cristal:mostrar:2 cristal:apps:3"
 [ $T = mirage ] && PASOS="mirage-fondo:3 inicio:2"
-go tema-premium:$T 6; go vel:88 2
+go pref:nav_app=internal 3; go tema-premium:halo 6; go vel:88 2; go halo:a=map 5; [ $T = lado ] && { go halo:lado 4; go halo:lado 4; }
 for n in $(seq 1 $N); do
   for x in $PASOS; do go ${x%:*} ${x##*:}; vivo || { sleep 8; vivo || fin "SE CAYÓ | $T | vuelta $n, paso $x"; }; done
   timeout 15 adb shell am force-stop $P; sleep 1; timeout 20 adb shell am start -n $ACT >/dev/null; sleep 7
