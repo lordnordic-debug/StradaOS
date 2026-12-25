@@ -13,10 +13,12 @@ go() { timeout 25 adb shell am start -n $ACT --es prueba "'$1'" >/dev/null 2>&1;
 fin() { echo "$1" | tee "$OUT/estres.txt"; kill $RC $GEO; tail -400 "$OUT/logcat.txt" > "$OUT/final.txt"; grep -E "FATAL EXCEPTION|at com.strada" "$OUT/logcat.txt" | head -20 >> "$OUT/estres.txt"; rm "$OUT/logcat.txt"; exit 0; }
 adb shell am start -n $ACT --es prueba saltar >/dev/null; sleep 14
 go idioma:es 6; go unidad:kmh 3; go tema:oscuro 4; go demo-aceite 3; go demo-mant 3; go pista-demo:Night_Drive 3
-go halo-sin:$T 2
-go tema-premium:halo 6; go vel:88 2
+PASOS="halo:elegir=1:3 halo:cerrar:1"
+[ $T = cristal ] && PASOS="cristal:ocultar:2 cristal:mostrar:2 cristal:apps:3"
+[ $T = mirage ] && PASOS="mirage-fondo:3 inicio:2"
+go tema-premium:$T 6; go vel:88 2
 for n in $(seq 1 $N); do
-  for x in halo:elegir=1:3 halo:cerrar:1; do go ${x%:*} ${x##*:}; vivo || { sleep 8; vivo || fin "SE CAYÓ | sin $T | vuelta $n, paso $x"; }; done
+  for x in $PASOS; do go ${x%:*} ${x##*:}; vivo || { sleep 8; vivo || fin "SE CAYÓ | $T | vuelta $n, paso $x"; }; done
   timeout 15 adb shell am force-stop $P; sleep 1; timeout 20 adb shell am start -n $ACT >/dev/null; sleep 7
 done
-fin "BIEN | sin $T | $N vueltas"
+fin "BIEN | $T | $N vueltas"
