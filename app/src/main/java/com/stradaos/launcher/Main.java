@@ -9448,7 +9448,7 @@ public class Main extends Activity {
         place(p, sc, 12 * q, 58 * q, (bw - 24) * q, (bh - 68) * q);
         board.addView(ov, new FrameLayout.LayoutParams(-1, -1));
         p.setTranslationY(40 * s);
-        p.setAlpha(0f);
+        if ((Halo.skip & 128) == 0) p.setAlpha(0f);
         p.animate().translationY(0).alpha(1f).setDuration(280).setInterpolator(new android.view.animation.DecelerateInterpolator(2)).start();
         if (hlWin != null) hlWin.sync(false);   // las ventanas se pintan encima de todo: mientras se elige, detrás
         final float cw = (bw - 24) / 4f;
@@ -9461,6 +9461,7 @@ public class Main extends Activity {
             list.addView(n);
             return;
         }
+        if ((Halo.skip & 256) != 0) return;
         new Thread("halo-apps") { @Override public void run() {
             final android.content.pm.PackageManager pm = getPackageManager();
             try {

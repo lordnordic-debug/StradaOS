@@ -14,8 +14,9 @@ fin() { echo "$1" | tee "$OUT/estres.txt"; kill $RC $GEO; tail -400 "$OUT/logcat
 adb shell am start -n $ACT --es prueba saltar >/dev/null; sleep 14
 go idioma:es 6; go unidad:kmh 3; go tema:oscuro 4; go demo-aceite 3; go demo-mant 3; go pista-demo:Night_Drive 3
 go halo-sin:$T 2
+go tema-premium:halo 6; go vel:88 2
 for n in $(seq 1 $N); do
-  for x in tema-premium:halo:5 vel:88:3 halo:elegir=1:3 halo:cerrar:2 vel:0:3 tema-premium::4; do go ${x%:*} ${x##*:}; vivo || { sleep 10; vivo || fin "SE CAYÓ | sin $T | vuelta $n, paso $x"; }; done
-  timeout 15 adb shell am force-stop $P; sleep 1; timeout 20 adb shell am start -n $ACT >/dev/null; sleep 6
+  for x in halo:elegir=1:3 halo:cerrar:1; do go ${x%:*} ${x##*:}; vivo || { sleep 8; vivo || fin "SE CAYÓ | sin $T | vuelta $n, paso $x"; }; done
+  timeout 15 adb shell am force-stop $P; sleep 1; timeout 20 adb shell am start -n $ACT >/dev/null; sleep 7
 done
 fin "BIEN | sin $T | $N vueltas"
