@@ -134,7 +134,7 @@ if [ -z "$TAM" ]; then
   desliza 1006 215 1006 60 900; foto 52-barrita-arriba
   desliza 900 200 900 125 500; foto 53-numeros
   if [ "$API" -ge 18 ]; then desliza 900 165 900 165 900 3; else go halo:rueda-menu 3; fi; foto 54-tarjeta; adb shell input keyevent 4; sleep 2
-  go demo-mant-toca 6; foto 55-toca
+  go demo-mant-toca 8; foto 55-toca; adb shell input keyevent 4; sleep 2   # sale solo el aviso del inicio: se cierra
   if [ "$API" -ge 18 ]; then desliza 900 165 900 165 900 3; else go halo:rueda-menu 3; fi; foto 56-ya-toca
   if [ "$API" -ge 28 ]; then
     toca "Aún no" 2; go halo:rueda-menu 3; toca "Ajustar" 3; foto 57-ajustar; adb shell input keyevent 4; sleep 2

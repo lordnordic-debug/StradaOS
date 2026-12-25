@@ -405,7 +405,11 @@ final class Halo {
 
     // ── vidrio de borde fino ──
 
-    /** Sin desenfoque en vivo: el fondo es un degradado quieto y no hace falta (importa en las pantallas baratas). */
+    /**
+     * Sin desenfoque en vivo: el fondo es un degradado quieto y no hace falta (importa en las pantallas baratas). Se pinta una
+     * sola vez en una imagen, como la miniatura: las tarjetas no cambian de tamaño mientras se mueven, así que moverlas cuesta
+     * menos, y el emulador de Android 14 se caía con tantos bordes en degradado dibujados en vivo.
+     */
     static class Glass extends Drawable {
         private final float r, w;
         private final boolean light;
@@ -420,13 +424,33 @@ final class Halo {
         }
 
         @Override protected void onBoundsChange(android.graphics.Rect a) {
+            pic = null;
             b.set(a.left + w / 2, a.top + w / 2, a.right - w / 2, a.bottom - w / 2);
             int v1 = light ? 0x75FFFFFF : tod == DUSK ? 0x24FFCEBE : tod == DAY ? 0x2BD2E6FF : 0x21A0C0EA, v2 = light ? 0x33FFFFFF : tod == DUSK ? 0x0DE6A0AA : tod == DAY ? 0x12A8CCF5 : 0x0D78A0D6;
             int e1 = light ? 0xFFFFFFFF : 0xB8FFFFFF, e2 = light ? 0x8CFFFFFF : 0x24FFFFFF, e3 = light ? 0xE6FFFFFF : 0x73FFFFFF;
             f.setShader(new LinearGradient(a.left, a.top, a.left + a.width() * 0.4f, a.bottom, v1, v2, Shader.TileMode.CLAMP));
             e.setShader(new LinearGradient(a.left, a.top, a.right, a.bottom, new int[]{e1, e2, e2, e3}, new float[]{0, 0.3f, 0.72f, 1}, Shader.TileMode.CLAMP));
         }
+        private Bitmap pic;
+
         @Override public void draw(Canvas c) {
+            android.graphics.Rect a = getBounds();
+            if (a.isEmpty()) return;
+            if (c.isHardwareAccelerated()) try {
+                if (pic == null) {
+                    Bitmap n = Bitmap.createBitmap(a.width(), a.height(), Bitmap.Config.ARGB_8888);
+                    Canvas x = new Canvas(n);
+                    x.translate(-a.left, -a.top);
+                    live(x);
+                    pic = n;
+                }
+                c.drawBitmap(pic, a.left, a.top, null);
+                return;
+            } catch (Throwable ignored) { }   // sin memoria para la imagen: en vivo
+            live(c);
+        }
+
+        private void live(Canvas c) {
             float k = Math.min(r, Math.min(b.width(), b.height()) / 2);
             c.drawRoundRect(b, k, k, f);
             c.drawRoundRect(b, k, k, e);
