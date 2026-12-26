@@ -1413,16 +1413,20 @@ if part 2 || [ "$PART" = bt ]; then   # «bt» = solo este bloque (regresion.yml
   adb shell am start -n com.syu.ms/com.falso.bt.Z >/dev/null 2>&1; sleep 2
   adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 15
   bf_mando com.syu.ms --ei fuente 1
-  # #129: suena un pitido con la radio puesta; la pantalla cambia de fuente (10 = otra app) y StradaOS le devuelve la radio
-  bf_marca radio; adb shell am start -n $ACT --es prueba pitido:0 >/dev/null 2>&1; sleep 1; bf_mando com.syu.ms --ei fuente 10; sleep 4
-  L=$(bf_desde radio 'orden 0:0'); case "$L" in "orden 0:0=1"*) L="orden 0:0=1";; esac
-  bf_debe "#129 pitido con la radio: se devuelve la fuente 1" "$L" "orden 0:0=1"
-  # entra una llamada (2) mientras suena: no se toca
-  bf_mando com.syu.ms --ei fuente 1; bf_marca llamada; adb shell am start -n $ACT --es prueba pitido:0 >/dev/null 2>&1; sleep 1; bf_mando com.syu.ms --ei fuente 2; sleep 4
-  bf_debe "#129 entra una llamada: no se cambia la fuente" "$(bf_desde llamada 'orden 0:0')" ""
-  # suena algo de Android (10): como siempre, sin órdenes
-  bf_mando com.syu.ms --ei fuente 10; bf_marca android; step bf-fyt-pitido pitido:0 5
-  bf_debe "#129 suena una app de Android: no se cambia la fuente" "$(bf_desde android 'orden 0:0')" ""
+  # #129: con la radio (1) suena un pitido y la pantalla cambia de fuente. Se espera a que StradaOS anote el pitido (el gancho
+  # tarda un par de segundos) y se mira qué fuente queda al final, que es lo que oye el usuario
+  bf_pita() {   # $1 = fuente que sonaba, $2 = fuente a la que cambia la pantalla durante el pitido, $3 = la que debe quedar, $4 = qué es
+    bf_mando com.syu.ms --ei fuente $1
+    local n=$(adb logcat -d -s StradaFyt:I | grep -c "aviso con la fuente") k
+    adb shell am start -n $ACT --es prueba pitido:0 >/dev/null 2>&1
+    for k in $(seq 1 25); do [ "$(adb logcat -d -s StradaFyt:I | grep -c 'aviso con la fuente')" -gt "$n" ] && break; sleep 0.2; done
+    bf_mando com.syu.ms --ei fuente $2; sleep 5
+    bf_debe "#129 $4, fuente al final" "$(adb logcat -d -s StradaFyt:I | tr -d '\r' | grep -oE ': fuente [0-9]+' | tail -1 | grep -oE '[0-9]+')" "$3"
+  }
+  bf_pita 1 10 1 "pitido con la radio: vuelve la radio"
+  bf_pita 3 10 3 "pitido con el Bluetooth: vuelve el Bluetooth"
+  bf_pita 1 2 2 "entra una llamada durante el pitido: no se toca"
+  bf_pita 10 10 10 "suena una app de Android: no se toca"
   # #127: la canción llega por el launcher y los botones van a los servicios de com.syu.bt
   adb shell am startservice -n $PKG/com.stradaos.launcher.FytMusicService -a com.syu.widget.BtavService --es btav Cancion_FYT --es btav_art Artista_FYT --es btav_playpause 1 >/dev/null 2>&1; sleep 2
   step bf-fyt-inicio inicio 3; bf_ve Cancion_FYT si "#127 canción por el launcher"
