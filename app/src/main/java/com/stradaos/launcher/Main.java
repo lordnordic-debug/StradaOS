@@ -1928,13 +1928,14 @@ public class Main extends Activity {
             me.apply();
         }
         String lmode = prefs.getString("layout_mode", "auto");
-        vertical = "vertical".equals(lmode) ? canVertical(W, H) : !"horizontal".equals(lmode) && H >= W * 1.05f;
+        vertical = "vertical".equals(lmode) ? canVertical(W, H)
+                : !"horizontal".equals(lmode) && (H >= W * 0.9f || (H >= W * 0.6f && Math.min(W / 1024f, H / 600f) < (H >= W * 0.8f ? 0.8f : 0.72f)));   // cuadradas y chicas (480x480…): el lienzo vertical da textos más grandes
         if (vertical) sideDock = false;   // en vertical la barra va abajo (la lateral le quitaría ancho al mapa)
         if (premium) sideDock = false;
         // Vertical bajo (2.22, Jorge Morales: Tesla con barra de clima, ~768×880): menos de 900 de alto en el lienzo de
         // 720 de ancho. La barra de botones normal se vuelve compacta para que el mapa tenga espacio. Las verticales de
         // siempre (768×1024 = 960, 1080×1920 = 1280) no cambian.
-        shortVertical = vertical && H / (W / 720f) < 900;
+        shortVertical = vertical && H / (W / vw) < 900;
         if (shortVertical && !noDock) compactDock = true;
         float dw = 1024 + (sideDock ? RAIL + 8 : 0), dh = sideDock ? 460 : 600;
         s = Math.min(W / dw, H / dh);
@@ -1946,11 +1947,15 @@ public class Main extends Activity {
         // con la barra lateral en pantallas que no son tan bajas (p. ej. 1024x600) las tarjetas crecen hasta llenar
         // el alto, en vez de dejar franjas vacías arriba y abajo
         if (sideDock && H / s > dh + 1) dh = H / s;
+        // pantallas casi cuadradas o 4:3 (720x720, 1024x768): el tablero también crece hacia abajo en vez de dejar
+        // franjas negras arriba y abajo (la barra de botones se pega al borde de abajo)
+        float growH = !sideDock && H / s > dh + 1 ? H / s - dh : 0;
+        if (growH > 0) dh += growH;
         uiS = Math.min(W / 1024f, H / 600f);
         boardH = dh;
         ox = sideDock && railLeft ? RAIL + 8 : 0;   // la barra lateral, por defecto del lado del reproductor (el del conductor)
         // compacta (2.17, Druids07): más baja que antes (500), con menos espacio arriba y abajo
-        dockTop = sideDock ? dh : noDock ? 600 : compactDock ? 512 : 456;
+        dockTop = sideDock ? dh : noDock ? 600 + growH : (compactDock ? 512 : 456) + growH;
         cardH = sideDock ? dh - 80 : dockTop - 76;
         mapY = rowY = 64;
         mapH = cardH;
@@ -1974,7 +1979,14 @@ public class Main extends Activity {
         board = new FrameLayout(this);
         FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams((int) ((dw + ex) * s), (int) (dh * s));
         blp.gravity = Gravity.CENTER;
-        root.addView(board, blp);
+        if (vertical && boardScroll) {
+            // pantalla muy baja para el diseño vertical (480x480): el inicio se desliza en vez de encogerse
+            android.widget.ScrollView sv = new android.widget.ScrollView(this);
+            sv.setVerticalScrollBarEnabled(false);
+            sv.setFillViewport(false);
+            sv.addView(board, new FrameLayout.LayoutParams(blp.width, blp.height, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
+            root.addView(sv, new FrameLayout.LayoutParams(-1, -1));
+        } else root.addView(board, blp);
 
         if (!sideDock && !noDock && !premium) {
             // franja del dock a todo el ancho (aunque la pantalla no sea 1024x600)
@@ -2041,11 +2053,28 @@ public class Main extends Activity {
     private static boolean canVertical(int W, int H) { return H >= W * 0.95f; }
     private int boxW, boxH;
     private boolean shortVertical;
+    /** Ancho del lienzo vertical: 720 en pantallas normales; baja hasta VW_MIN en pantallas chicas (480x480) para que los textos no queden diminutos. */
+    private float vw = 720;
+    static final float VW_MIN = 592f, VW_FLOOR_S = 0.95f;   // 592 = 16 + 300 (vehículo) + 12 + 248 (reproductor) + 16
+    /** Alto mínimo del lienzo vertical; si la pantalla es más baja, todo se encoge para caber (480x480…). */
+    static final float VH_MIN = 680f;
+    private boolean boardScroll;
+    /** Ancho de una tarjeta lateral (vehículo) en vertical: 300 en el lienzo de 720, proporcional en los más angostos. */
+    private float vCarW() { return 300f; }
 
     private void buildVerticalMetrics(int W, int H) {
-        s = W / 720f;
+        vw = Math.max(VW_MIN, Math.min(720f, W / VW_FLOOR_S));
+        s = W / vw;
         float dh = H / s;
-        ex = 720 - 1024;   // negativo: lo que va pegado a la derecha se corre hacia adentro
+        boardScroll = false;
+        if (dh < VH_MIN) {
+            // pantalla muy baja para el diseño vertical (480x480): todo se encoge para caber entera (sin deslizar);
+            // el lienzo se ensancha con lo que sobra de ancho
+            s = H / VH_MIN;
+            vw = W / s;
+            dh = VH_MIN;
+        }
+        ex = vw - 1024;   // negativo: lo que va pegado a la derecha se corre hacia adentro
         uiS = s;
         boardH = dh;
         ox = 0;
@@ -2084,7 +2113,7 @@ public class Main extends Activity {
             mapH = avail;
             cardH = Math.min(380, avail - 24);
             rowY = mapY + mapH - 12 - cardH;
-            if (playerLeft) insR = 312; else insL = 312;
+            if (playerLeft) insR = vCarW() + 12; else insL = vCarW() + 12;
         } else {
             mapH = avail;
             cardH = 380;
@@ -2097,13 +2126,13 @@ public class Main extends Activity {
             mapX = 16; mapW = 0;
             if (vertical) {
                 if (showCar && showPlayer) {
-                    audW = 688 - 300 - 12;
+                    audW = vw - 32 - vCarW() - 12;
                     carX = playerLeft ? 16 + audW + 12 : 16;
-                    audX = playerLeft ? 16 : 16 + 300 + 12;
+                    audX = playerLeft ? 16 : 16 + vCarW() + 12;
                 } else {
-                    audW = 688;
+                    audW = vw - 32;
                     audX = 16;
-                    carX = (720 - 300) * 0.5f;
+                    carX = (vw - vCarW()) * 0.5f;
                 }
                 return;
             }
@@ -2127,15 +2156,15 @@ public class Main extends Activity {
         }
         if (vertical) {
             mapX = 16;
-            mapW = 688;
+            mapW = vw - 32;
             if (showCar && showPlayer) {
-                audW = 688 - 300 - 12;
+                audW = vw - 32 - vCarW() - 12;
                 carX = playerLeft ? 16 + audW + 12 : 16;
-                audX = playerLeft ? 16 : 16 + 300 + 12;
+                audX = playerLeft ? 16 : 16 + vCarW() + 12;
             } else {
-                audW = 688;
+                audW = vw - 32;
                 audX = 16;
-                carX = playerLeft ? 16 + 688 - 12 - 300 : 16 + 12;
+                carX = playerLeft ? 16 + vw - 32 - 12 - vCarW() : 16 + 12;
             }
             return;
         }
@@ -3630,7 +3659,7 @@ public class Main extends Activity {
         if (premium && premBg != null && !Prem.mirage() && !crT) liveMap.setBackdrop(premBg, premBgHolder, Prem.halo() ? 1f : Prem.mapAlpha(MAP_LIGHT));   // Halo: solo las esquinas
         if (premium && Prem.faroFam()) { liveMap.setAttribution(14 * s, (Prem.cards() ? 82 : 70) * s); liveMap.setTone(Faro.mapTone(MAP_LIGHT)); }
         // Cobalto: el mapa se difumina hasta donde empieza el reproductor (abajo, hacia las tarjetas, en vertical)
-        if (premium && Prem.cob() && !mapOnly && premBg != null) liveMap.setFade(vertical ? 2 : 1, (vertical ? 150 : Math.max(260, mapW * 0.5f)) * s);
+        if (premium && Prem.cob() && !mapOnly && premBg != null) liveMap.setFade(vertical ? 2 : 1, (vertical ? Math.min(150, mapH * 0.55f) : Math.max(260, mapW * 0.5f)) * s);
         liveMap.setVisibility(premium && Prem.faroFam() ? View.VISIBLE : View.INVISIBLE);
         // 2.35: tocar el mapa entra a «Explorar» (antes cambiaba el zoom); mantener presionado: con la navegación
         // integrada, «Navegar hasta aquí» al punto tocado (también explorando); si no, el diagnóstico de siempre
@@ -3931,7 +3960,7 @@ public class Main extends Activity {
         final float shift = 96 * s;
         final View[] moving = mapGaugeBox != null ? new View[]{panel, navBtn, handle, mapGaugeBox} : new View[]{panel, navBtn, handle};
         if (!hasPanel) handle.setVisibility(View.GONE);
-        final boolean open0 = prefs.getBoolean("aa_panel_open", true);
+        final boolean open0 = prefs.getBoolean("aa_panel_open", true) && (mapH >= 260 || !hasPanel);   // mapa bajo (vertical/cuadrada): el panel arranca plegado para no tapar el mapa
         for (View v : moving) v.setTranslationY(open0 ? 0 : shift);
         chev.setRotation(open0 ? 90 : -90);
         // #68: lo que tapan abajo el panel y su flechita (abierto / plegado), para el carro «Abajo»
@@ -3953,7 +3982,7 @@ public class Main extends Activity {
                 if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { y0 = e.getRawY(); return true; }
                 if (e.getActionMasked() != MotionEvent.ACTION_UP) return true;
                 float d = e.getRawY() - y0;
-                boolean isOpen = prefs.getBoolean("aa_panel_open", true);
+                boolean isOpen = panel.getTranslationY() < shift / 2;
                 if (d < -12 * s) setOpen[0].run();
                 else if (d > 12 * s) setOpen[1].run();
                 else setOpen[isOpen ? 1 : 0].run();
@@ -5170,7 +5199,7 @@ public class Main extends Activity {
     }
 
     /** Ancho del lienzo del inicio (720 en vertical; 1024 + lo que sobre en pantallas anchas). */
-    private float premW() { return vertical ? 720 : 1024 + ex; }
+    private float premW() { return vertical ? vw : 1024 + ex; }
 
     /** Medidas: cabecera arriba, el mapa a lo ancho (desde arriba con «Solo mapa») y la píldora abajo. */
     private void premiumMetrics() {
@@ -5186,8 +5215,9 @@ public class Main extends Activity {
         if (Prem.carb()) { carbMetrics(); return; }
         if (Prem.faro()) { faroMetrics(); return; }
         if (Prem.cob()) { cobaltoMetrics(); return; }
+        if (shortVertical && !noDock) { premPillH = 60; dockTop = boardH - 16 - premPillH; }   // vertical bajo: píldora más baja, más mapa
         if (mapOnly) premHeadH = 0;
-        else if (vertical) premHeadH = 92 + 8 + (shortVertical ? 150 : 172);
+        else if (vertical) premHeadH = (shortVertical ? 80 : 92) + 8 + (shortVertical ? 150 : 172);
         else premHeadH = 150;
         mapX = 16;
         mapW = premW() - 32;
@@ -5199,7 +5229,7 @@ public class Main extends Activity {
             mapW = premW() - 32 - premColW - 12;
             mapY = premHeadY;
         }
-        mapH = Math.max(120, dockTop - (noDock ? 16 : 12) - mapY);
+        mapH = Math.max(120, dockTop - (noDock ? 16 : shortVertical ? 16 : 12) - mapY);   // vertical bajo: aire entre el mapa y la píldora
         cardH = mapH; rowY = mapY; insL = insR = 0;
         carX = audX = 16; audW = 248;
     }
@@ -5236,17 +5266,18 @@ public class Main extends Activity {
         float W0 = premW(), bottom = dockTop - (noDock ? 16 : 12);
         premHeadH = 0;
         premWide = false;
-        cobTempH = prefs.getBoolean("weather_on", true) ? 52 : 0;
+        cobTempH = prefs.getBoolean("weather_on", true) ? (vertical && shortVertical ? 44 : 52) : 0;
         mapX = 16;
         if (mapOnly) {
             mapY = premHeadY;
             mapW = W0 - 32;
         } else if (vertical) {
-            cobCardsH = shortVertical ? 360 : 450;   // más altas: llegan hasta el mapa
+            cobCardsH = shortVertical ? 336 : 450;   // más altas: llegan hasta el mapa
+            if (shortVertical) bottom -= 4;   // un respiro sobre la barra
             cobCardsY = bottom - cobCardsH;
             mapY = premHeadY + (cobTempH > 0 ? cobTempH + 8 : 0);
             mapW = W0 - 32;
-            bottom = cobCardsY;   // el difuminado termina donde empiezan las tarjetas
+            bottom = cobCardsY - 12;   // el difuminado termina donde empiezan las tarjetas (con un hueco de por medio)
         } else {
             cobColW = 256 + Math.min(60, Math.max(0, ex) / 6f);
             float px = W0 - 16 - 2 * cobColW;   // reproductor y vehículo pegados (como la referencia)
@@ -5264,9 +5295,10 @@ public class Main extends Activity {
         float W0 = premW();
         if (cobTempH > 0) buildCobTemp(24, premHeadY, (vertical ? W0 - 32 : mapW) - 8, cobTempH);
         if (vertical) {
-            float cw = (W0 - 32) / 2;
-            buildCobMusic(16, cobCardsY, cw, cobCardsH);
-            buildCobCar(16 + cw, cobCardsY, cw, cobCardsH);
+            // dos tarjetas con un hueco: sus bordes de luz ya no se juntan; el borde izquierdo del vidrio va 4 trazos adentro
+            float cg = 12, cw = (W0 - 32 - cg) / 2, ce = 4 * Math.max(1f, s) / s;
+            buildCobMusic(16 - ce, cobCardsY, cw + ce, cobCardsH);
+            buildCobCar(16 + cw + cg - ce, cobCardsY, cw + ce, cobCardsH);
         } else {
             float top = premHeadY, hh = dockTop - (noDock ? 16 : 12) - top;
             float vx = W0 - 16 - cobColW, px = vx - cobColW;
@@ -5318,7 +5350,7 @@ public class Main extends Activity {
         sourceTv.setGravity(Gravity.RIGHT);
         place(card, sourceTv, w * 0.38f, 14, w * 0.62f - m, 16);
         // elementos grandes: carátula, títulos y botones
-        float d = vertical ? Math.min(w * 0.56f, hh * 0.40f) : Math.min(w * 0.72f, hh * 0.44f);
+        float d = vertical ? Math.min(w * 0.56f, hh * (shortVertical ? 0.36f : 0.40f)) : Math.min(w * 0.72f, hh * 0.44f);
         float ps = vertical ? 56 : 60, bs = ps - 8;
         float tH = vertical ? 24 : 28, aH = vertical ? 20 : 22;
         float block = d + 14 + tH + 2 + aH + 4 + 16, avail = hh - 38 - 16, total = block + 16 + ps;
@@ -5522,7 +5554,7 @@ public class Main extends Activity {
         premPillH = noDock ? 0 : vertical ? 60 : 56;
         dockTop = noDock ? boardH : boardH - 10 - premPillH;
         float bottom = dockTop - (noDock ? 12 : 10), top = 8, topH = 34;
-        faroPlH = showPlayer ? (vertical ? 80 : 74) : 0;
+        faroPlH = showPlayer ? (vertical ? (shortVertical ? 70 : 80) : 74) : 0;
         faroPlY = bottom - faroPlH;
         float above = faroPlY - (showPlayer ? 10 : 0);   // donde terminan el mapa y las tarjetas
         boolean wx = prefs.getBoolean("weather_on", true);
@@ -5680,8 +5712,11 @@ public class Main extends Activity {
         boolean fadeOut = LIGHT && prev != null && !prev;
         if ((!LIGHT || fadeOut) && bH > 40) {
             float poolY = carSpeed ? gy + D * 0.80f - bTop : (lampY - bTop) * 0.25f;
+            // vertical bajo: el cono no sube hasta el velocímetro (pasaba por detrás del nombre del vehículo y del GPS)
+            float beamTop = carSpeed ? gy + D * 0.5f - bTop : 0;
+            if (carSpeed && shortVertical && lampY - (labelY + labelH + 2) >= 24) beamTop = labelY + labelH + 2 - bTop;
             final Faro.Beams beams = new Faro.Beams(this, s, new float[]{lxL * s, (lampY - bTop) * s, lxR * s, (lampY - bTop) * s},
-                (carSpeed ? gy + D * 0.5f - bTop : 0) * s, w / 2 * s, poolY * s, w * 0.42f * s);
+                beamTop * s, w / 2 * s, poolY * s, w * 0.42f * s);
             place(board, beams, x, bTop, w, bH);
             if (fadeOut) {
                 beams.setAlpha(1f);
@@ -6163,7 +6198,7 @@ public class Main extends Activity {
         cdBodyX = x0; cdBodyY = top; cdBodyW = x1 - x0; cdBodyH = bottom - top;
         boolean wx = prefs.getBoolean("weather_on", true);
         if (vertical) {
-            float rowH = shortVertical ? 150 : 184, mtH = shortVertical ? 116 : 132;
+            float rowH = shortVertical ? 136 : 184, mtH = shortVertical ? 116 : 132;
             cdMtX = x0; cdMtW = cdBodyW; cdMtH = mtH; cdMtY = bottom - mtH;
             float rowY = cdMtY - gap - rowH;
             mapX = x0; mapY = top; mapW = cdBodyW; mapH = Math.max(160, rowY - gap - top);
@@ -6309,7 +6344,8 @@ public class Main extends Activity {
                     else openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { openSlot(1); } });
                 } });
         }
-        if (prefs.getBoolean("weather_on", true)) {
+        // vertical bajo: el clima ya va en su tarjeta; arriba no hay sitio y se encimaba con el engranaje
+        if (prefs.getBoolean("weather_on", true) && !shortVertical) {
             cdTopWx = new LinearLayout(this);
             cdTopWx.setGravity(Gravity.CENTER_VERTICAL);
             cdTopWx.setPadding((int) (6 * s), 0, (int) (4 * s), 0);
@@ -6572,12 +6608,14 @@ public class Main extends Activity {
         place(card, hide, cdRight ? 10 : w - 10 - 32, 10, 32, 32);
         hide.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { userCardsPlayer(false); } });
         // medidas: lo de abajo es fijo y la carátula toma lo que queda (hasta el ancho de la tarjeta)
-        float volH = 30, ctlH = 56, tlH = 30, artH = 18 * FONT, titH = 26 * FONT, srcH = 16 * FONT;
+        // tarjeta baja (vertical en pantalla muy baja): sin la fila de volumen y todo más junto, para que quepan el título y la fuente
+        boolean cpt = hh < 300;
+        float volH = cpt ? 0 : 30, ctlH = cpt ? 48 : 56, tlH = cpt ? 24 : 30, artH = (cpt ? 16 : 18) * FONT, titH = (cpt ? 22 : 26) * FONT, srcH = (cpt ? 14 : 16) * FONT;
         float fixed = volH + ctlH + tlH + artH + 2 + titH + 2 + srcH;
-        float top0 = 44, bottom0 = hh - 16, gaps = 4;
-        float a = Math.min(w - 2 * 30, bottom0 - top0 - fixed - gaps * 8);
-        a = Math.max(60, a);
-        float g = Math.max(8, Math.min(22, (bottom0 - top0 - fixed - a) / gaps));
+        float top0 = cpt ? 10 : 44, bottom0 = hh - (cpt ? 10 : 16), gaps = cpt ? 3 : 4;
+        float a = Math.min(w - 2 * 30, bottom0 - top0 - fixed - gaps * (cpt ? 4 : 8));
+        a = Math.max(cpt ? 40 : 60, a);
+        float g = Math.max(cpt ? 4 : 8, Math.min(22, (bottom0 - top0 - fixed - a) / gaps));
         float total = a + fixed + g * gaps, yy = top0 + Math.max(0, (bottom0 - top0 - total) / 2);
         playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
         playerArt.setTile(LIGHT ? 0x12000000 : 0x1CFFFFFF);
@@ -6604,11 +6642,13 @@ public class Main extends Activity {
         cdVolTv.setMinWidth((int) (40 * s));
         vol.addView(cdVolTv);
         vol.addView(vup, new LinearLayout.LayoutParams((int) (44 * s), (int) (volH * s)));
-        place(card, vol, 10, yy, w - 20, volH);
         vdn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cardsVolume(-1); } });
         vup.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cardsVolume(1); } });
-        updateCardsVol();
-        yy += volH + g;
+        if (!cpt) {
+            place(card, vol, 10, yy, w - 20, volH);
+            updateCardsVol();
+            yy += volH + g;
+        } else cdVolTv = null;
         // anterior · reproducir/pausa · siguiente
         FrameLayout prev = faroIconBtn(Faro.I_PREV, 48, 26, 0), next = faroIconBtn(Faro.I_NEXT, 48, 26, 0);
         FrameLayout play = new FrameLayout(this);
@@ -6638,15 +6678,15 @@ public class Main extends Activity {
         place(card, faroBar, p + 42, yy + 7, w - 2 * p - 84, 18);
         timePosTv = tv("", 11, MUTED, false);   // no se muestra: van separados a los lados de la línea
         yy += tlH + g;
-        artistTv = tv("Radio, Bluetooth o USB", 14, MUTED, false);
+        artistTv = tv("Radio, Bluetooth o USB", cpt ? 12 : 14, MUTED, false);
         artistTv.setGravity(Gravity.CENTER_HORIZONTAL);
         place(card, artistTv, p, yy, w - 2 * p, artH);
         yy += artH + 2;
-        trackTv = tv("Nada sonando", 20, TEXT, true);
+        trackTv = tv("Nada sonando", cpt ? 17 : 20, TEXT, true);
         trackTv.setGravity(Gravity.CENTER_HORIZONTAL);
         place(card, trackTv, p, yy, w - 2 * p, titH);
         yy += titH + 2;
-        sourceTv = tv("", 11, SOFT, true);
+        sourceTv = tv("", cpt ? 10 : 11, SOFT, true);
         sourceTv.setGravity(Gravity.CENTER_HORIZONTAL);
         sourceTv.setAlpha(0.7f);
         place(card, sourceTv, p, yy, w - 2 * p, srcH);
@@ -7789,7 +7829,7 @@ public class Main extends Activity {
             crDockY = H - 16 - crDockH;
             crRailX = 16; crRailW = W0 - 32;
             crPW = W0 - 32;
-            crPH = Math.min(452, Math.max(360, H * 0.42f));
+            crPH = H < 760 ? 330 : Math.min(452, Math.max(360, H * 0.42f));   // pantalla baja (480x480): panel más bajo, el resto cabe
             crPX0 = crPX1 = 16;
             crPY = crDockY - CR_M - crPH;
             crStripW = 456; crStripH = 86;
@@ -7797,6 +7837,8 @@ public class Main extends Activity {
             crEdgeL = 16; crEdgeR = W0 - 16;
             crNavW = 340;
             crCtlY = Math.max(190, (crPY - crStripH - CR_M) - 3 * 54 - 20);
+            // pantalla baja: los botones del mapa van junto al velocímetro, sin entrar al panel ni a la píldora de arriba
+            if (H < 760) crCtlY = Math.max(66, Math.min(crCtlY, crPY - CR_M - (3 * 44 + 20) - 4));
         } else {
             crDockY = CR_M; crDockH = H - 2 * CR_M;
             crRailX = 10 + tabL; crRailW = 66;
@@ -7823,7 +7865,7 @@ public class Main extends Activity {
         float sh = crStripOn() ? crStripH : 0;
         if (vertical) {
             float mid = premW() / 2, hy = crDockY - CR_M - crHH;
-            float bottom = hid ? hy : crPY, sy = bottom - CR_M - crStripH;
+            float bottom = hid ? hy : crPY, sy = bottom - (boardH < 760 && !hid ? 22 : CR_M) - crStripH;
             return new float[]{crPX0, hid ? H + 30 : crPY, hid ? 0 : 1, mid - crHW / 2, hid ? hy : hy + 40, hid ? 1 : 0,
                 crEdgeL, crEdgeR - crPillW, crEdgeR - 48, mid - crStripW / 2, sy, 0, 0, H - (strip ? sy + crStripH - sh : bottom) + 10};
         }
@@ -8139,7 +8181,7 @@ public class Main extends Activity {
     private void crBuildCtl() {
         FrameLayout box = new FrameLayout(this);
         box.setClipChildren(false);
-        float b = vertical ? 48 : 44;
+        float b = vertical && boardH >= 760 ? 48 : 44;
         int[] ic = {Faro.I_PLUS, Faro.I_MINUS, Faro.I_LOCATE};
         String[] nm = {"Acercar", "Alejar", "Centrar"};
         for (int i = 0; i < 3; i++) {
@@ -8367,7 +8409,7 @@ public class Main extends Activity {
         }
         float bx = vertical ? 20 : 64, by = vertical ? 80 : 62;
         crBodyW = crPW - bx - (vertical ? 20 : 14);
-        crBodyH = crPH - by - (vertical ? 18 : 16);
+        crBodyH = crPH - by - (vertical ? (boardH < 760 ? 26 : 18) : 16);
         // arriba: el nombre de la pestaña, pasar de lado y esconder
         int txt = Cristal.text(LIGHT);
         float hb = vertical ? 44 : 36, hx = crPW - 14 - hb, hy = vertical ? 19 : 14;
@@ -8502,7 +8544,7 @@ public class Main extends Activity {
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-2, -2);
         slp.leftMargin = (int) (8 * s);
         ar.addView(sourceTv, slp);
-        float big = vertical ? 84 : 88, sm = 66;
+        float big = vertical ? (hh < 260 ? 72 : 84) : 88, sm = vertical && hh < 260 ? 58 : 66;
         FrameLayout prev = crBtn("skip_previous", sm, 36, Cristal.Pane.soft(s, sm / 2, LIGHT), txt);
         FrameLayout next = crBtn("skip_next", sm, 36, Cristal.Pane.soft(s, sm / 2, LIGHT), txt);
         FrameLayout play = crBtn("play_arrow", big, 46, new Cristal.Pane(s, big / 2, RED | 0xFF000000, false), 0xFFFFFFFF);
@@ -8514,7 +8556,7 @@ public class Main extends Activity {
         next.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT));
         float th = 30 * Math.max(1, FONT), ah = 26 * Math.max(1, FONT);
         if (vertical) {
-            float A = Math.min(190, hh - big - 70);
+            float A = Math.min(190, hh - big - (hh < 260 ? 60 : 70));
             place(f, cov, 0, 0, A, A);
             place(f, trackTv, A + 22, A / 2 - th - 2, w - A - 22, th);
             place(f, ar, A + 22, A / 2 + 4, w - A - 22, ah);
@@ -9830,9 +9872,14 @@ public class Main extends Activity {
             float maxH = H * 0.44f;
             mgWinH = "h".equals(mgShape) ? Math.min(maxH, (mgWinW - 2 * MG_PAD) / a + 2 * MG_PAD + MG_NAVGAP + MG_NAV) : maxH;
             mgColX = MG_M; mgColW = W0 - 2 * MG_M;
-            mgTopH = shortVertical ? 136 : 156;
+            mgTopH = H < 760 ? 124 : shortVertical ? 136 : 156;
+            // pantallas bajas (480x480): la ventana cede alto para que el velocímetro y el reproductor no se aplasten
+            float dockBlk = mgDockH > 0 ? mgDockH + MG_GAP : 0;
+            float room = H - 2 * MG_M - dockBlk - 2 * MG_GAP - mgTopH;   // alto para la ventana y la fila del velocímetro
+            float midMin = showPlayer ? 190 : 150;
+            if (room - mgWinH < midMin) mgWinH = Math.max(170, room - midMin);
             mgMidY = mgWinY + mgWinH + MG_GAP + mgTopH + MG_GAP;
-            mgMidH = H - MG_M - (mgDockH > 0 ? mgDockH + MG_GAP : 0) - mgMidY;
+            mgMidH = H - MG_M - dockBlk - mgMidY;
             mgBotY = 0; mgBotH = 0;
         } else if ("h".equals(mgShape)) {
             // celular en horizontal: la ventana ancha arriba (del lado elegido) y una fila abajo
@@ -10142,8 +10189,10 @@ public class Main extends Activity {
         timeTv.setEllipsize(null);
         float block = em * 1.02f + 8 + dateH + (wxH > 0 ? wxH + 8 : 0), y0 = Math.max(12, (hh - block) / 2);
         place(card, timeTv, p - em * 0.04f, y0, w - 2 * p + em * 0.08f, em * 1.12f);
-        dateTv = mgTv("", 15, true, false);
-        place(card, dateTv, p, y0 + em * 1.02f + 8, w - 2 * p - iw, dateH);
+        dateTv = mgTv("", w - 2 * p - iw < 170 ? 13 : 15, true, false);
+        dateTv.setSingleLine(true);
+        dateTv.setEllipsize(TextUtils.TruncateAt.END);
+        place(card, dateTv, p, y0 + em * 1.02f + 8, w - 2 * p - iw - 6, dateH);
         // Wi-Fi, Bluetooth y Ajustes a la derecha de la fecha (así nunca chocan con la hora grande)
         place(card, icons, w - 8 - iw, y0 + em * 1.02f + 8 + dateH / 2 - 16, iw, 32);
         mgClock = true;
@@ -10228,7 +10277,7 @@ public class Main extends Activity {
         if (mode < 0 || mode > 2) mode = 2;
         mgGauge.setMode(mode);
         if (!carSpeed) mgGauge.setAlpha(0.35f);
-        float gy = 14 + headH + 2, gb = hh - 12 - mtH - 4;
+        float gy = 14 + headH + 2, gb = Math.max(gy + 60, hh - 12 - mtH - 4);
         if (mode == 0) place(card, mgGauge, p, gy, w - 2 * p, gb - gy);
         else place(card, mgGauge, 8, gy, w - 16, gb - gy);
         LinearLayout mt = new LinearLayout(this);
@@ -10780,8 +10829,11 @@ public class Main extends Activity {
             // vertical: a lo ancho manda (los dos círculos y el logo en fila); las tarjetas apiladas y todo centrado
             ckIns = 12;
             float inH = Math.min(330, (bw - 2 * ckIns) / 2.3f);
+            // pantalla muy baja: los círculos se achican para que las tarjetas de abajo (≥ 140) quepan enteras
+            int nc = showPlayer ? 2 : 1;
+            inH = Math.max(110, Math.min(inH, ckBodyH - nc * gap - nc * 140 - 2 * ckIns));
             ckPW = bw; ckPH = inH + 2 * ckIns; ckPX = x0;
-            float cardH = Math.max(160, Math.min(230, (ckBodyH - ckPH - 2 * gap) / 2));
+            float cardH = Math.max(140, Math.min(230, (ckBodyH - ckPH - 2 * gap) / 2));
             float total = ckPH + 2 * gap + (showPlayer ? 2 : 1) * cardH - (showPlayer ? 0 : gap);
             ckPY = top + Math.max(0, (ckBodyH - total) / 2);
             float cy = ckPY + ckPH + gap;
@@ -10794,7 +10846,7 @@ public class Main extends Activity {
         }
         // la píldora de adentro es la tarjeta del mapa (el carrusel)
         mapX = ckPX + ckIns; mapY = ckPY + ckIns; mapW = ckPW - 2 * ckIns; mapH = ckPH - 2 * ckIns;
-        ckD = mapH * 0.90f;
+        ckD = mapH * (vertical ? 0.80f : 0.90f);   // vertical: los aros no llegan a la pestaña de la hora
         ckCy = mapH / 2;
         ckGx = mapH / 2;
         ckMx = mapW - mapH / 2;
@@ -12414,15 +12466,16 @@ public class Main extends Activity {
             premPillH = noDock ? 0 : 66;
             cbDockX = m; cbDockW = W0 - 2 * m; cbDockH = premPillH; cbDockY = H - m - cbDockH;
             dockTop = noDock ? H : cbDockY;
-            cbVX = m; cbVY = top; cbVW = W0 - 2 * m; cbVH = shortVertical ? 268 : 332;
+            cbVX = m; cbVY = top; cbVW = W0 - 2 * m; cbVH = shortVertical ? 244 : 332;
             float bottom = noDock ? H - m : cbDockY - m;
-            cbOvH = showPlayer || wx ? (shortVertical ? 126 : 134) : 0;
+            cbOvH = showPlayer || wx ? (shortVertical ? 118 : 134) : 0;
             mapX = m; mapY = cbVY + cbVH + m; mapW = W0 - 2 * m;
             mapH = Math.max(120, bottom - mapY);
             cbOvY = mapY + mapH - 12 - cbOvH;
-            float gap = 10, rowW = mapW - 24;
-            cbPlX = mapX + 12; cbPlW = !wx ? rowW : !showPlayer ? 0 : (rowW - gap) * 0.58f;
-            cbWxX = cbPlX + (cbPlW > 0 ? cbPlW + gap : 0); cbWxW = wx ? mapX + 12 + rowW - cbWxX : 0;
+            // pantalla muy baja: el reproductor y el clima a ras de la tarjeta del vehículo y con más ancho para el clima
+            float gap = 10, oi = shortVertical ? 0 : 12, rowW = mapW - 2 * oi;
+            cbPlX = mapX + oi; cbPlW = !wx ? rowW : !showPlayer ? 0 : (rowW - gap) * (shortVertical ? 0.5f : 0.58f);
+            cbWxX = cbPlX + (cbPlW > 0 ? cbPlW + gap : 0); cbWxW = wx ? mapX + oi + rowW - cbWxX : 0;
         } else {
             premPillH = noDock ? 0 : 62;
             // 2.42 (#91, carros con el volante a la derecha): la píldora de apps puede ir al borde derecho
@@ -12485,18 +12538,18 @@ public class Main extends Activity {
         GradientDrawable d = round(Faro.tile(LIGHT), cbTopH / 2);
         d.setStroke(Math.max(1, (int) s), LIGHT ? 0x14000000 : 0x14FFFFFF);
         b.setBackground(d);
-        b.setPadding((int) (12 * s), 0, (int) (14 * s), 0);
+        b.setPadding((int) ((vertical ? 9 : 12) * s), 0, (int) ((vertical ? 10 : 14) * s), 0);
         ImageView pic = icon(ic, 20);
         pic.setColorFilter(accent ? RED : TEXT);
         b.addView(pic, new LinearLayout.LayoutParams((int) (20 * s), (int) (20 * s)));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding((int) (9 * s), 0, 0, 0);
+        col.setPadding((int) ((vertical ? 7 : 9) * s), 0, 0, 0);
         TextView t = tv(title, 13, TEXT, true);
         col.addView(t);
         TextView sub = tv("", 10, MUTED, false);
         sub.setPadding(0, (int) (2 * s), 0, 0);
-        sub.setMaxWidth((int) (118 * s));
+        sub.setMaxWidth((int) ((vertical ? 96 : 118) * s));
         col.addView(sub);
         b.addView(col, new LinearLayout.LayoutParams(-2, -2));
         b.setTag(sub);
@@ -12542,13 +12595,15 @@ public class Main extends Activity {
             LinearLayout cp = carbProj("phone_iphone", "CarPlay", false);
             cpSubTv = (TextView) cp.getTag();
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, (int) (cbTopH * s));
-            lp.leftMargin = (int) (8 * s);
+            lp.leftMargin = (int) ((vertical ? 6 : 8) * s);
             proj.addView(cp, lp);
             cp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openCarPlay(); } });
             cp.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickFor("carplay", "CarPlay"); return true; } });
         }
         float icEnd = x + left.getChildCount() * 36 + 8;
-        if (vertical) place(board, proj, icEnd, y, w * 0.64f - icEnd, cbTopH);
+        // vertical: la hora tiene su propio tramo a la derecha (sin pisar a las píldoras); en lienzos angostos sin la fecha
+        float rw = vertical ? w * (W0 >= 660 ? 0.34f : 0.30f) : w * 0.64f;
+        if (vertical) place(board, proj, icEnd, y, x + w - rw - 6 - icEnd, cbTopH);
         else {
             float px0 = Math.max(cbVX, icEnd), px1 = cbVX + cbVW;
             place(board, proj, px0, y, px1 - px0, cbTopH);
@@ -12562,6 +12617,7 @@ public class Main extends Activity {
         dateTv = tv("", 13, MUTED, false);
         dateTv.setPadding((int) (10 * s), 0, (int) (4 * s), 0);
         right.addView(dateTv);
+        if (vertical && W0 < 660) dateTv.setVisibility(View.GONE);
         premTopRow = right;
         if (noDock) {
             FrameLayout apps = faroIconBtn(Faro.I_APPS, 34, 16, Faro.tile(LIGHT));
@@ -12578,7 +12634,7 @@ public class Main extends Activity {
         glp.leftMargin = (int) (10 * s);
         right.addView(gear, glp);
         gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
-        place(board, right, x + w * 0.36f, y, w * 0.64f, cbTopH);
+        place(board, right, vertical ? x + w - rw : x + w * 0.36f, y, vertical ? rw : w * 0.64f, cbTopH);
         obdShortDate = true;
         obdBarAttach(board, new View[]{left, proj}, right, Float.NaN, y, cbTopH, false);
     }
@@ -12596,15 +12652,15 @@ public class Main extends Activity {
         carGauge = null; mapGauge = null; faroGauge = null;
         String col = Carbono.car(prefs.getString("carb_car", "silver"));
         // el carro «sale» de la tarjeta: su parte de atrás queda cortada por el borde de arriba
-        final float CUT = 0.2f;
+        final float CUT = vertical && shortVertical ? 0.1f : 0.2f;   // pantalla baja: se ve más del carro
         float speedH = carSpeed ? 84 : 0, mh, mx, my, mw, sx, sy, sw, cw, chF, carCx;
         boolean stack;
         if (vertical) {
             // izquierda: velocidad arriba y los dos mantenimientos abajo; derecha: el carro
             chF = (hh - 6) / (1 - CUT);
             cw = chF * Carbono.CAR_ASPECT;
-            float colW = cw + 2 * in;
-            carCx = w - colW / 2;
+            float colW = cw * (1 + 2 * Carbono.SH_X * 0.75f) + in;   // con su sombra, sin pegarse al borde
+            carCx = w - colW / 2 - 4;
             mx = in; mw = w - colW - in; mh = Math.min(124, hh * 0.42f); my = hh - in - mh;
             sx = in; sy = in; sw = mw;
             if (!carSpeed) { mh = hh - 2 * in; my = in; }
@@ -13098,9 +13154,9 @@ public class Main extends Activity {
         float cw = premW() - 32, y = premHeadY, gap = 12;
         boolean wxOn = prefs.getBoolean("weather_on", true);
         int k = wxOn ? 3 : 2;
-        timeTv = tv("", vertical ? 54 : 56, TEXT, true);
+        timeTv = tv("", vertical ? (shortVertical ? 44 : 54) : 56, TEXT, true);
         dateTv = tv("", 17, RED, true);
-        dateTv.setPadding((int) (2 * s), (int) (6 * s), 0, 0);
+        dateTv.setPadding((int) (2 * s), (int) ((shortVertical ? 2 : 6) * s), 0, 0);
         LinearLayout clock = new LinearLayout(this);
         clock.setOrientation(LinearLayout.VERTICAL);
         clock.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);
@@ -13120,11 +13176,13 @@ public class Main extends Activity {
             return;
         }
         if (vertical) {
-            place(board, clock, 24, y, cw - 16, 92);
-            wy = y + 100;
+            float ch0 = shortVertical ? 80 : 92;
+            place(board, clock, 24, y, cw - 16, ch0);
+            wy = y + ch0 + 8;
             wh = shortVertical ? 150 : 172;
             wW = (cw - (k - 1) * gap) / k;
             wx0 = 16;
+            if (k == 3) wW = (cw - 2 * gap) * 0.40f;   // vertical: la música más ancha (el título y el artista no se cortan)
         } else {
             wh = premHeadH;
             wW = Math.min(240, 188 + Math.max(0, ex) / 6f);
@@ -13136,8 +13194,10 @@ public class Main extends Activity {
         float x = wx0;
         buildPremMusic(x, wy, wW, wh);
         x += wW + gap;
+        if (vertical && k == 3) wW = (cw - 2 * gap) * 0.32f;
         buildPremCar(x, wy, wW, wh);
         x += wW + gap;
+        if (vertical && k == 3) wW = (cw - 2 * gap) * 0.28f;
         if (wxOn) buildPremWeather(x, wy, wW, wh);
     }
 
@@ -13153,16 +13213,22 @@ public class Main extends Activity {
         sourceTv.setPadding(0, 0, (int) (4 * s), 0);
         place(card, sourceTv, w * 0.38f, 12, w * 0.62f - m + 4, 16);
         // horizontal: carátula un poco más chica para dejar aire entre la línea de tiempo y los botones
-        float A = vertical ? Math.min(hh * 0.46f, w * 0.36f) : Math.min(hh * 0.39f, w * 0.34f), ay = vertical ? 32 : 30;
+        // vertical angosto (pantallas de 592..720 de lienzo, p. ej. 480x800): carátula más chica y textos en dos líneas
+        // para que el título y el artista no salgan con puntos suspensivos
+        boolean narrowV = vertical && w < 240;
+        float A = vertical ? Math.min(hh * (narrowV ? 0.44f : 0.46f), w * (narrowV ? 0.26f : 0.36f))
+                : Math.min(hh * 0.39f, w * 0.34f), ay = vertical ? (narrowV ? 28 : 32) : 30;
         playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
         // carátula cuadrada con esquinas redondas y el avance alrededor con la misma forma (como la referencia)
         playerArt.setSquare(LIGHT ? 0x1F000000 : 0x2EFFFFFF, LIGHT ? 0x14000000 : 0x1AFFFFFF);
         place(card, playerArt, m, ay, A, A);
         float tx = m + A + 10, tw = w - tx - m + 2;
-        trackTv = tv("Nada sonando", 14, TEXT, true);
-        place(card, trackTv, tx, ay + A * 0.5f - 21, tw, 20);
+        trackTv = tv("Nada sonando", vertical ? 15 : 14, TEXT, true);
+        if (narrowV) { trackTv.setSingleLine(false); trackTv.setEllipsize(null); trackTv.setMaxLines(2); trackTv.setLineSpacing(0, 0.9f); }
+        place(card, trackTv, tx, ay + A * 0.5f - (narrowV ? 24 : 21), tw, narrowV ? 38 : 20);
         artistTv = tv("Radio, Bluetooth o USB", 11, MUTED, false);
-        place(card, artistTv, tx, ay + A * 0.5f + 3, tw, 16);
+        if (narrowV) { artistTv.setSingleLine(false); artistTv.setEllipsize(null); artistTv.setMaxLines(2); artistTv.setLineSpacing(0, 0.9f); }
+        place(card, artistTv, tx, ay + A * 0.5f + (narrowV ? 8 : 3), tw, narrowV ? 32 : 16);
         timePosTv = tv("", 10, MUTED, false);   // no se muestra: el avance va en el anillo de la carátula
         float rowTop = ay + A + (vertical ? 2 : 10), rowH = hh - rowTop - (vertical ? 6 : 8), ps = Math.min(40, rowH), bs = ps;
         float cx = w / 2, ry = rowTop + (rowH - ps) / 2, sp = Math.min(14, (w - 3 * ps) / 4);
@@ -13490,8 +13556,17 @@ public class Main extends Activity {
         if (trying) trialBadge = badge;
         badge.setBackground(inUse ? round(RED, 10) : round(RED_DARK, 10));
         badge.setPadding((int) (8 * s), (int) (2 * s), (int) (8 * s), (int) (2 * s));
-        nameRow.addView(badge);
-        cell.addView(nameRow);
+        if (portrait) {
+            // 3 por fila (celda angosta): la etiqueta va debajo del nombre para que no lo aplaste ni lo corte
+            cell.addView(nameRow);
+            LinearLayout.LayoutParams bdl = new LinearLayout.LayoutParams(-2, -2);
+            bdl.leftMargin = (int) (2 * s);
+            bdl.topMargin = (int) (4 * s);
+            cell.addView(badge, bdl);
+        } else {
+            nameRow.addView(badge);
+            cell.addView(nameRow);
+        }
         TextView ds = tv(Prem.desc(id), 11.5f, MUTED, false);
         ds.setSingleLine(false);
         ds.setMaxLines(2);
@@ -13578,7 +13653,7 @@ public class Main extends Activity {
         int pad = (int) (20 * s);
         box.setPadding(pad, pad, pad, (int) (6 * s));
         android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        boolean narrow = dm.widthPixels < dm.heightPixels;
+        boolean narrow = dlgNarrow(dm);
         box.setOrientation(narrow ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         ImageView qr = new ImageView(this);
         qr.setImageBitmap(qrBitmap(url, (int) (170 * s)));
@@ -13902,6 +13977,14 @@ public class Main extends Activity {
             .show();
     }
 
+    /** ¿La tarjeta de Dlg es muy angosta para poner el QR al lado del texto? (vertical, o cuadrada: 720x720 da ~380 px) */
+    private boolean dlgNarrow(android.util.DisplayMetrics dm) {
+        int w = dm.widthPixels, h = dm.heightPixels;
+        if (w < h) return true;
+        float cardW = Math.min(w * 0.94f, 540 * Math.min(w / 1024f, h / 600f));
+        return cardW < 470 * s;
+    }
+
     private int trialPollGen;
 
     /** El QR para el celular. Con internet en la pantalla, el tema se activa solo; sin internet, se escribe el código. */
@@ -13914,7 +13997,7 @@ public class Main extends Activity {
         int pad = (int) (20 * s);
         box.setPadding(pad, pad, pad, (int) (6 * s));
         android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        boolean narrow = dm.widthPixels < dm.heightPixels;
+        boolean narrow = dlgNarrow(dm);
         box.setOrientation(narrow ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         ImageView qr = new ImageView(this);
         qr.setImageBitmap(qrBitmap(url, (int) (190 * s)));
@@ -16924,7 +17007,13 @@ public class Main extends Activity {
         ImageView iv = new ImageView(this);
         iv.setImageBitmap(shown);
         iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        FrameLayout.LayoutParams ivlp = new FrameLayout.LayoutParams((int) (396 * s), (int) (240 * s));
+        // la tarjeta de Dlg mide min(94% del ancho, 540·S): en pantallas cuadradas (720x720) 396·s no cabía y se cortaba
+        android.util.DisplayMetrics pdm = getResources().getDisplayMetrics();
+        int psw = pdm.widthPixels, psh = pdm.heightPixels;
+        float pS = psw >= psh ? Math.min(psw / 1024f, psh / 600f) : Math.min(psw / 600f, psh / 1024f);
+        float pfit = Math.min(396 * s, Math.min(psw * 0.94f, 540 * pS) - pad * 2 - 4);
+        float pk = Math.min(1f, Math.max(0.3f, pfit / (396 * s)));
+        FrameLayout.LayoutParams ivlp = new FrameLayout.LayoutParams((int) (396 * s * pk), (int) (240 * s * pk));
         ivlp.gravity = Gravity.CENTER;   // en pantallas anchas la foto quedaba pegada a la izquierda
         box.addView(iv, ivlp);
         String title = already ? "La foto ya trae fondo transparente"
@@ -17722,7 +17811,9 @@ public class Main extends Activity {
         if (board != null) board.setVisibility(View.INVISIBLE);
 
         FrameLayout panel = new FrameLayout(this);
-        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) ((vertical ? 720 : 1024) * s), (int) ((vertical ? boardH : 600) * s));
+        // horizontal: el panel ocupa toda la pantalla (cuadradas 720x720, 1024x768, 1920x720...), no solo el lienzo de 1024x600
+        float pwv = vertical ? vw : Math.max(1024f, Math.min(boxW / s, 1500f)), phv = vertical ? boardH : Math.max(600f, boxH / s);
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (pwv * s), (int) (phv * s));
         plp.gravity = Gravity.CENTER;
         settingsView.addView(panel, plp);
 
@@ -17736,7 +17827,7 @@ public class Main extends Activity {
         sideSc.setVerticalScrollBarEnabled(false);
         sideSc.setBackground(round(CARD, 20));
         sideSc.addView(side, new FrameLayout.LayoutParams(-1, -2));
-        place(panel, sideSc, 16, 16, 240, 568);
+        place(panel, sideSc, 16, 16, 240, phv - 32);
         LinearLayout brand = new LinearLayout(this);
         brand.setGravity(Gravity.CENTER_VERTICAL);
         brand.setPadding((int) (8 * s), 0, 0, (int) (8 * s));
@@ -17802,8 +17893,8 @@ public class Main extends Activity {
             }
         };
         sc.setVerticalScrollBarEnabled(false);
-        if (vertical) place(panel, sc, 16, 84, 688, boardH - 96);
-        else place(panel, sc, 272, 16, 736, 568);
+        if (vertical) place(panel, sc, 16, 84, vw - 32, boardH - 96);
+        else place(panel, sc, 272, 16, pwv - 288, phv - 32);
         settingsScroll = sc; settingsScrollCat = cat; settingsScrollSub = subKey;
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
@@ -17874,7 +17965,7 @@ public class Main extends Activity {
         };
         hs.setHorizontalScrollBarEnabled(false);
         hs.addView(tabs, new FrameLayout.LayoutParams(-2, -1));
-        place(panel, hs, 16, 18, 688, 52);
+        place(panel, hs, 16, 18, vw - 32, 52);
     }
 
     // ── piezas de diseño ──
