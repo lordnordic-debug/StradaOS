@@ -75,8 +75,9 @@ jobs:
           path: capturas/
 
   publicar:
-    needs: emulador
-    if: always() && needs.build.result == 'success'
+    needs: [build, emulador]
+    # Solo se publica cuando el repositorio activa la variable DEPLOY_ENABLED.
+    if: always() && vars.DEPLOY_ENABLED == 'true' && needs.build.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

@@ -78,6 +78,8 @@ app/src/legacy/      RcDisplay: única clase que extiende la API oculta (se carg
 ```
 
 ## Publicar una versión (mantenedores)
+Los workflows que publican (Release, página web, servicio de pruebas, capturas y APK de prueba) solo corren si el repositorio tiene la variable `DEPLOY_ENABLED` con valor `true` (Settings → Secrets and variables → Actions → Variables). En un fork no existe, así que no se publica nada.
+
 1. Sube `versionCode` y `versionName` en `app/build.gradle`.
 2. Escribe `changelogs/X.Y.Z.md` y `fastlane/metadata/android/*/changelogs/<versionCode>.txt`.
 3. Haz commit y súbelo a `main` (o sube una etiqueta `vX.Y.Z`).
