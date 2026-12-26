@@ -148,6 +148,8 @@ public class Main extends Activity {
     private double wLat = Double.NaN, wLon = Double.NaN;
     /** Última ubicación conocida para calcular el amanecer y el atardecer del tema automático (#33). */
     private double sunLat = Double.NaN, sunLon = Double.NaN;
+    private static final long MINUTE_MS = 60 * 1000L;
+    private static final long WEATHER_REFRESH_MS = 30 * MINUTE_MS;
     private long weatherAt;
     private Weather.Now weatherNow;
     private LinearLayout panelWx, panelWxHours;
@@ -386,7 +388,7 @@ public class Main extends Activity {
     /** El celular empezó a sonar por Bluetooth. */
     private void onPhoneStartedBt() {
         if (!btAutoOn()) return;
-        if (SystemClock.elapsedRealtime() - startedAt < 60000) { BtBridge.log("no se cambió: StradaOS acaba de arrancar"); return; }
+        if (SystemClock.elapsedRealtime() - startedAt < MINUTE_MS) { BtBridge.log("no se cambió: StradaOS acaba de arrancar"); return; }
         String top = topPackage();
         if (top != null && (top.contains("btphone") || top.contains("dialer") || top.contains("incallui"))) { BtBridge.log("no se cambió: llamada en curso"); return; }
         if ("Android Auto".equals(curSource) && aaRunning()) { BtBridge.log("no se cambió: Android Auto tiene el sonido"); return; }
@@ -597,7 +599,7 @@ public class Main extends Activity {
     private void idleReset() {
         h.removeCallbacks(idleRun);
         if (prefs != null && prefs.getBoolean("idle_on", false))
-            h.postDelayed(idleRun, prefs.getInt("idle_min", 2) * 60000L);
+            h.postDelayed(idleRun, prefs.getInt("idle_min", 2) * MINUTE_MS);
     }
 
     @Override
@@ -901,7 +903,7 @@ public class Main extends Activity {
                 else if ("obd-off".equals(v)) obdDialogs().turnOff();
                 else if ("obd-matar".equals(v)) ObdService.stop(Main.this);          // como la radio que cierra servicios
                 else if ("obd-colgar".equals(v)) { Obd.testHang = true; obdDialogs().reconnect(); }
-                else if ("obd-viejo".equals(v)) { Obd.testBeat(60000); obdEnsure("prueba", false); }
+                else if ("obd-viejo".equals(v)) { Obd.testBeat(MINUTE_MS); obdEnsure("prueba", false); }
                 else if ("obd-ventana-tarde".equals(v)) lateDialogTest();
                 else if ("actualizacion-demo".equals(v)) {
                     // 2.35 r7: la ventana de «Nueva versión» con notas en español e inglés (sale la del idioma elegido)
@@ -2598,7 +2600,7 @@ public class Main extends Activity {
     private void odoAdd(float d) {
         odoPending += d;
         long now = SystemClock.elapsedRealtime();
-        if (odoPending >= 200 || now - odoSavedAt > 60000) {
+        if (odoPending >= 200 || now - odoSavedAt > MINUTE_MS) {
             prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
             odoPending = 0;
             odoSavedAt = now;
@@ -2622,7 +2624,7 @@ public class Main extends Activity {
 
     /** El odómetro del auto llegó por el escáner hace poco (PID A6): el kilometraje es el del tablero, no estimado. */
     private boolean odoFromCar() {
-        return obdOn() && Obd.ODO.has() && Obd.ODO.value > 0 && SystemClock.elapsedRealtime() - Obd.ODO.at < 120000
+        return obdOn() && Obd.ODO.has() && Obd.ODO.value > 0 && SystemClock.elapsedRealtime() - Obd.ODO.at < 2 * MINUTE_MS
             && !obdDemoAddr();
     }
 
@@ -4243,7 +4245,7 @@ public class Main extends Activity {
     /** Guarda la última ubicación buena del GPS (cada 2 min como mucho) para cuando la pantalla arranque sin señal. */
     private void saveLoc(Location l) {
         long now = SystemClock.elapsedRealtime();
-        if (locSavedAt != 0 && now - locSavedAt < 120000) return;
+        if (locSavedAt != 0 && now - locSavedAt < 2 * MINUTE_MS) return;
         locSavedAt = now;
         prefs.edit().putFloat("last_lat", (float) l.getLatitude()).putFloat("last_lon", (float) l.getLongitude()).apply();
     }
@@ -4373,7 +4375,7 @@ public class Main extends Activity {
             + "\nGPS del equipo: " + (!hasGps ? "no encontrado" : gpsOn ? "encendido" : "apagado")
             + " · ubicación por red: " + (netOn ? "encendida" : "apagada")
             + "\nÚltima señal: " + (ago < 0 ? "ninguna desde que abrió StradaOS" : ago < 120 ? "hace " + ago + " s" : "hace " + (ago / 60) + " min")
-            + (gpsStartAt > 0 ? "\nBuscando desde hace " + ((SystemClock.elapsedRealtime() - gpsStartAt) / 60000) + " min" : "")
+            + (gpsStartAt > 0 ? "\nBuscando desde hace " + ((SystemClock.elapsedRealtime() - gpsStartAt) / MINUTE_MS) + " min" : "")
             + (hasGps ? "\n" + Sats.line() : "");
         return I18n.lines(head + "\n\n" + (liveMap != null ? liveMap.diag() : "Mapa en vivo apagado"));
     }
@@ -4448,7 +4450,7 @@ public class Main extends Activity {
         else if (!live && st == 1) mapTagTv.setText(I18n.t("Sin permiso de ubicación · toca aquí"));
         else if (!live && st == 2) mapTagTv.setText(I18n.t("Ubicación apagada · toca aquí"));
         else if (liveMap == null || !liveMap.hasFix())
-            mapTagTv.setText(I18n.t(gpsStartAt > 0 && SystemClock.elapsedRealtime() - gpsStartAt > 180000 ? "Sin señal GPS · toca aquí" : "Buscando GPS…"));
+            mapTagTv.setText(I18n.t(gpsStartAt > 0 && SystemClock.elapsedRealtime() - gpsStartAt > 3 * MINUTE_MS ? "Sin señal GPS · toca aquí" : "Buscando GPS…"));
         else if (liveMap.usingFile()) mapTagTv.setText(I18n.t(live ? "Mapa sin conexión" : "Sin señal GPS · mapa sin conexión"));
         else if (liveMap.offline()) mapTagTv.setText(I18n.t(live ? "En vivo · sin internet" : "Sin señal GPS ni internet"));
         else mapTagTv.setText(I18n.t(live ? "Mapa en vivo" : "Sin señal GPS · última posición"));
@@ -7367,7 +7369,7 @@ public class Main extends Activity {
     private void winBoot(long delay) {
         if (winPkg() == null || !winOk()) return;
         if (welcome != null) delay = Math.max(delay, welcome.remaining() + 500);
-        if (prefs.getString("boot_app", "").length() > 0 && SystemClock.elapsedRealtime() < 5 * 60000L) delay = Math.max(delay, 8000);
+        if (prefs.getString("boot_app", "").length() > 0 && SystemClock.elapsedRealtime() < 5 * MINUTE_MS) delay = Math.max(delay, 8000);
         h.postDelayed(new Runnable() { public void run() {
             if (isFinishing() || !(premium && Prem.cristal())) return;
             winWant = true;
@@ -13957,7 +13959,7 @@ public class Main extends Activity {
             .show();
         // pregunta al servicio cada 4 s mientras el QR esté a la vista (máximo 30 minutos)
         new Thread(new Runnable() { public void run() {
-            long end = SystemClock.uptimeMillis() + 30 * 60000L;
+            long end = SystemClock.uptimeMillis() + 30 * MINUTE_MS;
             int fails = 0;
             while (gen == trialPollGen && SystemClock.uptimeMillis() < end && !isFinishing()) {
                 try { Thread.sleep(4000); } catch (InterruptedException e) { return; }
@@ -13994,7 +13996,7 @@ public class Main extends Activity {
         }
         final int gen = ++trialPollGen;
         new Thread(new Runnable() { public void run() {
-            long end = SystemClock.uptimeMillis() + 30 * 60000L;
+            long end = SystemClock.uptimeMillis() + 30 * MINUTE_MS;
             while (gen == trialPollGen && SystemClock.uptimeMillis() < end && !isFinishing()) {
                 try { Thread.sleep(4000); } catch (InterruptedException e) { return; }
                 if (gen != trialPollGen || Trial.active(Main.this, id)) return;
@@ -14057,7 +14059,7 @@ public class Main extends Activity {
     /** Empieza la prueba y pone el tema (sin abrir Ajustes de nuevo si ya están abiertos). */
     private void trialStart(String id) {
         int min = Trial.minutes(this);
-        Trial.start(this, id, prefs.getString("premium_theme", null), min * 60000L);
+        Trial.start(this, id, prefs.getString("premium_theme", null), min * MINUTE_MS);
         prefs.edit().putString("premium_theme", id).apply();
         rebuild();
         if (settingsView != null && settingsCat == C_STYLE) showSettings(C_STYLE);
@@ -14097,7 +14099,7 @@ public class Main extends Activity {
             boolean moving = !Float.isNaN(v) && v > 3;
             // sin velocidad reciente (p. ej. recién vuelve a StradaOS y el GPS aún no da dato: 13 dic., terminó a 18 km/h)
             // espera hasta 2 min a tener un dato antes de dar por hecho que el carro está detenido
-            boolean unknown = Float.isNaN(v) && now - trialOverAt < 120000;
+            boolean unknown = Float.isNaN(v) && now - trialOverAt < 2 * MINUTE_MS;
             if (moving || unknown) {
                 // con el carro andando no se cambia nada: el tema vuelve cuando la velocidad llegue a 0
                 if (moving && !trialWaitShown) { trialWaitShown = true; toast(I18n.t("La prueba de {} terminó. El tema cambia cuando el carro se detenga.").replace("{}", Prem.name(t))); }
@@ -15594,7 +15596,7 @@ public class Main extends Activity {
                 }
                 // 2.49 r3 (#127): música USB de las FYT (com.syu.music): sus propios comandos
                 if (!done && "unit".equals(curOrigin) && NowPlaying.fytMusicAt > 0
-                        && SystemClock.elapsedRealtime() - NowPlaying.fytMusicAt < 60000) done = fytMusicCommand(which);
+                        && SystemClock.elapsedRealtime() - NowPlaying.fytMusicAt < MINUTE_MS) done = fytMusicCommand(which);
                 if (!done && which == 0) done = startMusicApp();
                 if (!done && !sendBtCommand(code)) sendMediaKey(code);
                 h.postDelayed(new Runnable() { public void run() { updatePlayIcon(); } }, 600);
@@ -15788,14 +15790,14 @@ public class Main extends Activity {
         if ("aa".equals(curOrigin) && "bt".equals(t.origin) && aaRunning()
                 && (t.clear || (t.title != null && !sameTitle(t.title, NotifArt.lastTitle)
                     && !textsMatch(NotifArt.lastTexts, t.title)))) {
-            boolean aaPaused = Boolean.FALSE.equals(NotifArt.lastPlaying) || now - NotifArt.lastAt > 60000;
+            boolean aaPaused = Boolean.FALSE.equals(NotifArt.lastPlaying) || now - NotifArt.lastAt > MINUTE_MS;
             if (t.clear || !aaPaused || !Boolean.TRUE.equals(t.playing)) return;
         }
         // 2.50 (#103, RGalindo2004: pantalla HCN con Open Headunit): la pantalla avisa la canción de Android Auto (fuente
         // «hcn») y el celular manda la misma por Bluetooth (AVRCP) cada segundo. La etiqueta saltaba entre «Open Headunit»
         // y «Bluetooth». Si otra fuente ya muestra esa misma canción hace poco, Bluetooth solo aporta tiempo y estado.
         if (!aaOwns && "bt".equals(t.origin) && !t.clear && curOrigin != null && !"bt".equals(curOrigin)
-                && t.title != null && sameTitle(t.title, curTitle) && now - otherAt < 60000) {
+                && t.title != null && sameTitle(t.title, curTitle) && now - otherAt < MINUTE_MS) {
             if (t.polled && Boolean.FALSE.equals(t.playing)) t.playing = null;
             t.title = null;
             t.source = null;
@@ -16546,7 +16548,7 @@ public class Main extends Activity {
         boolean upgrade = false;
         try {
             android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
-            upgrade = pi.lastUpdateTime - pi.firstInstallTime > 60000;
+            upgrade = pi.lastUpdateTime - pi.firstInstallTime > MINUTE_MS;
         } catch (Throwable ignored) { }
         if (upgrade) {
             prefs.edit().putBoolean("setup_done", true).apply();
@@ -17424,7 +17426,7 @@ public class Main extends Activity {
         double cosH = Math.cos(Math.toRadians(90.833)) / (Math.cos(la) * Math.cos(decl)) - Math.tan(la) * Math.tan(decl);
         if (cosH > 1 || cosH < -1) return null;
         double ha = Math.toDegrees(Math.acos(cosH));
-        double tz = (c.get(Calendar.ZONE_OFFSET) + c.get(Calendar.DST_OFFSET)) / 60000.0;
+        double tz = (c.get(Calendar.ZONE_OFFSET) + c.get(Calendar.DST_OFFSET)) / (double) MINUTE_MS;
         int rise = (int) Math.round(720 - 4 * (lon + ha) - eqt + tz), set = (int) Math.round(720 - 4 * (lon - ha) - eqt + tz);
         return new int[]{((rise % 1440) + 1440) % 1440, ((set % 1440) + 1440) % 1440};
     }
@@ -17634,18 +17636,23 @@ public class Main extends Activity {
 
     private void maybeWeather() {
         if (!prefs.getBoolean("weather_on", true) || Double.isNaN(wLat)) { showWeather(); return; }
-        if (SystemClock.elapsedRealtime() - weatherAt < 30 * 60 * 1000L && weatherNow != null) return;
+        if (!weatherFetchDue()) return;
         weatherAt = SystemClock.elapsedRealtime();
         Weather.fetch(this, wLat, wLon, new Weather.Listener() {
             public void onWeather(final Weather.Now n, String err) {
                 h.post(new Runnable() { public void run() {
                     if (n != null) weatherNow = n;
                     // sin datos, o con el pronóstico guardado (#46): reintenta en 5 min para traer el de internet
-                    if (n == null || n.cachedAt > 0) weatherAt = SystemClock.elapsedRealtime() - 25 * 60 * 1000L;
+                    if (n == null || n.cachedAt > 0) weatherAt = SystemClock.elapsedRealtime() - 25 * MINUTE_MS;
                     showWeather();
                 }});
             }
         });
+    }
+
+    // Devuelve true cuando pasaron 30 min desde el último intento de clima.
+    private boolean weatherFetchDue() {
+        return (SystemClock.elapsedRealtime() - weatherAt) >= WEATHER_REFRESH_MS;
     }
 
     private void refreshWeatherNow() { weatherAt = 0; weatherNow = null; maybeWeather(); }
@@ -20133,7 +20140,7 @@ public class Main extends Activity {
     private final SharedPreferences.OnSharedPreferenceChangeListener backupWatch = new SharedPreferences.OnSharedPreferenceChangeListener() {
         public void onSharedPreferenceChanged(SharedPreferences sp, String key) {
             if (key == null || Backup.skip(key) || !sp.getBoolean("backup_auto", false)) return;
-            long delay = "odo_gps_m".equals(key) ? 30 * 60000L : 8000L, due = SystemClock.uptimeMillis() + delay;
+            long delay = "odo_gps_m".equals(key) ? 30 * MINUTE_MS : 8000L, due = SystemClock.uptimeMillis() + delay;
             if (backupDue != 0 && backupDue <= due) return;   // ya hay una programada para antes
             backupDue = due;
             h.removeCallbacks(autoBackup);
@@ -20164,9 +20171,9 @@ public class Main extends Activity {
     private void maybeWelcomeAtBoot() {
         if (welcomeBootDone) return;
         welcomeBootDone = true;
-        if (!welcomeOn() || SystemClock.elapsedRealtime() > 4 * 60000L) return;
+        if (!welcomeOn() || SystemClock.elapsedRealtime() > 4 * MINUTE_MS) return;
         long boot = System.currentTimeMillis() - SystemClock.elapsedRealtime();
-        if (Math.abs(boot - prefs.getLong("welcome_boot", 0)) < 120000) return;   // ya salió en este arranque
+        if (Math.abs(boot - prefs.getLong("welcome_boot", 0)) < 2 * MINUTE_MS) return;   // ya salió en este arranque
         prefs.edit().putLong("welcome_boot", boot).apply();
         showWelcome(-1);
     }
@@ -20201,7 +20208,7 @@ public class Main extends Activity {
     private void maybeBootApp() {
         if (bootAppDone) return;
         bootAppDone = true;
-        if (SystemClock.elapsedRealtime() > 4 * 60000L) return;
+        if (SystemClock.elapsedRealtime() > 4 * MINUTE_MS) return;
         runBootApp(2000);
     }
 
@@ -20214,8 +20221,8 @@ public class Main extends Activity {
         public void onReceive(Context c, Intent i) {
             if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); return; }
             obdEnsure("se encendió la pantalla", true);
-            if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) winBoot(1500);
-            if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L && hasWindowFocus()) {
+            if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * MINUTE_MS) winBoot(1500);
+            if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * MINUTE_MS && hasWindowFocus()) {
                 if (welcomeOn()) showWelcome(-1);
                 runBootApp(1500);
             }
@@ -20568,7 +20575,7 @@ public class Main extends Activity {
             File out = null;
             try {
                 if (r.apkUrl == null || !r.apkUrl.startsWith(Updates.APK_PREFIX)) throw new Exception("origen no permitido");
-                byte[] data = Net.get(r.apkUrl, 60000);
+                byte[] data = Net.get(r.apkUrl, (int) MINUTE_MS);
                 File dir = getExternalFilesDir(null);
                 if (dir == null) dir = getFilesDir();
                 dir.mkdirs();
