@@ -57,8 +57,17 @@ final class FytSound implements ServiceConnection {
             i.setPackage(Fyt.PKG);
             f.bound = f.ctx.bindService(i, f, Context.BIND_AUTO_CREATE);
         } catch (Throwable ignored) { }
+        if (!f.bound) {                                   // como FytBt: por su nombre
+            try { f.ctx.unbindService(f); } catch (Throwable ignored) { }
+            try {
+                f.bound = f.ctx.bindService(new Intent().setComponent(new ComponentName(Fyt.PKG, "app.ToolkitService")), f, Context.BIND_AUTO_CREATE);
+            } catch (Throwable ignored) { }
+        }
+        note("conexión " + f.bound);
         inst = f;
     }
+
+    private static void note(String m) { try { android.util.Log.i("StradaFyt", m); } catch (Throwable ignored) { } }
 
     static void stop() {
         FytSound f = inst;
@@ -83,7 +92,9 @@ final class FytSound implements ServiceConnection {
      */
     static boolean hold(long ms, TextToSpeech tts) {
         FytSound f = inst;
-        if (f == null || f.mod == null) return false;
+        if (f == null) return false;
+        note("aviso con la fuente " + source + (f.mod == null ? ", sin módulo" : ""));
+        if (f.mod == null) return false;
         synchronized (FytSound.class) {
             if (!holding) {
                 if (!analog(source)) return false;
@@ -126,6 +137,7 @@ final class FytSound implements ServiceConnection {
         // 0 = ninguna, 10 = otra app (nosotros). Cualquier otra: una llamada o el usuario cambió de fuente; no se toca
         if (s != b && s != 0 && s != 10) return;
         if (tries > 0 && s == b) return;
+        note("se devuelve la fuente " + b + " (ahora " + s + ")");
         if (cmd(m, b)) given++;
         if (++tries < 3) UI.postDelayed(this, 900);
     }};
@@ -147,8 +159,9 @@ final class FytSound implements ServiceConnection {
             b.transact(1, d, r, 0);
             r.readException();
             m = r.readStrongBinder();
-        } catch (Throwable ignored) {
+        } catch (Throwable e) { note("módulo: " + e);
         } finally { d.recycle(); r.recycle(); }
+        note("módulo " + (m != null));
         mod = m;
         if (m != null) send(m, 3);
     }
@@ -194,8 +207,8 @@ final class FytSound implements ServiceConnection {
                     in.enforceInterface(D_CALLBACK);
                     int c = in.readInt();
                     int[] v = in.createIntArray();
-                    if (c == 0 && v != null && v.length > 0 && inst == FytSound.this) source = v[0];
-                } catch (Throwable ignored) { }
+                    if (c == 0 && v != null && v.length > 0 && inst == FytSound.this) { source = v[0]; note("fuente " + source); }
+                } catch (Throwable e) { note("aviso: " + e); }
                 return true;
             }
             return super.onTransact(code, in, out, flags);

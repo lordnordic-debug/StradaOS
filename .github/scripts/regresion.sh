@@ -1357,7 +1357,7 @@ fi
 # SOPORTE A UNA PANTALLA, con apps falsas que usan los mismos avisos y números que las de verdad (bt-falso). En cada una:
 # «ANTES» (bt-fabrica:0) no sale la canción; ARREGLO: canción, siguiente/anterior/pausa/play, canción nueva y desconexión.
 # Otra versión de nFore (con otros números) no debe recibir NADA. En las pantallas sin esas apps no se conecta nada.
-if part 2; then
+if part 2 || [ "$PART" = bt ]; then   # «bt» = solo este bloque (regresion.yml con solo=bt, para corregir rápido)
   BF=$OUT/bt-fabrica.txt; : > $BF
   bf_mando() { local p=$1; shift; adb shell am broadcast -f 32 -n $p/com.falso.bt.Mando "$@" >/dev/null 2>&1; sleep 2; }
   bf_marca() { adb shell log -p i -t BTFALSO "== $1 =="; }
@@ -1401,6 +1401,8 @@ if part 2; then
   # otra versión de fábrica de nFore: ni oyente ni botones
   { bash .github/scripts/bt-falso/build.sh /tmp/bf-otra.apk com.nforetek.bt otra && adb install -r /tmp/bf-otra.apk; } >> $BF 2>&1
   adb shell am start -n com.nforetek.bt/com.falso.bt.Z >/dev/null 2>&1; sleep 2
+  # Android 4 recuerda la app de antes mientras StradaOS siga abierta (en una pantalla real no se reinstala sola)
+  adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 12
   bf_marca otra; step bf-otra musica-reiniciar 8; step bf-otra-siguiente boton-musica:1 3
   bf_ve Cancion_com_nforetek_bt no "nFore de otra versión: no se usa"; bf_debe "nFore de otra versión, botones" "$(bf_desde otra 'boton')" ""
   step bf-otra-diag diag-reproductor 5 1
@@ -1432,7 +1434,7 @@ if part 2; then
   step bf-fyt-play boton-musica:0 3
   bf_debe "#127 ARREGLO, botones" "$(bf_desde fyt 'boton|orden 2')" "boton Next boton Prev boton PlayPause"
   step bf-fyt-diag diag-reproductor 5 1
-  adb logcat -d -s BTFALSO:I StradaBt:I >> $BF 2>&1
+  adb logcat -d -s BTFALSO:I StradaBt:I StradaFyt:I >> $BF 2>&1
   adb uninstall com.syu.bt >/dev/null 2>&1; adb uninstall com.syu.ms >/dev/null 2>&1
   adb shell am force-stop $PKG; sleep 1; adb shell am start -n $ACT --es prueba inicio >/dev/null 2>&1; sleep 12
   # ── #164: Cristal sin el botón de navegación, y #160 el clima sin red no se repite a cada rato ──
@@ -1449,6 +1451,7 @@ if part 2; then
   step japones-ajustes ajustes:1 5 1
   step japones-fin idioma:es 6
   grep -c '^FALLA' $BF | sed 's/^/fallas de bt-fabrica: /'; grep '^FALLA' $BF
+  adb logcat -d -s StradaFyt:I | tail -40
 fi
 # el asistente va al final: su primer paso (idioma) no se cierra con «atrás» y taparía los pasos siguientes
 if part 2; then step asistente asistente 5; fi
