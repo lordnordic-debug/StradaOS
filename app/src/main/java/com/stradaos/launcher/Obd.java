@@ -1012,13 +1012,41 @@ public class Obd {
     /** Valor de un PID del modo 01 a partir de sus bytes de datos (ver {@link Elm#value}). */
     static Float decode(int pid, byte[] b) { return Elm.value(pid, b); }
 
+    private static boolean intakeCustomThr() {
+        if (INTAKE.def == null) return false;
+        return diffThr(INTAKE.hi1, INTAKE.def[0]) || diffThr(INTAKE.hi2, INTAKE.def[1]);
+    }
+
+    private static boolean diffThr(float a, float b) {
+        if (Float.isNaN(a) != Float.isNaN(b)) return true;
+        return !Float.isNaN(a) && Math.abs(a - b) > 0.01f;
+    }
+
+    private static float clamp(float v, float min, float max) {
+        return v < min ? min : (v > max ? max : v);
+    }
+
     /** Decide las alertas con los valores actuales. */
     private static void evaluate() {
         long now = System.currentTimeMillis();
         boolean engineOn = RPM.has() && RPM.value > 400;
         boolean warm = COOLANT.has() && COOLANT.value > 70;
+        boolean ambientFresh = AMBIENT.has()
+                && AMBIENT.at > 0
+                && (android.os.SystemClock.elapsedRealtime() - AMBIENT.at) < 5 * 60 * 1000L
+                && AMBIENT.value >= -40f && AMBIENT.value <= 60f;
+        float intakeHi1 = INTAKE.hi1, intakeHi2 = INTAKE.hi2;
+        if (ambientFresh && !intakeCustomThr()) {
+            // Delta respecto al exterior con pisos/techos para evitar falsos positivos en frío o calor extremo
+            intakeHi1 = clamp(AMBIENT.value + 25f, 55f, 80f);
+            intakeHi2 = clamp(Math.max(intakeHi1 + 10f, AMBIENT.value + 40f), 70f, 95f);
+        }
         for (Sensor s : ALL) {
             int raw = s.rawLevel();
+            if (s == INTAKE && ambientFresh) {
+                float v = s.value;
+                raw = Float.isNaN(v) ? OK : v >= intakeHi2 ? CRIT : v >= intakeHi1 ? WARN : OK;
+            }
             // el voltaje bajo con el motor apagado es normal; la mezcla solo cuenta con el motor caliente
             if (s == VOLT && !engineOn && s.value > 11.8f) raw = OK;
             if ((s == STFT || s == LTFT) && !(engineOn && warm)) raw = OK;
@@ -1026,7 +1054,9 @@ public class Obd {
             if (!s.enabled) raw = OK;
             if (raw == OK) { s.badSince = 0; s.level = OK; continue; }
             if (s.badSince == 0) s.badSince = now;
-            if (now - s.badSince < s.holdS * 1000L) continue;
+            long holdMs = s.holdS * 1000L;
+            if (s == INTAKE && (!SPEED.has() || SPEED.value < 10f)) holdMs = Math.max(holdMs, 45000L);
+            if (now - s.badSince < holdMs) continue;
             s.level = raw;
             Alert a = raise(s.key, raw, title(s, raw), advice(s, raw));
             if (a != null) synchronized (alerts) { a.label = s.label; }
