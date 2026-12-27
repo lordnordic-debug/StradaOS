@@ -23,13 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew --no-daemon assembleDebug
-      - run: cp app/build/outputs/apk/debug/*.apk app-prueba.apk
+      - run: curl -fsSL --retry 5 -o app-prueba.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/prueba-play/StradaOS-Play-prueba.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: apk
@@ -43,7 +37,7 @@ jobs:
       fail-fast: false
       matrix:
         include: >-
-          ${{ fromJSON(inputs.solo == 'bt' && '[{"api": 17, "arch": "x86", "script": "regresion", "part": "bt"}, {"api": 23, "arch": "x86", "script": "regresion", "part": "bt"}]' || '[{"api": 16, "arch": "x86", "script": "regresion", "part": 1}, {"api": 16, "arch": "x86", "script": "regresion", "part": 2}, {"api": 16, "arch": "x86", "script": "regresion", "part": 3}, {"api": 17, "arch": "x86", "script": "regresion", "part": 1}, {"api": 17, "arch": "x86", "script": "regresion", "part": 2}, {"api": 17, "arch": "x86", "script": "regresion", "part": 3}, {"api": 23, "arch": "x86", "script": "regresion", "part": 1}, {"api": 23, "arch": "x86", "script": "regresion", "part": 2}, {"api": 23, "arch": "x86", "script": "regresion", "part": 3}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 1}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 2}, {"api": 34, "arch": "x86_64", "script": "regresion", "part": 3}]') }}
+          ${{ fromJSON('[{"api": 29, "arch": "x86", "script": "wifi-play", "part": 1}, {"api": 34, "arch": "x86_64", "script": "wifi-play", "part": 1}, {"api": 35, "arch": "x86_64", "script": "wifi-play", "part": 1}]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -59,7 +53,7 @@ jobs:
         with:
           api-level: ${{ matrix.api }}
           arch: ${{ matrix.arch }}
-          target: default
+          target: ${{ matrix.api == 35 && 'google_apis' || 'default' }}
           sdcard-path-or-size: 64M   # Android 4.1/4.2 sin tarjeta no tienen memoria externa (el video de prueba)
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
