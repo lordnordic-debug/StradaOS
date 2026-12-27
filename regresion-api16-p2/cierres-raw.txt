@@ -1,0 +1,3294 @@
+--------- beginning of /dev/log/main
+I/DEBUG   ( 1144): debuggerd: Dec 18 2019 18:32:46
+--------- beginning of /dev/log/system
+E/BandwidthController( 1143): runIptablesCmd(): failed /system/bin/iptables -A bw_INPUT -m owner --socket-exists res=256
+E/BandwidthController( 1143): runIptablesCmd(): failed /system/bin/ip6tables -A bw_INPUT -m owner --socket-exists res=256
+E/AudioMixer( 1149): unable to find downmix effect
+E/SurfaceFlinger( 1146): ro.sf.lcd_density must be defined as a build property
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libmedia_jni.so)
+I/dalvikvm( 1147): threadid=1: recursive native library load attempt (/system/lib/libwebcore.so)
+E/PhonePolicy( 1147): Could not preload class for phone policy: com.android.internal.policy.impl.PhoneWindow$ContextMenuCallback
+I/dalvikvm( 1147): System server process 1377 has been created
+E/BatteryService( 1377): usbOnlinePath not found
+E/BatteryService( 1377): batteryVoltagePath not found
+E/BatteryService( 1377): batteryTemperaturePath not found
+E/PowerManagerService-JNI( 1377): Couldn't load power module (No such file or directory)
+E/SQLiteLog( 1377): (1) no such table: secure
+E/libsuspend( 1377): Error opening /sys/power/autosleep: No such file or directory
+E/SoundPool( 1377): error loading /system/media/audio/ui/Lock.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Unlock.ogg
+E/EventHub( 1377): could not get driver version for /dev/input/mouse0, Not a typewriter
+E/Trace   ( 1377): error opening trace file: Permission denied (13)
+E/CommandListener( 1143): Failed to open /proc/sys/net/ipv6/conf/wlan0/disable_ipv6: No such file or directory
+E/WifiStateMachine( 1377): Failed to disable IPv6: java.lang.IllegalStateException: command '1 interface ipv6 wlan0 disable' failed with '400 1 Failed to change IPv6 state (No such file or directory)'
+E/MobileDataStateTracker( 1377): default: Ignoring feature request because could not acquire PhoneService
+E/MobileDataStateTracker( 1377): default: Could not enable APN type "default"
+E/EventHub( 1377): could not get driver version for /dev/input/mice, Not a typewriter
+E/SQLiteLog( 1377): (1) no such table: locksettings
+E/Trace   ( 1439): error opening trace file: Permission denied (13)
+E/Trace   ( 1146): error opening trace file: Permission denied (13)
+E/Trace   ( 1452): error opening trace file: Permission denied (13)
+E/Trace   ( 1466): error opening trace file: Permission denied (13)
+E/ActivityThread( 1574): Failed to find provider info for com.google.settings
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1480): error opening trace file: Permission denied (13)
+E/ThrottleService( 1377): Error reading data file
+E/Trace   ( 1494): error opening trace file: Permission denied (13)
+E/Trace   ( 1511): error opening trace file: Permission denied (13)
+E/Trace   ( 1528): error opening trace file: Permission denied (13)
+E/ActivityThread( 1494): Failed to find provider info for com.android.inputmethod.latin.dictionarypack
+E/BinaryDictionaryGetter( 1494): Could not find a dictionary pack
+E/Trace   ( 1546): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1574): error opening trace file: Permission denied (13)
+E/Trace   ( 1580): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/GoogleSettings( 1574): Can't set key use_location_for_services in content://com.google.settings/partner
+E/GoogleSettings( 1574): java.lang.IllegalArgumentException: Unknown URL content://com.google.settings/partner
+E/GoogleSettings( 1574): 	at android.content.ContentResolver.insert(ContentResolver.java:860)
+E/GoogleSettings( 1574): 	at com.google.android.gsf.GoogleSettingsContract$NameValueTable.putString(GoogleSettingsContract.java:53)
+E/GoogleSettings( 1574): 	at com.google.android.gsf.GoogleSettingsContract$Partner.putString(GoogleSettingsContract.java:124)
+E/GoogleSettings( 1574): 	at com.google.android.gsf.GoogleSettingsContract$Partner.putInt(GoogleSettingsContract.java:136)
+E/GoogleSettings( 1574): 	at com.google.android.gsf.UseLocationForServices.setUseLocationForServices(UseLocationForServices.java:115)
+E/GoogleSettings( 1574): 	at com.android.sdksetup.DefaultActivity.onCreate(DefaultActivity.java:51)
+E/GoogleSettings( 1574): 	at android.app.Activity.performCreate(Activity.java:5008)
+E/GoogleSettings( 1574): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1079)
+E/GoogleSettings( 1574): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2023)
+E/GoogleSettings( 1574): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:2084)
+E/GoogleSettings( 1574): 	at android.app.ActivityThread.access$600(ActivityThread.java:130)
+E/GoogleSettings( 1574): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1195)
+E/GoogleSettings( 1574): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/GoogleSettings( 1574): 	at android.os.Looper.loop(Looper.java:137)
+E/GoogleSettings( 1574): 	at android.app.ActivityThread.main(ActivityThread.java:4745)
+E/GoogleSettings( 1574): 	at java.lang.reflect.Method.invokeNative(Native Method)
+E/GoogleSettings( 1574): 	at java.lang.reflect.Method.invoke(Method.java:511)
+E/GoogleSettings( 1574): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:786)
+E/GoogleSettings( 1574): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:553)
+E/GoogleSettings( 1574): 	at dalvik.system.NativeStart.main(Native Method)
+E/Trace   ( 1617): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 1630): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/ThrottleService( 1377): Error reading data file
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/Trace   ( 1692): error opening trace file: Permission denied (13)
+E/Trace   ( 1714): error opening trace file: Permission denied (13)
+E/Trace   ( 1739): error opening trace file: Permission denied (13)
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/Effect_Tick.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressStandard.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressSpacebar.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressDelete.ogg
+E/SoundPool( 1377): error loading /system/media/audio/ui/KeypressReturn.ogg
+E/Trace   ( 1751): error opening trace file: Permission denied (13)
+E/Trace   ( 1779): error opening trace file: Permission denied (13)
+E/Trace   ( 1804): error opening trace file: Permission denied (13)
+E/Trace   ( 1848): error opening trace file: Permission denied (13)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SQLiteLog( 1714): (1) no such table: files
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/WVMExtractor( 1149): Failed to open libwvm.so
+E/MetadataRetrieverClient( 1149): failed to extract an album art
+E/MediaScannerService( 1714): Exception in handleMessage
+E/MediaScannerService( 1714): android.database.sqlite.SQLiteConstraintException: column time is not unique (code 19)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForChangedRowCount(Native Method)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteConnection.executeForChangedRowCount(SQLiteConnection.java:727)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:754)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:64)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:1665)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:1644)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaProvider.logToDb(MediaProvider.java:1738)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaProvider.delete(MediaProvider.java:3744)
+E/MediaScannerService( 1714): 	at android.content.ContentProvider$Transport.delete(ContentProvider.java:228)
+E/MediaScannerService( 1714): 	at android.content.ContentResolver.delete(ContentResolver.java:956)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:109)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:49)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:261)
+E/MediaScannerService( 1714): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/MediaScannerService( 1714): 	at android.os.Looper.loop(Looper.java:137)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:183)
+E/MediaScannerService( 1714): 	at java.lang.Thread.run(Thread.java:856)
+E/SQLiteLog( 1714): (1) no such table: album_info
+E/MediaScannerService( 1714): Exception in handleMessage
+E/MediaScannerService( 1714): android.database.sqlite.SQLiteConstraintException: column time is not unique (code 19)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForChangedRowCount(Native Method)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteConnection.executeForChangedRowCount(SQLiteConnection.java:727)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteSession.executeForChangedRowCount(SQLiteSession.java:754)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteStatement.executeUpdateDelete(SQLiteStatement.java:64)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteDatabase.executeSql(SQLiteDatabase.java:1665)
+E/MediaScannerService( 1714): 	at android.database.sqlite.SQLiteDatabase.execSQL(SQLiteDatabase.java:1644)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaProvider.logToDb(MediaProvider.java:1738)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaProvider.delete(MediaProvider.java:3744)
+E/MediaScannerService( 1714): 	at android.content.ContentProvider$Transport.delete(ContentProvider.java:228)
+E/MediaScannerService( 1714): 	at android.content.ContentResolver.delete(ContentResolver.java:956)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:109)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:49)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:261)
+E/MediaScannerService( 1714): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/MediaScannerService( 1714): 	at android.os.Looper.loop(Looper.java:137)
+E/MediaScannerService( 1714): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:183)
+E/MediaScannerService( 1714): 	at java.lang.Thread.run(Thread.java:856)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 1875): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 1894): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 1906): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 1919): NOTE: attach of thread 'Binder_3' failed
+E/Trace   ( 1941): error opening trace file: Permission denied (13)
+I/dalvikvm( 1954): DexOpt: access denied from Lcom/stradaos/launcher/NotifArt; to field Landroid/app/Notification;.extras
+I/dalvikvm( 1954): DexOpt: access denied from Lcom/stradaos/launcher/Projection; to field Landroid/app/Notification;.extras
+I/AndroidRuntime( 1932): NOTE: attach of thread 'Binder_3' failed
+E/Trace   ( 1955): error opening trace file: Permission denied (13)
+I/AndroidRuntime( 1975): NOTE: attach of thread 'Binder_2' failed
+E/Trace   ( 1984): error opening trace file: Permission denied (13)
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 1984): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 1984): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.askVideos
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1984): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupRestore
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1984): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupSave
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1984): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.btExport
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1984): Could not find method android.widget.TextView.setLetterSpacing, referenced from method com.stradaos.launcher.Main.buildArcoConn
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 1267: Landroid/widget/TextView;.setLetterSpacing (F)V
+I/dalvikvm( 1984): Could not find method android.widget.TextView.setLetterSpacing, referenced from method com.stradaos.launcher.Main.buildArcoMaint
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 1267: Landroid/widget/TextView;.setLetterSpacing (F)V
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1984): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.chooseMapToDownload
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1984): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.gpsState
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 1984): Could not find method android.view.Window.setStatusBarColor, referenced from method com.stradaos.launcher.Main.immersive
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 1014: Landroid/view/Window;.setStatusBarColor (I)V
+W/dalvikvm( 1984): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+E/dalvikvm( 1984): Could not find class 'com.stradaos.launcher.MediaListener', referenced from method com.stradaos.launcher.Main.notifAccessAdb
+W/dalvikvm( 1984): VFY: unable to resolve const-class 1712 (Lcom/stradaos/launcher/MediaListener;) in Lcom/stradaos/launcher/Main;
+I/dalvikvm( 1984): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.pickMapFile
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+W/dalvikvm( 1984): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1984): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+W/dalvikvm( 1984): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1984): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1984): Could not find method android.widget.FrameLayout.setElevation, referenced from method com.stradaos.launcher.Main.videoMode
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 1111: Landroid/widget/FrameLayout;.setElevation (F)V
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1984): Could not find method android.view.ViewPropertyAnimator.setUpdateListener, referenced from method com.stradaos.launcher.Main.winBtnPlace
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 992: Landroid/view/ViewPropertyAnimator;.setUpdateListener (Landroid/animation/ValueAnimator$AnimatorUpdateListener;)Landroid/view/ViewPropertyAnimator;
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+E/dalvikvm( 1984): Could not find class 'com.stradaos.launcher.MapSeen', referenced from method com.stradaos.launcher.Main.winLook
+W/dalvikvm( 1984): VFY: unable to resolve new-instance 1708 (Lcom/stradaos/launcher/MapSeen;) in Lcom/stradaos/launcher/Main;
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 1984): Could not find method com.stradaos.launcher.MapSeen.start, referenced from method com.stradaos.launcher.Main.winLook
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 7309: Lcom/stradaos/launcher/MapSeen;.start (Landroid/os/IBinder;Landroid/os/Handler;)Z
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 1984): Could not find method com.stradaos.launcher.Main.isInMultiWindowMode, referenced from method com.stradaos.launcher.Main.winReady
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 6792: Lcom/stradaos/launcher/Main;.isInMultiWindowMode ()Z
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 1984): VFY: unable to resolve instance field 4567
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 1984): Could not find method com.stradaos.launcher.MapSeen.stop, referenced from method com.stradaos.launcher.Main.onDestroy
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 7310: Lcom/stradaos/launcher/MapSeen;.stop ()V
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 1984): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 1984): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 1984): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 1984): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 1984): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 1984): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 1984): VFY: unable to resolve instance field 4567
+I/dalvikvm( 1984): Could not find method com.stradaos.launcher.Main.isInMultiWindowMode, referenced from method com.stradaos.launcher.Main$266.live
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 6792: Lcom/stradaos/launcher/Main;.isInMultiWindowMode ()Z
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1984): Could not find method android.os.StatFs.getAvailableBytes, referenced from method com.stradaos.launcher.MapDownload.free
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 785: Landroid/os/StatFs;.getAvailableBytes ()J
+I/dalvikvm( 1984): DexOpt: access denied from Lcom/stradaos/launcher/NotifArt; to field Landroid/app/Notification;.extras
+W/dalvikvm( 1984): VFY: unable to resolve instance field 12
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1984): Could not find method android.app.Activity.isDestroyed, referenced from method com.stradaos.launcher.Dlg.gone
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 25: Landroid/app/Activity;.isDestroyed ()Z
+I/dalvikvm( 1984): Could not find method android.view.View.getRootWindowInsets, referenced from method com.stradaos.launcher.MapWin.bars
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 920: Landroid/view/View;.getRootWindowInsets ()Landroid/view/WindowInsets;
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1984): Could not find method android.provider.Settings$Global.getInt, referenced from method com.stradaos.launcher.MapWin.global
+W/dalvikvm( 1984): VFY: unable to resolve static method 794: Landroid/provider/Settings$Global;.getInt (Landroid/content/ContentResolver;Ljava/lang/String;I)I
+I/dalvikvm( 1984): Could not find method android.app.ActivityManager.getAppTaskThumbnailSize, referenced from method com.stradaos.launcher.MapWin.mark
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 47: Landroid/app/ActivityManager;.getAppTaskThumbnailSize ()Landroid/util/Size;
+I/dalvikvm( 1984): Could not find method android.app.ActivityOptions.makeBasic, referenced from method com.stradaos.launcher.MapWin.options
+W/dalvikvm( 1984): VFY: unable to resolve static method 55: Landroid/app/ActivityOptions;.makeBasic ()Landroid/app/ActivityOptions;
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 1984): Could not find method android.speech.tts.TextToSpeech.speak, referenced from method com.stradaos.launcher.Nav.doSpeak
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 812: Landroid/speech/tts/TextToSpeech;.speak (Ljava/lang/CharSequence;ILandroid/os/Bundle;Ljava/lang/String;)I
+I/dalvikvm( 1984): Could not find method android.content.Context.getExternalFilesDirs, referenced from method com.stradaos.launcher.Backup.appDirs
+W/dalvikvm( 1984): VFY: unable to resolve virtual method 141: Landroid/content/Context;.getExternalFilesDirs (Ljava/lang/String;)[Ljava/io/File;
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1984): en	mph
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1984): en	Android Auto
+W/StradaI18n( 1984): en	CarPlay
+W/StradaI18n( 1984): en	Bluetooth
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2046): NOTE: attach of thread 'Binder_3' failed
+I/dalvikvm( 1984): DexOpt: access denied from Lcom/stradaos/launcher/Projection; to field Landroid/app/Notification;.extras
+W/dalvikvm( 1984): VFY: unable to resolve instance field 12
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2062): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2096): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2129): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2147): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2164): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2182): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2201): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2219): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2235): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2253): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2270): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2290): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2306): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2324): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2341): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2359): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2382): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2405): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2423): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2441): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2464): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2481): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2545): NOTE: attach of thread 'Binder_2' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2567): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 2593): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2633): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2643): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2653): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 2667): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2682): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2705): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2727): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2750): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2772): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2815): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2862): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2885): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2908): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2953): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 2976): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3000): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3022): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3045): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3067): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3110): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3133): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3152): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3210): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3225): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3248): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3264): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3305): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3323): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3341): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3366): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 3382): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3400): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3423): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3446): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3469): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3488): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3528): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3563): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3586): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3609): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3632): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3677): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 3694): Turning on JNI app bug workarounds for target SDK version 9...
+E/Trace   ( 3694): error opening trace file: Permission denied (13)
+F/PowerManager( 1714): WakeLock finalized while still held: MediaScannerService
+E/System  ( 1714): Uncaught exception thrown by finalizer
+E/System  ( 1714): java.lang.IllegalStateException: Binder has been finalized!
+E/System  ( 1714): 	at android.os.BinderProxy.transact(Native Method)
+E/System  ( 1714): 	at android.os.IPowerManager$Stub$Proxy.releaseWakeLock(IPowerManager.java:358)
+E/System  ( 1714): 	at android.os.PowerManager$WakeLock.finalize(PowerManager.java:402)
+E/System  ( 1714): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:186)
+E/System  ( 1714): 	at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:169)
+E/System  ( 1714): 	at java.lang.Thread.run(Thread.java:856)
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3744): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 3765): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3788): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3849): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3883): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 3901): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3945): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3968): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 3991): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4010): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 4049): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4071): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4093): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4115): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4181): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4203): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4236): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4257): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4276): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4298): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4356): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4371): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4409): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4427): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4466): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4488): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+I/AndroidRuntime( 4504): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4522): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4544): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4560): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4578): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4600): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4616): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4634): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4657): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4691): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4713): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4735): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4751): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4766): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4778): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4790): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4805): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4821): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4836): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4865): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4879): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4892): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4907): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4923): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 4938): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4953): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4974): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 4998): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5045): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5088): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5101): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5117): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5148): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5166): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): en	mph
+W/StradaI18n( 1984): en	Android Auto
+W/StradaI18n( 1984): en	CarPlay
+W/StradaI18n( 1984): en	Bluetooth
+I/AndroidRuntime( 5212): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): en	StradaOS
+W/StradaI18n( 1984): en	English
+W/StradaI18n( 1984): en	None
+I/AndroidRuntime( 5234): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5256): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): en	— / Bluetooth
+W/StradaI18n( 1984): en	Canción de prueba — StradaOS
+W/StradaI18n( 1984): en	Carátula de internet: apagada
+W/StradaI18n( 1984): en	68/215 s · canción nueva
+W/StradaI18n( 1984): en	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): en	Cancion de prueba
+W/StradaI18n( 1984): en	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): en	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): en	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): en	com.stradaos.launcher.debug
+W/StradaI18n( 1984): en	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): en	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): en	Al encender: vuelta al inicio
+W/StradaI18n( 1984): en	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5272): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5290): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): en	Zoom: 17
+W/StradaI18n( 1984): en	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): en	Calles que cruzan: —
+W/StradaI18n( 1984): en	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): en	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): en	Cuadros por segundo en movimiento (2D): 29
+W/StradaI18n( 1984): en	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): en	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): en	OpenTopoMap
+W/StradaI18n( 1984): en	OpenStreetMap
+W/StradaI18n( 1984): en	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): en	Location permission: yes
+W/StradaI18n( 1984): en	Head unit GPS: on · network location: off
+W/StradaI18n( 1984): en	Last signal: 0 s ago
+W/StradaI18n( 1984): en	Searching for 11 min
+W/StradaI18n( 1984): en	Satellites: the GPS hasn't reported any
+W/StradaI18n( 1984): en	Position: 4.65330, -74.08360
+W/StradaI18n( 1984): en	Offline map: none
+W/StradaI18n( 1984): en	Provider: OSM France
+W/StradaI18n( 1984): en	Live traffic: inactive
+W/StradaI18n( 1984): en	Tiles downloaded: 16 · cached: 16
+W/StradaI18n( 1984): en	Errors in a row: 0
+W/StradaI18n( 1984): en	Last error: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): en	Sources tried:
+W/StradaI18n( 1984): en	OSM Germany
+W/StradaI18n( 1984): en	incompatible encryption
+W/StradaI18n( 1984): en	• OSM Germany: incompatible encryption
+W/StradaI18n( 1984): en	OSM France
+W/StradaI18n( 1984): en	• OSM France: OK
+W/StradaI18n( 1984): en	OSM Humanitarian
+W/StradaI18n( 1984): en	not tried
+W/StradaI18n( 1984): en	• OSM Humanitarian: not tried
+W/StradaI18n( 1984): en	• OpenTopoMap: not tried
+W/StradaI18n( 1984): en	Esri dark gray
+W/StradaI18n( 1984): en	• Esri dark gray: not tried
+W/StradaI18n( 1984): en	• OpenStreetMap: not tried
+W/StradaI18n( 1984): en	TLS ready (TLSv1.2), 118 roots
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5306): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5324): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): en	2.58.0-prueba
+W/StradaI18n( 1984): en	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5340): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5358): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): pt	mph
+W/StradaI18n( 1984): pt	Android Auto
+W/StradaI18n( 1984): pt	CarPlay
+W/StradaI18n( 1984): pt	Bluetooth
+I/AndroidRuntime( 5381): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): pt	StradaOS
+W/StradaI18n( 1984): pt	Português
+W/StradaI18n( 1984): pt	Nenhum
+W/StradaI18n( 1984): pt	— / Bluetooth
+W/StradaI18n( 1984): pt	Canción de prueba — StradaOS
+W/StradaI18n( 1984): pt	Carátula de internet: apagada
+W/StradaI18n( 1984): pt	68/215 s · canción nueva
+W/StradaI18n( 1984): pt	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): pt	Cancion de prueba
+W/StradaI18n( 1984): pt	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): pt	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): pt	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): pt	com.stradaos.launcher.debug
+W/StradaI18n( 1984): pt	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): pt	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): pt	Al encender: vuelta al inicio
+W/StradaI18n( 1984): pt	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5440): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5458): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): pt	Zoom: 17
+W/StradaI18n( 1984): pt	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): pt	Calles que cruzan: —
+W/StradaI18n( 1984): pt	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): pt	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): pt	Cuadros por segundo en movimiento (2D): 26
+W/StradaI18n( 1984): pt	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): pt	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): pt	OpenTopoMap
+W/StradaI18n( 1984): pt	OpenStreetMap
+W/StradaI18n( 1984): pt	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): pt	Permissão de localização: sim
+W/StradaI18n( 1984): pt	GPS do aparelho: ligado · localização por rede: desligada
+W/StradaI18n( 1984): pt	Último sinal: há 0 s
+W/StradaI18n( 1984): pt	Procurando há 12 min
+W/StradaI18n( 1984): pt	Satélites: o GPS não informou nenhum
+W/StradaI18n( 1984): pt	Posição: 4.65330, -74.08360
+W/StradaI18n( 1984): pt	Mapa offline: nenhum
+W/StradaI18n( 1984): pt	Provedor: OSM França
+W/StradaI18n( 1984): pt	Trânsito ao vivo: inativo
+W/StradaI18n( 1984): pt	Blocos baixados: 16 · em cache: 16
+W/StradaI18n( 1984): pt	Erros seguidos: 0
+W/StradaI18n( 1984): pt	Último erro: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): pt	Fontes testadas:
+W/StradaI18n( 1984): pt	OSM Alemanha
+W/StradaI18n( 1984): pt	criptografia incompatível
+W/StradaI18n( 1984): pt	• OSM Alemanha: criptografia incompatível
+W/StradaI18n( 1984): pt	OSM França
+W/StradaI18n( 1984): pt	• OSM França: OK
+W/StradaI18n( 1984): pt	OSM Humanitário
+W/StradaI18n( 1984): pt	não testada
+W/StradaI18n( 1984): pt	• OSM Humanitário: não testada
+W/StradaI18n( 1984): pt	• OpenTopoMap: não testada
+W/StradaI18n( 1984): pt	Esri cinza escuro
+W/StradaI18n( 1984): pt	• Esri cinza escuro: não testada
+W/StradaI18n( 1984): pt	• OpenStreetMap: não testada
+W/StradaI18n( 1984): pt	TLS pronto (TLSv1.2), 118 raízes
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5474): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5492): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): pt	2.58.0-prueba
+W/StradaI18n( 1984): pt	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5508): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5526): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): it	mph
+W/StradaI18n( 1984): it	Android Auto
+W/StradaI18n( 1984): it	CarPlay
+W/StradaI18n( 1984): it	Bluetooth
+I/AndroidRuntime( 5549): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): it	StradaOS
+W/StradaI18n( 1984): it	Italiano
+W/StradaI18n( 1984): it	Nessuna
+W/StradaI18n( 1984): it	Reale
+I/AndroidRuntime( 5571): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5593): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): it	— / Bluetooth
+W/StradaI18n( 1984): it	Canción de prueba — StradaOS
+W/StradaI18n( 1984): it	Carátula de internet: apagada
+W/StradaI18n( 1984): it	68/215 s · canción nueva
+W/StradaI18n( 1984): it	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): it	Cancion de prueba
+W/StradaI18n( 1984): it	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): it	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): it	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): it	com.stradaos.launcher.debug
+W/StradaI18n( 1984): it	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): it	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): it	Al encender: vuelta al inicio
+W/StradaI18n( 1984): it	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5609): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5627): NOTE: attach of thread 'Binder_1' failed
+W/StradaI18n( 1984): it	Zoom: 17
+W/StradaI18n( 1984): it	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): it	Calles que cruzan: —
+W/StradaI18n( 1984): it	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): it	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): it	Cuadros por segundo en movimiento (2D): 27
+W/StradaI18n( 1984): it	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): it	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): it	• OSM Francia: OK
+W/StradaI18n( 1984): it	OpenTopoMap
+W/StradaI18n( 1984): it	OpenStreetMap
+W/StradaI18n( 1984): it	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): it	Permesso di posizione: sì
+W/StradaI18n( 1984): it	GPS del dispositivo: acceso · posizione da rete: spenta
+W/StradaI18n( 1984): it	Ultimo segnale: 0 s fa
+W/StradaI18n( 1984): it	In ricerca da 13 min
+W/StradaI18n( 1984): it	Satelliti: il GPS non ne ha segnalato nessuno
+W/StradaI18n( 1984): it	Posizione: 4.65330, -74.08360
+W/StradaI18n( 1984): it	Mappa offline: nessuno
+W/StradaI18n( 1984): it	Fornitore: OSM Francia
+W/StradaI18n( 1984): it	Traffico in tempo reale: inattivo
+W/StradaI18n( 1984): it	Tessere scaricate: 16 · in cache: 16
+W/StradaI18n( 1984): it	Errori consecutivi: 0
+W/StradaI18n( 1984): it	Ultimo errore: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): it	Fonti provate:
+W/StradaI18n( 1984): it	OSM Germania
+W/StradaI18n( 1984): it	crittografia non compatibile
+W/StradaI18n( 1984): it	• OSM Germania: crittografia non compatibile
+W/StradaI18n( 1984): it	OSM Umanitario
+W/StradaI18n( 1984): it	non provata
+W/StradaI18n( 1984): it	• OSM Umanitario: non provata
+W/StradaI18n( 1984): it	• OpenTopoMap: non provata
+W/StradaI18n( 1984): it	Esri grigio scuro
+W/StradaI18n( 1984): it	• Esri grigio scuro: non provata
+W/StradaI18n( 1984): it	• OpenStreetMap: non provata
+W/StradaI18n( 1984): it	TLS pronto (TLSv1.2), 118 radici
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5641): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1984): it	2.58.0-prueba
+W/StradaI18n( 1984): it	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5675): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1984): de	mph
+W/StradaI18n( 1984): de	Android Auto
+W/StradaI18n( 1984): de	CarPlay
+W/StradaI18n( 1984): de	Bluetooth
+I/AndroidRuntime( 5716): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): de	StradaOS
+W/StradaI18n( 1984): de	Deutsch
+W/StradaI18n( 1984): de	Keine
+W/StradaI18n( 1984): de	Tatsächlich
+I/AndroidRuntime( 5738): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 5760): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): de	— / Bluetooth
+W/StradaI18n( 1984): de	Canción de prueba — StradaOS
+W/StradaI18n( 1984): de	Carátula de internet: apagada
+W/StradaI18n( 1984): de	68/215 s · canción nueva
+W/StradaI18n( 1984): de	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): de	Cancion de prueba
+W/StradaI18n( 1984): de	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): de	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): de	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): de	com.stradaos.launcher.debug
+W/StradaI18n( 1984): de	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): de	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): de	Al encender: vuelta al inicio
+W/StradaI18n( 1984): de	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5776): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5794): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): de	Zoom: 17
+W/StradaI18n( 1984): de	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): de	Calles que cruzan: —
+W/StradaI18n( 1984): de	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): de	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): de	Cuadros por segundo en movimiento (2D): 24
+W/StradaI18n( 1984): de	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): de	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): de	OpenTopoMap
+W/StradaI18n( 1984): de	OpenStreetMap
+W/StradaI18n( 1984): de	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): de	Standortberechtigung: ja
+W/StradaI18n( 1984): de	GPS des Geräts: an · Netzwerkortung: aus
+W/StradaI18n( 1984): de	Letztes Signal: vor 0 s
+W/StradaI18n( 1984): de	Suche seit 13 min
+W/StradaI18n( 1984): de	Satelliten: das GPS hat noch keine gemeldet
+W/StradaI18n( 1984): de	Position: 4.65330, -74.08360
+W/StradaI18n( 1984): de	Offline-Karte: keine
+W/StradaI18n( 1984): de	Anbieter: OSM Frankreich
+W/StradaI18n( 1984): de	Live-Verkehr: inaktiv
+W/StradaI18n( 1984): de	Heruntergeladene Kacheln: 16 · im Cache: 16
+W/StradaI18n( 1984): de	Fehler in Folge: 0
+W/StradaI18n( 1984): de	Letzter Fehler: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): de	Getestete Quellen:
+W/StradaI18n( 1984): de	OSM Deutschland
+W/StradaI18n( 1984): de	inkompatible Verschlüsselung
+W/StradaI18n( 1984): de	• OSM Deutschland: inkompatible Verschlüsselung
+W/StradaI18n( 1984): de	OSM Frankreich
+W/StradaI18n( 1984): de	• OSM Frankreich: OK
+W/StradaI18n( 1984): de	OSM Humanitär
+W/StradaI18n( 1984): de	nicht getestet
+W/StradaI18n( 1984): de	• OSM Humanitär: nicht getestet
+W/StradaI18n( 1984): de	• OpenTopoMap: nicht getestet
+W/StradaI18n( 1984): de	Esri dunkelgrau
+W/StradaI18n( 1984): de	• Esri dunkelgrau: nicht getestet
+W/StradaI18n( 1984): de	• OpenStreetMap: nicht getestet
+W/StradaI18n( 1984): de	TLS bereit (TLSv1.2), 118 Wurzeln
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5810): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5828): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): de	2.58.0-prueba
+W/StradaI18n( 1984): de	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5844): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5862): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): ms	mph
+W/StradaI18n( 1984): ms	Android Auto
+W/StradaI18n( 1984): ms	CarPlay
+W/StradaI18n( 1984): ms	Bluetooth
+I/AndroidRuntime( 5885): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): ms	StradaOS
+W/StradaI18n( 1984): ms	Melayu
+W/StradaI18n( 1984): ms	Tiada
+W/StradaI18n( 1984): ms	Sebenar
+I/AndroidRuntime( 5929): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): ms	— / Bluetooth
+W/StradaI18n( 1984): ms	Canción de prueba — StradaOS
+W/StradaI18n( 1984): ms	Carátula de internet: apagada
+W/StradaI18n( 1984): ms	68/215 s · canción nueva
+W/StradaI18n( 1984): ms	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): ms	Cancion de prueba
+W/StradaI18n( 1984): ms	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): ms	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): ms	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): ms	com.stradaos.launcher.debug
+W/StradaI18n( 1984): ms	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): ms	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): ms	Al encender: vuelta al inicio
+W/StradaI18n( 1984): ms	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5945): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1984): ms	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): ms	Calles que cruzan: —
+W/StradaI18n( 1984): ms	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): ms	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): ms	Cuadros por segundo en movimiento (2D): 27
+W/StradaI18n( 1984): ms	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): ms	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): ms	OpenTopoMap
+W/StradaI18n( 1984): ms	OpenStreetMap
+W/StradaI18n( 1984): ms	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): ms	Kebenaran lokasi: ya
+W/StradaI18n( 1984): ms	GPS unit: hidup · lokasi rangkaian: mati
+W/StradaI18n( 1984): ms	Isyarat terakhir: 0 s lalu
+W/StradaI18n( 1984): ms	Mencari sejak 14 min
+W/StradaI18n( 1984): ms	Satelit: GPS belum melaporkan sebarang satelit
+W/StradaI18n( 1984): ms	Kedudukan: 4.65330, -74.08360
+W/StradaI18n( 1984): ms	Peta luar talian: tiada
+W/StradaI18n( 1984): ms	Pembekal: OSM Perancis
+W/StradaI18n( 1984): ms	Trafik langsung: tidak aktif
+W/StradaI18n( 1984): ms	Jubin dimuat turun: 16 · dalam cache: 16
+W/StradaI18n( 1984): ms	Ralat berturut-turut: 0
+W/StradaI18n( 1984): ms	Ralat terakhir: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): ms	Sumber dicuba:
+W/StradaI18n( 1984): ms	OSM Jerman
+W/StradaI18n( 1984): ms	enkripsi tidak serasi
+W/StradaI18n( 1984): ms	• OSM Jerman: enkripsi tidak serasi
+W/StradaI18n( 1984): ms	OSM Perancis
+W/StradaI18n( 1984): ms	• OSM Perancis: OK
+W/StradaI18n( 1984): ms	OSM Kemanusiaan
+W/StradaI18n( 1984): ms	belum dicuba
+W/StradaI18n( 1984): ms	• OSM Kemanusiaan: belum dicuba
+W/StradaI18n( 1984): ms	• OpenTopoMap: belum dicuba
+W/StradaI18n( 1984): ms	Esri kelabu gelap
+W/StradaI18n( 1984): ms	• Esri kelabu gelap: belum dicuba
+W/StradaI18n( 1984): ms	• OpenStreetMap: belum dicuba
+W/StradaI18n( 1984): ms	TLS sedia (TLSv1.2), 118 akar
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 5979): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1984): ms	2.58.0-prueba
+W/StradaI18n( 1984): ms	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6011): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6029): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): ar	mph
+W/StradaI18n( 1984): ar	Android Auto
+W/StradaI18n( 1984): ar	CarPlay
+W/StradaI18n( 1984): ar	Bluetooth
+I/AndroidRuntime( 6052): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): ar	StradaOS
+I/AndroidRuntime( 6074): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): ar	— / Bluetooth
+W/StradaI18n( 1984): ar	Canción de prueba — StradaOS
+W/StradaI18n( 1984): ar	Carátula de internet: apagada
+W/StradaI18n( 1984): ar	68/215 s · canción nueva
+W/StradaI18n( 1984): ar	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): ar	Cancion de prueba
+W/StradaI18n( 1984): ar	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): ar	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): ar	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): ar	com.stradaos.launcher.debug
+W/StradaI18n( 1984): ar	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): ar	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): ar	Al encender: vuelta al inicio
+W/StradaI18n( 1984): ar	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6112): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6130): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): ar	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): ar	Calles que cruzan: —
+W/StradaI18n( 1984): ar	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): ar	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): ar	Cuadros por segundo en movimiento (2D): 28
+W/StradaI18n( 1984): ar	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): ar	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): ar	OpenTopoMap
+W/StradaI18n( 1984): ar	OpenStreetMap
+W/StradaI18n( 1984): ar	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): ar	آخر خطأ: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): ar	• OpenTopoMap: لم يُجرَّب
+W/StradaI18n( 1984): ar	Esri رمادي داكن
+W/StradaI18n( 1984): ar	• Esri رمادي داكن: لم يُجرَّب
+W/StradaI18n( 1984): ar	• OpenStreetMap: لم يُجرَّب
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6146): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6164): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): ar	2.58.0-prueba
+W/StradaI18n( 1984): ar	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6180): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6198): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): tr	mph
+W/StradaI18n( 1984): tr	Android Auto
+W/StradaI18n( 1984): tr	CarPlay
+W/StradaI18n( 1984): tr	Bluetooth
+I/AndroidRuntime( 6221): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): tr	StradaOS
+W/StradaI18n( 1984): tr	Hiçbiri
+I/AndroidRuntime( 6243): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6265): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): tr	— / Bluetooth
+W/StradaI18n( 1984): tr	Canción de prueba — StradaOS
+W/StradaI18n( 1984): tr	Carátula de internet: apagada
+W/StradaI18n( 1984): tr	68/215 s · canción nueva
+W/StradaI18n( 1984): tr	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): tr	Cancion de prueba
+W/StradaI18n( 1984): tr	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): tr	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): tr	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): tr	com.stradaos.launcher.debug
+W/StradaI18n( 1984): tr	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): tr	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): tr	Al encender: vuelta al inicio
+W/StradaI18n( 1984): tr	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6299): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): tr	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): tr	Calles que cruzan: —
+W/StradaI18n( 1984): tr	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): tr	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): tr	Cuadros por segundo en movimiento (2D): 30
+W/StradaI18n( 1984): tr	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): tr	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): tr	OpenTopoMap
+W/StradaI18n( 1984): tr	OpenStreetMap
+W/StradaI18n( 1984): tr	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): tr	Konum izni: evet
+W/StradaI18n( 1984): tr	Cihaz GPS'i: açık · ağ konumu: kapalı
+W/StradaI18n( 1984): tr	Son sinyal: 0 sn önce
+W/StradaI18n( 1984): tr	15 dk'dır arıyor
+W/StradaI18n( 1984): tr	Uydular: GPS henüz hiçbirini bildirmedi
+W/StradaI18n( 1984): tr	Konum: 4.65330, -74.08360
+W/StradaI18n( 1984): tr	Yakınlaştırma: 17
+W/StradaI18n( 1984): tr	Çevrimdışı harita: hiçbiri
+W/StradaI18n( 1984): tr	Sağlayıcı: OSM Fransa
+W/StradaI18n( 1984): tr	Canlı trafik: etkin değil
+W/StradaI18n( 1984): tr	İndirilen döşemeler: 16 · önbellekte: 16
+W/StradaI18n( 1984): tr	Üst üste hatalar: 0
+W/StradaI18n( 1984): tr	Son hata: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): tr	Denenen kaynaklar:
+W/StradaI18n( 1984): tr	OSM Almanya
+W/StradaI18n( 1984): tr	şifreleme desteklenmiyor
+W/StradaI18n( 1984): tr	• OSM Almanya: şifreleme desteklenmiyor
+W/StradaI18n( 1984): tr	OSM Fransa
+W/StradaI18n( 1984): tr	• OSM Fransa: OK
+W/StradaI18n( 1984): tr	OSM İnsani
+W/StradaI18n( 1984): tr	denenmedi
+W/StradaI18n( 1984): tr	• OSM İnsani: denenmedi
+W/StradaI18n( 1984): tr	• OpenTopoMap: denenmedi
+W/StradaI18n( 1984): tr	Esri koyu gri
+W/StradaI18n( 1984): tr	• Esri koyu gri: denenmedi
+W/StradaI18n( 1984): tr	• OpenStreetMap: denenmedi
+W/StradaI18n( 1984): tr	TLS hazır (TLSv1.2), 118 kök
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6315): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1984): tr	2.58.0-prueba
+W/StradaI18n( 1984): tr	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6349): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6367): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): fr	mph
+W/StradaI18n( 1984): fr	Android Auto
+W/StradaI18n( 1984): fr	CarPlay
+W/StradaI18n( 1984): fr	Bluetooth
+W/StradaI18n( 1984): fr	StradaOS
+W/StradaI18n( 1984): fr	Français
+W/StradaI18n( 1984): fr	Aucune
+W/StradaI18n( 1984): fr	Réel
+I/AndroidRuntime( 6412): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): fr	— / Bluetooth
+W/StradaI18n( 1984): fr	Canción de prueba — StradaOS
+W/StradaI18n( 1984): fr	Carátula de internet: apagada
+W/StradaI18n( 1984): fr	68/215 s · canción nueva
+W/StradaI18n( 1984): fr	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): fr	Cancion de prueba
+W/StradaI18n( 1984): fr	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): fr	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): fr	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): fr	com.stradaos.launcher.debug
+W/StradaI18n( 1984): fr	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): fr	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): fr	Al encender: vuelta al inicio
+W/StradaI18n( 1984): fr	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6448): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6466): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): fr	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): fr	Calles que cruzan: —
+W/StradaI18n( 1984): fr	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): fr	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): fr	Cuadros por segundo en movimiento (2D): 31
+W/StradaI18n( 1984): fr	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): fr	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): fr	OpenTopoMap
+W/StradaI18n( 1984): fr	OpenStreetMap
+W/StradaI18n( 1984): fr	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): fr	Autorisation de position : oui
+W/StradaI18n( 1984): fr	GPS de l'appareil : activé · position par le réseau : désactivée
+W/StradaI18n( 1984): fr	Dernier signal : il y a 0 s
+W/StradaI18n( 1984): fr	Recherche depuis 16 min
+W/StradaI18n( 1984): fr	Satellites : le GPS n'en a signalé aucun
+W/StradaI18n( 1984): fr	Position : 4.65330, -74.08360
+W/StradaI18n( 1984): fr	Zoom : 17
+W/StradaI18n( 1984): fr	Carte hors ligne : aucune
+W/StradaI18n( 1984): fr	Fournisseur : OSM France
+W/StradaI18n( 1984): fr	Trafic en direct : inactif
+W/StradaI18n( 1984): fr	Tuiles téléchargées : 16 · en cache : 16
+W/StradaI18n( 1984): fr	Erreurs consécutives : 0
+W/StradaI18n( 1984): fr	Dernière erreur : [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): fr	Sources testées :
+W/StradaI18n( 1984): fr	OSM Allemagne
+W/StradaI18n( 1984): fr	OSM Allemagne 
+W/StradaI18n( 1984): fr	chiffrement non compatible
+W/StradaI18n( 1984): fr	OSM France
+W/StradaI18n( 1984): fr	OSM France 
+W/StradaI18n( 1984): fr	OSM Humanitaire
+W/StradaI18n( 1984): fr	OSM Humanitaire 
+W/StradaI18n( 1984): fr	non testée
+W/StradaI18n( 1984): fr	OpenTopoMap 
+W/StradaI18n( 1984): fr	Esri gris foncé
+W/StradaI18n( 1984): fr	Esri gris foncé 
+W/StradaI18n( 1984): fr	OpenStreetMap 
+W/StradaI18n( 1984): fr	TLS prêt (TLSv1.2), 118 racines
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6482): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6500): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): fr	2.58.0-prueba
+W/StradaI18n( 1984): fr	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6516): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6534): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): zh	mph
+W/StradaI18n( 1984): zh	Android Auto
+W/StradaI18n( 1984): zh	CarPlay
+W/StradaI18n( 1984): zh	Bluetooth
+I/AndroidRuntime( 6557): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): zh	StradaOS
+I/AndroidRuntime( 6579): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6601): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): zh	— / Bluetooth
+W/StradaI18n( 1984): zh	Canción de prueba — StradaOS
+W/StradaI18n( 1984): zh	Carátula de internet: apagada
+W/StradaI18n( 1984): zh	68/215 s · canción nueva
+W/StradaI18n( 1984): zh	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): zh	Cancion de prueba
+W/StradaI18n( 1984): zh	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): zh	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): zh	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): zh	com.stradaos.launcher.debug
+W/StradaI18n( 1984): zh	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): zh	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): zh	Al encender: vuelta al inicio
+W/StradaI18n( 1984): zh	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6617): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6635): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): zh	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): zh	Calles que cruzan: —
+W/StradaI18n( 1984): zh	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): zh	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): zh	Cuadros por segundo en movimiento (2D): 24
+W/StradaI18n( 1984): zh	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): zh	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): zh	OpenTopoMap
+W/StradaI18n( 1984): zh	OpenStreetMap
+W/StradaI18n( 1984): zh	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): zh	上次错误：[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): zh	• OpenTopoMap：未尝试
+W/StradaI18n( 1984): zh	• Esri 深灰：未尝试
+W/StradaI18n( 1984): zh	• OpenStreetMap：未尝试
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6651): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1984): zh	2.58.0-prueba
+W/StradaI18n( 1984): zh	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6685): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6703): NOTE: attach of thread 'Binder_1' failed
+W/StradaI18n( 1984): hu	mph
+W/StradaI18n( 1984): hu	Android Auto
+W/StradaI18n( 1984): hu	CarPlay
+W/StradaI18n( 1984): hu	Bluetooth
+I/AndroidRuntime( 6724): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): hu	StradaOS
+W/StradaI18n( 1984): hu	Magyar
+W/StradaI18n( 1984): hu	Nincs
+W/StradaI18n( 1984): hu	Valós
+I/AndroidRuntime( 6746): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6768): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): hu	— / Bluetooth
+W/StradaI18n( 1984): hu	Canción de prueba — StradaOS
+W/StradaI18n( 1984): hu	Carátula de internet: apagada
+W/StradaI18n( 1984): hu	68/215 s · canción nueva
+W/StradaI18n( 1984): hu	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): hu	Cancion de prueba
+W/StradaI18n( 1984): hu	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): hu	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): hu	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): hu	com.stradaos.launcher.debug
+W/StradaI18n( 1984): hu	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): hu	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): hu	Al encender: vuelta al inicio
+W/StradaI18n( 1984): hu	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6784): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6802): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): hu	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): hu	Calles que cruzan: —
+W/StradaI18n( 1984): hu	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): hu	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): hu	Cuadros por segundo en movimiento (2D): 26
+W/StradaI18n( 1984): hu	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): hu	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): hu	OpenTopoMap
+W/StradaI18n( 1984): hu	OpenStreetMap
+W/StradaI18n( 1984): hu	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): hu	Helymeghatározási engedély: igen
+W/StradaI18n( 1984): hu	Fejegység GPS: be · hálózati hely: ki
+W/StradaI18n( 1984): hu	Utolsó jel: 0 mp-e
+W/StradaI18n( 1984): hu	17 perce keres
+W/StradaI18n( 1984): hu	Műholdak: a GPS még egyet sem jelzett
+W/StradaI18n( 1984): hu	Pozíció: 4.65330, -74.08360
+W/StradaI18n( 1984): hu	Nagyítás: 17
+W/StradaI18n( 1984): hu	Offline térkép: nincs
+W/StradaI18n( 1984): hu	Szolgáltató: OSM Franciaország
+W/StradaI18n( 1984): hu	Élő forgalom: inaktív
+W/StradaI18n( 1984): hu	Letöltött csempék: 16 · gyorsítótárban: 16
+W/StradaI18n( 1984): hu	Egymás utáni hibák: 0
+W/StradaI18n( 1984): hu	Utolsó hiba: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): hu	Kipróbált források:
+W/StradaI18n( 1984): hu	OSM Németország
+W/StradaI18n( 1984): hu	nem kompatibilis titkosítás
+W/StradaI18n( 1984): hu	• OSM Németország: nem kompatibilis titkosítás
+W/StradaI18n( 1984): hu	OSM Franciaország
+W/StradaI18n( 1984): hu	• OSM Franciaország: OK
+W/StradaI18n( 1984): hu	OSM Humanitárius
+W/StradaI18n( 1984): hu	nem kipróbált
+W/StradaI18n( 1984): hu	• OSM Humanitárius: nem kipróbált
+W/StradaI18n( 1984): hu	• OpenTopoMap: nem kipróbált
+W/StradaI18n( 1984): hu	Esri sötétszürke
+W/StradaI18n( 1984): hu	• Esri sötétszürke: nem kipróbált
+W/StradaI18n( 1984): hu	• OpenStreetMap: nem kipróbált
+W/StradaI18n( 1984): hu	TLS kész (TLSv1.2), 118 gyökér
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6818): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6836): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): hu	2.58.0-prueba
+W/StradaI18n( 1984): hu	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6852): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6870): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): pl	mph
+W/StradaI18n( 1984): pl	Android Auto
+W/StradaI18n( 1984): pl	CarPlay
+W/StradaI18n( 1984): pl	Bluetooth
+W/StradaI18n( 1984): pl	StradaOS
+W/StradaI18n( 1984): pl	Polski
+W/StradaI18n( 1984): pl	Brak
+W/StradaI18n( 1984): pl	Rzeczywisty
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+I/AndroidRuntime( 6915): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 6937): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): pl	— / Bluetooth
+W/StradaI18n( 1984): pl	Canción de prueba — StradaOS
+W/StradaI18n( 1984): pl	Carátula de internet: apagada
+W/StradaI18n( 1984): pl	68/215 s · canción nueva
+W/StradaI18n( 1984): pl	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): pl	Cancion de prueba
+W/StradaI18n( 1984): pl	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): pl	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): pl	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): pl	com.stradaos.launcher.debug
+W/StradaI18n( 1984): pl	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): pl	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): pl	Al encender: vuelta al inicio
+W/StradaI18n( 1984): pl	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6953): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6971): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): pl	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): pl	Calles que cruzan: —
+W/StradaI18n( 1984): pl	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): pl	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): pl	Cuadros por segundo en movimiento (2D): 29
+W/StradaI18n( 1984): pl	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): pl	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): pl	OpenTopoMap
+W/StradaI18n( 1984): pl	OpenStreetMap
+W/StradaI18n( 1984): pl	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): pl	Uprawnienie do lokalizacji: tak
+W/StradaI18n( 1984): pl	GPS jednostki głównej: włączone · lokalizacja na podstawie sieci: wyłączone
+W/StradaI18n( 1984): pl	Ostatni sygnał: 0 s temu
+W/StradaI18n( 1984): pl	Wyszukiwanie trwa 18 min
+W/StradaI18n( 1984): pl	Satelity: GPS nie zgłosił jeszcze żadnego
+W/StradaI18n( 1984): pl	Pozycja: 4.65330, -74.08360
+W/StradaI18n( 1984): pl	Powiększenie: 17
+W/StradaI18n( 1984): pl	Mapa offline: brak
+W/StradaI18n( 1984): pl	Dostawca: OSM Francja
+W/StradaI18n( 1984): pl	Ruch na żywo: nieaktywny
+W/StradaI18n( 1984): pl	Pobrane kafelki: 16 · w pamięci podręcznej: 16
+W/StradaI18n( 1984): pl	Kolejne błędy: 0
+W/StradaI18n( 1984): pl	Ostatni błąd: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): pl	Sprawdzone źródła:
+W/StradaI18n( 1984): pl	OSM Niemcy
+W/StradaI18n( 1984): pl	incompatible encryption
+W/StradaI18n( 1984): pl	• OSM Niemcy: incompatible encryption
+W/StradaI18n( 1984): pl	OSM Francja
+W/StradaI18n( 1984): pl	• OSM Francja: OK
+W/StradaI18n( 1984): pl	OSM Humanitarian
+W/StradaI18n( 1984): pl	nie sprawdzono
+W/StradaI18n( 1984): pl	• OSM Humanitarian: nie sprawdzono
+W/StradaI18n( 1984): pl	• OpenTopoMap: nie sprawdzono
+W/StradaI18n( 1984): pl	Esri ciemnoszary
+W/StradaI18n( 1984): pl	• Esri ciemnoszary: nie sprawdzono
+W/StradaI18n( 1984): pl	• OpenStreetMap: nie sprawdzono
+W/StradaI18n( 1984): pl	TLS gotowe (TLSv1.2), 118 certyfikatów głównych
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 6987): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7005): NOTE: attach of thread 'Binder_2' failed
+W/StradaI18n( 1984): pl	2.58.0-prueba
+W/StradaI18n( 1984): pl	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7020): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1984): ru	mph
+W/StradaI18n( 1984): ru	Android Auto
+W/StradaI18n( 1984): ru	CarPlay
+W/StradaI18n( 1984): ru	Bluetooth
+I/AndroidRuntime( 7061): NOTE: attach of thread 'Binder_2' failed
+W/StradaI18n( 1984): ru	StradaOS
+I/AndroidRuntime( 7082): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): ru	— / Bluetooth
+W/StradaI18n( 1984): ru	Canción de prueba — StradaOS
+W/StradaI18n( 1984): ru	Carátula de internet: apagada
+W/StradaI18n( 1984): ru	68/215 s · canción nueva
+W/StradaI18n( 1984): ru	[Cancion de prueba, StradaOS, 00:30 / 03:20]
+W/StradaI18n( 1984): ru	Cancion de prueba
+W/StradaI18n( 1984): ru	com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): ru	  com.zjinnova.zlink: 06:11:04 · status=CONNECTED
+W/StradaI18n( 1984): ru	Pantalla FYT (com.syu.bt): no aplica
+W/StradaI18n( 1984): ru	com.stradaos.launcher.debug
+W/StradaI18n( 1984): ru	Al encender: ▶ a com.android.settings
+W/StradaI18n( 1984): ru	Al encender: ▶ por tecla multimedia (com.android.settings no sonó con la primera)
+W/StradaI18n( 1984): ru	Al encender: vuelta al inicio
+W/StradaI18n( 1984): ru	Android Auto: Cancion de prueba
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7120): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/StradaI18n( 1984): ru	Nombre de la calle: sin consultar todavía · consultas: 0 · se ve: nada
+W/StradaI18n( 1984): ru	Calles que cruzan: —
+W/StradaI18n( 1984): ru	Vista: 2D · teselas en el último cuadro: 16
+W/StradaI18n( 1984): ru	Memoria del mapa: 11 de 40 MB · repetidas: 0
+W/StradaI18n( 1984): ru	Cuadros por segundo en movimiento (2D): 27
+W/StradaI18n( 1984): ru	[OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): ru	error:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure (external/openssl/ssl/s23_clnt.c:741 0x88182925:0x00000000)
+W/StradaI18n( 1984): ru	OpenTopoMap
+W/StradaI18n( 1984): ru	OpenStreetMap
+W/StradaI18n( 1984): ru	Android 4.1.2 (API 16)
+W/StradaI18n( 1984): ru	Последняя ошибка: [OSM Alemania] javax.net.ssl.SSLHandshakeException: javax.net.ssl.SSLProtocolException: SSL handshake aborted: ssl=0xb7c46940: Failure in SSL library, usually a protocol error
+W/StradaI18n( 1984): ru	• OpenTopoMap: не проверялось
+W/StradaI18n( 1984): ru	Esri тёмно-серая
+W/StradaI18n( 1984): ru	• Esri тёмно-серая: не проверялось
+W/StradaI18n( 1984): ru	• OpenStreetMap: не проверялось
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7154): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7172): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 1984): ru	2.58.0-prueba
+W/StradaI18n( 1984): ru	github.com/lordnordic-debug/StradaOS\nstradaos.org
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7188): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7206): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7229): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7251): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7273): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7289): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7307): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7323): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7341): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 7385): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7406): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7429): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7445): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7461): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7478): NOTE: attach of thread 'Binder_3' failed
+E/Trace   ( 7488): error opening trace file: Permission denied (13)
+I/AndroidRuntime( 7505): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7527): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 7548): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7565): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7588): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 7628): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7672): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7715): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 7729): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7762): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 7777): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7792): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7806): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7818): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7833): NOTE: attach of thread 'Binder_3' failed
+E/BinaryDictionaryGetter( 1494): Could not find a dictionary pack
+E/Trace   ( 7858): error opening trace file: Permission denied (13)
+E/ActivityThread( 1494): Failed to find provider info for com.android.inputmethod.latin.dictionarypack
+I/AndroidRuntime( 7847): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7878): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7898): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7915): NOTE: attach of thread 'Binder_3' failed
+E/Trace   ( 7925): error opening trace file: Permission denied (13)
+I/AndroidRuntime( 7942): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7964): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 7986): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8003): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8026): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8048): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8068): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8090): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8169): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8202): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8217): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8246): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8273): NOTE: attach of thread 'Binder_3' failed
+E/BinaryDictionaryGetter( 1494): Could not find a dictionary pack
+E/ActivityThread( 1494): Failed to find provider info for com.android.inputmethod.latin.dictionarypack
+I/AndroidRuntime( 8287): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8326): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8344): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8360): NOTE: attach of thread 'Binder_3' failed
+E/Trace   ( 8370): error opening trace file: Permission denied (13)
+I/AndroidRuntime( 8387): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8409): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8431): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8448): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8471): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8493): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8513): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8556): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8578): NOTE: attach of thread 'Binder_2' failed
+I/AndroidRuntime( 8630): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8646): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8661): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8676): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8690): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8702): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8717): NOTE: attach of thread 'Binder_1' failed
+E/BinaryDictionaryGetter( 1494): Could not find a dictionary pack
+E/ActivityThread( 1494): Failed to find provider info for com.android.inputmethod.latin.dictionarypack
+I/AndroidRuntime( 8728): NOTE: attach of thread 'Binder_3' failed
+E/ActivityThread( 1494): Failed to find provider info for com.android.inputmethod.latin.dictionarypack
+E/BinaryDictionaryGetter( 1494): Could not find a dictionary pack
+I/AndroidRuntime( 8745): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8764): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8784): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8801): NOTE: attach of thread 'Binder_3' failed
+E/Trace   ( 8811): error opening trace file: Permission denied (13)
+E/JavaBinder( 1377): !!! FAILED BINDER TRANSACTION !!!
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8825): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/Trace   ( 8847): error opening trace file: Permission denied (13)
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 8847): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 8847): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.askVideos
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 8847): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupRestore
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 8847): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupSave
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 8847): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.btExport
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 8847): Could not find method android.widget.TextView.setLetterSpacing, referenced from method com.stradaos.launcher.Main.buildArcoConn
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 1267: Landroid/widget/TextView;.setLetterSpacing (F)V
+I/dalvikvm( 8847): Could not find method android.widget.TextView.setLetterSpacing, referenced from method com.stradaos.launcher.Main.buildArcoMaint
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 1267: Landroid/widget/TextView;.setLetterSpacing (F)V
+I/dalvikvm( 8847): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.chooseMapToDownload
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 8847): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.gpsState
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 8847): Could not find method android.view.Window.setStatusBarColor, referenced from method com.stradaos.launcher.Main.immersive
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 1014: Landroid/view/Window;.setStatusBarColor (I)V
+W/dalvikvm( 8847): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+E/dalvikvm( 8847): Could not find class 'com.stradaos.launcher.MediaListener', referenced from method com.stradaos.launcher.Main.notifAccessAdb
+W/dalvikvm( 8847): VFY: unable to resolve const-class 1712 (Lcom/stradaos/launcher/MediaListener;) in Lcom/stradaos/launcher/Main;
+I/dalvikvm( 8847): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.pickMapFile
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+W/dalvikvm( 8847): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 8847): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+W/dalvikvm( 8847): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 8847): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+I/dalvikvm( 8847): Could not find method android.widget.FrameLayout.setElevation, referenced from method com.stradaos.launcher.Main.videoMode
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 1111: Landroid/widget/FrameLayout;.setElevation (F)V
+I/dalvikvm( 8847): Could not find method android.view.ViewPropertyAnimator.setUpdateListener, referenced from method com.stradaos.launcher.Main.winBtnPlace
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 992: Landroid/view/ViewPropertyAnimator;.setUpdateListener (Landroid/animation/ValueAnimator$AnimatorUpdateListener;)Landroid/view/ViewPropertyAnimator;
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+E/dalvikvm( 8847): Could not find class 'com.stradaos.launcher.MapSeen', referenced from method com.stradaos.launcher.Main.winLook
+W/dalvikvm( 8847): VFY: unable to resolve new-instance 1708 (Lcom/stradaos/launcher/MapSeen;) in Lcom/stradaos/launcher/Main;
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 8847): Could not find method com.stradaos.launcher.MapSeen.start, referenced from method com.stradaos.launcher.Main.winLook
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 7309: Lcom/stradaos/launcher/MapSeen;.start (Landroid/os/IBinder;Landroid/os/Handler;)Z
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 8847): Could not find method com.stradaos.launcher.Main.isInMultiWindowMode, referenced from method com.stradaos.launcher.Main.winReady
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 6792: Lcom/stradaos/launcher/Main;.isInMultiWindowMode ()Z
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 8847): VFY: unable to resolve instance field 4567
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 8847): Could not find method com.stradaos.launcher.MapSeen.stop, referenced from method com.stradaos.launcher.Main.onDestroy
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 7310: Lcom/stradaos/launcher/MapSeen;.stop ()V
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 8847): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 8847): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 8847): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 8847): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 8847): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 8847): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 8847): VFY: unable to resolve instance field 4567
+I/dalvikvm( 8847): Could not find method com.stradaos.launcher.Main.isInMultiWindowMode, referenced from method com.stradaos.launcher.Main$266.live
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 6792: Lcom/stradaos/launcher/Main;.isInMultiWindowMode ()Z
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 8847): Could not find method android.os.StatFs.getAvailableBytes, referenced from method com.stradaos.launcher.MapDownload.free
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 785: Landroid/os/StatFs;.getAvailableBytes ()J
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 8847): DexOpt: access denied from Lcom/stradaos/launcher/NotifArt; to field Landroid/app/Notification;.extras
+W/dalvikvm( 8847): VFY: unable to resolve instance field 12
+I/dalvikvm( 8847): Could not find method android.app.Activity.isDestroyed, referenced from method com.stradaos.launcher.Dlg.gone
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 25: Landroid/app/Activity;.isDestroyed ()Z
+I/dalvikvm( 8847): Could not find method android.view.View.getRootWindowInsets, referenced from method com.stradaos.launcher.MapWin.bars
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 920: Landroid/view/View;.getRootWindowInsets ()Landroid/view/WindowInsets;
+I/dalvikvm( 8847): Could not find method android.provider.Settings$Global.getInt, referenced from method com.stradaos.launcher.MapWin.global
+W/dalvikvm( 8847): VFY: unable to resolve static method 794: Landroid/provider/Settings$Global;.getInt (Landroid/content/ContentResolver;Ljava/lang/String;I)I
+I/dalvikvm( 8847): Could not find method android.app.ActivityManager.getAppTaskThumbnailSize, referenced from method com.stradaos.launcher.MapWin.mark
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 47: Landroid/app/ActivityManager;.getAppTaskThumbnailSize ()Landroid/util/Size;
+I/dalvikvm( 8847): Could not find method android.app.ActivityOptions.makeBasic, referenced from method com.stradaos.launcher.MapWin.options
+W/dalvikvm( 8847): VFY: unable to resolve static method 55: Landroid/app/ActivityOptions;.makeBasic ()Landroid/app/ActivityOptions;
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 8847): Could not find method android.speech.tts.TextToSpeech.speak, referenced from method com.stradaos.launcher.Nav.doSpeak
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 812: Landroid/speech/tts/TextToSpeech;.speak (Ljava/lang/CharSequence;ILandroid/os/Bundle;Ljava/lang/String;)I
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 8847): Could not find method android.content.Context.getExternalFilesDirs, referenced from method com.stradaos.launcher.Backup.appDirs
+W/dalvikvm( 8847): VFY: unable to resolve virtual method 141: Landroid/content/Context;.getExternalFilesDirs (Ljava/lang/String;)[Ljava/io/File;
+I/AndroidRuntime( 8904): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8927): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 8944): NOTE: attach of thread 'Binder_3' failed
+I/dalvikvm( 8847): DexOpt: access denied from Lcom/stradaos/launcher/Projection; to field Landroid/app/Notification;.extras
+W/dalvikvm( 8847): VFY: unable to resolve instance field 12
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 8960): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/ActivityThread( 1494): Failed to find provider info for com.android.inputmethod.latin.dictionarypack
+E/BinaryDictionaryGetter( 1494): Could not find a dictionary pack
+I/AndroidRuntime( 8975): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 8992): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9010): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9026): NOTE: attach of thread 'Binder_2' failed
+E/Trace   ( 9035): error opening trace file: Permission denied (13)
+I/AndroidRuntime( 9049): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 9062): NOTE: attach of thread 'Binder_3' failed
+E/Trace   ( 9072): error opening trace file: Permission denied (13)
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 9072): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 9072): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.askVideos
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9072): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupRestore
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9072): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupSave
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9072): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.btExport
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9072): Could not find method android.widget.TextView.setLetterSpacing, referenced from method com.stradaos.launcher.Main.buildArcoConn
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 1267: Landroid/widget/TextView;.setLetterSpacing (F)V
+I/dalvikvm( 9072): Could not find method android.widget.TextView.setLetterSpacing, referenced from method com.stradaos.launcher.Main.buildArcoMaint
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 1267: Landroid/widget/TextView;.setLetterSpacing (F)V
+I/dalvikvm( 9072): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.chooseMapToDownload
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9072): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.gpsState
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9072): Could not find method android.view.Window.setStatusBarColor, referenced from method com.stradaos.launcher.Main.immersive
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 1014: Landroid/view/Window;.setStatusBarColor (I)V
+W/dalvikvm( 9072): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+E/dalvikvm( 9072): Could not find class 'com.stradaos.launcher.MediaListener', referenced from method com.stradaos.launcher.Main.notifAccessAdb
+W/dalvikvm( 9072): VFY: unable to resolve const-class 1712 (Lcom/stradaos/launcher/MediaListener;) in Lcom/stradaos/launcher/Main;
+I/dalvikvm( 9072): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.pickMapFile
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+W/dalvikvm( 9072): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 9072): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+W/dalvikvm( 9072): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 9072): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+I/dalvikvm( 9072): Could not find method android.widget.FrameLayout.setElevation, referenced from method com.stradaos.launcher.Main.videoMode
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 1111: Landroid/widget/FrameLayout;.setElevation (F)V
+I/dalvikvm( 9072): Could not find method android.view.ViewPropertyAnimator.setUpdateListener, referenced from method com.stradaos.launcher.Main.winBtnPlace
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 992: Landroid/view/ViewPropertyAnimator;.setUpdateListener (Landroid/animation/ValueAnimator$AnimatorUpdateListener;)Landroid/view/ViewPropertyAnimator;
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+E/dalvikvm( 9072): Could not find class 'com.stradaos.launcher.MapSeen', referenced from method com.stradaos.launcher.Main.winLook
+W/dalvikvm( 9072): VFY: unable to resolve new-instance 1708 (Lcom/stradaos/launcher/MapSeen;) in Lcom/stradaos/launcher/Main;
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9072): Could not find method com.stradaos.launcher.MapSeen.start, referenced from method com.stradaos.launcher.Main.winLook
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 7309: Lcom/stradaos/launcher/MapSeen;.start (Landroid/os/IBinder;Landroid/os/Handler;)Z
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9072): Could not find method com.stradaos.launcher.Main.isInMultiWindowMode, referenced from method com.stradaos.launcher.Main.winReady
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 6792: Lcom/stradaos/launcher/Main;.isInMultiWindowMode ()Z
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 9072): VFY: unable to resolve instance field 4567
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9072): Could not find method com.stradaos.launcher.MapSeen.stop, referenced from method com.stradaos.launcher.Main.onDestroy
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 7310: Lcom/stradaos/launcher/MapSeen;.stop ()V
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 9072): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 9072): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 9072): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 9072): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 9072): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9072): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 9072): VFY: unable to resolve instance field 4567
+I/dalvikvm( 9072): Could not find method com.stradaos.launcher.Main.isInMultiWindowMode, referenced from method com.stradaos.launcher.Main$266.live
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 6792: Lcom/stradaos/launcher/Main;.isInMultiWindowMode ()Z
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 9072): Could not find method android.os.StatFs.getAvailableBytes, referenced from method com.stradaos.launcher.MapDownload.free
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 785: Landroid/os/StatFs;.getAvailableBytes ()J
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 9072): DexOpt: access denied from Lcom/stradaos/launcher/NotifArt; to field Landroid/app/Notification;.extras
+W/dalvikvm( 9072): VFY: unable to resolve instance field 12
+I/dalvikvm( 9072): Could not find method android.app.Activity.isDestroyed, referenced from method com.stradaos.launcher.Dlg.gone
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 25: Landroid/app/Activity;.isDestroyed ()Z
+I/dalvikvm( 9072): Could not find method android.view.View.getRootWindowInsets, referenced from method com.stradaos.launcher.MapWin.bars
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 920: Landroid/view/View;.getRootWindowInsets ()Landroid/view/WindowInsets;
+I/dalvikvm( 9072): Could not find method android.provider.Settings$Global.getInt, referenced from method com.stradaos.launcher.MapWin.global
+W/dalvikvm( 9072): VFY: unable to resolve static method 794: Landroid/provider/Settings$Global;.getInt (Landroid/content/ContentResolver;Ljava/lang/String;I)I
+I/dalvikvm( 9072): Could not find method android.app.ActivityManager.getAppTaskThumbnailSize, referenced from method com.stradaos.launcher.MapWin.mark
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 47: Landroid/app/ActivityManager;.getAppTaskThumbnailSize ()Landroid/util/Size;
+I/dalvikvm( 9072): Could not find method android.app.ActivityOptions.makeBasic, referenced from method com.stradaos.launcher.MapWin.options
+W/dalvikvm( 9072): VFY: unable to resolve static method 55: Landroid/app/ActivityOptions;.makeBasic ()Landroid/app/ActivityOptions;
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 9072): Could not find method android.speech.tts.TextToSpeech.speak, referenced from method com.stradaos.launcher.Nav.doSpeak
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 812: Landroid/speech/tts/TextToSpeech;.speak (Ljava/lang/CharSequence;ILandroid/os/Bundle;Ljava/lang/String;)I
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 9072): Could not find method android.content.Context.getExternalFilesDirs, referenced from method com.stradaos.launcher.Backup.appDirs
+W/dalvikvm( 9072): VFY: unable to resolve virtual method 141: Landroid/content/Context;.getExternalFilesDirs (Ljava/lang/String;)[Ljava/io/File;
+I/AndroidRuntime( 9099): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9111): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9125): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9150): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9164): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9178): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9203): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9218): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9232): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9257): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9271): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9285): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9324): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9339): NOTE: attach of thread 'Binder_1' failed
+I/AndroidRuntime( 9359): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9379): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9401): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9450): NOTE: attach of thread 'Binder_3' failed
+E/Trace   ( 9460): error opening trace file: Permission denied (13)
+I/AndroidRuntime( 9484): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9506): NOTE: attach of thread 'Binder_3' failed
+I/dalvikvm( 9072): DexOpt: access denied from Lcom/stradaos/launcher/Projection; to field Landroid/app/Notification;.extras
+W/dalvikvm( 9072): VFY: unable to resolve instance field 12
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 9546): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/BinaryDictionaryGetter( 1494): Could not find a dictionary pack
+E/ActivityThread( 1494): Failed to find provider info for com.android.inputmethod.latin.dictionarypack
+I/AndroidRuntime( 9562): NOTE: attach of thread 'Binder_3' failed
+E/BinaryDictionaryGetter( 1494): Could not find a dictionary pack
+E/ActivityThread( 1494): Failed to find provider info for com.android.inputmethod.latin.dictionarypack
+I/AndroidRuntime( 9579): NOTE: attach of thread 'Binder_3' failed
+E/InputDispatcher( 1377): channel '96dc5748 com.stradaos.launcher.debug/com.stradaos.launcher.Main (server)' ~ Channel is unrecoverably broken and will be disposed!
+E/JavaBinder( 1377): !!! FAILED BINDER TRANSACTION !!!
+I/AndroidRuntime( 9595): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 9607): NOTE: attach of thread 'Binder_3' failed
+E/Trace   ( 9618): error opening trace file: Permission denied (13)
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 9618): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 9618): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.askVideos
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9618): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupRestore
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9618): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.backupSave
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9618): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.btExport
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9618): Could not find method android.widget.TextView.setLetterSpacing, referenced from method com.stradaos.launcher.Main.buildArcoConn
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 1267: Landroid/widget/TextView;.setLetterSpacing (F)V
+I/dalvikvm( 9618): Could not find method android.widget.TextView.setLetterSpacing, referenced from method com.stradaos.launcher.Main.buildArcoMaint
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 1267: Landroid/widget/TextView;.setLetterSpacing (F)V
+I/dalvikvm( 9618): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.chooseMapToDownload
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9618): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.gpsState
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+I/dalvikvm( 9618): Could not find method android.view.Window.setStatusBarColor, referenced from method com.stradaos.launcher.Main.immersive
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 1014: Landroid/view/Window;.setStatusBarColor (I)V
+W/dalvikvm( 9618): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+E/dalvikvm( 9618): Could not find class 'com.stradaos.launcher.MediaListener', referenced from method com.stradaos.launcher.Main.notifAccessAdb
+W/dalvikvm( 9618): VFY: unable to resolve const-class 1712 (Lcom/stradaos/launcher/MediaListener;) in Lcom/stradaos/launcher/Main;
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 9618): Could not find method com.stradaos.launcher.Main.checkSelfPermission, referenced from method com.stradaos.launcher.Main.pickMapFile
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 6559: Lcom/stradaos/launcher/Main;.checkSelfPermission (Ljava/lang/String;)I
+W/dalvikvm( 9618): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 9618): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+W/dalvikvm( 9618): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 9618): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+I/dalvikvm( 9618): Could not find method android.widget.FrameLayout.setElevation, referenced from method com.stradaos.launcher.Main.videoMode
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 1111: Landroid/widget/FrameLayout;.setElevation (F)V
+I/dalvikvm( 9618): Could not find method android.view.ViewPropertyAnimator.setUpdateListener, referenced from method com.stradaos.launcher.Main.winBtnPlace
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 992: Landroid/view/ViewPropertyAnimator;.setUpdateListener (Landroid/animation/ValueAnimator$AnimatorUpdateListener;)Landroid/view/ViewPropertyAnimator;
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+E/dalvikvm( 9618): Could not find class 'com.stradaos.launcher.MapSeen', referenced from method com.stradaos.launcher.Main.winLook
+W/dalvikvm( 9618): VFY: unable to resolve new-instance 1708 (Lcom/stradaos/launcher/MapSeen;) in Lcom/stradaos/launcher/Main;
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9618): Could not find method com.stradaos.launcher.MapSeen.start, referenced from method com.stradaos.launcher.Main.winLook
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 7309: Lcom/stradaos/launcher/MapSeen;.start (Landroid/os/IBinder;Landroid/os/Handler;)Z
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9618): Could not find method com.stradaos.launcher.Main.isInMultiWindowMode, referenced from method com.stradaos.launcher.Main.winReady
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 6792: Lcom/stradaos/launcher/Main;.isInMultiWindowMode ()Z
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 9618): VFY: unable to resolve instance field 4567
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+I/dalvikvm( 9618): Could not find method com.stradaos.launcher.MapSeen.stop, referenced from method com.stradaos.launcher.Main.onDestroy
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 7310: Lcom/stradaos/launcher/MapSeen;.stop ()V
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 9618): Unable to resolve superclass of Lcom/stradaos/launcher/MediaListener; (226)
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MediaListener;' failed
+W/dalvikvm( 9618): VFY: unable to resolve static field 4594 (connected) in Lcom/stradaos/launcher/MediaListener;
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 9618): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+W/dalvikvm( 9618): VFY: unable to find class referenced in signature (Lcom/stradaos/launcher/MapSeen;)
+I/dalvikvm( 9618): Failed resolving Lcom/stradaos/launcher/MapSeen; interface 2216 'Ljava/util/function/Consumer;'
+W/dalvikvm( 9618): Link of class 'Lcom/stradaos/launcher/MapSeen;' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/dalvikvm( 9618): VFY: unable to resolve instance field 4567
+I/dalvikvm( 9618): Could not find method com.stradaos.launcher.Main.isInMultiWindowMode, referenced from method com.stradaos.launcher.Main$266.live
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 6792: Lcom/stradaos/launcher/Main;.isInMultiWindowMode ()Z
+I/dalvikvm( 9618): Could not find method android.os.StatFs.getAvailableBytes, referenced from method com.stradaos.launcher.MapDownload.free
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 785: Landroid/os/StatFs;.getAvailableBytes ()J
+I/dalvikvm( 9618): DexOpt: access denied from Lcom/stradaos/launcher/NotifArt; to field Landroid/app/Notification;.extras
+W/dalvikvm( 9618): VFY: unable to resolve instance field 12
+I/dalvikvm( 9618): Could not find method android.app.Activity.isDestroyed, referenced from method com.stradaos.launcher.Dlg.gone
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 25: Landroid/app/Activity;.isDestroyed ()Z
+I/dalvikvm( 9618): Could not find method android.view.View.getRootWindowInsets, referenced from method com.stradaos.launcher.MapWin.bars
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 920: Landroid/view/View;.getRootWindowInsets ()Landroid/view/WindowInsets;
+I/dalvikvm( 9618): Could not find method android.provider.Settings$Global.getInt, referenced from method com.stradaos.launcher.MapWin.global
+W/dalvikvm( 9618): VFY: unable to resolve static method 794: Landroid/provider/Settings$Global;.getInt (Landroid/content/ContentResolver;Ljava/lang/String;I)I
+I/dalvikvm( 9618): Could not find method android.app.ActivityManager.getAppTaskThumbnailSize, referenced from method com.stradaos.launcher.MapWin.mark
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 47: Landroid/app/ActivityManager;.getAppTaskThumbnailSize ()Landroid/util/Size;
+I/dalvikvm( 9618): Could not find method android.app.ActivityOptions.makeBasic, referenced from method com.stradaos.launcher.MapWin.options
+W/dalvikvm( 9618): VFY: unable to resolve static method 55: Landroid/app/ActivityOptions;.makeBasic ()Landroid/app/ActivityOptions;
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 9618): Could not find method android.speech.tts.TextToSpeech.speak, referenced from method com.stradaos.launcher.Nav.doSpeak
+E/SurfaceFlinger( 1146): GL error 0x0502
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 812: Landroid/speech/tts/TextToSpeech;.speak (Ljava/lang/CharSequence;ILandroid/os/Bundle;Ljava/lang/String;)I
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/dalvikvm( 9618): Could not find method android.content.Context.getExternalFilesDirs, referenced from method com.stradaos.launcher.Backup.appDirs
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 141: Landroid/content/Context;.getExternalFilesDirs (Ljava/lang/String;)[Ljava/io/File;
+I/AndroidRuntime( 9648): NOTE: attach of thread 'Binder_3' failed
+I/dalvikvm( 9618): Could not find method android.graphics.Bitmap.setHasMipMap, referenced from method com.stradaos.launcher.Halo$Thumb.icon
+W/dalvikvm( 9618): VFY: unable to resolve virtual method 302: Landroid/graphics/Bitmap;.setHasMipMap (Z)V
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/ThrottleService( 1377): problem during onPollAlarm: java.lang.IllegalStateException: problem parsing stats: java.io.FileNotFoundException: /proc/net/xt_qtaguid/iface_stat_all: open failed: ENOENT (No such file or directory)
+I/AndroidRuntime( 9671): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9698): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9721): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9748): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9771): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9794): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9817): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+I/AndroidRuntime( 9840): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 9618): ja	mph
+W/StradaI18n( 9618): ja	Android Auto
+W/StradaI18n( 9618): ja	CarPlay
+W/StradaI18n( 9618): ja	Bluetooth
+I/AndroidRuntime( 9863): NOTE: attach of thread 'Binder_3' failed
+W/StradaI18n( 9618): ja	StradaOS
+W/StradaI18n( 9618): ja	Andres
+I/AndroidRuntime( 9879): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9897): NOTE: attach of thread 'Binder_3' failed
+I/AndroidRuntime( 9922): NOTE: attach of thread 'Binder_3' failed
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
+E/SurfaceFlinger( 1146): GL error 0x0502
