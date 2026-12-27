@@ -37,7 +37,7 @@ jobs:
       fail-fast: false
       matrix:
         include: >-
-          ${{ fromJSON('[{"api": 29, "arch": "x86", "script": "wifi-play", "part": 1}, {"api": 34, "arch": "x86_64", "script": "wifi-play", "part": 1}, {"api": 35, "arch": "x86_64", "script": "wifi-play", "part": 1}]') }}
+          ${{ fromJSON('[{"api": 29, "arch": "x86", "script": "wifi-play", "part": 1}, {"api": 34, "arch": "x86_64", "script": "wifi-play", "part": 1}, {"api": 34, "arch": "x86_64", "script": "wifi-play", "part": 2}, {"api": 34, "arch": "x86_64", "script": "wifi-play", "part": 3}, {"api": 35, "arch": "x86_64", "script": "wifi-play", "part": 1}]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
