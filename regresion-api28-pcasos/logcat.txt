@@ -1,0 +1,31 @@
+F/libc    ( 1666): Fatal signal 6 (SIGABRT), code -6 (SI_TKILL) in tid 1672 (Binder:1666_2), pid 1666 (surfaceflinger)
+F/DEBUG   ( 1832): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1832): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:9/PSR1.180720.012/4923214:userdebug/test-keys'
+F/DEBUG   ( 1832): Revision: '0'
+F/DEBUG   ( 1832): ABI: 'x86'
+F/DEBUG   ( 1832): pid: 1666, tid: 1672, name: Binder:1666_2  >>> /system/bin/surfaceflinger <<<
+F/DEBUG   ( 1832): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1832): Abort message: 'Status.cpp:149] Failed HIDL return status not checked: Status(EX_TRANSACTION_FAILED): 'DEAD_OBJECT: ''
+F/DEBUG   ( 1832):     eax 00000000  ebx 00000682  ecx 00000688  edx 00000006
+F/DEBUG   ( 1832):     edi 00000682  esi f28b7048
+F/DEBUG   ( 1832):     ebp f19ff1a8  esp f19ff128  eip f3a85b59
+F/DEBUG   ( 1832): 
+F/DEBUG   ( 1832): backtrace:
+F/DEBUG   ( 1832):     #00 pc 00000b59  [vdso:f3a85000] (__kernel_vsyscall+9)
+F/DEBUG   ( 1832):     #01 pc 0001fdf8  /system/lib/libc.so (syscall+40)
+F/DEBUG   ( 1832):     #02 pc 00022ed3  /system/lib/libc.so (abort+115)
+F/DEBUG   ( 1832):     #03 pc 00006f85  /system/lib/libbase.so (android::base::DefaultAborter(char const*)+37)
+F/DEBUG   ( 1832):     #04 pc 00008433  /system/lib/libbase.so (_ZNSt3__110__function6__funcIPFvPKcENS_9allocatorIS5_EES4_EclEOS3_+35)
+F/DEBUG   ( 1832):     #05 pc 00007ccc  /system/lib/libbase.so (android::base::LogMessage::~LogMessage()+828)
+F/DEBUG   ( 1832):     #06 pc 0001bbf2  /system/lib/libhidlbase.so (android::hardware::details::return_status::~return_status()+290)
+F/DEBUG   ( 1832):     #07 pc 0004f68b  /system/lib/libsurfaceflinger.so (android::Hwc2::impl::Composer::getColorModes(unsigned long long, std::__1::vector<android::hardware::graphics::common::V1_1::ColorMode, std::__1::allocator<android::hardware::graphics::common::V1_1::ColorMode>>*)+219)
+F/DEBUG   ( 1832):     #08 pc 00062618  /system/lib/libsurfaceflinger.so (android::HWComposer::getColorModes(int) const+120)
+F/DEBUG   ( 1832):     #09 pc 0009809b  /system/lib/libsurfaceflinger.so (android::SurfaceFlinger::getDisplayColorModes(android::sp<android::IBinder> const&, android::Vector<android::hardware::graphics::common::V1_1::ColorMode>*)+187)
+F/DEBUG   ( 1832):     #10 pc 000610d4  /system/lib/libgui.so (android::BnSurfaceComposer::onTransact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)+5748)
+F/DEBUG   ( 1832):     #11 pc 000a5ef5  /system/lib/libsurfaceflinger.so (android::SurfaceFlinger::onTransact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)+293)
+F/DEBUG   ( 1832):     #12 pc 000a6840  /system/lib/libsurfaceflinger.so (non-virtual thunk to android::SurfaceFlinger::onTransact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)+48)
+F/DEBUG   ( 1832):     #13 pc 0003720c  /system/lib/libbinder.so (android::BBinder::transact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)+108)
+F/DEBUG   ( 1832):     #14 pc 0004587f  /system/lib/libbinder.so (android::IPCThreadState::executeCommand(int)+671)
+F/DEBUG   ( 1832):     #15 pc 000454dd  /system/lib/libbinder.so (android::IPCThreadState::getAndExecuteCommand()+173)
+F/DEBUG   ( 1832):     #16 pc 00045d58  /system/lib/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+72)
+F/DEBUG   ( 1832):     #17 pc 00070f59  /system/lib/libbinder.so (android::PoolThread::threadLoop()+41)
