@@ -358,7 +358,10 @@ public class Main extends Activity {
     private long lastBtConnect, lastBtOpen;
     /** Apps de fuente de fábrica: si pasan al frente, el sonido deja de ser Bluetooth. */
     static final String[] OTHER_SOURCES = {"com.clw.fmam", "com.clw.aux", "com.clw.dvd", "com.clw.video",
-        "com.autochips.dvdplayer", "com.autochips.ipodplayer", "com.android.music", "com.clw.music", "com.clw.media"};
+        "com.autochips.dvdplayer", "com.autochips.ipodplayer", "com.android.music", "com.clw.music", "com.clw.media",
+        "app.revanced.android.youtube", "app.revanced.android.apps.youtube.music", "app.morphe.android.youtube",
+        "app.morphe.android.apps.youtube.music", "app.vanced.android.youtube", "app.vanced.android.apps.youtube.music",
+        "app.rxv.android.youtube", "app.rxv.android.apps.youtube.music"};
 
     /** Pantallas Clinkway: StradaOS pasa el sonido a Bluetooth cuando el celular empieza a sonar. */
     private boolean btAutoOn() {
