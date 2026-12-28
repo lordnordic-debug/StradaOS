@@ -21,8 +21,8 @@ import java.util.regex.Pattern;
  * tabla. En la traducción, {1}, {2}… permiten cambiar el orden. Si un texto no está en la tabla queda en español.
  */
 public class I18n {
-    static final String[] CODES = {"es", "en", "pt", "it", "de", "ms", "ar", "tr", "fr", "zh", "hu", "pl", "ru", "ja"};
-    static final String[] NAMES = {"Español", "English", "Português", "Italiano", "Deutsch", "Melayu", "العربية", "Türkçe", "Français", "中文", "Magyar", "Polski", "Русский", "日本語"};
+    static final String[] CODES = {"es", "en", "pt", "it", "de", "ms", "ar", "tr", "fr", "zh", "hu", "pl", "ru", "ja", "el"};
+    static final String[] NAMES = {"Español", "English", "Português", "Italiano", "Deutsch", "Melayu", "العربية", "Türkçe", "Français", "中文", "Magyar", "Polski", "Русский", "日本語", "Ελληνικά"};
 
     static String lang = "es";
     static Locale loc = new Locale("es", "CO");
@@ -75,7 +75,7 @@ public class I18n {
             : "tr".equals(code) ? new Locale("tr", "TR") : "fr".equals(code) ? Locale.FRANCE
             : "zh".equals(code) ? Locale.SIMPLIFIED_CHINESE : "hu".equals(code) ? new Locale("hu", "HU")
             : "pl".equals(code) ? new Locale("pl", "PL") : "ru".equals(code) ? new Locale("ru", "RU")
-            : "ja".equals(code) ? Locale.JAPAN
+            : "ja".equals(code) ? Locale.JAPAN : "el".equals(code) ? new Locale("el", "GR")
             : new Locale("es", "CO");
         num = "ar".equals(code) ? Locale.US : loc;
         map.clear();
@@ -232,6 +232,7 @@ public class I18n {
         if ("hu".equals(lang)) return "MMMM d., EEEE";
         if ("pl".equals(lang) || "ru".equals(lang)) return "EEEE, d MMMM";
         if ("ja".equals(lang)) return "M月d日 EEEE";
+        if ("el".equals(lang)) return "d MMMM EEEE";
         return "EEEE, d 'de' MMMM";
     }
 }
