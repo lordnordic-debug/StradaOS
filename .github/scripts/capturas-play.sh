@@ -22,7 +22,14 @@ go idioma:es 8; go unidad:kmh 4; go tema:oscuro 6; go pref:hide_navbar=true 4; g
 go pref:nav_alternatives=false 3
 song() { go pista-demo:Night_Drive 3; }
 foto() { song; go vel:62 2; go arco-vel:62 1; sleep 10; shot $1; }
-for L in pt it; do
+L=${MODO#play-}
+[ $L = pt ] && LL="Pneus novos" || LL="Pneumatici nuovi"
+# clima real de Medellín (bajado aquí, por si el emulador no llega) y el mantenimiento de ejemplo en su idioma
+for i in 1 2 3 4 5; do curl -fsS -m 20 "https://api.open-meteo.com/v1/forecast?latitude=6.2442&longitude=-75.568&current=temperature_2m,weather_code,is_day,apparent_temperature,relative_humidity_2m,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=auto" -o w.json && break; sleep 15; done
+ls -la w.json; python3 -c "import json,time;print(json.dumps({'at':int(time.time()*1000)-60000,'lat':6.2442,'lon':-75.568,'f':False,'data':json.load(open('w.json'))}))" > weather_cache.json
+adb shell am force-stop $PKG; sleep 2; D=/data/data/$PKG; adb push weather_cache.json /data/local/tmp/ >/dev/null
+adb shell "cp /data/local/tmp/weather_cache.json $D/files/weather_cache.json; chown \$(stat -c %u:%g $D/files) $D/files/weather_cache.json; chmod 600 $D/files/weather_cache.json; restorecon $D/files/weather_cache.json; sed -i 's/Llantas nuevas/$LL/' $D/shared_prefs/launcher.xml; ls -la $D/files/weather_cache.json; grep -c '$LL' $D/shared_prefs/launcher.xml"
+adb shell am start -n $ACT --es prueba inicio >/dev/null; sleep 25
   adb shell wm size 2048x1200; sleep 8; zona 21; go idioma:$L 9; go tema:oscuro 8; go inicio 3
   for t in mirage faro cristal; do go tema-premium:$t 10; foto $L-h-$t-oscuro; done
   go cristal:maint 4; foto $L-h-cristal-mant; go cristal:music 3
@@ -32,7 +39,4 @@ for L in pt it; do
   zona 10; go tema:claro 8; go inicio 3; go tema-premium:arco 10; foto $L-v-arco-claro
   adb shell wm size 2048x1200; sleep 10
   for t in cristal mirage faro; do go tema-premium:$t 10; foto $L-h-$t-claro; done
-done
-zona 21; go tema:oscuro 8; go tema-premium:mirage 10; go obd-demo 10; sleep 45
-for L in pt it; do go idioma:$L 9; go inicio 3; go obd-panel 8; shot $L-h-obdp; adb shell input keyevent 4; sleep 2; done
 kill $GEO; adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime" | tail -40 > $OUT/registro.txt; ls $OUT; exit 0

@@ -6,7 +6,7 @@ case "$MODO" in halo-promo*) exec bash "$(dirname "$0")/capturas-halo-promo.sh" 
 [ "$MODO" = halo-257 ] && exec bash "$(dirname "$0")/capturas-halo.sh"
 [ "$MODO" = link-app ] && exec bash "$(dirname "$0")/capturas-link-app.sh"
 [ "$MODO" = link ] && exec bash "$(dirname "$0")/capturas-link.sh"
-[ "$MODO" = play ] && exec bash "$(dirname "$0")/capturas-play.sh"
+[ "${MODO%%-*}" = play ] && exec bash "$(dirname "$0")/capturas-play.sh"
 PKG=com.stradaos.launcher.debug
 ACT=$PKG/com.stradaos.launcher.Main
 OUT=capturas; mkdir -p $OUT
