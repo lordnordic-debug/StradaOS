@@ -1,0 +1,32 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+app falsa NWD: /tmp/nwd-bc03.apk
+/tmp/nwd-bc03.apk: 1 file pushed, 0 skipped. 116.6 MB/s (8605 bytes in 0.000s)
+Performing Push Install
+	pkg: /data/local/tmp/nwd-bc03.apk
+Success
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+app falsa NWD: /tmp/nwd-musica.apk
+BIEN | solo com.bt.bc03 (otra pantalla): al servicio le llegó: nada (debe ser nada)
+/tmp/nwd-musica.apk: 1 file pushed, 0 skipped. 110.1 MB/s (8605 bytes in 0.000s)
+Performing Push Install
+	pkg: /data/local/tmp/nwd-musica.apk
+Success
+BIEN | ARREGLO (2.55.1, pantalla del #157): playControl 2 3 0 (debe ser 2 3 0)
+ANTES (2.55.0): playControl nada (sin el arreglo no le llega nada)
+--------- beginning of main
+--------- beginning of system
+12-29 04:44:33.780  6508  6508 I NWDFALSO: == nwd solo-bc03 == 
+12-29 04:45:15.696  6601  6601 I NWDFALSO: == nwd arreglo == 
+12-29 04:45:23.937  6648  6648 I NWDFALSO: com.bt.bc03: onBind com.bt.ACTION_START_SERVICE
+12-29 04:45:23.938  6648  6660 I NWDFALSO: com.bt.bc03: playControl 2
+12-29 04:45:27.976  6648  6659 I NWDFALSO: com.bt.bc03: playControl 3
+12-29 04:45:32.027  6648  6660 I NWDFALSO: com.bt.bc03: playControl 0
+12-29 04:45:43.006  6772  6772 I NWDFALSO: == nwd antes == 

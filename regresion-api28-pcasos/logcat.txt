@@ -1,0 +1,63 @@
+F/libc    ( 1699): Fatal signal 6 (SIGABRT), code -6 (SI_TKILL) in tid 1699 (surfaceflinger), pid 1699 (surfaceflinger)
+F/DEBUG   ( 1774): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1774): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:9/PSR1.180720.012/4923214:userdebug/test-keys'
+F/DEBUG   ( 1774): Revision: '0'
+F/DEBUG   ( 1774): ABI: 'x86'
+F/DEBUG   ( 1774): pid: 1699, tid: 1699, name: surfaceflinger  >>> /system/bin/surfaceflinger <<<
+F/DEBUG   ( 1774): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1774): Abort message: 'Status.cpp:149] Failed HIDL return status not checked: Status(EX_TRANSACTION_FAILED): 'DEAD_OBJECT: ''
+F/DEBUG   ( 1774):     eax 00000000  ebx 000006a3  ecx 000006a3  edx 00000006
+F/DEBUG   ( 1774):     edi 000006a3  esi e7f72048
+F/DEBUG   ( 1774):     ebp ffd38758  esp ffd386d8  eip e8b07b59
+F/DEBUG   ( 1774): 
+F/DEBUG   ( 1774): backtrace:
+F/DEBUG   ( 1774):     #00 pc 00000b59  [vdso:e8b07000] (__kernel_vsyscall+9)
+F/DEBUG   ( 1774):     #01 pc 0001fdf8  /system/lib/libc.so (syscall+40)
+F/DEBUG   ( 1774):     #02 pc 00022ed3  /system/lib/libc.so (abort+115)
+F/DEBUG   ( 1774):     #03 pc 00006f85  /system/lib/libbase.so (android::base::DefaultAborter(char const*)+37)
+F/DEBUG   ( 1774):     #04 pc 00008433  /system/lib/libbase.so (_ZNSt3__110__function6__funcIPFvPKcENS_9allocatorIS5_EES4_EclEOS3_+35)
+F/DEBUG   ( 1774):     #05 pc 00007ccc  /system/lib/libbase.so (android::base::LogMessage::~LogMessage()+828)
+F/DEBUG   ( 1774):     #06 pc 0001bbf2  /system/lib/libhidlbase.so (android::hardware::details::return_status::~return_status()+290)
+F/DEBUG   ( 1774):     #07 pc 0004f386  /system/lib/libsurfaceflinger.so (android::Hwc2::impl::Composer::getActiveConfig(unsigned long long, unsigned int*)+118)
+F/DEBUG   ( 1774):     #08 pc 0005afe4  /system/lib/libsurfaceflinger.so (HWC2::Display::getActiveConfig(std::__1::shared_ptr<HWC2::Display::Config const>*) const+68)
+F/DEBUG   ( 1774):     #09 pc 00061d7b  /system/lib/libsurfaceflinger.so (android::HWComposer::getActiveConfig(int) const+107)
+F/DEBUG   ( 1774):     #10 pc 00098ce5  /system/lib/libsurfaceflinger.so (android::SurfaceFlinger::resyncToHardwareVsync(bool)+117)
+F/DEBUG   ( 1774):     #11 pc 0009959e  /system/lib/libsurfaceflinger.so (android::SurfaceFlinger::setPowerModeInternal(android::sp<android::DisplayDevice> const&, int, bool)+526)
+F/DEBUG   ( 1774):     #12 pc 000aa00f  /system/lib/libsurfaceflinger.so (_ZZN7android14SurfaceFlinger18initializeDisplaysEvEN24MessageScreenInitialized7handlerEv$a1e772df544eb70392f465385be0ee60+495)
+F/DEBUG   ( 1774):     #13 pc 00086182  /system/lib/libsurfaceflinger.so (android::MessageBase::handleMessage(android::Message const&)+34)
+F/DEBUG   ( 1774):     #14 pc 0001364e  /system/lib/libutils.so (android::Looper::pollInner(int)+414)
+F/DEBUG   ( 1774):     #15 pc 0001340b  /system/lib/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+43)
+F/DEBUG   ( 1774):     #16 pc 0008662d  /system/lib/libsurfaceflinger.so (android::impl::MessageQueue::waitMessage()+109)
+F/DEBUG   ( 1774):     #17 pc 00098c6d  /system/lib/libsurfaceflinger.so (android::SurfaceFlinger::run()+45)
+--
+F/libc    ( 1670): Fatal signal 6 (SIGABRT), code -6 (SI_TKILL) in tid 1670 (surfaceflinger), pid 1670 (surfaceflinger)
+F/DEBUG   ( 1759): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1759): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:9/PSR1.180720.012/4923214:userdebug/test-keys'
+F/DEBUG   ( 1759): Revision: '0'
+F/DEBUG   ( 1759): ABI: 'x86'
+F/DEBUG   ( 1759): pid: 1670, tid: 1670, name: surfaceflinger  >>> /system/bin/surfaceflinger <<<
+F/DEBUG   ( 1759): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1759): Abort message: 'Status.cpp:149] Failed HIDL return status not checked: Status(EX_TRANSACTION_FAILED): 'DEAD_OBJECT: ''
+F/DEBUG   ( 1759):     eax 00000000  ebx 00000686  ecx 00000686  edx 00000006
+F/DEBUG   ( 1759):     edi 00000686  esi ef037048
+F/DEBUG   ( 1759):     ebp ff917c18  esp ff917b98  eip f0721b59
+F/DEBUG   ( 1759): 
+F/DEBUG   ( 1759): backtrace:
+F/DEBUG   ( 1759):     #00 pc 00000b59  [vdso:f0721000] (__kernel_vsyscall+9)
+F/DEBUG   ( 1759):     #01 pc 0001fdf8  /system/lib/libc.so (syscall+40)
+F/DEBUG   ( 1759):     #02 pc 00022ed3  /system/lib/libc.so (abort+115)
+F/DEBUG   ( 1759):     #03 pc 00006f85  /system/lib/libbase.so (android::base::DefaultAborter(char const*)+37)
+F/DEBUG   ( 1759):     #04 pc 00008433  /system/lib/libbase.so (_ZNSt3__110__function6__funcIPFvPKcENS_9allocatorIS5_EES4_EclEOS3_+35)
+F/DEBUG   ( 1759):     #05 pc 00007ccc  /system/lib/libbase.so (android::base::LogMessage::~LogMessage()+828)
+F/DEBUG   ( 1759):     #06 pc 0001bbf2  /system/lib/libhidlbase.so (android::hardware::details::return_status::~return_status()+290)
+F/DEBUG   ( 1759):     #07 pc 0004f386  /system/lib/libsurfaceflinger.so (android::Hwc2::impl::Composer::getActiveConfig(unsigned long long, unsigned int*)+118)
+F/DEBUG   ( 1759):     #08 pc 0005afe4  /system/lib/libsurfaceflinger.so (HWC2::Display::getActiveConfig(std::__1::shared_ptr<HWC2::Display::Config const>*) const+68)
+F/DEBUG   ( 1759):     #09 pc 00061d7b  /system/lib/libsurfaceflinger.so (android::HWComposer::getActiveConfig(int) const+107)
+F/DEBUG   ( 1759):     #10 pc 00098ce5  /system/lib/libsurfaceflinger.so (android::SurfaceFlinger::resyncToHardwareVsync(bool)+117)
+F/DEBUG   ( 1759):     #11 pc 0009959e  /system/lib/libsurfaceflinger.so (android::SurfaceFlinger::setPowerModeInternal(android::sp<android::DisplayDevice> const&, int, bool)+526)
+F/DEBUG   ( 1759):     #12 pc 000aa00f  /system/lib/libsurfaceflinger.so (_ZZN7android14SurfaceFlinger18initializeDisplaysEvEN24MessageScreenInitialized7handlerEv$a1e772df544eb70392f465385be0ee60+495)
+F/DEBUG   ( 1759):     #13 pc 00086182  /system/lib/libsurfaceflinger.so (android::MessageBase::handleMessage(android::Message const&)+34)
+F/DEBUG   ( 1759):     #14 pc 0001364e  /system/lib/libutils.so (android::Looper::pollInner(int)+414)
+F/DEBUG   ( 1759):     #15 pc 0001340b  /system/lib/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+43)
+F/DEBUG   ( 1759):     #16 pc 0008662d  /system/lib/libsurfaceflinger.so (android::impl::MessageQueue::waitMessage()+109)
+F/DEBUG   ( 1759):     #17 pc 00098c6d  /system/lib/libsurfaceflinger.so (android::SurfaceFlinger::run()+45)

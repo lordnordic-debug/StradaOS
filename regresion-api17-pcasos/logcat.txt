@@ -1,0 +1,31 @@
+E/AndroidRuntime( 2285): FATAL EXCEPTION: lowpool[1]
+E/AndroidRuntime( 2285): java.lang.IllegalStateException: unstableCount < 0: -1
+E/AndroidRuntime( 2285): 	at android.os.Parcel.readException(Parcel.java:1433)
+E/AndroidRuntime( 2285): 	at android.os.Parcel.readException(Parcel.java:1379)
+E/AndroidRuntime( 2285): 	at android.app.ActivityManagerProxy.refContentProvider(ActivityManagerNative.java:2596)
+E/AndroidRuntime( 2285): 	at android.app.ActivityThread.releaseProvider(ActivityThread.java:4632)
+E/AndroidRuntime( 2285): 	at android.app.ContextImpl$ApplicationContentResolver.releaseUnstableProvider(ContextImpl.java:2007)
+E/AndroidRuntime( 2285): 	at android.content.ContentResolver.query(ContentResolver.java:404)
+E/AndroidRuntime( 2285): 	at android.content.ContentResolver.query(ContentResolver.java:315)
+E/AndroidRuntime( 2285): 	at zkx.a(:com.google.android.gms:117)
+E/AndroidRuntime( 2285): 	at zkx.a(:com.google.android.gms:3148)
+E/AndroidRuntime( 2285): 	at hbz.a(:com.google.android.gms:339)
+E/AndroidRuntime( 2285): 	at hbt.a(:com.google.android.gms:1237)
+E/AndroidRuntime( 2285): 	at hbr.b(:com.google.android.gms:198)
+E/AndroidRuntime( 2285): 	at hit.run(:com.google.android.gms:57)
+E/AndroidRuntime( 2285): 	at hri.run(:com.google.android.gms:453)
+E/AndroidRuntime( 2285): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1080)
+E/AndroidRuntime( 2285): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:573)
+E/AndroidRuntime( 2285): 	at hvv.run(:com.google.android.gms:17)
+E/AndroidRuntime( 2285): 	at java.lang.Thread.run(Thread.java:856)
+E/GTalkService( 1756): connectionClosed: no XMPPConnection - That's strange!
+E/StrictMode( 2285): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+E/StrictMode( 2285): java.lang.Throwable: Explicit termination method 'close' not called
+E/StrictMode( 2285): 	at dalvik.system.CloseGuard.open(CloseGuard.java:184)
+E/StrictMode( 2285): 	at android.content.ContentResolver$CursorWrapperInner.<init>(ContentResolver.java:1855)
+E/StrictMode( 2285): 	at android.content.ContentResolver.query(ContentResolver.java:394)
+E/StrictMode( 2285): 	at android.content.ContentResolver.query(ContentResolver.java:315)
+E/StrictMode( 2285): 	at zkx.a(:com.google.android.gms:117)
+E/StrictMode( 2285): 	at zkx.a(:com.google.android.gms:3148)
+E/StrictMode( 2285): 	at hbz.a(:com.google.android.gms:339)
+E/StrictMode( 2285): 	at hbt.a(:com.google.android.gms:1237)
