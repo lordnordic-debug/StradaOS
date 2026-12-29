@@ -13,8 +13,8 @@ adb shell sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1; adb shell 
 adb shell wm size 2048x1200; adb shell wm density 320; sleep 6
 adb install -r -g prueba.apk | tail -1
 A=$D/apps-ejemplo
-[ "$MODO" = halo-promo-video ] || for L in es en; do
-  [ $L = es ] && { N="Navegación"; M="Música"; } || { N="Navigation"; M="Music"; }
+for L in pt it; do
+  [ $L = pt ] && { N="Navegação"; M="Música"; } || { N="Navigazione"; M="Musica"; }
   for T in oscuro claro; do
     [ $T = oscuro ] && { CN="#17202B"; CM="#15101F"; } || { CN="#E9EDF1"; CM="#F4F1FA"; }
     bash $A/build.sh /tmp/n.apk com.ejemplo.nav.$L$T "$N" $A/nav-$L-$T.png $A/ico-nav.png "$CN" && adb install -r /tmp/n.apk | tail -1
@@ -40,17 +40,10 @@ if [ "$MODO" = halo-promo-video ]; then
   done
   kill $GEO; echo > $OUT/registro.txt; ls $OUT; exit 0
 fi
-for L in es en; do
-  [ $L = es ] && { go unidad:kmh 4; V=48; } || { go unidad:mph 4; V=48; }
+for L in pt it; do
+  go unidad:kmh 4; V=48
   go idioma:$L 9; go hora-demo:21:20 5; go tema:oscuro 8
   go halo:a=com.ejemplo.nav.${L}oscuro 14; go halo:b=com.ejemplo.mus.${L}oscuro 16; listo $V; shot $L-apps-oscuro
-  adb shell wm size 1200x2048; sleep 18; listo $V; shot $L-v-apps-oscuro; adb shell wm size 2048x1200; sleep 16
-  go halo:a=map 9; listo $V; shot $L-mapa-musica
-  go halo:b=video 12; listo 0; shot $L-video-oscuro
-  go halo:dos 8; listo $V; shot $L-inicio-oscuro; go halo:dos 9
-  go hora-demo:17:40 5; go tema:oscuro 8; listo 0; shot $L-video-tarde
-  go halo:b=com.ejemplo.mus.${L}oscuro 14; listo $V; shot $L-mapa-musica-tarde
-  go hora-demo:9:20 5; go tema:claro 8; go halo:a=com.ejemplo.nav.${L}claro 14; go halo:b=com.ejemplo.mus.${L}claro 14; listo $V; shot $L-apps-claro
-  go halo:a=map 9; go halo:b=video 12; listo 0; shot $L-video-claro
+  go halo:a=map 9; go halo:b=video 12; listo 0; shot $L-video-oscuro
 done
 kill $GEO; adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime" | tail -40 > $OUT/registro.txt; ls $OUT; exit 0
