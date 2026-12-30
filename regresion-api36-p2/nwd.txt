@@ -1,0 +1,33 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+app falsa NWD: /tmp/nwd-bc03.apk
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 349 ms
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+app falsa NWD: /tmp/nwd-musica.apk
+BIEN | solo com.bt.bc03 (otra pantalla): al servicio le llegó: nada (debe ser nada)
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 85 ms
+BIEN | ARREGLO (2.55.1, pantalla del #157): playControl 2 3 0 (debe ser 2 3 0)
+ANTES (2.55.0): playControl nada (sin el arreglo no le llega nada)
+--------- beginning of main
+12-30 04:39:32.360  7631  7631 I NWDFALSO: == nwd solo-bc03 ==
+12-30 04:40:12.562  7704  7704 I NWDFALSO: == nwd arreglo ==
+12-30 04:40:19.732  7734  7734 I NWDFALSO: com.bt.bc03: onBind com.bt.ACTION_START_SERVICE
+12-30 04:40:19.736  7734  7742 I NWDFALSO: com.bt.bc03: playControl 2
+12-30 04:40:23.064  7734  7742 I NWDFALSO: com.bt.bc03: playControl 3
+12-30 04:40:26.364  7734  7742 I NWDFALSO: com.bt.bc03: playControl 0
+12-30 04:40:35.912  7820  7820 I NWDFALSO: == nwd antes ==
