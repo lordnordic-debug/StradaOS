@@ -513,7 +513,7 @@ final class Mirage {
             Paint p = new Paint(Paint.DITHER_FLAG);
             p.setShader(new LinearGradient(0, 0, w, h, accent | 0xFF000000, 0xFF5A1020, Shader.TileMode.CLAMP));
             c.drawRect(0, 0, w, h, p);
-            if (note != null) {
+            if (note != null && (horizontal || compH / s >= 300)) {   // en la tarjeta baja la nota taparía los botones
                 float sz = Math.min(w, h) * (horizontal ? 0.42f : 0.30f);
                 float cx = horizontal ? w * 0.84f : w / 2f, cy = horizontal ? h / 2f : h * 0.26f;
                 Paint np = new Paint(Paint.FILTER_BITMAP_FLAG);

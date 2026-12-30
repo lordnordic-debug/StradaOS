@@ -77,7 +77,7 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         addView(dim, new LayoutParams(-1, -1));
         dim.setOnClickListener(new OnClickListener() { public void onClick(View v) { close(); } });
 
-        boolean narrow = boardW < boardH;
+        boolean narrow = boardW < boardH * 1.15f;   // también cuadradas (480x480): el panel ocupa casi todo el ancho
         sheetW = (narrow ? 0.92f : 0.75f) * boardW;
         sheet = new LinearLayout(c);
         sheet.setOrientation(LinearLayout.VERTICAL);

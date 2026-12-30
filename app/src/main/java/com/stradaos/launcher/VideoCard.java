@@ -950,6 +950,14 @@ public class VideoCard extends FrameLayout {
 
     @Override protected void onSizeChanged(int w, int hh, int ow, int oh) {
         super.onSizeChanged(w, hh, ow, oh);
+        // tarjeta baja (vertical / cuadrada): la pregunta de «¿seguir viendo?» se compacta para que los botones no se salgan
+        boolean tiny = hh > 0 && hh < 200 * s;
+        coverAsk.setPadding(Math.round(20 * s), Math.round((tiny ? 4 : 16) * s), Math.round(20 * s), 0);
+        for (int i = 0; i < coverBtns.getChildCount(); i++) {
+            android.view.ViewGroup.LayoutParams bp = coverBtns.getChildAt(i).getLayoutParams();
+            if (bp != null) bp.height = Math.round((tiny ? 34 : 44) * s);
+        }
+        coverBtns.requestLayout();
         if (vw > 0) post(new Runnable() { public void run() { fit(vw, vh); } });
     }
 

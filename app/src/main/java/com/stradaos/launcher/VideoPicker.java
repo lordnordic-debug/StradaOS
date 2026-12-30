@@ -100,7 +100,7 @@ class VideoPicker extends LinearLayout {
         DisplayMetrics dm = c.getResources().getDisplayMetrics();
         int sw = dm.widthPixels, sh = dm.heightPixels;
         float k = sw >= sh ? Math.min(sw / 1024f, sh / 600f) : Math.min(sw / 600f, sh / 1024f);
-        S = k > 0 ? k : 1f;
+        S = k > 0 ? Math.max(k, 0.8f) : 1f;   // 0.8 mínimo: pantallas chicas (480x480…)
         thumbs = new Thumbs(c, h);
         setOrientation(VERTICAL);
 

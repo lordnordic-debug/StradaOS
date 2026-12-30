@@ -62,6 +62,7 @@ class Dlg extends AlertDialog {
         int sw = dm.widthPixels, sh = dm.heightPixels;
         S = sw >= sh ? Math.min(sw / 1024f, sh / 600f) : Math.min(sw / 600f, sh / 1024f);
         if (S <= 0) S = 1f;
+        if (S < 0.8f) S = 0.8f;   // pantallas chicas (480x480…): los textos de los diálogos no bajan de este tamaño; la tarjeta se ajusta al ancho
         int width = (int) Math.min(sw * 0.94f, (p.wide ? 640 : 540) * S);
         setContentView(card((int) (sh * 0.9f)), new ViewGroup.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT));
         w.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);

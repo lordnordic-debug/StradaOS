@@ -86,7 +86,12 @@ public class ObdActivity extends Activity implements Obd.Listener {
         head.addView(back, new LinearLayout.LayoutParams(px(56), px(44)));
         TextView title = tv(I18n.t("Gráficos en vivo"), 20, Main.TEXT, true);
         title.setPadding(px(14), 0, 0, 0);
-        head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        title.setSingleLine(true);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        // pantalla angosta (vertical): el título ocupa lo suyo y los tiempos se deslizan, para que nada se salga
+        head.addView(title, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout wins = new LinearLayout(this);
+        wins.setGravity(Gravity.RIGHT);
         String[] wl = {"15 s", "1 min", "5 min", "15 min", "30 min"};
         for (int i = 0; i < WINDOWS.length; i++) {
             final long wv = WINDOWS[i];
@@ -96,8 +101,13 @@ public class ObdActivity extends Activity implements Obd.Listener {
                 prefs.edit().putLong("obd_chart_win", wv).apply();
                 build();
             }});
-            head.addView(c, lp(ViewGroup.LayoutParams.WRAP_CONTENT, px(40), px(8), 0));
+            wins.addView(c, lp(ViewGroup.LayoutParams.WRAP_CONTENT, px(40), px(8), 0));
         }
+        android.widget.HorizontalScrollView whs = new android.widget.HorizontalScrollView(this);
+        whs.setHorizontalScrollBarEnabled(false);
+        whs.setFillViewport(true);
+        whs.addView(wins, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        head.addView(whs, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         d.addView(head);
 
         // botones de los datos: tocar agrega o quita (hasta 3 a la vez)
