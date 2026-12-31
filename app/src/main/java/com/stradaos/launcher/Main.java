@@ -128,6 +128,10 @@ public class Main extends Activity {
     /** Vertical con solo la tarjeta del vehículo: flota sobre una esquina del mapa y los botones del mapa le dejan sitio. */
     private float insL, insR;
     private View carCard;
+    /** «Mapa de fondo» (diseño clásico): el mapa va detrás de todo; los márgenes (px) dicen dónde queda su hueco. */
+    private boolean mapBg;
+    private FrameLayout mapBack;
+    private float mapPadL, mapPadT, mapPadR, mapPadB;
     /** Columnas: x de la tarjeta del vehículo, del mapa y del reproductor, y anchos del mapa y del reproductor. */
     private float carX = 16, mapX = 328, mapW = 420, audX = 760, audW = 248;
     private TextView topSpeedTv, topOilTv;
@@ -2123,6 +2127,11 @@ public class Main extends Activity {
         FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams((int) ((dw + ex) * s), (int) (dh * s));
         blp.gravity = Gravity.CENTER;
         root.addView(board, blp);
+        final int[] solid = {CARD, INNER, BTN, DOCK, MUTED};
+        mapBg = !premium && mapBgOff() == null && prefs.getBoolean("map_bg", false);
+        mapBack = null;
+        mapPadL = mapPadT = mapPadR = mapPadB = 0;
+        if (mapBg) buildMapBack(W, H, (dw + ex) * s, dh * s);
 
         if (!sideDock && !noDock && !premium) {
             // franja del dock a todo el ancho (aunque la pantalla no sea 1024x600)
@@ -2131,7 +2140,8 @@ public class Main extends Activity {
             FrameLayout.LayoutParams dlp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     (int) (H - ((H - dh * s) / 2 + dockTop * s)) + 1);
             dlp.gravity = Gravity.BOTTOM;
-            root.addView(dockBg, 0, dlp);
+            dockBg.setClickable(mapBg);
+            root.addView(dockBg, mapBg ? root.indexOfChild(board) : 0, dlp);
         }
 
         carbMaintBox = null; carbRpm = null;
@@ -2163,6 +2173,7 @@ public class Main extends Activity {
             buildAudioCard();
             if (!noDock) buildDock();
         }
+        CARD = solid[0]; INNER = solid[1]; BTN = solid[2]; DOCK = solid[3]; MUTED = solid[4];
         if (!showMap) updateNavHud();
         // vertical con solo la tarjeta del vehículo: flota encima del mapa
         if (!premium && vertical && showCar && !showPlayer && carCard != null) carCard.bringToFront();
@@ -2174,6 +2185,33 @@ public class Main extends Activity {
         updateStatusIcons();
         showWeather();
         if (settingsCat >= 0) showSettings(settingsCat);
+    }
+
+    /** «Mapa de fondo»: la capa del mapa y la sombra de la barra de arriba, detrás del tablero, y los colores translúcidos. */
+    private void buildMapBack(int W, int H, float bw, float bh) {
+        float left = (W - bw) / 2, top = (H - bh) / 2;
+        mapPadL = left + mapX * s;
+        mapPadT = top + mapY * s;
+        mapPadR = W - mapPadL - mapW * s;
+        mapPadB = H - mapPadT - mapH * s;
+        mapBack = new FrameLayout(this);
+        root.addView(mapBack, root.indexOfChild(board), new FrameLayout.LayoutParams(-1, -1));
+        View shade = new View(this);
+        int c = (BG & 0x00FFFFFF) | 0xF0000000;
+        shade.setBackgroundDrawable(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{c, c, BG & 0x00FFFFFF}));
+        root.addView(shade, root.indexOfChild(board), new FrameLayout.LayoutParams(-1, (int) (top + 88 * s), Gravity.TOP));
+        // con el mapa del modo contrario (p. ej. mapa claro de noche) hace falta un vidrio más tupido para poder leer
+        CARD = (CARD & 0x00FFFFFF) | (LIGHT == MAP_LIGHT ? 0xB3000000 : 0xD9000000);
+        INNER = LIGHT ? 0xB3D6DCE5 : 0x6B0D0E11;
+        BTN = LIGHT ? 0xFFD0D7E1 : 0xFF3D434F;
+        DOCK = (DOCK & 0x00FFFFFF) | 0xCC000000;
+        MUTED = SOFT;
+    }
+
+    /** Por qué «Mapa de fondo» no aplica ahora, o null. */
+    private String mapBgOff() {
+        String why = themeOff("map_bg");
+        return why != null ? why : "both".equals(prefs.getString("center_card", "map")) ? "Con «Mapa y video» el mapa va en su tarjeta" : null;
     }
 
     /**
@@ -2625,6 +2663,7 @@ public class Main extends Activity {
     private void buildCarCard() {
         final FrameLayout card = card(carX, rowY, 300, cardH, CARD);
         carCard = card;
+        card.setClickable(mapBg);
         // barra de abajo compacta: la foto crece y la velocidad baja; sin velocidad (carros sin GPS) la foto llena el resto
         // 2.20: velocímetro analógico o mixto: el recuadro de la velocidad crece 70 y la foto se achica lo mismo
         final int speedo = carSpeed ? prefs.getInt("speedo", 0) : 0;
@@ -3817,11 +3856,14 @@ public class Main extends Activity {
             card = crStage;
         }
         // fondo decorativo mientras no hay GPS; encima, el mapa en vivo (Faro: sin dibujo de relleno, el área queda limpia)
-        if (!(premium && Prem.faroFam())) card.addView(new MapView(this, s, crT ? 0 : 20 * s), new FrameLayout.LayoutParams(-1, -1));
+        final FrameLayout mapHost = mapBg ? mapBack : card;
+        final float mapR = crT || mapBg ? 0 : 20 * s;
+        if (!(premium && Prem.faroFam())) mapHost.addView(new MapView(this, s, mapR), new FrameLayout.LayoutParams(-1, -1));
         if (!prefs.getBoolean("map_live", true)) { liveMap = null; seedLastLocation(); if (crT) return; buildAaCardRest(card); startCenterPager(); return; }
-        liveMap = new LiveMapView(this, s, crT ? 0 : 20 * s);
+        liveMap = new LiveMapView(this, s, mapR);
         liveMap.soft = crT && SDK >= 21;
-        card.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
+        mapHost.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
+        if (mapBg) liveMap.setPads(mapPadL, mapPadT, mapPadR, mapPadB);
         // Aurora: esquinas redondas de verdad sobre el fondo y el mapa un poco translúcido
         // (Mirage Glass: el mapa va nítido dentro del vidrio; sus esquinas las tapa Mirage.Corners)
         if (premium && premBg != null && !Prem.mirage() && !crT) liveMap.setBackdrop(premBg, premBgHolder, Prem.halo() ? 1f : Prem.mapAlpha(MAP_LIGHT));   // Halo: solo las esquinas
@@ -4055,8 +4097,8 @@ public class Main extends Activity {
         if (liveMap != null && !faroT) {
             float cb = Math.min(hasPanel ? panelY - 28 : mapH, ctlBottomEdge);
             boolean nbShown = nbSize != 3;
-            liveMap.setControlsInset(Math.max(56, ctlTopEdge) * s, (mapH - cb) * s, !nbShown ? 0 : nbLeft ? -1 : 1,
-                    nbShown ? (panelY - 12 - nb) * s : -1, (nb + 12) * s);
+            liveMap.setControlsInset(mapPadT + Math.max(56, ctlTopEdge) * s, mapPadB + (mapH - cb) * s, !nbShown ? 0 : nbLeft ? -1 : 1,
+                    nbShown ? mapPadT + (panelY - 12 - nb) * s : -1, (nb + 12) * s);
         }
         ctlTopEdge = 0; ctlBottomEdge = 9999;
 
@@ -4132,7 +4174,7 @@ public class Main extends Activity {
         for (View v : moving) v.setTranslationY(open0 ? 0 : shift);
         chev.setRotation(open0 ? 90 : -90);
         // #68: lo que tapan abajo el panel y su flechita (abierto / plegado), para el carro «Abajo»
-        final float coverOpen = hasPanel ? (mapH - panelY + 28) * s : 0, coverShut = hasPanel ? 28 * s : 0;
+        final float coverOpen = mapPadB + (hasPanel ? (mapH - panelY + 28) * s : 0), coverShut = mapPadB + (hasPanel ? 28 * s : 0);
         if (liveMap != null) liveMap.setBottomCover(open0 ? coverOpen : coverShut);
         final Runnable[] setOpen = new Runnable[2];   // [0] mostrar, [1] esconder
         for (int k = 0; k < 2; k++) {
@@ -5087,6 +5129,7 @@ public class Main extends Activity {
         if (sideDock) {
             View rail = new View(this);
             rail.setBackground(round(DOCK, 20));
+            rail.setClickable(mapBg);
             place(board, rail, railX, 12, RAIL, boardH - 24);
         }
         for (int i = 0; i < n; i++) {
@@ -18709,6 +18752,7 @@ public class Main extends Activity {
         boolean au = Aurora.ID.equals(id), cob = Cobalto.ID.equals(id), fa = Faro.ID.equals(id), cb = Carbono.ID.equals(id),
             cd = Cards.ID.equals(id), ck = Cockpit.ID.equals(id), mg = Mirage.ID.equals(id), cr = Cristal.ID.equals(id);
         String r = null;
+        if ("map_bg".equals(opt)) return (cr || Halo.ID.equals(id) ? "Con {} el mapa llena toda la pantalla" : "Con {} las tarjetas tienen un lugar fijo").replace("{}", Prem.name(id));
         if (Arco.ID.equals(id)) {
             // Arco (2.55): el reproductor va debajo del velocímetro y el vehículo siempre a la derecha
             if ("player_side".equals(opt)) r = "Con {} el reproductor va debajo del velocímetro";
@@ -19170,6 +19214,10 @@ public class Main extends Activity {
         }
         final String tid = themeId();
         LinearLayout lay = section(body, "Tarjetas");
+        toggle(lay, "Mapa de fondo", "El mapa llena toda la pantalla y las tarjetas flotan encima", prefs.getBoolean("map_bg", false), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("map_bg", i == 1).apply(); rebuild();
+        }});
+        dimLast(lay, mapBgOff());
         // una sola fila para el lado del reproductor: el del diseño clásico o el propio de Premium Cards y Sport Cockpit
         final String psKey = Cristal.ID.equals(tid) ? "cr_side" : Cockpit.ID.equals(tid) ? "ck_player" : Cards.ID.equals(tid) ? "cards_player" : "player_side";
         boolean psLeft = "left".equals(prefs.getString(psKey, "player_side".equals(psKey) ? "right" : "left"));

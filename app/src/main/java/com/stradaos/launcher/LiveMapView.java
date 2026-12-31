@@ -576,7 +576,7 @@ public class LiveMapView extends View {
         String n = RoadName.current();
         if (n == null) return;
         float l = leftInset + padL + 8 * s, r = w - rightInset - padR - 8 * s;
-        float bottom = roadBottom(h), top = 6 * s;
+        float bottom = roadBottom(h), top = padT + 6 * s;
         if (focusOn) { l = Math.max(l, fL + 6 * s); r = Math.min(r, fR - 6 * s); top = fT + 6 * s; }
         float padX = 12 * s, ph = ROAD_PH;
         float py = y + ROAD_BELOW;
@@ -639,6 +639,7 @@ public class LiveMapView extends View {
         CrossNames.Label[] ls = CrossNames.labels();
         if (ls.length == 0) return;
         float l = Math.max(vL, leftInset + padL) + 6 * s, r = Math.min(vR, w - rightInset - padR) - 6 * s;
+        vT = Math.max(vT, padT);
         float top = vT + (tilted ? (vB - vT) * 0.16f : 6 * s);
         // 2.50 r3: el panel de abajo tal como está ahora (coverB); ctlBottom es el lugar de los botones de «Explorar»
         float bottom = Math.min(vB, h - coverB) - 6 * s;
@@ -755,7 +756,14 @@ public class LiveMapView extends View {
 
     // Cristal: el mapa llena la pantalla y el panel de vidrio flota encima. A diferencia de los de arriba, estos márgenes
     // no tapan nada: solo corren el centro del carro (y los nombres de las calles) hacia lo que queda libre.
-    private float padL, padR, padB;
+    private float padL, padT, padR, padB;
+
+    /** «Mapa de fondo»: además, lo que queda por encima del hueco del mapa. */
+    void setPads(float l, float t, float r, float b) {
+        padT = Math.max(0, t);
+        setPads(l, r, b);
+        invalidate();
+    }
 
     void setPads(float l, float r, float b) {
         l = Math.max(0, l); r = Math.max(0, r); b = Math.max(0, b);
@@ -1064,7 +1072,7 @@ public class LiveMapView extends View {
         float t = cy0;
         if (low) {
             float cover = Math.max(coverB, fadeEdge == 2 ? fadeLen * 0.5f : 0);   // Cobalto vertical: se difumina abajo
-            float top = 84 * s, bottom = h - cover;   // arriba, el letrero de la guía
+            float top = padT + 84 * s, bottom = h - cover;   // arriba, el letrero de la guía
             float floor = h - 40 * s;
             // 2.50 r3: en Sport Cockpit lo que se ve es el hueco (el círculo de Cabina o la píldora de Mapa), no toda la
             // vista: antes, en Cabina, el carro bajaba hasta el borde del círculo y quedaba detrás de la atribución
@@ -1080,8 +1088,8 @@ public class LiveMapView extends View {
                     // 2.50 r3: ni en su sitio de siempre cabe la píldora debajo (panel de Android Auto abierto en un mapa bajo,
                     // como el de Aurora): el carro sube lo justo para que la píldora vaya debajo y no tape los globitos de
                     // adelante, pero no más arriba del primer tercio de lo que se ve; si ni así cabe, se queda donde siempre
-                    float vTop = focusOn ? fT : 0, minT = vTop + (rb + 6 * s - vTop) * 0.3f;
-                    if (Nav.active != null) minT = Math.max(minT, 114 * s);   // debajo del letrero de la guía
+                    float vTop = focusOn ? fT : padT, minT = vTop + (rb + 6 * s - vTop) * 0.3f;
+                    if (Nav.active != null) minT = Math.max(minT, padT + 114 * s);   // debajo del letrero de la guía
                     t = lim >= minT ? lim : cy0;
                 }
             }
@@ -1403,7 +1411,7 @@ public class LiveMapView extends View {
         // Cobalto (el mapa se difumina a la derecha): a la izquierda, para no tapar la flecha del carro
         boolean left = fadeEdge == 1 && fadeLen > 0;
         int side = left ? -1 : 1;
-        float edge = left ? 12 * s : w - 12 * s;          // borde exterior de la columna
+        float edge = left ? 12 * s : w - padR - 12 * s;          // borde exterior de la columna
         float top = ctlTop + 8 * s, bottom = h - ctlBottom - 8 * s;
         if (fadeEdge == 2 && fadeLen > 0) bottom = Math.min(bottom, h - fadeLen * 0.6f);
         boolean navHere = navSide == side && navTopY >= 0;
@@ -1511,6 +1519,7 @@ public class LiveMapView extends View {
             float mapBr = rot ? dBr + backBr * bk : 0;             // al volver al carro, el giro también se desliza
             float hb = h - padB;   // Cristal en vertical: el panel tapa la parte de abajo
             float cx = midX(w), cy = ex ? h / 2f : Nav.active != null ? (rot ? hb * 0.54f : hb * 0.50f) : hb * (padB > 0 ? 0.56f : 0.42f);
+            if (padT > 0) cy = ex ? h / 2f : padT + (hb - padT) * (Nav.active != null ? (rot ? 0.54f : 0.50f) : 0.42f);
             if (focusOn && !ex) {
                 float fh = fB - fT;
                 cx = (fL + fR) / 2f;
@@ -1536,7 +1545,7 @@ public class LiveMapView extends View {
                 else {
                     float bot = h - coverB;   // 2.50 r3: el panel tal como está (antes, siempre como si estuviera abierto)
                     if (fadeEdge == 2 && fadeLen > 0) bot = Math.min(bot, h - fadeLen * 0.5f);
-                    target = Math.min(h * 0.64f, bot * 0.74f);
+                    target = Math.min(padT > 0 ? padT + (hb - padT) * 0.64f : h * 0.64f, padT + (bot - padT) * 0.74f);
                 }
                 // 2.50 r3: nunca tan abajo que la píldora del nombre deje de caber debajo del carro (ni la flecha quede tapada)
                 target = Math.min(target, roadLabel ? roadBottom(h) - ROAD_BELOW - ROAD_PH : roadBottom(h) - 20 * s);
@@ -1668,7 +1677,7 @@ public class LiveMapView extends View {
             if (bd) drawFade(c, w, h);
             String attr = anyFile ? I18n.t("© colaboradores de OpenStreetMap") + " · mapsforge"
                     : provider == 5 ? "© Esri, HERE, Garmin, © OpenStreetMap" : provider == 4 ? "© OpenStreetMap, SRTM · © OpenTopoMap" : I18n.t("© colaboradores de OpenStreetMap");
-            float ax = w - text.measureText(attr) - 10 * s, ay = (Nav.active != null ? 96 : 14) * s;
+            float ax = w - padR - text.measureText(attr) - 10 * s, ay = padT + (Nav.active != null ? 96 : 14) * s;
             if (attrY >= 0 && (Nav.active == null || attrCenter)) { ax = attrCenter ? attrX - text.measureText(attr) / 2f : attrX + leftInset; ay = attrY; }
             if (bd && fadeEdge == 1 && fadeLen > 0) {
                 // Cobalto: antes del difuminado (si no, queda detrás de la tarjeta del reproductor) y un poco más
