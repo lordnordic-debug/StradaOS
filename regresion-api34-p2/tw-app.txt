@@ -1,0 +1,73 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+app falsa TW: /tmp/tw-xt.apk
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 97 ms
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+app falsa TW: /tmp/tw-bt.apk
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 89 ms
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+app falsa de Z-Link: /tmp/pantalla.apk
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 131 ms
+BIEN | ARREGLO (2.55.2, pantalla TW con app de la pantalla): app:siguiente app:anterior app:pausa app:play (debe ser app:siguiente app:anterior app:pausa app:play)
+BIEN | BLUETOOTH TW SONANDO: tw:25 (debe ser tw:25, como antes)
+BIEN | r2, APP QUE IGNORA LOS CONTROLES: ignora:siguiente tecla:87 (debe ser ignora:siguiente tecla:87)
+BIEN | r3, RECUERDA EL CAMINO Y PAUSA EXACTA: tecla:87 ignora:pausa tecla:127 (debe ser tecla:87 ignora:pausa tecla:127)
+BIEN | r3, LA APP QUEDÓ EN PAUSA: state=PAUSED(2 (debe ser state=2)
+BIEN | r4, PAUSA USA EL CAMINO QUE APRENDIÓ SIGUIENTE: ignora:siguiente tecla:87 tecla:127 (debe ser ignora:siguiente tecla:87 tecla:127)
+ANTES (2.55.1): tw:25 (sin el arreglo se va al servicio TW: tw:25)
+BIEN | 2.62 #187 botones: tw:23 tw:25 tw:24 (debe ser: tw:23 tw:25 tw:24)
+FALLA | 2.62 #187 r2, sesión con un «en pausa» viejo: app:play tw:23 app:pausa tw:23 app:siguiente app:anterior (debe ser: app:pausa app:play app:siguiente app:anterior)
+BIEN | 2.62 #187 r2, la pantalla no avisa el cambio: app:pausa tw:23 (debe ser: app:pausa tw:23)
+BIEN | 2.62 #172 normal, el volumen de Android sí se mueve: nada (debe ser: nada)
+BIEN | 2.62 #172 ARREGLO, el de Android está quieto: tw:41 tw:40 tw:40 (debe ser: tw:41 tw:40 tw:40)
+--------- beginning of main
+12-31 19:07:12.914  6792  6792 I TWFALSO : com.tw.service.xt: onBind
+12-31 19:08:16.898  7068  7068 I TWFALSO : == tw arreglo ==
+12-31 19:08:42.807  7185  7185 I TWFALSO : == tw bluetooth ==
+12-31 19:08:44.479  6792  6804 I TWFALSO : com.tw.service.xt: boton 25
+12-31 19:08:56.372  7245  7245 I TWFALSO : == tw ignora ==
+12-31 19:09:10.553  7291  7291 I TWFALSO : == tw recuerda ==
+12-31 19:09:26.230  7357  7357 I TWFALSO : == tw comparte ==
+12-31 19:09:50.230  7460  7460 I TWFALSO : == tw antes ==
+12-31 19:09:51.849  6792  6804 I TWFALSO : com.tw.service.xt: boton 25
+12-31 19:10:04.925  6792  6792 I TWFALSO : com.tw.service.xt: onBind
+12-31 19:10:10.954  6792  6803 I TWFALSO : se anoto
+12-31 19:10:50.335  7721  7721 I TWFALSO : == tw de antes ==
+12-31 19:10:54.398  6792  6803 I TWFALSO : com.tw.service.xt: boton 23
+12-31 19:11:02.294  6792  6803 I TWFALSO : com.tw.service.xt: boton 25
+12-31 19:11:05.739  6792  6803 I TWFALSO : com.tw.service.xt: boton 24
+12-31 19:11:28.330  7916  7916 I TWFALSO : == tw r2 ==
+12-31 19:11:32.370  6792  6803 I TWFALSO : com.tw.service.xt: boton 23
+12-31 19:11:37.471  6792  6803 I TWFALSO : com.tw.service.xt: boton 23
+12-31 19:11:43.903  7953  7953 I TWFALSO : == tw r2 callada ==
+12-31 19:11:47.951  6792  6803 I TWFALSO : com.tw.service.xt: boton 23
+12-31 19:12:17.258  8079  8079 I TWFALSO : == tw volumen normal ==
+12-31 19:12:26.850  8136  8136 I TWFALSO : == tw volumen quieto ==
+12-31 19:12:28.783  6792  6803 I TWFALSO : com.tw.service.xt: boton 41
+12-31 19:12:31.904  6792  6803 I TWFALSO : com.tw.service.xt: boton 40
+12-31 19:12:35.455  6792  6803 I TWFALSO : com.tw.service.xt: boton 40
+12-31 19:12:55.314  6792  6792 I TWFALSO : com.tw.service.xt: onBind
+12-31 19:13:01.207  6792  7561 I TWFALSO : se anoto
