@@ -1,0 +1,105 @@
+BIEN  | copia con un tema de otro ID: se avisa cuál falta | I/StradaCaso( 2562): temas de otro ID: Faro
+BIEN  | aviso de temas en «de»: trae los dos ID | I/StradaCaso( 2562): aviso de temas en de: los dos ID=true
+BIEN  | prueba de temas en «de»: nombre y minutos | I/StradaCaso( 2562): textos en de: marcas=true Fertig! {} wird {1} Minuten lang getestet.
+BIEN  | aviso de temas en «ar»: trae los dos ID | I/StradaCaso( 2562): aviso de temas en ar: los dos ID=true
+BIEN  | prueba de temas en «ar»: nombre y minutos | I/StradaCaso( 2562): textos en ar: marcas=true تم! تجربة {} لمدة {1} دقيقة.
+BIEN  | aviso de temas en «ja»: trae los dos ID | I/StradaCaso( 2562): aviso de temas en ja: los dos ID=true
+BIEN  | prueba de temas en «ja»: nombre y minutos | I/StradaCaso( 2562): textos en ja: marcas=true 完了！{}を{1}分間お試しいただけます。
+BIEN  | copia a mano: carpeta que se borra al desinstalar=false | I/StradaCaso( 2562): copia hecha en /mnt/sdcard/StradaOS/StradaOS-backup-caso.json frágil=false
+BIEN  | copia automática: carpeta que se borra al desinstalar=false | I/StradaCaso( 2562): copia automática frágil=false
+BIEN  | el ID es el mismo después de reinstalar | sí
+BIEN  | GPS: vuelve la señal al abrir | I/StradaCaso( 3293): gps encendido=true Satélites: el GPS no ha informado ninguno señal hace 0 s
+BIEN  | GPS: vuelve la señal después de apagarlo y encenderlo 3 veces | I/StradaCaso( 3293): gps encendido=true Satélites: el GPS no ha informado ninguno señal hace 0 s
+BIEN  | 2.62 GPS lento: la pantalla responde mientras tanto | I/StradaCaso( 3293): recorridos 0 tramos 0 puntos 0
+BIEN  | GPS: vuelve la señal con el sistema lento, encendido y apagado seguido | I/StradaCaso( 3293): gps encendido=true Satélites: el GPS no ha informado ninguno señal hace 0 s
+BIEN  | Prueba: tema de pago puesto (emulador, abierto) | I/StradaCaso( 3293): gratis halo oferta=1 usada=false enprueba=null min=0 tema=halo activo=true
+BIEN  | Prueba: bloqueado como en la versión normal | I/StradaCaso( 4008): gratis halo oferta=1 usada=false enprueba=null min=0 tema=halo activo=false
+BIEN  | Prueba: Aurora sigue gratis | I/StradaCaso( 4008): gratis aurora oferta=1 usada=false enprueba=null min=0 tema=aurora activo=true
+BIEN  | #102 sin archivos no se dibuja nada | I/StradaCaso( 4008): recorridos 0 tramos 0 puntos 0
+BIEN  | #102 GPX de 12.000 puntos | I/StradaCaso( 4008): recorrido ok: Vuelta de prueba | 26,8 mi · Puntos: 2 | vertices 148
+BIEN  | #102 se dibuja alrededor del carro | I/StradaCaso( 4008): recorridos 1 tramos 48 puntos 1
+BIEN  | #102 «Ver en el mapa»: todo a la vista, con sus puntos | I/StradaCaso( 4008): recorridos 1 tramos 97 puntos 2
+BIEN  | #102 GPX cortado a la mitad: sirve lo que alcanzó | I/StradaCaso( 4008): recorrido ok: Vuelta de prueba | 13,2 mi · Puntos: 2 | vertices 77
+BIEN  | #102 KMZ | I/StradaCaso( 4008): recorrido ok: Mapa KMZ | 71,6 mi · Puntos: 1 | vertices 3
+BIEN  | #102 GeoJSON | I/StradaCaso( 4008): recorrido ok: r | 9,8 mi · Puntos: 1 | vertices 2
+BIEN  | #102 un archivo que no es: lo explica | I/StradaCaso( 4008): recorrido error: El archivo no tiene recorridos ni puntos
+BIEN  | #102 cuatro guardados | I/StradaCaso( 4008): recorridos 4 tramos 79 puntos 2
+BIEN  | #102 al volver a abrir siguen ahí | I/StradaCaso( 5404): recorridos 4 tramos 79 puntos 2
+BIEN  | #102 quitados: no queda ninguno | I/StradaCaso( 5404): recorridos 0 tramos 0 puntos 0
+BIEN  | GPS: vuelve la señal al salir de StradaOS y volver | I/StradaCaso( 5404): gps encendido=true Satélites: el GPS no ha informado ninguno señal hace 0 s
+BIEN  | Halo: escáner apagado: el viaje, como siempre | I/StradaCaso( 5404): halo datos=viaje escaner=0 · Recorrido 0,0 mi
+BIEN  | Halo: normal, con el escáner conectado: el motor | I/StradaCaso( 5404): halo datos=motor escaner=2 · Batería 14,2 V
+BIEN  | Halo: corte de pocos segundos: sigue el motor, sin parpadeo | I/StradaCaso( 5404): halo datos=motor escaner=0 · Batería — V
+BIEN  | Halo: 12 s sin conexión: el viaje | I/StradaCaso( 5404): halo datos=viaje escaner=0 · Recorrido 0,0 mi
+BIEN  | Halo: «Motor» elegido a mano no cambia | I/StradaCaso( 5404): halo datos=motor escaner=0 · Batería — V
+BIEN  | Halo: el escáner elegido no responde: el viaje | I/StradaCaso( 5404): halo datos=viaje escaner=4 · Recorrido 0,0 mi
+BIEN  | Halo: al conectar vuelve el motor | I/StradaCaso( 5404): halo datos=motor escaner=2 · Batería 14,2 V
+BIEN  | Halo: «Ocultar» | I/StradaCaso( 5404): halo datos=ocultos escaner=2 ·  
+BIEN  | Halo: escáner apagado otra vez | I/StradaCaso( 5404): halo datos=viaje escaner=0 · Recorrido 0,0 mi
+BIEN  | licencia, fecha buena y código que no existe: «no encontramos ese código» | I/StradaCaso( 5404): licencia r=1
+BIEN  | licencia sin internet de verdad: «no hay internet» | I/StradaCaso( 5404): licencia r=2
+BIEN  | volumen: el toque queda en el diagnóstico | I/StradaCaso( 5404): Volumen de Android: 10/15 · fijo: no aplica en este Android · último toque: − 11 → 10
+BIEN  | barra del OBD en español, aurora | I/StradaCaso( 6949): barra obd se ve x=146-822 fichas=0/4 hueco=132-836
+BIEN  | barra del OBD en español, cobalto | I/StradaCaso( 6949): barra obd se ve x=324-872 fichas=0/4 hueco=310-886
+BIEN  | barra del OBD en español, arco | I/StradaCaso( 6949): barra obd se ve x=401-881 fichas=0/4 hueco=387-895
+BIEN  | barra del OBD en español, faro | I/StradaCaso( 6949): barra obd se ve x=475-893 fichas=0/4 hueco=461-907
+BIEN  | barra del OBD en español, carbono | I/StradaCaso( 6949): barra obd se ve x=453-801 fichas=0/4 hueco=439-815
+BIEN  | barra del OBD en español, cards | I/StradaCaso( 6949): barra obd se ve x=312-771 fichas=0/4 hueco=298-785
+BIEN  | barra del OBD en español, cockpit | I/StradaCaso( 6949): barra obd se ve x=312-890 fichas=0/4 hueco=298-904
+BIEN  | barra del OBD en español, mirage | I/StradaCaso( 6949): barra obd se ve x=177-355 fichas=0/4 hueco=163-389
+BIEN  | barra del OBD en español, cristal | I/StradaCaso( 6949): barra obd se ve x=14-352 fichas=0/4 hueco=0-380
+DATO  | #174 como la 2.58 (faro): I/StradaCaso( 6949): barra obd escondida x=0-1 fichas=0/4 hueco=1048954-907
+BIEN  | #174 barra del OBD en árabe, aurora | I/StradaCaso( 6949): barra obd se ve x=113-822 fichas=0/4 hueco=99-836
+BIEN  | #174 barra del OBD en árabe, cobalto | I/StradaCaso( 6949): barra obd se ve x=250-872 fichas=0/4 hueco=236-886
+BIEN  | #174 barra del OBD en árabe, arco | I/StradaCaso( 6949): barra obd se ve x=464-881 fichas=0/4 hueco=450-895
+BIEN  | #174 barra del OBD en árabe, faro | I/StradaCaso( 6949): barra obd se ve x=494-893 fichas=0/4 hueco=480-907
+BIEN  | #174 barra del OBD en árabe, carbono | I/StradaCaso( 6949): barra obd se ve x=436-783 fichas=0/4 hueco=422-797
+BIEN  | #174 barra del OBD en árabe, cards | I/StradaCaso( 6949): barra obd se ve x=278-771 fichas=0/4 hueco=264-785
+BIEN  | #174 barra del OBD en árabe, cockpit | I/StradaCaso( 6949): barra obd se ve x=278-890 fichas=0/4 hueco=264-904
+BIEN  | #174 barra del OBD en árabe, mirage | I/StradaCaso( 6949): barra obd se ve x=149-355 fichas=0/4 hueco=135-389
+BIEN  | #174 barra del OBD en árabe, cristal | I/StradaCaso( 6949): barra obd se ve x=14-352 fichas=0/4 hueco=0-380
+BIEN  | #174 barra del OBD en árabe, sin tema de pago | I/StradaCaso( 6949): barra obd se ve x=250-748 fichas=0/4 hueco=236-762
+BIEN  | #152 sin datos propios no hay ninguno y el motor se lee | I/StradaCaso( 8241): propio info · guardados=0 pausa=false rpm=1.979 rpm estado=vivo barra=[volt, coolant, cons, avg]
+BIEN  | #152 los cuatro ejemplos entran | I/StradaCaso( 8241): propio importar ok=4 escriben=0 malos=0 repetidos=0 encendidos=true
+BIEN  | #152 los cuatro contestan | I/StradaCaso( 8241): propio info · ATF=79 °C · TC=88 °C · Fuel=37,5 L · AdjAmb=14 °C · guardados=4 pausa=false rpm=3.280 rpm estado=vivo barra=[volt, coolant, cons, avg]
+BIEN  | #152 importarlos otra vez no los repite | I/StradaCaso( 8241): propio importar ok=0 escriben=0 malos=0 repetidos=4 encendidos=true
+BIEN  | #152 probar uno: responde con su valor | I/StradaCaso( 8241): propio probar 7E1 21D9 = Prueba: 99,0 °C A=0 B=17 C=34 D=51 E=139 F=0 G=147 H=162 Respuesta: 00A 0:61D900112233 1:8B0093A2000000
+BIEN  | #152 probar uno que no existe: lo explica | I/StradaCaso( 8241): propio probar 7E1 21FF = El auto no tiene ese dato (lo rechazó) Respuesta: 7F2112
+BIEN  | #152 un código que cambia algo en el auto no se envía | no se pidió
+BIEN  | #152 archivo de Torque Pro: entran los de lectura y se descartan los demás | I/StradaCaso( 8241): propio importar ok=2 escriben=1 malos=1 repetidos=1 encendidos=true
+BIEN  | #152 en la barra de arriba | I/StradaCaso( 8241): propio info · ATF=80 °C · TC=89 °C · Fuel=31,0 L · AdjAmb=14 °C · Caja, prueba=79 °C · Tanque=32,0 L · guardados=6 pausa=false rpm=1.800 rpm estado=vivo barra=[volt, own_n9b4g, own_rc1t0, own_k6lfv]
+BIEN  | #152 avisa cuando pasa el límite que puso el usuario | I/StradaCaso( 8241): propio viaje litros=0.84166 L/h=0,8 volt=11,6 alertas=[own_n9b4g volt coolant coolant_rise ltft dtc_P0711]
+BIEN  | #152 en pausa: no queda un valor viejo y el monitor sigue | I/StradaCaso( 8241): propio info · ATF=— · TC=— · Fuel=— · AdjAmb=— · Caja, prueba=— · Tanque=— · guardados=6 pausa=true rpm=2.003 rpm estado=vivo barra=[volt, own_n9b4g, own_rc1t0, own_k6lfv]
+BIEN  | #152 con un ELM327 (simulado): los cuatro contestan y la lectura normal sigue | I/StradaCaso( 8241): propio info · ATF=84 °C!1 · TC=93 °C · Fuel=40,0 L · AdjAmb=14 °C · Caja, prueba=83 °C · Tanque=41,0 L · guardados=6 pausa=false rpm=2.851 rpm estado=vivo barra=[volt, own_n9b4g, own_rc1t0, own_k6lfv]
+BIEN  | #152 al escáner solo le llegaron pedidos de lectura | 0 de escritura
+DATO  | consultas en 20 s: modo 01: 482 · propias: 22
+BIEN  | #152 un escáner que se corta con los datos propios: quedan en pausa y el monitor vuelve | I/StradaCaso( 8241): propio info · ATF=— · TC=— · Fuel=— · AdjAmb=— · Caja, prueba=— · Tanque=— · guardados=6 pausa=true rpm=2.309 rpm estado=vivo barra=[volt, own_n9b4g, own_rc1t0, own_k6lfv]
+BIEN  | #152 un clon muy básico: los de 7E1 salen y los demás lo explican | I/StradaCaso( 8241): propio info · ATF=87 °C!1 · TC=96 °C · Fuel=— · AdjAmb=— · Caja, prueba=86 °C · Tanque=— · guardados=6 pausa=false rpm=2.499 rpm estado=vivo barra=[volt, own_n9b4g, own_rc1t0, own_k6lfv]
+BIEN  | #180 0,0 V no es batería baja | I/StradaCaso( 8241): propio viaje litros=1.04651 L/h=1,8 volt=0,0 alertas=[]
+BIEN  | #180 normal: 11,2 V con el motor andando sí avisa | I/StradaCaso( 8241): propio viaje litros=1.13390 L/h=1,8 volt=11,2 alertas=[ltft volt dtc_P0711]
+BIEN  | #180 motor apagado: no suma gasolina | 1.15030 → 1.15030
+BIEN  | #180 normal: con el motor andando sí suma | 1.15030 → 1.16730
+BIEN  | #152 lista con «C°» | I/StradaCaso( 8241): propio importar ok=3 escriben=0 malos=0 repetidos=0 encendidos=true
+BIEN  | #152 «C°» es °C (sin decimal, como las demás) | I/StradaCaso( 8241): propio info · ATF tem=80 °C · AT Conv=89 °C · Combustible del tanque=33,0 L · guardados=3 pausa=false rpm=1.853 rpm estado=vivo barra=[volt]
+BIEN  | #152 ocho datos en la barra | I/StradaCaso( 8241): propio info · ATF tem=80 °C · AT Conv=89 °C · Combustible del tanque=31,5 L · guardados=3 pausa=false rpm=2.001 rpm estado=vivo barra=[coolant, volt, own_4y8g3, own_17c6x, own_o2au1, rpm, speed, load]
+BIEN  | prueba gratis: se ofrece | I/StradaCaso( 8241): gratis carbono oferta=1 usada=false enprueba=null min=0 tema= activo=false
+BIEN  | prueba gratis: 20 minutos y el tema puesto | I/StradaCaso( 8241): gratis carbono oferta=0 usada=true enprueba=carbono min=20 tema=carbono activo=true
+BIEN  | prueba gratis: sigue al cerrar y abrir | I/StradaCaso(11467): gratis carbono oferta=0 usada=true enprueba=carbono min=20 tema=carbono activo=true
+BIEN  | prueba gratis: otro tema se sigue ofreciendo | I/StradaCaso(11467): gratis faro oferta=1 usada=false enprueba=carbono min=20 tema=carbono activo=true
+BIEN  | prueba gratis: se acabó con el carro andando y el tema sigue | I/StradaCaso(11467): gratis carbono oferta=0 usada=true enprueba=carbono min=0 tema=carbono activo=true
+BIEN  | prueba gratis: andando no se empieza otra | I/StradaCaso(11467): gratis mirage oferta=1 usada=false enprueba=carbono min=0 tema=carbono activo=true
+BIEN  | prueba gratis: al terminar vuelve el tema de antes | I/StradaCaso(11467): gratis carbono oferta=0 usada=true enprueba=null min=0 tema= activo=false
+BIEN  | prueba gratis: no se repite | I/StradaCaso(11467): gratis carbono oferta=0 usada=true enprueba=null min=0 tema= activo=false
+BIEN  | prueba gratis: apagada a distancia no se ofrece | I/StradaCaso(11467): gratis faro oferta=0 usada=false enprueba=null min=0 tema= activo=false
+BIEN  | prueba gratis de cristal | I/StradaCaso(11467): gratis cristal oferta=0 usada=true enprueba=cristal min=20 tema=cristal activo=true
+BIEN  | al terminar la de cristal | I/StradaCaso(11467): gratis cristal oferta=0 usada=true enprueba=null min=0 tema= activo=false
+BIEN  | prueba gratis de halo | I/StradaCaso(11467): gratis halo oferta=0 usada=true enprueba=halo min=20 tema=halo activo=true
+BIEN  | al terminar la de halo | I/StradaCaso(11467): gratis halo oferta=0 usada=true enprueba=null min=0 tema= activo=false
+BIEN  | nombres de las apps: normal, como siempre | I/StradaCaso(11467): nombres apps=25 ms=3 aparte=false
+BIEN  | nombres lentos la primera vez: la pantalla espera menos de 3 s | I/StradaCaso(11467): nombres apps=25 ms=1505 aparte=true
+BIEN  | nombres lentos: al final salen todos | I/StradaCaso(11467): nombres listos=25/25 aparte=false
+BIEN  | nombres guardados: al encender otra vez no espera | I/StradaCaso(11467): nombres apps=25 ms=9 aparte=false
+BIEN  | Wi-Fi lento: la pantalla no espera | I/StradaCaso(11467): wifi estado=0 ms=0
+fecha de la pantalla: Thu Jan 15 12:00:00 GMT 2015
+BIEN  | licencia con la pantalla en 2015: pide revisar la fecha | I/StradaCaso(12411): licencia r=4
+BIEN  | licencia después de corregir la fecha | I/StradaCaso(12411): licencia r=1
