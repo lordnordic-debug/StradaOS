@@ -1,0 +1,55 @@
+<!--title: Araç radyosunda çevrimdışı harita ve sesli navigasyon-->
+<!--desc: StradaOS'u internetsiz kullanmak için ülkenizin haritasını nasıl indireceğiniz, adım adım navigasyon nasıl çalışır, sinyal yokken ne yapar ve Waze ile Google Maps'le nasıl birlikte kullanılır.-->
+<!--date: 2026-12-21-->
+<h1>Araç radyosunda çevrimdışı harita ve sesli navigasyon</h1>
+<p class="muted">Rehber · 6 dakikalık okuma</p>
+
+<p>Çoğu Android radyoda veri çipi yoktur; bu yüzden ana ekrandaki harita, radyoyu telefonun erişim noktasına bağlamanıza bağlıdır. StradaOS bunu bir <b>çevrimdışı haritayla</b> çözer: ülkenizin haritasını bir kez indirirsiniz ve sokaklar her yerde görünür, sinyal olsun ya da olmasın. Üstelik radyo daha az çalışır, çünkü sürekli internetten görsel indirmesi gerekmez.</p>
+
+<h2>Harita nereden gelir</h2>
+<p>Haritalar, milyonlarca gönüllünün oluşturduğu özgür harita <b>OpenStreetMap</b>'ten gelir ve <b>mapsforge</b> biçimindedir (<code>.map</code> dosyaları). Ücretsizdir ve sık sık güncellenir. Tek bir dosya bütün bir ülkenin veya bölgenin sokaklarını, adlarını, nehirlerini ve yerlerini taşır; StradaOS bunu kendi gündüz ve gece stiliyle ekrana çizer.</p>
+
+<h2>Nasıl indirilir</h2>
+<h3>Uygulamadan (en kolayı)</h3>
+<ol class="steps">
+<li>Radyoyu internete bağlayın (örneğin telefonun erişim noktasına) ve mümkünse Wi-Fi'ye: büyük ülkelerde dosyalar birkaç yüz MB tutar.</li>
+<li><b>Ayarlar → Harita ve hava durumu → Çevrimdışı harita</b> bölümüne gidin.</li>
+<li>Ülkenizi veya bölgenizi seçin ve bitmesini bekleyin. Bitince «Çevrimdışı harita hazır» yazısını görürsünüz.</li>
+</ol>
+<h3>USB bellek ile</h3>
+<p>Radyonun interneti iyi değilse bilgisayarda <code>download.mapsforge.org/maps/v5</code> adresinden indirin (örneğin <code>south-america/colombia.map</code>), bir USB belleğe veya ekranın Download klasörüne kopyalayın ve <b>Ayarlar → Harita ve hava durumu → Çevrimdışı harita</b> bölümünde <b>Harita dosyası</b> seçeneğine dokunup dosyayı seçin.</p>
+<p>Bir dosya varsa StradaOS onu ana ekranda her zaman kullanır, internete bağlıyken bile. Güncellemek için yenisini indirin ve öncekinin yerine koyun.</p>
+
+<!--ad-->
+
+<h2>Adım adım navigasyon</h2>
+<p>Haritayı indirdikten sonra <b>Git…</b> seçeneğine dokunabilir, bir yer arayabilir ve StradaOS'un size sesle yol göstermesini sağlayabilirsiniz. Kapalı gelir: Ayarlar → Harita ve hava durumu bölümünden açın. İçeriği:</p>
+<ul>
+<li>Seçmek için birkaç rota, yol üstünde duraklar ve ücretli yollardan veya otoyollardan kaçınma seçenekleri.</li>
+<li>Kayıtlı ev, iş ve favoriler.</li>
+<li>Müziğin sesini kısan sesli yönlendirmeler ve her zaman görünür varış saati.</li>
+<li>Rotadan çıkarsanız yeniden hesaplama ve yönünüzü izleyen 3B görünüm.</li>
+<li>Müziğe bakıyor olsanız bile sıradaki manevra ana ekranda da görünür.</li>
+</ul>
+
+<h2>Sinyal yokken ne olur?</h2>
+<p>Sokaklar her zaman görünür, çünkü dosyadan gelirler. Rota internete bağlıyken, özgür OSRM hizmeti kullanılarak daha iyi hesaplanır; sinyal yokken StradaOS rehbersiz kalmamanız için indirilen haritayla yaklaşık bir rota hesaplar. Bağlantı geri gelir gelmez rota kendiliğinden netleşir.</p>
+
+<h2>Peki Waze veya Google Maps?</h2>
+<p>Rakip değiller: seçimi siz yaparsınız. StradaOS navigasyonunu açmadığınız sürece harita düğmesi Waze'i, Google Maps'i veya sahip olduğunuz uygulamayı açmaya devam eder. Çoğu kişi StradaOS haritasını ana ekranda sakin bir görünüm olarak, Waze'i ise trafikli yolculuklarda kullanır. Radyonuz yeniyse (Android 9 veya üstü), Cristal teması Waze veya Maps'i ana ekranda bir pencerede gösterebilir; <a href="@/guias/stradaos-link.html">StradaOS Link</a> ile telefondaki Waze'i araç ekranında görebilirsiniz.</p>
+
+<h2>Diğer harita ayarları</h2>
+<ul>
+<li><b>Gündüz ve gece stili</b>, kontrastı düşük ucuz ekranlarda bile iyi görünecek şekilde tasarlanmıştır.</li>
+<li><b>Araç konumu</b> haritanın altında veya ortasında.</li>
+<li><b>Hız uyarısı</b> ve harita biliyorsa yolun hız sınırı.</li>
+<li><b>Gittiğiniz ve geçtiğiniz sokakların adı</b>, Waze'deki gibi.</li>
+</ul>
+
+<h2>Bir şey iyi görünmüyorsa</h2>
+<ul>
+<li><b>«GPS sinyali yok»:</b> radyonun GPS anteninin bağlı ve açıkta olduğunu kontrol edin; kapalı otoparkta sinyal olmaz.</li>
+<li><b>Harita gri veya sokaksız görünüyor:</b> kontrastı düşük ekranlarda başka bir harita stili veya karanlık modu deneyin.</li>
+<li><b>Yavaş çalışıyor:</b> geçtiğiniz sokakların adlarını kapatın; Android 4.x radyolarda <a href="@/guias/android-4.html">bu rehbere</a> bakın.</li>
+<li><b>Teşhis:</b> hangi dosyayı ve hangi sunucuları kullandığını görmek için haritayı basılı tutun.</li>
+</ul>

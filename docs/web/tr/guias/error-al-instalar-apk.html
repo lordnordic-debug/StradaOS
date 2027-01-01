@@ -1,0 +1,61 @@
+<!--title: «Paket ayrıştırılırken hata» ve araç radyosuna APK yüklerken karşılaşılan diğer sorunlar-->
+<!--desc: Bir Android radyonun neden bir APK'yı reddettiği, her mesajın ne anlama geldiği, Yükle düğmesi yanıt vermediğinde ne yapılacağı ve güvenli sayfaları artık açmayan eski ekranlarda nasıl indirme yapılacağı.-->
+<!--date: 2027-01-01-->
+<h1>«Paket ayrıştırılırken hata» ve radyoya APK yüklerken karşılaşılan diğer sorunlar</h1>
+<p class="muted">Rehber · 6 dakikalık okuma</p>
+
+<p>Bir uygulama indiriyorsunuz, radyoda açıyorsunuz ve karşınıza «Paket ayrıştırılırken hata» ya da «Uygulama yüklenmedi» çıkıyor, ya da daha kötüsü: Yükle düğmesi orada duruyor ve hiçbir şey yapmıyor. Bu neredeyse hiçbir zaman virüs ya da bozuk bir radyo değildir. Her mesaj farklı bir nedene işaret eder ve birkaç dakikada gözden geçirilebilir.</p>
+
+<h2>Önce mesajı belirleyin</h2>
+<table class="tbl">
+<thead><tr><th>Gördüğünüz şey</th><th>En olası neden</th><th>Ne yapmalı</th></tr></thead>
+<tbody>
+<tr><td>«Paket ayrıştırılırken hata» / «Parse error»</td><td>Eksik dosya, yanlış biçim ya da daha yeni bir Android için yapılmış uygulama</td><td>Boyutu, uzantıyı ve API numaranızı kontrol edin</td></tr>
+<tr><td>«Uygulama yüklenmedi»</td><td>Farklı imzalı bir kopya zaten var, daha yeni bir sürüm var ya da yer yok</td><td>Yer açın ve önceki kopyayı kaldırın</td></tr>
+<tr><td>«Yükleme engellendi» / «Bilinmeyen kaynaklar»</td><td>Mağaza dışından yükleme izni yok</td><td>Android ayarlarında etkinleştirin</td></tr>
+<tr><td>Yükle düğmesi yanıt vermiyor</td><td>Başka bir uygulama ekranın üzerine çiziyor ya da marka yüklemeleri engelliyor</td><td>Kayan düğmeleri kapatın; aynı kalırsa ADB ile deneyin</td></tr>
+<tr><td>İndirme başlamıyor bile</td><td>Radyonun tarayıcısı çok eski ya da tarih yanlış</td><td>Telefonda indirip dosyayı USB ile aktarın</td></tr>
+</tbody>
+</table>
+
+<h2>«Paket ayrıştırılırken hata»: üç neden</h2>
+<h3>1. Dosya eksik geldi</h3>
+<p>Bu, araç içinde telefondan paylaşılan bağlantıda en sık görülen durumdur. Boyutu karşılaştırın: StradaOS'un APK'sı yaklaşık 4 MB. Sizinki birkaç KB ise kaydettiğiniz şey uygulama değil, indirme sayfasının başka bir ad almış hâlidir. Silin ve yeniden indirin. GitHub'da her sürümün her dosyasının yanında ayrıca <code>sha256</code> parmak izi de bulunur; Windows'lu bir bilgisayarda <code>certutil -hashfile archivo.apk SHA256</code> ile karşılaştırabilirsiniz.</p>
+<h3>2. Normal bir APK değil</h3>
+<p>Birçok sayfa <code>.apks</code>, <code>.xapk</code> veya <code>.apkm</code> dosyası sunar. Bunlar içinde birkaç parça bulunan paketlerdir ve Android'in yükleyicisi bunları açmaz; özel bir uygulama gerekir. <code>.aab</code> da kurulamaz: geliştiricilerin Google Play'e gönderdiği biçimdir. Uzantıyı elle değiştirirseniz hata aynı kalır.</p>
+<h3>3. Uygulama sizinkinden daha yeni bir Android istiyor</h3>
+<p>Radyoların tuzağı burada: «Android 10» derler, içleri Android 4.2 ya da 5.1'dir. Yükleyici etikete bakmaz, gerçek API numarasına bakar ve uygulamayı reddeder. Bilinen uygulamaların neredeyse hepsinin güncel sürümleri Android 6 ya da üstünü ister. Bu hep oluyorsa API numaranızı <a href="@/guias/pantalla-android-real.html">bu rehberle</a> ölçün ve onu kabul eden uygulamalar arayın. StradaOS API 16'dan (Android 4.1) itibaren çalışır.</p>
+
+<!--ad-->
+
+<h2>Yükle düğmesi hiçbir şey yapmıyor</h2>
+<p>Android, başka bir uygulama üzerine çizerken yükleme penceresine yapılan dokunuşları bilerek yok sayar. Bu bir korumadır: kötü niyetli bir uygulamanın size görmeden bir şeyi kabul ettirmesini önler. Bir radyoda sık görülen suçlular «Ana ekran / Geri» kayan düğmesi, gece parlaklık filtreleri ve kayan hız göstergeleridir.</p>
+<ol class="steps">
+<li>Kayan düğme, balon ya da ekran filtresi varsa kapatın.</li>
+<li>APK'yı başka bir dosya yöneticisinden açın.</li>
+<li>USB fare bağlayın ve Yükle'ye onunla tıklayın.</li>
+<li>USB hata ayıklama açıksa bir bilgisayardan <code>adb install archivo.apk</code> ile yükleyin.</li>
+</ol>
+<p>Bunların hiçbirinin yetmediği bir durum var. 2022 Honda Insight'ın orijinal radyosuna (Android 6.0.1) sahip bir kullanıcı fareyi, geliştirici modunu ve ADB'yi denedi: düğme gri kaldı ve bilgisayarın izni hiç gelmedi. Her şey markanın yüklemeleri kapattığını gösteriyor. <b>Fabrikadan orijinal</b> radyolar genellikle böyledir; ayrı alınanlar neredeyse hiç.</p>
+
+<h2>Radyo artık indiremediğinde</h2>
+<p>Güncel sayfalar Android 4 tarayıcılarında etkin gelmeyen güvenli bağlantılar (TLS 1.2 ya da daha yeni) kullanır. Belirti, Wi-Fi çalışsa bile boş bir sayfa ya da «bağlantı hatası»dır. Radyo akü sökülünce tarihi kaybettiyse de olur: yanlış yılla tüm sertifikalar süresi dolmuş görünür. Tarihi kontrol edin, yetmezse telefonu kullanın:</p>
+<ol class="steps">
+<li>APK'yı telefonda ya da bilgisayarda <a href="@/descargar.html">indirme sayfasından</a> indirin.</li>
+<li>FAT32 biçimli bir USB belleğe, ana klasöre kopyalayın, başka klasörlerin içine değil.</li>
+<li>Belleği radyoya bağlayın ve dosyayı dosya yöneticisiyle açın.</li>
+<li>Bellek görünmezse diğer USB kablosunu deneyin: birçok radyoda ikisinden biri yalnızca Android Auto ya da kamera içindir.</li>
+</ol>
+
+<h2>Güncelleme sırasında «Uygulama yüklenmedi»</h2>
+<p>Android bir sürümü diğerinin üzerine ancak ikisi de aynı imzayı taşıyorsa yükler. Sizdeki sürüm onu değiştiren bir sayfadan geldiyse resmî sürümle güncellenemez, bu da onu kaldırmak için iyi bir nedendir. Kaldırın, orijinalini indirin ve yeniden yükleyin. StradaOS'ta önceden Ayarlar → Sistem bölümünden bir <b>yedek</b> alabilirsiniz; yedeği bir USB'de bırakın, çünkü Android bir uygulamayı kaldırdığınızda kendi klasörlerini siler.</p>
+<p>Diğer neden, yüklü sürümden daha eski bir sürüm kurmaya çalışmaktır. Android önce kaldırmadan buna izin vermez.</p>
+
+<h2>Yükleme izni nerede</h2>
+<ul>
+<li><b>Android 4 ile 7:</b> Ayarlar → Güvenlik → Bilinmeyen kaynaklar. Hepsi için tek bir anahtar.</li>
+<li><b>Android 8 ya da daha yeni:</b> iz her uygulamaya ayrı verilir. APK'yı dosya yöneticisinden açıyorsanız «Bilinmeyen uygulamaları yükle» iznine ihtiyaç duyan o dosya yöneticisidir.</li>
+</ul>
+<p>Bitince tekrar kapatabilirsiniz. Yalnızca yükleme sırasında gerekir.</p>
+
+<div class="note">Yalnızca kaynağını bildiğiniz dosyaları yükleyin. Bir radyo genellikle Bluetooth üzerinden kişilerinize ve aramalarınıza erişebilir, bu yüzden telefonunuz kadar özen ister.</div>

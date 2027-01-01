@@ -1,0 +1,51 @@
+<!--title: Araç radyosunda Bluetooth ile müzik: başlık, albüm kapağı ve düğmeler-->
+<!--desc: Bluetooth müziği uygulamadan çıkınca neden kesilir, albüm kapağı neden gelmez, oynatıcı düğmeleri farklı radyolarda nasıl çalışır ve StradaOS oynatıcı teşhisi nasıl kullanılır.-->
+<!--date: 2026-12-21-->
+<h1>Araç radyosunda Bluetooth ile müzik: başlık, albüm kapağı ve düğmeler</h1>
+<p class="muted">Rehber · 7 dakikalık okuma</p>
+
+<p>Ana ekranda ne çaldığını görmek ve başka bir uygulama açmadan şarkı değiştirebilmek dünyanın en basit şeyi gibi görünür, ama araba Android radyolarında en karmaşık işlerden biridir. Her üretici Bluetooth'u kendine göre kurar. Bu rehber, ekranınızda gördüğünüzü anlamanız ve bir sorun olduğunda neye dokunacağınızı bilmeniz için arka planda neler olduğunu açıklar.</p>
+
+<h2>Müzik radyoya nasıl ulaşır</h2>
+<p>Telefonu Bluetooth ile müzik dinlemek için bağladığınızda aynı anda iki «profil» kullanılır: <b>A2DP</b> sesi, <b>AVRCP</b> ise verileri (başlık, sanatçı, süre) ve komutları (çal, duraklat, sonraki) taşır. Radyoda tüm bunları Android değil, üreticinin Bluetooth uygulaması alır. StradaOS'un bu verileri o uygulamadan istemesi veya yayınladığı bildirimleri dinlemesi gerekir; her marka bunları farklı yayınlar. Bu yüzden her şeyin ilk seferde çalıştığı radyolar olduğu gibi bir ayar gerektirenler de vardır.</p>
+
+<h2>«Bluetooth uygulamasından çıkınca müzik kesiliyor»</h2>
+<p>Bluetooth uygulamasından <b>Ana ekran</b> düğmesiyle (ev simgesi) çıkın, <b>Geri</b> ile değil. Birçok radyoda «Geri» fabrika uygulamasını ve onunla birlikte sesi kapatır. Ekranınızda müzik Bluetooth uygulamasını açana kadar çalmıyorsa StradaOS'ta <b>Ayarlar → Müzik → Bluetooth sesi → Telefon bağlanınca Bluetooth müzik uygulamasını aç</b> seçeneğini etkinleştirin. Autochips çipli radyolarda (Clinkway uygulamaları) buna gerek yoktur: StradaOS, telefon çalmaya başlar başlamaz sesi Bluetooth'a geçirir.</p>
+
+<h2>«Albüm kapağı neden çıkmıyor?»</h2>
+<p>Çünkü neredeyse hiçbir telefon onu Bluetooth ile göndermez: çoğu radyoda AVRCP yalnızca metin taşır. Onu görmenin üç yolu var:</p>
+<ul>
+<li><b>Android Auto:</b> Android Auto'da çalan şarkı ve albüm kapağı ana ekranda görünür.</li>
+<li><b>Ekrana kurulu müzik uygulamaları</b> (Poweramp, yeni radyolarda Spotify vb.): Android 5 veya daha yenide <b>Ayarlar → Müzik → Herhangi bir uygulamadan müzik</b> seçeneğini etkinleştirin ve StradaOS'a bildirim erişimi verin.</li>
+<li><b>İnternette arama:</b> <b>Ayarlar → Müzik</b> bölümünde albüm kapağı aramasını etkinleştirebilirsiniz. Bir şarkı kapaksız gelirse StradaOS başlığını ve sanatçısını MusicBrainz'e, orada bulamazsa iTunes ve Deezer'a gönderir. Kapalı gelir ve yalnızca siz etkinleştirirseniz kullanılır.</li>
+</ul>
+
+<!--ad-->
+
+<h2>Oynatıcı düğmeleri</h2>
+<p>StradaOS'ta önceki, duraklat veya sonraki düğmesine dokunduğunuzda komutun o an çalan yere ulaşması gerekir. StradaOS bunu şu sırayla dener:</p>
+<ol class="steps">
+<li><b>Çalan uygulama, bir medya oturumuysa</b> (Android 5 veya daha yeni): Spotify, YouTube Music, Poweramp, Apple Music veya telefonun bağlantı uygulaması.</li>
+<li><b>Üreticinin Bluetooth hizmeti</b>, tanıdığımız radyolarda: Clinkway (Autochips) ve 2.55.1'den itibaren, Bluetooth müzik uygulaması standart tuşlara yanıt vermeyen Allwinner T3'lü NWD'ler.</li>
+<li><b>Android'in standart medya tuşu</b>, çoğu radyonun müzik uygulamasına ilettiği tuş.</li>
+</ol>
+<p>Radyonuzda düğmeler hiçbir şey yapmıyorsa bu neredeyse her zaman komutun 3. yoldan gittiği ve fabrika uygulamasının onu dinlemediği anlamına gelir. Bunun çaresi var, ama ekranınızda neler olduğunu görmemiz gerekir.</p>
+
+<h2>Oynatıcı teşhisi</h2>
+<p><b>Ayarlar → Müzik → Oynatıcı teşhisi</b> bölümünde StradaOS aldığı her şeyi gösterir: geçerli kaynak, açık müzik oturumları, radyonun Bluetooth bildirimleri ve düğmelere dokunduktan sonra her komutu hangi yoldan gönderdiği. Yararlı bir bildirim için:</p>
+<ol class="steps">
+<li>Telefondan müzik çalmaya başlayın.</li>
+<li>StradaOS'ta önceki, duraklat ve sonraki düğmelerine birer kez dokunun.</li>
+<li>Oynatıcı teşhisini açın ve «Bluetooth olayları» bölümü dahil tüm listenin fotoğraflarını çekin.</li>
+<li>Bunları radyonuzun markasıyla birlikte bir GitHub bildiriminde gönderin (adımlar <a href="@/contacto.html">İletişim</a> sayfasında).</li>
+</ol>
+<p>Bu fotoğraflarla genellikle müziği hangi uygulamanın aldığı ve hangi yolun kullanılması gerektiği görülür. Düzeltme yalnızca sizin radyo aileniz için etkinleştirilir (<a href="@/guias/tipos-de-pantalla.html">ekran türleri</a> sayfasına bakın), diğerlerinde hiçbir şey değişmesin diye.</p>
+
+<h2>Diğer yaygın sorunlar</h2>
+<ul>
+<li><b>Çalan şarkı yerine başka bir uygulamanın şarkısı çıkıyor.</b> Bir uygulama oturumunu duraklatılmış halde açık bıraktığında olur. Son uygulamalar bölümünden kapatın; StradaOS her zaman çalanı gösterir.</li>
+<li><b>Telefon bağlanıyor ama ses çıkmıyor.</b> Telefonda radyonun Bluetooth cihazı için yalnızca «Aramalar» değil «Medya sesi»nin de etkin olduğunu kontrol edin.</li>
+<li><b>Android 4.1 ve 4.2:</b> medya oturumu yoktur; StradaOS Android'in eski uzaktan kumandasını ve üreticinin bildirimlerini kullanır. Daha fazlası <a href="@/guias/android-4.html">Android 4.x'te StradaOS</a> sayfasında.</li>
+</ul>
+
+<div class="note">Unutmayın: telefonun USB kablosu yalnızca Android Auto içindir. Bluetooth ile müzik dinlemek için takmanız gerekmez.</div>

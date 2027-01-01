@@ -1,0 +1,57 @@
+<!--title: Radyonun sesi söz dinlemiyor ya da ses kesiliyor: içeride neler oluyor-->
+<!--desc: Bir uygulamanın + ve − düğmeleri bazı Android radyolarda sesi neden değiştirmez, bir GPS uyarısı müziği neden susturur ve FYT, Topway ve diğerlerinde hangi ayarlara bakmalı.-->
+<!--date: 2027-01-01-->
+<h1>Ses söz dinlemiyor ya da kesiliyor: içeride neler oluyor</h1>
+<p class="muted">Rehber · 5 dakikalık okuma</p>
+
+<p>Bir uygulamada + düğmesine dokunursunuz, sayı artar ama ses aynı kalır. Ya da haritadan bir uyarı gelir ve radyoyu yeniden açana kadar ses susar. Bunlar aynı kökten gelen iki ayrı sorundur: araç radyosunda ses her zaman Android'den geçmez.</p>
+
+<h2>Ses için iki yol</h2>
+<p>Telefonda çalan her şey Android'den geçer; Android onları karıştırır ve ses seviyesini uygular. Radyoda ise ikinci bir yol vardır. FM tuneri, aux girişi ve birçok modelde Bluetooth doğrudan, MCU adlı ayrı bir çiple kontrol edilen <b>amfiye</b> gider. Android onları duymaz, sesini kısamaz.</p>
+<table class="tbl">
+<thead><tr><th>Çalan şey</th><th>Genel yol</th></tr></thead>
+<tbody>
+<tr><td>Spotify, YouTube, Waze ve kurulu diğer uygulamalar</td><td>Android</td></tr>
+<tr><td>USB'den müzik</td><td>Android, fabrika uygulamasıyla</td></tr>
+<tr><td>FM radyo ve aux girişi</td><td>Doğrudan amfiye</td></tr>
+<tr><td>Telefonun Bluetooth'u</td><td>Platforma bağlı</td></tr>
+<tr><td>Ses tuşları ve direksiyon düğmeleri</td><td>MCU, ki bazen Android'e bildirir</td></tr>
+</tbody>
+</table>
+<p>Amfi her seferinde tek bir <b>etkin kaynağı</b> çalar. Radyodan Bluetooth'a geçmek aslında MCU'dan girişi değiştirmesini istemektir.</p>
+
+<h2>«+ sayıyı artırıyor, sesi değil»</h2>
+<p>Android'in ses seviyesi ile MCU'nunki iki ayrı hesaptır. Normal bir uygulama yalnızca ilkini oynatabilir. Radyonuz Android'in sesini sabit tutup her şeyi MCU'da yapıyorsa, herhangi bir başlatıcının düğmeleri kimsenin duymadığı bir sayıyı oynatır. Bir kullanıcı bunu çok iyi anlattı: Arco temasında sayı 93'te kalıyordu, radyonun tuşları ise çalışıyordu.</p>
+<p>Durumunuzun bu olup olmadığını nasıl anlarsınız:</p>
+<ol class="steps">
+<li>Müzik açın ve sesi radyonun <b>düğmesiyle veya tuşlarıyla</b> değiştirin.</li>
+<li>Uygulamadaki sayının da değişip değişmediğine bakın. Kımıldamıyorsa ayrı yollardan gidiyorlardır.</li>
+<li>Tersini deneyin: uygulamada + düğmesine dokunun ve dinleyin.</li>
+<li>StradaOS'ta Ayarlar → Müzik → Oynatıcı teşhisi bölümünü açın. Ses satırı Android'in ne gösterdiğini, sabit olup olmadığını ve son dokunuşunuzda ne olduğunu söyler.</li>
+</ol>
+<p>Topway radyolarda StradaOS, 2.62.0 sürümünden beri Android'in sesinin değişip değişmediğini kontrol eder; değişmediyse cihazın kendi kontrolünü kullanır. Bu yeni bir düzeltme ve hâlâ daha fazla radyo sahibinin nasıl gittiğini anlatmasını bekliyoruz. Sesi kendi yöneten diğer platformlarda şimdilik radyonun tuşlarını kullanmak gerekiyor.</p>
+
+<!--ad-->
+
+<h2>«Harita uyarısı radyoyu susturuyor»</h2>
+<p>Bu vaka bir Renault Logan'daki FYT TS18'den geldi. Hız sınırı bip sesi çalınca FM radyo susuyor ve geri gelmiyordu. Aynısı OBD-II tarayıcının uyarılarında da oluyordu.</p>
+<p>İlk denediğimiz şey, navigasyon sesi gibi davranması için bipin ses türünü değiştirmekti. İşe yaramadı. Neden daha derindeydi: <b>herhangi bir</b> uygulama ses çıkardığında bu radyo, duyulsun diye etkin kaynağı Android'e çeviriyor ve sonra kimse geri almıyordu. 2.58.0 sürümündeki çözüm, neyin çaldığını hatırlamak ve uyarı bitince kaynağı geri vermek oldu.</p>
+<p>Başka bir uygulamada, örneğin bir navigasyonda oluyorsa şunu deneyin:</p>
+<ul>
+<li>Radyonun ses ayarlarında «GPS karışımı», «Radyo üzerinde navigasyon» veya «GPS mix» arayın ve etkinleştirin.</li>
+<li>Varsayılan bir <b>navigasyon uygulaması</b> listesi olup olmadığına bakın. Birçok radyo yalnızca orada seçili uygulamanın sesini karıştırır.</li>
+<li>Navigasyon sesini artırın; genellikle müziğinkinden bağımsızdır.</li>
+</ul>
+
+<h2>«Telefon bağlı, şarkı ilerliyor ama hiç ses çıkmıyor»</h2>
+<p>Etkin kaynak hâlâ başka biri. Bir Topway TS10S'te telefonun başlığı ekranda görünüyordu ama Bluetooth müzik sekmesine girene kadar ses çıkmıyordu. MCU'dan girişi değiştirmesini isteyen adım budur. Radyonuz için bir düzeltme çıkana kadar fabrika Bluetooth uygulamasını bir kez açın ve <b>Ana ekran</b> ile çıkın. Marka marka ayrıntılar <a href="@/guias/bluetooth-por-fabricante.html">her üreticinin müziği nasıl dağıttığı</a> sayfasında.</p>
+<p>Telefonu da kontrol edin: Bluetooth ayarlarında radyo için yalnızca «Aramalar» değil «Medya sesi» de etkin olmalı.</p>
+
+<h2>«Ses yalnızca açılışta kendiliğinden değişiyor»</h2>
+<p>Birçok radyoda bir <b>başlangıç sesi</b> ve açılışta bir üst sınır vardır; yüksek bıraktıysanız sizi ürkütmesin diye. Bunlar fabrika ayarlarındadır, neredeyse her zaman «Varsayılan ses» veya «Açılış sesi» adıyla. Radyonuz bir sayıyla açılıp sonra başka bir sayıya atlıyorsa, bir uygulamayı suçlamadan önce bu iki değere bakın.</p>
+<p>Kafa karıştıran başka bir seçenek de hızlandıkça sesi artıran <b>hıza göre ses</b> (SVC veya «dengeleme»). Hoşunuza gitmiyorsa aynı menüden kapatılır.</p>
+
+<h2>Yardım isterseniz ne göndermeli</h2>
+<p>Hangi kaynağın çaldığını, neye dokunduğunuzu ve seste ve sayıda ne olduğunu ayrı ayrı yazın. + ve − düğmelerine dokunduktan hemen sonra çekilmiş bir oynatıcı teşhisi fotoğrafıyla radyonuzun iki yoldan hangisinden gittiği neredeyse her zaman anlaşılır. Adımlar <a href="@/contacto.html">İletişim</a> sayfasında.</p>
+
+<div class="note">Sesi araç dururken ayarlayın. Sireni ya da korna sesini duymanıza engel olan bir ses seviyesi tehlikelidir.</div>

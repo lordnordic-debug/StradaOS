@@ -26,12 +26,12 @@ SITE = os.path.join(ROOT, 'site')
 SRC = os.path.join(ROOT, 'docs', 'web')
 BASE = 'https://stradaos.org'
 
-LANGS = ['es', 'en', 'fr', 'it', 'pt', 'ar']
+LANGS = ['es', 'en', 'fr', 'it', 'pt', 'ar', 'tr']
 RTL = {'ar'}
-NAME = {'es': 'Español', 'en': 'English', 'fr': 'Français', 'it': 'Italiano', 'pt': 'Português', 'ar': 'العربية'}
-HTML_LANG = {'es': 'es', 'en': 'en', 'fr': 'fr', 'it': 'it', 'pt': 'pt-BR', 'ar': 'ar'}
-OG_LOCALE = {'es': 'es_ES', 'en': 'en_US', 'fr': 'fr_FR', 'it': 'it_IT', 'pt': 'pt_BR', 'ar': 'ar_AR'}
-HOME = {'es': '/', 'en': '/?lang=en', 'fr': '/?lang=fr', 'it': '/', 'pt': '/?lang=pt', 'ar': '/'}  # la portada tiene sus propios idiomas
+NAME = {'es': 'Español', 'en': 'English', 'fr': 'Français', 'it': 'Italiano', 'pt': 'Português', 'ar': 'العربية', 'tr': 'Türkçe'}
+HTML_LANG = {'es': 'es', 'en': 'en', 'fr': 'fr', 'it': 'it', 'pt': 'pt-BR', 'ar': 'ar', 'tr': 'tr'}
+OG_LOCALE = {'es': 'es_ES', 'en': 'en_US', 'fr': 'fr_FR', 'it': 'it_IT', 'pt': 'pt_BR', 'ar': 'ar_AR', 'tr': 'tr_TR'}
+HOME = {'es': '/', 'en': '/?lang=en', 'fr': '/?lang=fr', 'it': '/', 'pt': '/?lang=pt', 'ar': '/', 'tr': '/?lang=tr'}  # la portada tiene sus propios idiomas
 FALLBACK = ['en', 'es']
 
 # orden de las guías en el índice /guias/
@@ -94,6 +94,15 @@ UI = {
                also='هذه الصفحة متاحة أيضاً بـ', free='StradaOS مجاني ومفتوح المصدر (GPL-3.0) ولا يُباع. نزّله فقط من stradaos.org أو Google Play أو GitHub. صُنع في كولومبيا 🇨🇴.',
                legal='مشروع مستقل، غير تابع لـ Google أو Apple أو أي مصنّع سيارات أو شاشات. Android Auto علامة تجارية لـ Google LLC وCarPlay لـ Apple Inc. لا تستخدم الشاشة أثناء القيادة.',
                more='أدلة أخرى'),
+    'tr': dict(home='Ana sayfa', download='İndir', guides='Rehberler', faq='SSS', news='Yenilikler', about='Hakkında',
+               donate='Bağış yap', install='Kurulum rehberi', privacy='Gizlilik', terms='Kullanım şartları',
+               contact='İletişim', report='Sorun bildir', c_prod='Ürün', c_proj='Proje', c_legal='Yasal',
+               c_comm='Topluluk', langs='Diller', read='Rehberi oku', updated='Güncellendi',
+               g_title='StradaOS rehberleri', g_desc='Android araç ekranları hakkında pratik yazılar: ekranınızda gerçekte ne çalıştığını nasıl anlayacağınız, müzik, OBD-II, haritalar, Android Auto ve daha fazlası; gerçek kullanıcı desteğinden yola çıkarak yazıldı.',
+               g_lead='GitHub, Reddit ve Facebook\'ta bize en çok sorulanlardan yazılmış pratik yazılar. Her biri yalnızca adımları değil nedenini de açıklar; böylece sorunu kendi ekranınızda çözebilirsiniz.',
+               also='Bu sayfa şu dillerde de var', free='StradaOS ücretsizdir, açık kaynaktır (GPL-3.0) ve satılmaz. Yalnızca stradaos.org, Google Play veya GitHub\'dan indirin. Kolombiya\'da yapıldı 🇨🇴.',
+               legal='Bağımsız proje; Google, Apple ya da herhangi bir araç veya ekran üreticisiyle bağlantılı değildir. Android Auto, Google LLC\'nin; CarPlay, Apple Inc.\'in tescilli markasıdır. Sürerken ekranı kullanmayın.',
+               more='Daha fazla rehber'),
 }
 
 EX = {  # textos del diseño: índice, cierre y tarjetas de apoyo
@@ -115,6 +124,9 @@ EX = {  # textos del diseño: índice, cierre y tarjetas de apoyo
     'ar': dict(up='العودة إلى الأعلى', toc='في هذه الصفحة', tema='التبديل بين الوضع الفاتح والداكن', menu='القائمة', cta='جرّبه على شاشتك', cta_p='مجاني وبلا حسابات ومن أندرويد 4.1. إن لم يعجبك احذفه ويبقى كل شيء كما كان.', sig='واصل النزول',
                k_h='كل فنجان قهوة يبقيه مجانياً.', k_p='StradaOS يصنعه شخص واحد في وقت فراغه. قهوتك تساعده على تجربته على شاشات أكثر وإصدار نسخ أسرع.', k1='سمة مميزة واحدة', k2='سمتان مميزتان', k_b='تبرّع عبر Ko-fi', k_n='بالبطاقة أو PayPal، بلا إنشاء حساب.',
                r_s='مفتوح المصدر', st='نجوم', dl='تنزيلات', fk='نسخ', ve='الإصدار', gr='تنزيلات كل إصدار', star='أعطه نجمة'),
+    'tr': dict(up='Başa dön', toc='Bu sayfada', tema='Açık ve koyu mod arasında geçiş yap', menu='Menü', cta='Ekranınızda deneyin', cta_p="Ücretsiz, hesap yok, Android 4.1'den itibaren. Beğenmezseniz kaldırın, her şey olduğu gibi kalır.", sig='Kaydırmaya devam edin',
+               k_h='Her kahve onu ücretsiz tutar.', k_p="StradaOS'u boş zamanında tek bir kişi yapıyor. Kahveniz onu daha fazla ekranda test etmeye ve sürümleri daha sık çıkarmaya yardımcı olur.", k1='bir premium tema', k2='iki premium tema', k_b="Ko-fi'de bağış yap", k_n='Kart veya PayPal ile, hesap açmadan.',
+               r_s='Açık kaynak', st='Yıldızlar', dl='İndirmeler', fk="Fork'lar", ve='Sürüm', gr='Sürüm başına indirmeler', star='Yıldız ver'),
 }
 GH = 'https://github.com/lordnordic-debug/StradaOS'
 # lo que se ve arriba de cada página: (tema, escena) de vivo.js, 'enlace', 'fotos', 'obd' o 'link'
@@ -543,33 +555,45 @@ def datos_github():
 
 MES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 MES_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+MES_TR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 
 
 def novedades():
     d = os.path.join(ROOT, 'changelogs')
     vers = sorted([f[:-3] for f in os.listdir(d) if re.match(r'^\d+\.\d+\.\d+\.md$', f)], key=vkey, reverse=True)
     dates = release_dates()
-    es, en = [], []
+    tr_notes = {}
+    try:
+        tr_notes = json.load(open(os.path.join(SRC, 'tr', 'novedades.json'), encoding='utf-8'))
+    except Exception as e:
+        print('novedades tr:', e, file=sys.stderr)
+    es, en, tr = [], [], []
     es.append('<h1>Novedades de cada versión</h1>\n<p class="muted">StradaOS se actualiza solo: cuando sale una versión, la pantalla te avisa con un código QR. Aquí está todo lo que cambió, de la más nueva a la más antigua.</p>\n<a class="btn" href="@/descargar.html">Descargar la última versión</a>')
     en.append('<h1>What\'s new in each version</h1>\n<p class="muted">StradaOS updates itself: when a version comes out, the screen tells you with a QR code. Here is everything that changed, newest first.</p>\n<a class="btn" href="@/descargar.html">Download the latest version</a>')
+    tr.append('<h1>Sürümlerde neler değişti</h1>\n<p class="muted">StradaOS kendini günceller: yeni bir sürüm çıktığında ekran size QR koduyla haber verir. İşte en yeniden en eskiye tüm değişiklikler.</p>\n<a class="btn" href="@/descargar.html">En son sürümü indir</a>')
     for k, v in enumerate(vers):
         s = open(os.path.join(d, v + '.md'), encoding='utf-8').read()
         parts = re.split(r'\n\[\]\(#lang-en\)\n', s, maxsplit=1)
         p_es, p_en = parts[0], parts[1] if len(parts) > 1 else parts[0]
+        p_tr = tr_notes.get(v, p_en)
         dt = dates.get(v)
-        de = dn = ''
+        de = dn = dt_tr = ''
         if dt:
             y, m, dd = dt.split('-')
             de = ' <span class="muted">· %d de %s de %s</span>' % (int(dd), MES_ES[int(m) - 1], y)
             dn = ' <span class="muted">· %s %d, %s</span>' % (MES_EN[int(m) - 1], int(dd), y)
+            dt_tr = ' <span class="muted">· %d %s %s</span>' % (int(dd), MES_TR[int(m) - 1], y)
         es.append('<h2 id="v%s">StradaOS %s%s</h2>\n%s' % (v, v, de, md(p_es)))
         en.append('<h2 id="v%s">StradaOS %s%s</h2>\n%s' % (v, v, dn, md(p_en)))
+        tr.append('<h2 id="v%s">StradaOS %s%s</h2>\n%s' % (v, v, dt_tr, md(p_tr)))
         if k in (1, 5, 11, 19, 29):
             es.append('<!--ad-->')
             en.append('<!--ad-->')
+            tr.append('<!--ad-->')
     return {
         'es': dict(title='Novedades de cada versión', desc='Todo lo que cambió en cada versión de StradaOS, el launcher gratis y de código abierto para pantallas Android de carro.', body='\n\n'.join(es)),
         'en': dict(title='What\'s new in each version', desc='Everything that changed in each version of StradaOS, the free and open-source launcher for Android car screens.', body='\n\n'.join(en)),
+        'tr': dict(title='Sürümlerde neler değişti', desc='Android araç ekranları için ücretsiz ve açık kaynaklı başlatıcı StradaOS\'un her sürümünde nelerin değiştiği.', body='\n\n'.join(tr)),
     }
 
 

@@ -1,0 +1,54 @@
+<!--title: Radyonun ana ekranını tuzağa düşmeden değiştirmek-->
+<!--desc: Bir araç Android radyosuna başka bir başlatıcı nasıl konur, neden fabrika menüsünden yapmak iyi bir fikir değildir, uygulamalar açılmaz olursa ne yapılır ve orijinal menüye nasıl dönülür.-->
+<!--date: 2027-01-01-->
+<h1>Radyonun ana ekranını tuzağa düşmeden değiştirmek</h1>
+<p class="muted">Rehber · 5 dakikalık okuma</p>
+
+<p>Başlatıcı herhangi bir uygulama gibidir: kurarsınız, ana ekran olarak seçersiniz ve beğenmezseniz kaldırırsınız. Bu bir telefonda ve radyoların çoğunda böyledir. Ama bazılarında fabrika menüsü göründüğünden fazla iş yapar ve onu yanlış yoldan değiştirmek hiçbir uygulamayı açamaz duruma getirebilir. Farkı bize öğreten vakayı ve bundan nasıl kaçınacağınızı anlatıyoruz.</p>
+
+<h2>Vaka: yalnızca ana ekranı gösteren bir radyo</h2>
+<p>Kasım 2026'da Android 11'li bir radyosu olan bir kullanıcı <b>fabrika moduna</b>, parolalı gizli menüye girdi ve StradaOS'u orada başlangıç uygulaması olarak ayarladı. Yeniden başlatınca ana ekran çalışıyordu ama hiçbir uygulama açılmıyordu: yanıp sönüyor ve geri kapanıyorlardı. Bildirim çubuğu da yanıt vermiyordu, kaldırma pencereleri kendiliğinden kapanıyordu.</p>
+<p>En olası açıklama, Android 10 ya da daha yeni birçok radyoda orijinal başlatıcının uygulama pencereleri gibi sistem parçalarıyla da ilgilenmesidir. Fabrika modu onu <b>başlangıçtan itibaren</b> değiştirirse o parçalar hiç yüklenmez. Android'in normal yönteminde ise fabrika menüsü altta çalışmaya devam eder ve her şey çalışır.</p>
+
+<h2>Güvenli yol</h2>
+<ol class="steps">
+<li>Başlatıcıyı kurun ve normal bir uygulama gibi açın. Bir iki gün böyle kullanın.</li>
+<li>Gerçekten önemli olanları deneyin: geri görüş kamerası, radyo, aramalar ve direksiyon düğmeleri.</li>
+<li>Ana ekran düğmesine dokunun. Android hangi uygulamayı kullanacağınızı soracak: yenisini seçin ve ardından «Her zaman» deyin. StradaOS'ta bunu Ayarlar → Sistem → Ana ekran bölümünden de yapabilirsiniz.</li>
+<li>Radyoyu yeniden başlatın ve yola çıkmadan önce geri görüşü yeniden deneyin.</li>
+</ol>
+<p><b>Bunun için fabrika modunu kullanmayın</b>, özellikle Android 10 ya da daha yenide. O menü kurulum içindir ve ekrandan her zaman geri alınamayan ayarları değiştirir.</p>
+
+<h2>«Hep fabrika menüsüne dönüyor»</h2>
+<p>Bazı radyolar seçiminizi yok sayar ve açılırken ya da Ana ekran'a dokununca kendi menülerini açar. StradaOS'ta bunun için iki ayar var, ikisi de Ayarlar → Sistem bölümünde:</p>
+<ul>
+<li><b>Açılışta StradaOS'u aç,</b> Android 4 ile 9 için.</li>
+<li><b>Ana ekran'a dokununca StradaOS'a dön,</b> fabrika menüsü göründüğünde algılar ve geri döner. Erişilebilirlik izni gerektirir.</li>
+</ul>
+<p>Hiçbiri orijinal menünün yerini almaz: yalnızca üstünü kapatır. Kapatırsanız her şey eskisi gibi kalır.</p>
+
+<!--ad-->
+
+<h2>Zaten tuzağa düştüyseniz</h2>
+<p>Sırayla gidin ve kontrolü geri alır almaz durun:</p>
+<ol class="steps">
+<li><b>Gerçekten yeniden başlatın.</b> Aracı kapatıp birkaç dakika bekleyin ya da ön yüzdeki küçük delik olan <b>RES</b> veya <b>RST</b> düğmesine ataçla basın.</li>
+<li><b>Fabrika başlatıcısını açın.</b> StradaOS'ta: Ayarlar → Sistem → StradaOS'tan çık → Fabrika başlatıcısını aç.</li>
+<li><b>StradaOS'u devre dışı bırakın.</b> Aynı menüdedir ve bu durumda sorun çıkaran Android pencerelerine ihtiyaç duymaz. 2.14.0 sürümünde bu bildirim için ekledik ve kullanıcı bunun kilidi açtığını doğruladı.</li>
+<li><b>İlk saniyeleri değerlendirin.</b> Radyo açılmayı bitirirken bazen bildirim çubuğunu indirip ayarlara girmeyi başarabilirsiniz.</li>
+<li><b>Bir bilgisayardan,</b> hata ayıklamayı bir ara etkinleştirdiyseniz: <code>adb uninstall com.stradaos.launcher</code>.</li>
+<li><b>Son çare olarak,</b> fabrika ayarlarına sıfırlama. Tüm uygulamalarınızı ve ayarlarınızı siler.</li>
+</ol>
+<div class="note">Kurtarma moduna dikkat edin: birçok radyoda menü sunmaz, USB'de bir yazılım dosyası bekler. Benzer görünse bile başka modelin yazılımını yüklemek radyoyu kullanılamaz hâle getirebilir.</div>
+
+<h2>Başlatıcının değiştiremedikleri</h2>
+<p>Geri görüş kamerası, direksiyon düğmeleri ve ekrandaki klima başlatıcıdan geçmez. Bunları aracın CAN kutusu üzerinden radyonun ikinci çipi olan <b>MCU</b> yönetir. Bir kullanıcı, ekranının sunduğu «CN» güncellemesinden sonra kamerayı ve direksiyon düğmelerini kaybettiğini bildirdi: bu başlatıcının değil, cihazın kendi güncellemesiydi.</p>
+<p>Başınıza gelirse fabrika ayarlarında «Araç» ya da «CANbus» bölümünü arayın ve markanızla modelinizin hâlâ seçili olduğunu kontrol edin. Radyonun herhangi bir güncellemesini kabul etmeden <b>önce</b> bu ayarları not edin ya da fotoğraflayın: ilk kaybolan ve sonradan tahmin edilmesi en zor şey budur.</p>
+
+<h2>Başlamadan önce üç fotoğraf çekin</h2>
+<ul>
+<li>Çipin ve MCU sürümünün göründüğü «Cihaz bilgisi» ekranı.</li>
+<li>CANbus ya da araç ayarları.</li>
+<li>Hangi uygulamaların olduğunu bilmek için orijinal fabrika menüsü.</li>
+</ul>
+<p>Bunlarla siz ya da herhangi bir teknisyen radyoyu olduğu gibi geri bırakabilir. StradaOS'u henüz kurmadıysanız <a href="@/guia.html">kurulum kılavuzunu</a> izleyin; APK açılmıyorsa <a href="@/guias/error-al-instalar-apk.html">yüklemede en sık görülen hatalara</a> bakın.</p>
