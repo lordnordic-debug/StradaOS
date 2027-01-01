@@ -1,0 +1,1240 @@
+--------- beginning of main
+E/cutils  ( 1522): Failed to mkdir(/data/system/users/0): No such file or directory
+E/GoldfishGatekeeper( 1574): called goldfish_gatekeeper_open with gate keeper 0xf059b0d8 device 0xf0297088
+E/hwcomposer( 1577): unknown display attribute 6
+E/audiohalservice( 1566): Could not get passthrough implementation for android.hardware.soundtrigger@2.1::ISoundTriggerHw/default.
+E/SoundTriggerHalImpl( 1566): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/audiohalservice( 1566): Could not get passthrough implementation for android.hardware.bluetooth.a2dp@1.0::IBluetoothAudioOffload/default.
+E/vndksupport( 1586): Could not load /vendor/lib/egl/libGLES_emulation.so from sphal namespace: dlopen failed: library "/vendor/lib/egl/libGLES_emulation.so" not found.
+E/libEGL  ( 1586): load_driver(/vendor/lib/egl/libGLES_emulation.so): unknown
+E/EmulatedCamera_Factory( 1568): 1 cameras are being emulated. 1 of them are fake cameras.
+E/EmulatedCamera_HotplugThread( 1568): createFileIfNotExists: Could not create file '/data/misc/media/emulator.camera.hotplug.0', error: 'No such file or directory' (2)
+E/CamProvider@2.4-impl( 1568): setUpVendorTags: Vendor tag operations not fully defined. Ignoring definitions.
+E/CamProvider@2.4-impl( 1568): initialize: Vendor tag setup failed, will not be available.
+--------- beginning of system
+E/HWComposer( 1586): getSupportedPerFrameMetadata: getSupportedPerFrameMetadata failed for display 0: Unsupported (8)
+E/vold    ( 1522): Failed to chmod /data/system_ce/0: No such file or directory
+E/vold    ( 1522): Failed to chmod /data/misc_ce/0: No such file or directory
+E/vold    ( 1522): Failed to chmod /data/media/0: No such file or directory
+E/cutils  ( 1706): Failed to read /data/.layout_version: No such file or directory
+E/patchoat( 1715): Unable to open relocated image file  /data/dalvik-cache/x86/system@framework@boot.art
+E/vndksupport( 1696): Could not load /vendor/lib/egl/libGLES_emulation.so from sphal namespace: dlopen failed: library "/vendor/lib/egl/libGLES_emulation.so" not found.
+E/libEGL  ( 1696): load_driver(/vendor/lib/egl/libGLES_emulation.so): unknown
+E/HWComposer( 1696): getSupportedPerFrameMetadata: getSupportedPerFrameMetadata failed for display 0: Unsupported (8)
+E/Netd    ( 1716): cannot find interface dummy0
+E/Netd    ( 1716): Unable to create netlink socket: Protocol not supported
+E/CameraHardwareInterface( 1703): initialize: openSession failed! No such file or directory (-2)
+E/CameraFlashlight( 1703): connectCameraDevice: initializing camera 0 failed
+E/CameraFlashlight( 1703): findFlashUnits: failed to check if camera 0 has a flash unit. No such file or directory (-2)
+E/CameraService( 1703): onDeviceStatusChanged: State transition to the same status 0x1 not allowed
+E/vndksupport( 1722): Could not load libstagefrighthw.so from default namespace: dlopen failed: library "libstagefrighthw.so" not found.
+E/HWComposer( 1696): setPowerMode: setPowerMode(On) failed for display 0: NoResources (6)
+F/HidlStatus( 1696): Status.cpp:149] Failed HIDL return status not checked: Status(EX_TRANSACTION_FAILED): 'DEAD_OBJECT: '
+--------- beginning of crash
+F/libc    ( 1696): Fatal signal 6 (SIGABRT), code -6 (SI_TKILL) in tid 1696 (surfaceflinger), pid 1696 (surfaceflinger)
+F/DEBUG   ( 1798): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+F/DEBUG   ( 1798): Build fingerprint: 'Android/sdk_phone_x86/generic_x86:9/PSR1.180720.012/4923214:userdebug/test-keys'
+F/DEBUG   ( 1798): Revision: '0'
+F/DEBUG   ( 1798): ABI: 'x86'
+F/DEBUG   ( 1798): pid: 1696, tid: 1696, name: surfaceflinger  >>> /system/bin/surfaceflinger <<<
+F/DEBUG   ( 1798): signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+F/DEBUG   ( 1798): Abort message: 'Status.cpp:149] Failed HIDL return status not checked: Status(EX_TRANSACTION_FAILED): 'DEAD_OBJECT: ''
+F/DEBUG   ( 1798):     eax 00000000  ebx 000006a0  ecx 000006a0  edx 00000006
+F/DEBUG   ( 1798):     edi 000006a0  esi eebf3048
+F/DEBUG   ( 1798):     ebp ff81b5a8  esp ff81b528  eip f0100b59
+F/DEBUG   ( 1798): 
+F/DEBUG   ( 1798): backtrace:
+F/DEBUG   ( 1798):     #00 pc 00000b59  [vdso:f0100000] (__kernel_vsyscall+9)
+F/DEBUG   ( 1798):     #01 pc 0001fdf8  /system/lib/libc.so (syscall+40)
+F/DEBUG   ( 1798):     #02 pc 00022ed3  /system/lib/libc.so (abort+115)
+F/DEBUG   ( 1798):     #03 pc 00006f85  /system/lib/libbase.so (android::base::DefaultAborter(char const*)+37)
+F/DEBUG   ( 1798):     #04 pc 00008433  /system/lib/libbase.so (_ZNSt3__110__function6__funcIPFvPKcENS_9allocatorIS5_EES4_EclEOS3_+35)
+F/DEBUG   ( 1798):     #05 pc 00007ccc  /system/lib/libbase.so (android::base::LogMessage::~LogMessage()+828)
+F/DEBUG   ( 1798):     #06 pc 0001bbf2  /system/lib/libhidlbase.so (android::hardware::details::return_status::~return_status()+290)
+F/DEBUG   ( 1798):     #07 pc 0004f386  /system/lib/libsurfaceflinger.so (android::Hwc2::impl::Composer::getActiveConfig(unsigned long long, unsigned int*)+118)
+F/DEBUG   ( 1798):     #08 pc 0005afe4  /system/lib/libsurfaceflinger.so (HWC2::Display::getActiveConfig(std::__1::shared_ptr<HWC2::Display::Config const>*) const+68)
+F/DEBUG   ( 1798):     #09 pc 00061d7b  /system/lib/libsurfaceflinger.so (android::HWComposer::getActiveConfig(int) const+107)
+F/DEBUG   ( 1798):     #10 pc 00098ce5  /system/lib/libsurfaceflinger.so (android::SurfaceFlinger::resyncToHardwareVsync(bool)+117)
+F/DEBUG   ( 1798):     #11 pc 0009959e  /system/lib/libsurfaceflinger.so (android::SurfaceFlinger::setPowerModeInternal(android::sp<android::DisplayDevice> const&, int, bool)+526)
+F/DEBUG   ( 1798):     #12 pc 000aa00f  /system/lib/libsurfaceflinger.so (_ZZN7android14SurfaceFlinger18initializeDisplaysEvEN24MessageScreenInitialized7handlerEv$a1e772df544eb70392f465385be0ee60+495)
+F/DEBUG   ( 1798):     #13 pc 00086182  /system/lib/libsurfaceflinger.so (android::MessageBase::handleMessage(android::Message const&)+34)
+F/DEBUG   ( 1798):     #14 pc 0001364e  /system/lib/libutils.so (android::Looper::pollInner(int)+414)
+F/DEBUG   ( 1798):     #15 pc 0001340b  /system/lib/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+43)
+F/DEBUG   ( 1798):     #16 pc 0008662d  /system/lib/libsurfaceflinger.so (android::impl::MessageQueue::waitMessage()+109)
+F/DEBUG   ( 1798):     #17 pc 00098c6d  /system/lib/libsurfaceflinger.so (android::SurfaceFlinger::run()+45)
+F/DEBUG   ( 1798):     #18 pc 00002884  /system/bin/surfaceflinger (main+1172)
+F/DEBUG   ( 1798):     #19 pc 000c0f54  /system/lib/libc.so (__libc_init+100)
+E/hwcomposer( 1794): unknown display attribute 6
+E/crash_dump32( 1798): unable to connect to activity manager: No such file or directory
+E//system/bin/tombstoned( 1729): Tombstone written to: /data/tombstones/tombstone_00
+E/ActivityRecognitionHardware( 1702): activity_recognition HAL is deprecated. class_init is effectively a no-op
+E/audiohalservice( 1828): Could not get passthrough implementation for android.hardware.soundtrigger@2.1::ISoundTriggerHw/default.
+E/SoundTriggerHalImpl( 1828): couldn't load sound trigger module sound_trigger.primary (No such file or directory)
+E/audiohalservice( 1828): Could not get passthrough implementation for android.hardware.bluetooth.a2dp@1.0::IBluetoothAudioOffload/default.
+E/hostapd ( 1858): Configuration file: /vendor/etc/simulated_hostapd.conf
+E/ipv6proxy( 1855): Failed to forward Router Advertisement from eth0 to wlan1: Cannot assign requested address
+E/ipv6proxy( 1855): Failed to forward Router Advertisement from eth0 to radio0-peer: Cannot assign requested address
+E/vndksupport( 1870): Could not load /vendor/lib/egl/libGLES_emulation.so from sphal namespace: dlopen failed: library "/vendor/lib/egl/libGLES_emulation.so" not found.
+E/libEGL  ( 1870): load_driver(/vendor/lib/egl/libGLES_emulation.so): unknown
+E/HWComposer( 1870): getSupportedPerFrameMetadata: getSupportedPerFrameMetadata failed for display 0: Unsupported (8)
+E/CameraHardwareInterface( 1876): initialize: openSession failed! No such file or directory (-2)
+E/CameraFlashlight( 1876): connectCameraDevice: initializing camera 0 failed
+E/CameraFlashlight( 1876): findFlashUnits: failed to check if camera 0 has a flash unit. No such file or directory (-2)
+E/CameraService( 1876): onDeviceStatusChanged: State transition to the same status 0x1 not allowed
+E/Netd    ( 1883): cannot find interface dummy0
+E/Netd    ( 1883): Unable to create netlink socket: Protocol not supported
+E/ActivityRecognitionHardware( 1871): activity_recognition HAL is deprecated. class_init is effectively a no-op
+E/vndksupport( 1871): Could not load /vendor/lib/egl/libGLES_emulation.so from sphal namespace: dlopen failed: library "/vendor/lib/egl/libGLES_emulation.so" not found.
+E/libEGL  ( 1871): load_driver(/vendor/lib/egl/libGLES_emulation.so): unknown
+E/storaged( 1719): getService package_native failed
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/UsbAlsaJackDetectorJNI( 1910): Can't register UsbAlsaJackDetector native methods
+E/BluetoothAdapter( 1910): Bluetooth binder is null
+E/BatteryExternalStatsWorker( 1910): no controller energy info supplied for telephony
+E/KernelCpuSpeedReader( 1910): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/memtrack( 1910): Couldn't load memtrack module
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/LocalDisplayAdapter( 1910): Default and active color mode is no longer available! Reverting to first available mode.
+E/LightsService( 1910): Unable to get ILight interface.
+E/PackageManager( 1910): Adding duplicate shared id: 1000 name=android
+E/PackageManager( 1910): Adding duplicate user id: 10006 name=com.android.providers.blockednumber
+E/PackageManager( 1910): Adding duplicate shared id: 1001 name=com.android.providers.telephony
+E/PackageManager( 1910): Adding duplicate user id: 10006 name=com.android.calllogbackup
+E/PackageManager( 1910): Adding duplicate user id: 10009 name=com.android.mtp
+E/PackageManager( 1910): Adding duplicate user id: 10009 name=com.android.providers.media
+E/PackageManager( 1910): Adding duplicate shared id: 2000 name=com.android.shell
+E/PackageManager( 1910): Adding duplicate user id: 10016 name=com.android.emergency
+E/PackageManager( 1910): Adding duplicate shared id: 1001 name=com.android.mms.service
+E/PackageManager( 1910): Adding duplicate user id: 10006 name=com.android.providers.userdictionary
+E/PackageManager( 1910): Adding duplicate shared id: 1000 name=com.android.providers.settings
+E/PackageManager( 1910): Adding duplicate user id: 10021 name=com.android.systemui
+E/PackageManager( 1910): Adding duplicate user id: 10022 name=com.android.providers.calendar
+E/PackageManager( 1910): Adding duplicate shared id: 1000 name=com.android.inputdevices
+E/PackageManager( 1910): Adding duplicate shared id: 1000 name=com.android.server.telecom
+E/PackageManager( 1910): Adding duplicate user id: 10009 name=com.android.providers.downloads
+E/PackageManager( 1910): Adding duplicate shared id: 1000 name=com.android.settings
+E/PackageManager( 1910): Adding duplicate shared id: 1000 name=com.android.location.fused
+E/PackageManager( 1910): Adding duplicate user id: 10006 name=com.android.providers.contacts
+E/PackageManager( 1910): Adding duplicate user id: 10009 name=com.android.providers.downloads.ui
+E/PackageManager( 1910): Adding duplicate shared id: 1001 name=com.android.phone
+E/PackageManager( 1910): Adding duplicate shared id: 1000 name=com.android.keychain
+E/PackageManager( 1910): Adding duplicate shared id: 1000 name=com.android.wallpaperbackup
+E/PackageManager( 1910): Adding duplicate shared id: 1068 name=com.android.se
+E/PackageManager( 1910): Adding duplicate shared id: 1002 name=com.android.bluetooth
+E/PackageManager( 1910): Adding duplicate shared id: 1027 name=com.android.nfc
+E/PackageManager( 1910): There should probably be a verifier, but, none were found
+E/SoundTriggerHwService( 1827): could not read implementation properties
+E/SensorService( 1910): Reported power 0.000000 not deemed sane, clamping to 0.001000
+E/SystemServer( 1910): Unable to preload default resources
+E/VibratorService( 1910): vibratorOff command failed (1).
+E/EventHub( 1910): could not get driver version for /dev/input/mouse0, Not a typewriter
+E/installd( 1706): Failed to enable USRQUOTA on /dev/block/dm-0: File exists
+E/installd( 1706): Failed to enable GRPQUOTA on /dev/block/dm-0: File exists
+E/installd( 1706): Failed to enable USRQUOTA on /dev/block/dm-0: File exists
+E/installd( 1706): Failed to enable GRPQUOTA on /dev/block/dm-0: File exists
+E/EventHub( 1910): could not get driver version for /dev/input/mice, Not a typewriter
+E/ipv6proxy( 1855): Failed to forward Router Advertisement from eth0 to wlan1: Network is unreachable
+E/WifiApConfigStore( 1910): Error reading hotspot configuration java.io.FileNotFoundException: /data/misc/wifi/softap.conf (No such file or directory)
+E/WifiStateMachine( 1910): getWifiLinkLayerStats called without an interface
+E/SupplicantStaIfaceHal( 1910): Can't call setDebugParams, ISupplicant is null
+E/UsbDeviceManager( 1910): failed to write to /sys/class/android_usb/android0/f_rndis/ethaddr
+E/UsbDeviceManagerJNI( 1910): could not open control for mtp No such file or directory
+E/UsbDeviceManager( 1910): Failed to open control for mtp
+E/UsbDeviceManagerJNI( 1910): could not open control for ptp No such file or directory
+E/UsbDeviceManager( 1910): Failed to open control for mtp
+E/UsbDeviceManager( 1910): Error initializing UsbHandler
+E/UsbDeviceManager( 1910): java.io.FileNotFoundException: /sys/class/android_usb/android0/state (No such file or directory)
+E/UsbDeviceManager( 1910): 	at java.io.FileInputStream.open0(Native Method)
+E/UsbDeviceManager( 1910): 	at java.io.FileInputStream.open(FileInputStream.java:231)
+E/UsbDeviceManager( 1910): 	at java.io.FileInputStream.<init>(FileInputStream.java:165)
+E/UsbDeviceManager( 1910): 	at android.os.FileUtils.readTextFile(FileUtils.java:514)
+E/UsbDeviceManager( 1910): 	at com.android.server.usb.UsbDeviceManager$UsbHandlerLegacy.<init>(UsbDeviceManager.java:1375)
+E/UsbDeviceManager( 1910): 	at com.android.server.usb.UsbDeviceManager.<init>(UsbDeviceManager.java:297)
+E/UsbDeviceManager( 1910): 	at com.android.server.usb.UsbService.<init>(UsbService.java:139)
+E/UsbDeviceManager( 1910): 	at com.android.server.usb.UsbService$Lifecycle.onStart(UsbService.java:73)
+E/UsbDeviceManager( 1910): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:126)
+E/UsbDeviceManager( 1910): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:113)
+E/UsbDeviceManager( 1910): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:72)
+E/UsbDeviceManager( 1910): 	at com.android.server.SystemServer.startOtherServices(SystemServer.java:1299)
+E/UsbDeviceManager( 1910): 	at com.android.server.SystemServer.run(SystemServer.java:431)
+E/UsbDeviceManager( 1910): 	at com.android.server.SystemServer.main(SystemServer.java:294)
+E/UsbDeviceManager( 1910): 	at java.lang.reflect.Method.invoke(Native Method)
+E/UsbDeviceManager( 1910): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+E/UsbDeviceManager( 1910): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:838)
+E/UsbDeviceManagerJNI( 1910): could not open /dev/usb_accessory
+E/UsbPortManager( 1910): connectToProxy: usb hal service not found. Did the service fail to start?
+E/UsbPortManager( 1910): java.util.NoSuchElementException
+E/UsbPortManager( 1910): 	at android.os.HwBinder.getService(Native Method)
+E/UsbPortManager( 1910): 	at android.os.HwBinder.getService(HwBinder.java:91)
+E/UsbPortManager( 1910): 	at android.hardware.usb.V1_0.IUsb.getService(IUsb.java:48)
+E/UsbPortManager( 1910): 	at android.hardware.usb.V1_0.IUsb.getService(IUsb.java:52)
+E/UsbPortManager( 1910): 	at com.android.server.usb.UsbPortManager.connectToProxy(UsbPortManager.java:531)
+E/UsbPortManager( 1910): 	at com.android.server.usb.UsbPortManager.<init>(UsbPortManager.java:137)
+E/UsbPortManager( 1910): 	at com.android.server.usb.UsbService.<init>(UsbService.java:142)
+E/UsbPortManager( 1910): 	at com.android.server.usb.UsbService$Lifecycle.onStart(UsbService.java:73)
+E/UsbPortManager( 1910): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:126)
+E/UsbPortManager( 1910): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:113)
+E/UsbPortManager( 1910): 	at com.android.server.SystemServiceManager.startService(SystemServiceManager.java:72)
+E/UsbPortManager( 1910): 	at com.android.server.SystemServer.startOtherServices(SystemServer.java:1299)
+E/UsbPortManager( 1910): 	at com.android.server.SystemServer.run(SystemServer.java:431)
+E/UsbPortManager( 1910): 	at com.android.server.SystemServer.main(SystemServer.java:294)
+E/UsbPortManager( 1910): 	at java.lang.reflect.Method.invoke(Native Method)
+E/UsbPortManager( 1910): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+E/UsbPortManager( 1910): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:838)
+E/HardwarePropertiesManagerService-JNI( 1910): Unable to get Thermal service.
+E/FingerprintHal( 1769): Could not load fingerprints from storage at /data/vendor_de/0/fpdata/emufp.bin; it has not yet been created.
+E/FingerprintHal( 1769): Could not load authenticator id from storage at /data/vendor_de/0/fpdata/emuauthid.bin; it has not yet been created.
+E/LockSettingsStorage( 1910): Cannot read file java.io.FileNotFoundException: /data/system/gatekeeper.password.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1910): Cannot read file java.io.FileNotFoundException: /data/system/password.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1910): Cannot read file java.io.FileNotFoundException: /data/system/gatekeeper.pattern.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1910): Cannot read file java.io.FileNotFoundException: /data/system/gatekeeper.gesture.key: open failed: ENOENT (No such file or directory)
+E/LockSettingsStorage( 1910): Cannot read file java.io.FileNotFoundException: /data/system/gesture.key: open failed: ENOENT (No such file or directory)
+E/AppIdleHistory( 1910): Unable to read app idle file for user 0
+E/KernelCpuSpeedReader( 1910): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/vold    ( 1522): Failed to chmod /data/system_ce/0: No such file or directory
+E/vold    ( 1522): Failed to chmod /data/misc_ce/0: No such file or directory
+E/vold    ( 1522): Failed to chmod /data/media/0: No such file or directory
+E/BluetoothAdapter( 1910): Bluetooth binder is null
+E/BluetoothAdapter( 1910): Bluetooth binder is null
+E/linker  ( 1709): library "/system/lib/extractors/.." ("/system/lib") needed or dlopened by "/system/lib/libstagefright.so" is not accessible for the namespace: [name="(default)", ld_library_paths="", default_library_paths="/system/lib", permitted_paths="/system/lib/drm:/system/lib/extractors:/system/lib/hw:/system/product/lib:/system/framework:/system/app:/system/priv-app:/vendor/framework:/vendor/app:/vendor/priv-app:/odm/framework:/odm/app:/odm/priv-app:/oem/app:/system/product/framework:/system/product/app:/system/product/priv-app:/data:/mnt/expand"]
+E/BatteryExternalStatsWorker( 1910): no controller energy info supplied for wifi
+E/BatteryExternalStatsWorker( 1910): no controller energy info supplied for telephony
+E/MediaExtractorFactory( 1709): couldn't opendir(/vendor/lib/extractors)
+I/AndroidRuntime( 2059): VM exiting with result code 0, cleanup skipped.
+E/LocationManagerService( 1910): no geocoder provider found
+E/ActivityRecognitionHardware( 1910): activity_recognition HAL is deprecated. is_supported is effectively a no-op
+E/ActivityRecognitionProxy( 1910): ServiceWatcher could not start.
+E/GnssHAL_GnssInterface( 1575): getExtensionAGnss: AGnss interface not implemented by HAL
+E/GnssHAL_GnssInterface( 1575): getExtensionGnssMeasurement: GnssMeasurement interface not implemented by HAL
+E/GnssHAL_GnssInterface( 1575): getExtensionGnssConfiguration: GnssConfiguration interface not implemented by HAL
+E/GnssHAL_GnssInterface( 1575): getExtensionGnssGeofencing: GnssGeofencing interface not implemented by HAL
+E/GnssHAL_GnssInterface( 1575): gnss flp hw_get_module failed: -2
+E/GnssHAL_GnssInterface( 1575): getExtensionGnssBatching: GnssBatching interface is not implemented by HAL
+E/GnssLocationProvider( 1910): Unable to initialize GNSS Xtra interface
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/KernelCpuSpeedReader( 1910): Failed to read cpu-freq: /sys/devices/system/cpu/cpu0/cpufreq/stats/time_in_state (No such file or directory)
+E/GnssLocationProvider( 1910): Unable to initialize GNSS Xtra interface
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/GnssBatchingProvider( 1910): Failed to initialize GNSS batching
+E/ActivityThread( 2027): Failed to find provider info for user_dictionary
+E/BluetoothAdapter( 1910): Bluetooth binder is null
+E/OMXNodeInstance( 1722): getExtensionIndex(0xedb26f00:google.h264.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1722): getExtensionIndex(0xedb26f00:google.h264.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1722): getExtensionIndex(0xed711060:google.h263.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1722): getExtensionIndex(0xed711060:google.h263.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1722): getExtensionIndex(0xed7111e0:google.hevc.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1722): getExtensionIndex(0xed7111e0:google.hevc.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+E/BluetoothAdapter( 1910): Bluetooth binder is null
+E/BluetoothAdapter( 1910): Bluetooth binder is null
+E/installd( 1706): Failed to enable USRQUOTA on /dev/block/dm-0: File exists
+E/installd( 1706): Failed to enable GRPQUOTA on /dev/block/dm-0: File exists
+E/OMXNodeInstance( 1722): getExtensionIndex(0xed7112a0:google.mpeg4.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1722): getExtensionIndex(0xed7112a0:google.mpeg4.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+E/WiredAccessoryManager( 1910): No state change.
+E/OMXNodeInstance( 1722): getExtensionIndex(0xedb26ae0:google.vp8.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1722): getExtensionIndex(0xedb26ae0:google.vp8.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+E/ActivityThread( 1910): Failed to find provider info for com.android.calendar
+E/ActivityThread( 1910): Failed to find provider info for com.android.calendar
+E/OMXNodeInstance( 1722): getExtensionIndex(0xedb26ae0:google.vp9.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1722): getExtensionIndex(0xedb26ae0:google.vp9.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+E/OMXNodeInstance( 1722): getConfig(0xedb26d80:google.h263.encoder, ConfigAndroidIntraRefresh(0x6f60000a)) ERROR: Undefined(0x80001001)
+E/OMXNodeInstance( 1722): getConfig(0xedb26ae0:google.mpeg4.encoder, ConfigAndroidIntraRefresh(0x6f60000a)) ERROR: Undefined(0x80001001)
+E/OMXNodeInstance( 1722): getConfig(0xedb26d80:google.vp8.encoder, ConfigAndroidIntraRefresh(0x6f60000a)) ERROR: Undefined(0x80001001)
+E/OMXNodeInstance( 1722): getConfig(0xedb26e40:google.vorbis.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+E/OMXNodeInstance( 1722): getConfig(0xed711000:google.vorbis.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/OMXNodeInstance( 1722): getConfig(0xedb26e40:google.vorbis.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/OMXNodeInstance( 1722): getConfig(0xed711000:google.vorbis.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+E/OMXNodeInstance( 1722): getConfig(0xedb26d20:google.vorbis.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+E/CarrierIdProvider( 2127): read carrier list from ota pb failure: java.io.FileNotFoundException: /data/misc/carrierid/carrier_list.pb (No such file or directory)
+E/OMXNodeInstance( 1722): getConfig(0xedb27080:google.vorbis.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+E/OMXNodeInstance( 1722): getConfig(0xedb26d20:google.vorbis.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+E/OMXNodeInstance( 1722): getConfig(0xedb26d20:google.vorbis.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+E/WifiP2pService( 1910): Unexpected disable request when WifiChannel is null
+E/OMXNodeInstance( 1722): getConfig(0xedb270e0:google.vorbis.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+E/BluetoothAdapter( 2127): Bluetooth binder is null
+E/ActivityThread( 2127): Failed to find provider info for com.android.contacts
+E/BluetoothAdapter( 2049): Bluetooth binder is null
+E/hostapd ( 1858): Using interface wlan1 with hwaddr 02:00:00:00:01:00 and ssid "AndroidWifi"
+E/ActivityThread( 1910): Failed to find provider info for com.android.calendar
+E/ActivityThread( 1910): Failed to find provider info for com.android.calendar
+E/ActivityThread( 2049): Failed to find provider info for com.android.contacts
+E/PhoneInterfaceManager( 2127): [PhoneIntfMgr] getIccId: No UICC
+E/android.hardware.wifi@1.0-service( 1581): Failed to register radio mode change callback
+E/android.hardware.wifi@1.0-service( 1581): Failed to set DFS flag; DFS channels may be unavailable.
+E/wificond( 1887): No Offload Service available
+E/SupplicantStaIfaceHal( 1910): Can't call setupIface, ISupplicantStaIface is null
+E/PhoneInterfaceManager( 2127): [PhoneIntfMgr] getIccId: No UICC
+E/WifiVendorHal( 1910): getBgScanCapabilities(l.671) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+E/memtrack( 1910): Couldn't load memtrack module
+E/ActivityThread( 2049): Failed to find provider info for com.android.contacts
+E/PhoneInterfaceManager( 2127): [PhoneIntfMgr] getIccId: No UICC
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/PhoneInterfaceManager( 2127): [PhoneIntfMgr] getIccId: No UICC
+E/PhoneInterfaceManager( 2127): [PhoneIntfMgr] getIccId: No UICC
+E/PhoneInterfaceManager( 2127): [PhoneIntfMgr] getIccId: No UICC
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/CarrierConfigLoader( 2127): java.io.FileNotFoundException: /data/user_de/0/com.android.phone/files/carrierconfig-com.android.carrierconfig-89014103211118510720.xml (No such file or directory)
+E/NetworkListStoreData( 1910): Invalid creatorUid for saved network "AndroidWifi"NONE, creatorUid=-1
+E/WifiP2pService( 1910): Unhandled message { when=0 what=131203 target=com.android.internal.util.StateMachine$SmHandler }
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/system_server( 1910): No package ID 7f found for ID 0x7f08017c.
+E/system_server( 1910): No package ID 7f found for ID 0x7f120f74.
+E/system_server( 1910): No package ID 7f found for ID 0x7f08017b.
+E/system_server( 1910): No package ID 7f found for ID 0x7f120480.
+E/system_server( 1910): No package ID 7f found for ID 0x7f08017a.
+E/system_server( 1910): No package ID 7f found for ID 0x7f12099f.
+E/system_server( 1910): No package ID 7f found for ID 0x7f08006d.
+E/system_server( 1910): No package ID 7f found for ID 0x7f100215.
+E/system_server( 1910): No package ID 7f found for ID 0x7f07008d.
+E/system_server( 1910): No package ID 7f found for ID 0x7f10007f.
+E/BackupPasswordManager( 1910): Unable to read backup pw version
+E/BackupPasswordManager( 1910): Unable to read saved backup pw hash
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/StatusBarSignalPolicy( 2049): Unexpected subscription 1
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/ConnectivityService( 1910): exception in setMtu()java.lang.IllegalStateException: command '35 interface setmtu radio0 1500' failed with '400 35 Failed to set MTU (Permission denied)'
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/ReportEncoder( 1910): No watchlist hash
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/SchedPolicy( 2523): set_timerslack_ns write failed: Operation not permitted
+E/GnssLocationProvider( 1910): no AGPS interface in set_agps_server
+E/ActivityThread( 2820): Service com.android.email.service.EmailBroadcastProcessorService has leaked ServiceConnection com.android.emailcommon.service.ServiceProxy$ProxyConnection@dcd1940 that was originally bound here
+E/ActivityThread( 2820): android.app.ServiceConnectionLeaked: Service com.android.email.service.EmailBroadcastProcessorService has leaked ServiceConnection com.android.emailcommon.service.ServiceProxy$ProxyConnection@dcd1940 that was originally bound here
+E/ActivityThread( 2820): 	at android.app.LoadedApk$ServiceDispatcher.<init>(LoadedApk.java:1610)
+E/ActivityThread( 2820): 	at android.app.LoadedApk.getServiceDispatcher(LoadedApk.java:1502)
+E/ActivityThread( 2820): 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:1659)
+E/ActivityThread( 2820): 	at android.app.ContextImpl.bindService(ContextImpl.java:1612)
+E/ActivityThread( 2820): 	at android.content.ContextWrapper.bindService(ContextWrapper.java:698)
+E/ActivityThread( 2820): 	at com.android.emailcommon.service.ServiceProxy.setTask(ServiceProxy.java:181)
+E/ActivityThread( 2820): 	at com.android.emailcommon.service.ServiceProxy.test(ServiceProxy.java:224)
+E/ActivityThread( 2820): 	at com.android.email.service.EmailServiceUtils.isServiceAvailable(EmailServiceUtils.java:160)
+E/ActivityThread( 2820): 	at com.android.email.provider.AccountReconciler.reconcileAccountsInternal(AccountReconciler.java:171)
+E/ActivityThread( 2820): 	at com.android.email.provider.AccountReconciler.reconcileAccounts(AccountReconciler.java:115)
+E/ActivityThread( 2820): 	at com.android.email.service.EmailBroadcastProcessorService.reconcileAndStartServices(EmailBroadcastProcessorService.java:305)
+E/ActivityThread( 2820): 	at com.android.email.service.EmailBroadcastProcessorService.onBootCompleted(EmailBroadcastProcessorService.java:295)
+E/ActivityThread( 2820): 	at com.android.email.service.EmailBroadcastProcessorService.onHandleIntent(EmailBroadcastProcessorService.java:130)
+E/ActivityThread( 2820): 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:76)
+E/ActivityThread( 2820): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/ActivityThread( 2820): 	at android.os.Looper.loop(Looper.java:193)
+E/ActivityThread( 2820): 	at android.os.HandlerThread.run(HandlerThread.java:65)
+E/ActivityThread( 2901): Failed to find provider info for com.android.launcher2.settings
+E/MetadataRetrieverClient( 1880): failed to extract an album art
+E/MetadataRetrieverClient( 1880): failed to extract an album art
+E/SchedPolicy( 2523): set_timerslack_ns write failed: Operation not permitted
+E/MetadataRetrieverClient( 1880): failed to extract an album art
+E/SQLiteDatabase( 2496): Error inserting title_key=-)C9MA);EK parent=44 is_music=false title=Canis Major _size=31133 duration=3498 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 is_notification=false track=0 bucket_display_name=ringtones _data=/system/media/audio/ringtones/CanisMajor.ogg is_drm=false _display_name=CanisMajor.ogg composer=null format=47362 title_resource_uri=null is_ringtone=true artist_id=2 is_podcast=false date_added=1798800088 date_modified=1533059598 mime_type=application/ogg album_id=3
+E/SQLiteDatabase( 2496): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:796)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1564)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1433)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2359)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2592)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1853)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:280)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:299)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flush(MediaInserter.java:91)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.endFile(MediaScanner.java:1062)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.doScanFile(MediaScanner.java:655)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.scanFile(MediaScanner.java:581)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner.processDirectory(Native Method)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1365)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:83)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:47)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:258)
+E/SQLiteDatabase( 2496): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 2496): 	at android.os.Looper.loop(Looper.java:193)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:162)
+E/SQLiteDatabase( 2496): 	at java.lang.Thread.run(Thread.java:764)
+E/SQLiteDatabase( 2496): Error inserting title_key=QKM)A9CEK parent=44 is_music=false title=Ursa Minor _size=144112 duration=12956 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 is_notification=false track=0 bucket_display_name=ringtones _data=/system/media/audio/ringtones/URSAMINOR.ogg is_drm=false _display_name=URSAMINOR.ogg composer=null format=47362 title_resource_uri=null is_ringtone=true artist_id=7 is_podcast=false date_added=1798800088 date_modified=1533059598 mime_type=application/ogg album_id=4
+E/SQLiteDatabase( 2496): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:796)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1564)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1433)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2359)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2592)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1853)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:280)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:299)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flush(MediaInserter.java:91)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.endFile(MediaScanner.java:1062)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.doScanFile(MediaScanner.java:655)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.scanFile(MediaScanner.java:581)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner.processDirectory(Native Method)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1365)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:83)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:47)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:258)
+E/SQLiteDatabase( 2496): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 2496): 	at android.os.Looper.loop(Looper.java:193)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:162)
+E/SQLiteDatabase( 2496): 	at java.lang.Thread.run(Thread.java:764)
+E/SQLiteDatabase( 2496): Error inserting title_key=)C/KEA1/) parent=44 is_music=false title=Andromeda _size=24973 duration=3000 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 is_notification=false track=0 bucket_display_name=ringtones _data=/system/media/audio/ringtones/Andromeda.ogg is_drm=false _display_name=Andromeda.ogg composer=null format=47362 title_resource_uri=null is_ringtone=true artist_id=2 is_podcast=false date_added=1798800088 date_modified=1533059598 mime_type=application/ogg album_id=3
+E/SQLiteDatabase( 2496): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:796)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1564)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1433)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2359)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2592)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1853)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:280)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:299)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flush(MediaInserter.java:91)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.endFile(MediaScanner.java:1062)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.doScanFile(MediaScanner.java:655)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.scanFile(MediaScanner.java:581)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner.processDirectory(Native Method)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1365)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:83)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:47)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:258)
+E/SQLiteDatabase( 2496): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 2496): 	at android.os.Looper.loop(Looper.java:193)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:162)
+E/SQLiteDatabase( 2496): 	at java.lang.Thread.run(Thread.java:764)
+E/SQLiteDatabase( 2496): Error inserting title_key=7Y/K) parent=44 is_music=false title=Hydra _size=22924 duration=5000 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 is_notification=false track=0 bucket_display_name=ringtones _data=/system/media/audio/ringtones/Hydra.ogg is_drm=false _display_name=Hydra.ogg composer=null format=47362 title_resource_uri=null is_ringtone=true artist_id=2 is_podcast=false date_added=1798800088 date_modified=1533059598 mime_type=application/ogg album_id=3
+E/SQLiteDatabase( 2496): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:796)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1564)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1433)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2359)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2592)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1853)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:280)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:299)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flush(MediaInserter.java:91)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.endFile(MediaScanner.java:1062)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.doScanFile(MediaScanner.java:655)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.scanFile(MediaScanner.java:581)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner.processDirectory(Native Method)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1365)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:83)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:47)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:258)
+E/SQLiteDatabase( 2496): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 2496): 	at android.os.Looper.loop(Looper.java:193)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:162)
+E/SQLiteDatabase( 2496): 	at java.lang.Thread.run(Thread.java:764)
+E/MetadataRetrieverClient( 1880): failed to extract an album art
+E/SQLiteDatabase( 2496): Error inserting title_key=S15) parent=131 is_music=false title=Vega _size=29476 duration=4383 bucket_id=-1608219629 is_alarm=false album_artist=null media_type=2 is_notification=true track=0 bucket_display_name=notifications _data=/system/media/audio/notifications/vega.ogg is_drm=false _display_name=vega.ogg composer=null format=47362 title_resource_uri=null is_ringtone=false artist_id=7 is_podcast=false date_added=1798800088 date_modified=1533059598 mime_type=application/ogg album_id=6
+E/SQLiteDatabase( 2496): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:796)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1564)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1433)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2359)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2592)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1853)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:280)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:299)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flush(MediaInserter.java:91)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.endFile(MediaScanner.java:1062)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.doScanFile(MediaScanner.java:655)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner$MyMediaScannerClient.scanFile(MediaScanner.java:581)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner.processDirectory(Native Method)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1365)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:83)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:47)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:258)
+E/SQLiteDatabase( 2496): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 2496): 	at android.os.Looper.loop(Looper.java:193)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:162)
+E/SQLiteDatabase( 2496): 	at java.lang.Thread.run(Thread.java:764)
+E/MetadataRetrieverClient( 1880): failed to extract an album art
+E/MetadataRetrieverClient( 1880): failed to extract an album art
+E/SQLiteDatabase( 2496): Error inserting title_key=)K-OQKQM parent=131 is_music=false title=Arcturus _size=7908 duration=1000 bucket_id=-1608219629 is_alarm=false album_artist=null media_type=2 is_notification=true track=2 bucket_display_name=notifications _data=/system/media/audio/notifications/arcturus.ogg is_drm=false _display_name=arcturus.ogg composer=null format=47362 title_resource_uri=null is_ringtone=false artist_id=7 is_podcast=false date_added=1798800088 date_modified=1533059598 mime_type=application/ogg album_id=5
+E/SQLiteDatabase( 2496): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:796)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1564)
+E/SQLiteDatabase( 2496): 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1433)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2359)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2592)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1853)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:280)
+E/SQLiteDatabase( 2496): 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:299)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flush(MediaInserter.java:91)
+E/SQLiteDatabase( 2496): 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
+E/SQLiteDatabase( 2496): 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1370)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:83)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.access$300(MediaScannerService.java:47)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:258)
+E/SQLiteDatabase( 2496): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 2496): 	at android.os.Looper.loop(Looper.java:193)
+E/SQLiteDatabase( 2496): 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:162)
+E/SQLiteDatabase( 2496): 	at java.lang.Thread.run(Thread.java:764)
+E/WifiVendorHal( 1910): stopRssiMonitoring(l.2404) failed {.code = ERROR_NOT_AVAILABLE, .description = }
+E/ActivityManager( 1910): Sending non-protected broadcast com.android.systemui.demo from system 2049:com.android.systemui/u0a21 pkg com.android.systemui
+E/ActivityManager( 1910): java.lang.Throwable
+E/ActivityManager( 1910): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:21199)
+E/ActivityManager( 1910): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:21710)
+E/ActivityManager( 1910): 	at com.android.server.am.ActivityManagerService.broadcastIntent(ActivityManagerService.java:21945)
+E/ActivityManager( 1910): 	at android.app.IActivityManager$Stub.onTransact$broadcastIntent$(IActivityManager.java:10171)
+E/ActivityManager( 1910): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:167)
+E/ActivityManager( 1910): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:3291)
+E/ActivityManager( 1910): 	at android.os.Binder.execTransact(Binder.java:731)
+E/ActivityManager( 1910): Sending non-protected broadcast com.android.systemui.demo from system 2049:com.android.systemui/u0a21 pkg com.android.systemui
+E/ActivityManager( 1910): java.lang.Throwable
+E/ActivityManager( 1910): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:21199)
+E/ActivityManager( 1910): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:21803)
+E/ActivityManager( 1910): 	at com.android.server.am.ActivityManagerService.broadcastIntent(ActivityManagerService.java:21945)
+E/ActivityManager( 1910): 	at android.app.IActivityManager$Stub.onTransact$broadcastIntent$(IActivityManager.java:10171)
+E/ActivityManager( 1910): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:167)
+E/ActivityManager( 1910): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:3291)
+E/ActivityManager( 1910): 	at android.os.Binder.execTransact(Binder.java:731)
+E/Netd    ( 1883): Error adding route ::/0 -> fe80::ff:fe00:100 wlan0 to table 1003: File exists
+E/system_server( 1910): No package ID 7f found for ID 0x7f08017c.
+E/system_server( 1910): No package ID 7f found for ID 0x7f120f74.
+E/system_server( 1910): No package ID 7f found for ID 0x7f08017b.
+E/system_server( 1910): No package ID 7f found for ID 0x7f120480.
+E/system_server( 1910): No package ID 7f found for ID 0x7f08017a.
+E/system_server( 1910): No package ID 7f found for ID 0x7f12099f.
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/        ( 1706): Couldn't opendir /data/app/vmdl856923531.tmp: No such file or directory
+E/installd( 1706): Failed to delete /data/app/vmdl856923531.tmp: No such file or directory
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/SensorNotificationService( 1910): Invalid local geomagnetic field, ignore.
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+W/StradaI18n( 3060): en	mph
+W/StradaI18n( 3060): en	Android Auto
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+W/StradaI18n( 3060): en	CarPlay
+W/StradaI18n( 3060): en	Bluetooth
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/        ( 1706): Couldn't opendir /data/app/vmdl1565331163.tmp: No such file or directory
+E/installd( 1706): Failed to delete /data/app/vmdl1565331163.tmp: No such file or directory
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/BluetoothAdapter( 3060): Bluetooth binder is null
+E/        ( 1706): Couldn't opendir /data/app/vmdl1542796884.tmp: No such file or directory
+E/installd( 1706): Failed to delete /data/app/vmdl1542796884.tmp: No such file or directory
+E/InputDispatcher( 1910): channel 'bd9211c com.stradaos.launcher.debug/com.stradaos.launcher.Main (server)' ~ Channel is unrecoverably broken and will be disposed!
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/BluetoothAdapter( 3599): Bluetooth binder is null
+E/        ( 1706): Couldn't opendir /data/app/vmdl1327606393.tmp: No such file or directory
+E/installd( 1706): Failed to delete /data/app/vmdl1327606393.tmp: No such file or directory
+E/InputDispatcher( 1910): channel 'bf4f73f com.stradaos.launcher.debug/com.stradaos.launcher.Main (server)' ~ Channel is unrecoverably broken and will be disposed!
+E/LocationStats( 1910): Reference counting corrupted in usage statistics.
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/        ( 1706): Couldn't opendir /data/app/vmdl342791562.tmp: No such file or directory
+E/installd( 1706): Failed to delete /data/app/vmdl342791562.tmp: No such file or directory
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/        ( 1706): Couldn't opendir /data/app/vmdl1591116165.tmp: No such file or directory
+E/installd( 1706): Failed to delete /data/app/vmdl1591116165.tmp: No such file or directory
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/        ( 1706): Couldn't opendir /data/app/vmdl715090176.tmp: No such file or directory
+E/installd( 1706): Failed to delete /data/app/vmdl715090176.tmp: No such file or directory
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/        ( 1706): Couldn't opendir /data/app/vmdl1960878417.tmp: No such file or directory
+E/installd( 1706): Failed to delete /data/app/vmdl1960878417.tmp: No such file or directory
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+W/StradaI18n( 3865): de	mph
+W/StradaI18n( 3865): de	Android Auto
+W/StradaI18n( 3865): de	CarPlay
+W/StradaI18n( 3865): de	Bluetooth
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+W/StradaI18n( 3865): ar	mph
+W/StradaI18n( 3865): ar	Android Auto
+W/StradaI18n( 3865): ar	CarPlay
+W/StradaI18n( 3865): ar	Bluetooth
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+W/StradaI18n( 3865): ru	mph
+W/StradaI18n( 3865): ru	Android Auto
+W/StradaI18n( 3865): ru	CarPlay
+W/StradaI18n( 3865): ru	Bluetooth
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/memtrack( 1910): Couldn't load memtrack module
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/SurfaceFlinger( 1870): [ScreenshotSurface#0] rejecting buffer: bufWidth=1024, bufHeight=600, front.active.{w=600, h=1024}
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/memtrack( 1910): Couldn't load memtrack module
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/storaged( 1719): getDiskStats failed with result NOT_SUPPORTED and size 0
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/memtrack( 1910): Couldn't load memtrack module
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/BluetoothAdapter( 3865): Bluetooth binder is null
+E/SurfaceFlinger( 1870): ro.sf.lcd_density must be defined as a build property
+E/BluetoothAdapter( 3865): Bluetooth binder is null
