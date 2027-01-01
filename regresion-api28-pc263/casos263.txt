@@ -1,0 +1,36 @@
+BIEN  | GPS que no da la velocidad: ANTES salía 0 | I/StradaCaso( 3048): gps-ruta 0 velocidad=0 (0) calculada (el GPS de la pantalla no la da)
+BIEN  | GPS que no da la velocidad: se calcula | I/StradaCaso( 3048): gps-ruta 0 velocidad=50 (50) calculada (el GPS de la pantalla no la da)
+BIEN  | GPS que siempre dice 0: se calcula | I/StradaCaso( 3048): gps-ruta 1 velocidad=50 (50) calculada (el GPS de la pantalla no la da)
+BIEN  | GPS normal: se respeta la suya (36, no 50) | I/StradaCaso( 3048): gps-ruta 2 velocidad=40 (36) la del GPS
+BIEN  | quieto y sin velocidad: 0 | I/StradaCaso( 3048): gps-ruta 3 velocidad=0 (0) calculada (el GPS de la pantalla no la da)
+BIEN  | #195 sin receptor GPS, ANTES: no se pedía la ubicación por internet | I/StradaCaso( 3048): internet: pedida=false hace -1 s de null · no aceptó: red · mapa=true
+BIEN  | #195 sin receptor GPS: se pide la ubicación por internet | I/StradaCaso( 3048): internet: pedida=true hace -1 s de null · no aceptó: gps red · mapa=true
+BIEN  | el reporte trae el diagnóstico del mapa | sí
+BIEN  | el reporte NO lleva la posición | sí
+BIEN  | sin esa app instalada no se escucha nada | «null» — «null» · null / null · pausa · carátula no
+BIEN  | Anselmo, ANTES (2.62) | «null» — «null» · null / null · pausa · carátula no
+BIEN  | Anselmo: música USB de com.tw.music | «Cancion_USB_1» — «Artista_USB» · eqm / Música · suena · carátula no
+BIEN  | Anselmo: siguiente | com.tw.music: next
+BIEN  | Anselmo: anterior | com.tw.music: prev
+BIEN  | Anselmo: pausa | com.tw.music: pp
+BIEN  | Anselmo: sin avisos de tiempo queda en pausa | «Cancion_USB_1» — «Artista_USB» · eqm / Música · pausa · carátula no
+BIEN  | T3: la canción del Bluetooth | «Cancion_T3_1» — «Artista_T3» · bt / Bluetooth · pausa · carátula no
+BIEN  | T3: la canción cambia y suena | «Cancion_T3_2» — «Artista_T3» · bt / Bluetooth · suena · carátula no
+BIEN  | T3: siguiente | com.tw.bt: txz 6
+BIEN  | T3: anterior | com.tw.bt: txz 7
+BIEN  | T3: pausa | com.tw.bt: txz 4
+BIEN  | T3: la música USB suena: la tarjeta es de ella | «Cancion_USB_2» — «Artista_USB» · eqm / Música · suena · carátula no
+BIEN  | T3: el celular se desconecta | «Cancion_USB_2» — «Artista_USB» · eqm / Música · pausa · carátula no
+BIEN  | T3: la radio abierta | «98.1 MHz» — «null» · eqr / Radio · suena · carátula no
+BIEN  | T3: la radio se cerró | «null» — «null» · null / null · pausa · carátula no
+BIEN  | #145 música USB de com.tw.media | «Cancion_145» — «Artista_145» · eqm / Música · suena · carátula no
+BIEN  | #145 archivo sin etiquetas: su nombre | «Archivo_sin_etiquetas» — «null» · eqm / Música · suena · carátula no
+BIEN  | #110 música local | «Cancion_110» — «null» · eqm / Música · suena · carátula no
+BIEN  | #110 siguiente | localmusic: nextmedia
+BIEN  | #110 pausa | localmusic: playpause
+BIEN  | #110 en pausa | «Cancion_110» — «null» · eqm / Música · pausa · carátula no
+BIEN  | #110 radio FM | «98.1 MHz» — «null» · eqr / Radio · suena · carátula no
+BIEN  | #110 radio, siguiente emisora | fmradio: nextmedia
+BIEN  | #110 radio apagada | «98.1 MHz» — «null» · eqr / Radio · pausa · carátula no
+BIEN  | #183 con la radio puesta no se pide nada | sí
+BIEN  | #183 sin ninguna fuente se pide el Bluetooth | sí
