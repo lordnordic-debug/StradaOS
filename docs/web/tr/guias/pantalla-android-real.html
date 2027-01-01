@@ -1,0 +1,54 @@
+<!--title: Ekranınız gerçekten Android mi? Hangi sürümü olduğunu nasıl öğrenirsiniz-->
+<!--desc: Birçok Çin teybi kutuda «Android 10» der, içinde Android 4.2 çalışır. Ekranınızın gerçek sürümünü nasıl bulacağınız, API numarasının ne anlama geldiği ve MP5 ekranını nasıl tanıyacağınız.-->
+<!--date: 2026-12-21-->
+<h1>Ekranınız gerçekten Android mi? Hangi sürümü olduğunu nasıl öğrenirsiniz</h1>
+<p class="muted">Kılavuz · 6 dakika okuma</p>
+
+<p>StradaOS'a en çok gelen soru bu: «teybim Android 10 diyor ama neredeyse hiçbir şey kurulmuyor». Açıklama neredeyse her zaman aynı. Birçok ucuz araç ekranı <b>içinde taşıdığından farklı bir Android sürümü gösterir</b>. Üretici, teyp daha yeni görünsün diye «Cihaz hakkında» metnini değiştirir, ama sistem Android 4.2 ya da 4.4 olarak kalır. Burada gerçeği beş dakikada nasıl öğreneceğinizi ve ekranınızdan ne bekleyebileceğinizi anlatıyoruz.</p>
+
+<h2>Sahte sürümün işaretleri</h2>
+<ul>
+<li><b>Play Store açılmaz</b> ya da «Sunucu hatası» gösterir. Google, Android 4.x'te mağaza desteğini yıllar önce bıraktı.</li>
+<li><b>Bir APK kurulurken «Ayrıştırma hatası» çıkar</b> (İngilizcede <i>Parse error</i>). Neredeyse her zaman uygulamanın, ekranın gerçekte taşıdığından daha yeni bir Android istediği anlamına gelir.</li>
+<li><b>Menü 2012'den kalmış gibi görünür</b>: parlak simgeler, küçük yazılar ve yavaş geçişler.</li>
+<li><b>4 GB ya da daha fazla RAM olduğunu söyler, ama her şey yavaş çalışır.</b> Bazı teypler gösterdikleri belleği de şişirir.</li>
+</ul>
+<p>Bu işaretlerden iki ya da daha fazlasını görüyorsanız teybinizin içinde Android 4.x olması çok muhtemel.</p>
+
+<h2>Yalan söylemeyen veri: API numarası</h2>
+<p>Her Android sürümünün <b>API düzeyi</b> denen bir iç numarası vardır. Uygulamalar neyi kullanabileceklerini öğrenmek için bu numarayı doğrudan sistemden okur; bu yüzden ayarlardaki metne göre taklit edilmesi çok daha zordur. Bu tablo her numaranın hangi sürüme karşılık geldiğini gösterir:</p>
+<table class="tbl">
+<thead><tr><th>API</th><th>Gerçek sürüm</th><th>Teyplerde tipik olan</th></tr></thead>
+<tbody>
+<tr><td>16 · 17 · 18</td><td>Android 4.1 · 4.2 · 4.3</td><td>Autochips (AC8227) veya eski MediaTek çipli ekonomik teypler. Çok yaygın.</td></tr>
+<tr><td>19</td><td>Android 4.4</td><td>Birkaç yıl önceki Allwinner T3 veya RK3188'li teypler.</td></tr>
+<tr><td>21 · 22 · 23</td><td>Android 5.0 · 5.1 · 6.0</td><td>Az sayıda teyp; araçta kullanılan tabletlerde daha yaygın.</td></tr>
+<tr><td>25 · 27 · 28</td><td>Android 7.1 · 8.1 · 9</td><td>Birkaç yıl önceki orta seviye teypler (PX5, PX6, MTK).</td></tr>
+<tr><td>29 · 30 · 31 · 33 · 34</td><td>Android 10 · 11 · 12 · 13 · 14</td><td>Unisoc (UIS7862, UIS8581) veya Qualcomm çipli modern teypler.</td></tr>
+</tbody>
+</table>
+
+<h2>Ekranınızın API numarasını nasıl görürsünüz</h2>
+<ol class="steps">
+<li>StradaOS'u kurun (Android 4.1'den itibaren çalışır, yani sürüm sahte olsa da kurulur). Adımlar <a href="@/guia.html">kurulum kılavuzunda</a>.</li>
+<li><b>StradaOS → Ayarlar → Hakkında</b> bölümünü açın.</li>
+<li>API numarasını arayın. Örneğin «API 17», kutu ne derse desin Android 4.2 demektir.</li>
+</ol>
+<p>Hiçbir şey kurmak istemiyorsanız bazı modellerde ekran ayarlarında «Yapı numarası»na birkaç kez dokunarak geliştirici seçeneklerini açabilirsiniz; bunlar bazen gerçek verileri gösterir. Her markada güvenilir değildir: o metni de değiştiren teypler vardır.</p>
+
+<!--ad-->
+
+<h2>Peki hiçbir APK kurulmuyorsa? MP5 ekranlar</h2>
+<p>Android ekrana benzeyen ama <b>Android olmayan</b> teypler vardır. Bunlara «MP5» ya da «Linux» denir. Radyo, Bluetooth, video ve bazen telefon «yansıtması» olan kendi menüleri vardır, ama dosya yöneticisi yoktur, uygulama mağazası yoktur ve bir APK'ya dokunmak hiçbir şey yapmaz. Bunlarda ne StradaOS ne de başka bir Android uygulaması çalışabilir. Hangisine sahip olduğunuzu bilmiyorsanız kutuda ya da kılavuzda «Android» kelimesini bir RAM miktarıyla (1 GB, 2 GB…) birlikte arayın. Görünmüyorsa muhtemelen MP5'tir.</p>
+
+<h2>Gerçek sürüm sizin için ne anlama gelir</h2>
+<ul>
+<li><b>Android 4.1 ile 4.4:</b> yeni uygulamaların çoğu artık kurulmaz, ama StradaOS kurulur ve tam bu durum için tasarlandı. Waze, Google Maps veya Spotify için yol telefondan Android Auto (<a href="@/guias/android-auto-carplay.html">Android teyplerde Android Auto ve CarPlay</a> yazısını okuyun) ya da StradaOS Link'tir. Çözümü olmayan şey Play Store: hiçbir uygulama onu geri getiremez. Daha fazla ayrıntı: <a href="@/guias/android-4.html">Android 4.x'te StradaOS</a>.</li>
+<li><b>Android 5 ile 9:</b> epey uygulama kurulur ve StradaOS tüm işlevleriyle çalışır, her uygulamanın müziği dahil.</li>
+<li><b>Gerçekten Android 10 veya üstü:</b> modern bir teybiniz var. StradaOS ile ayrıca, serbest pencereleri destekleyen ekranlarda Cristal temasında bir pencere içinde Waze veya Google Maps açabilirsiniz.</li>
+</ul>
+
+<h2>Kaydetmeye değer diğer bilgiler</h2>
+<p>Bir gün yardıma ihtiyacınız olursa API numarasının yanına teybin markasını, çözünürlüğü (örneğin 1024×600 veya 1280×720) ve ekranın Ayarlar bölümünde görünüyorsa çipi (AC8227, T3, UIS7862…) yazın. Böylece teybinizin hangi aileden olduğunu ve hangi ayarların işe yaradığını bilebiliriz. <a href="@/guias/tipos-de-pantalla.html">Ekran türleri</a> kılavuzunda en yaygın aileleri anlatıyoruz.</p>
+
+<div class="note">Özetle: kutu ve ayarlar yalan söyleyebilir, API numarası söylemez. Bu numarayla hangi uygulamaları kullanabileceğinizi ve StradaOS'un hangi ayarlarının size uygun olduğunu bilirsiniz.</div>

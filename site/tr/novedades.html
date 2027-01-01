@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>Sürümlerde neler değişti · StradaOS</title>
+<meta content="Android araç ekranları için ücretsiz ve açık kaynaklı başlatıcı StradaOS&#x27;un her sürümünde nelerin değiştiği." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="Sürümlerde neler değişti · StradaOS" property="og:title"/>
+<meta content="Android araç ekranları için ücretsiz ve açık kaynaklı başlatıcı StradaOS&#x27;un her sürümünde nelerin değiştiği." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/tr/novedades.html" property="og:url"/>
+<meta content="tr_TR" property="og:locale"/>
+<meta content="website" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/tr/novedades.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/novedades.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/novedades.html"/>
+<link rel="alternate" hreflang="tr" href="https://stradaos.org/tr/novedades.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/novedades.html"/>
+<link href="/web.css" rel="stylesheet"/>
+<link href="/vivo.css" rel="stylesheet"/>
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+</head>
+<body>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/?lang=tr"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/?lang=tr">Ana sayfa</a></li><li><a href="/tr/guias/">Rehberler</a></li><li><a href="/tr/preguntas.html">SSS</a></li><li><a href="/tr/novedades.html" class="on" aria-current="page">Yenilikler</a></li><li><a href="/tr/acerca.html">Hakkında</a></li><li><a href="/tr/donar.html">Bağış yap</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Diller"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>TR</button><div class="lang-menu"><a href="/novedades.html" hreflang="es" lang="es"><b>ES</b>Español</a><a href="/en/novedades.html" hreflang="en" lang="en"><b>EN</b>English</a><a href="/tr/novedades.html" hreflang="tr" lang="tr" class="on"><b>TR</b>Türkçe</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Açık ve koyu mod arasında geçiş yap"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/tr/descargar.html" aria-label="İndir"><i data-ico="download" data-s="20"></i><span>İndir</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menü"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menü"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><h1>Sürümlerde neler değişti</h1><p class="muted">StradaOS kendini günceller: yeni bir sürüm çıktığında ekran size QR koduyla haber verir. İşte en yeniden en eskiye tüm değişiklikler.</p></div><div class="wrap dh-v"><div data-incl="30"><div class="unidad"><div class="unidad-p"><div data-vivo="cockpit"></div></div><i class="brillo"></i></div></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>Bu sayfada</b><ol><li><a href="#v2.62.0">StradaOS 2.62.0</a></li><li><a href="#v2.61.0">StradaOS 2.61.0</a></li><li><a href="#v2.60.0">StradaOS 2.60.0</a></li><li><a href="#v2.59.0">StradaOS 2.59.0</a></li><li><a href="#v2.58.0">StradaOS 2.58.0</a></li><li><a href="#v2.57.0">StradaOS 2.57.0</a></li><li><a href="#v2.56.0">StradaOS 2.56.0</a></li><li><a href="#v2.55.1">StradaOS 2.55.1</a></li><li><a href="#v2.55.0">StradaOS 2.55.0</a></li><li><a href="#v2.54.1">StradaOS 2.54.1</a></li><li><a href="#v2.54.0">StradaOS 2.54.0</a></li><li><a href="#v2.53.0">StradaOS 2.53.0</a></li><li><a href="#v2.52.0">StradaOS 2.52.0</a></li><li><a href="#v2.51.0">StradaOS 2.51.0</a></li></ol></aside><article class="doc"><a class="btn" href="/tr/descargar.html">En son sürümü indir</a>
+
+<section class="ver"><h2 id="v2.62.0">StradaOS 2.62.0 <span class="muted">· 1 Ocak 2027</span></h2>
+<p><b>Ana ekran haritasında rotalarınız,</b> bir bakışta daha fazla motor verisi ve birçok ekranda daha iyi müzik ve ses.</p>
+<ul>
+<li><b>Haritada rotalar ve noktalar (yeni):</b> depolamadan veya USB'den bir GPX, KML, KMZ ya da GeoJSON dosyası açın ve noktaları ve adlarıyla ana ekran haritasında görün. StradaOS navigasyonunu kullanıyorsanız rotanın başlangıcına veya herhangi bir noktasına gidebilirsiniz. Ayarlar → Harita ve hava durumu → Rotalar ve noktalar içinde. Fikir bijindas'tan.</li>
+<li><b>Üst çubukta 8 veriye kadar:</b> önceden 4'tü. Birlikte sığmazlarsa sırayla gösterilir. Özel veriler adlarını gösterir; böylece şanzıman sıcaklığını motor sıcaklığından ayırt edebilirsiniz. Fikir ELYES4042'den.</li>
+<li><b>Selamlamayı gizle:</b> Ayarlar'da ana ekrandan «Günaydın»ı ve adınızı kaldırabilirsiniz. Sandip-mane'ye teşekkürler.</li>
+<li><b>Daha güvenli yedekler ve haritalar:</b> kaydederken bir sorun olursa elinizdeki kaybolmaz. Jaheaga'ya teşekkürler.</li>
+<li><b>Özel verilerin birimleri:</b> «C°» ve «F°», °C ve °F olarak tanınır.</li>
+<li><b>Açılışta daha az donma:</b> StradaOS artık ekranın GPS'ini beklemiyor.</li>
+<li><b>Android 8'li Topway (sp7731e):</b> telefonun şarkısı Bluetooth'tan çıkar ve ▶ da duraklatır. SirLentas'a teşekkürler.</li>
+<li><b>Topway ekranlarda ses:</b> sesi Android değil ünite yönetse bile − ve + çalışır.</li>
+<li><b>ROTISS ve CarService'li ekranlar:</b> Bluetooth şarkısı çıkar ve müzik uygulaması artık seçilebilir. lincentRoll'a teşekkürler.</li>
+</ul>
+<p>Bir markaya yönelik düzeltmeler yalnızca o ekranlarda etkili olur; diğerlerinde her şey aynı kalır.</p>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a>, Google Play veya bu GitHub'dan indir. StradaOS ücretsiz; ücretli temalar isteğe bağlı.</p>
+
+</section><section class="ver"><h2 id="v2.61.0">StradaOS 2.61.0 <span class="muted">· 30 Aralık 2026</span></h2>
+<p><b>Ücretli temaları karar vermeden önce deneyin</b> ve OBD-II tarayıcı kullanıyorsanız aracınızdan daha fazla veri görün.</p>
+<ul>
+<li><b>Ücretli temaların ücretsiz denemesi (yeni):</b> her temayı 20 dakika boyunca ücretsiz kullanın, kart gerekmez. Ayarlar → Kişiselleştirme → Premium temalar içinde. Tema başına bir kez geçerlidir; hareket halindeyseniz tema araç durduğunda değişir.</li>
+<li><b>Özel OBD-II verileri (yeni, gelişmiş):</b> StradaOS'un içermediği verileri ekleyin: otomatik şanzıman sıcaklığı veya depodaki litre gibi. Başlığını, PID'ini ve formülünü yazın, «Dene»ye dokunun ve aracınızın ne yanıt verdiğini görün. Ayarlar → Aracınız → OBD-II tarayıcı → Özel veriler içinde. Bu yeni bir özellik: aracınızda nasıl çalıştığını bize anlatın. Fikir ELYES4042'den.</li>
+<li><b>Torque Pro listeleri:</b> modelinizin .csv dosyasını depolamadan veya USB'den formül yazmadan içe aktarın.</li>
+<li><b>Zaten baktığınız yerlerde:</b> verileriniz araç panelinde, grafiklerde ve seçerseniz herhangi bir temanın üst çubuğunda görünür. Ayrıca sesli uyarı da ayarlayabilirsiniz.</li>
+<li><b>Salt okunur:</b> StradaOS araçta bir şeyi değiştirebilecek kodları göndermez. Bir listede bunlar varsa atar ve kaç tane olduğunu söyler.</li>
+<li><b>Tarayıcı olmadan da deneyebilirsiniz:</b> «Sanal araç»ı seçin ve örnekleri ekleyin.</li>
+<li><b>Akü:</b> kontağı açtığınızda tarayıcı 0 V yanıt verince artık «düşük voltaj» uyarısı vermiyor. Jaheaga'ya teşekkürler.</li>
+<li><b>Yolculuk tüketimi:</b> tarayıcı 0 rpm gösterirken artık yakıt eklemiyor. Jaheaga'ya teşekkürler.</li>
+<li><b>Açılışta daha az donma:</b> StradaOS artık uygulama adlarını veya Wi-Fi durumunu beklemiyor.</li>
+<li><b>Telefonda açarsanız:</b> araca ekranına nasıl kurulacağını bir kez anlatır.</li>
+<li><b>Topway ekranları:</b> «Desconocido» ve «Unavailable» artık şarkı gibi görünmüyor. Jaheaga'ya teşekkürler.</li>
+</ul>
+<p>Özel veri eklemezseniz tarayıcı her zamanki gibi okumaya devam eder.</p>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a>, Google Play veya bu GitHub'dan indir. StradaOS ücretsiz; ücretli temalar isteğe bağlı.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+</section><section class="ver"><h2 id="v2.60.0">StradaOS 2.60.0 <span class="muted">· 29 Aralık 2026</span></h2>
+<p><b>Gerçek vakalardan çıkan daha çok düzeltme.</b> Yazıp fotoğraf, video ve tanılama gönderenlere teşekkürler.</p>
+<ul>
+<li><b>Oynatıcı kaynağı (yeni):</b> Ayarlar → Müzik içinden bir uygulama seçebilirsin. Kart, telefon Bluetooth'tan başka şarkı gönderse bile o uygulamanın şarkısında kalır ve düğmeler o uygulamaya gider. Fabrika ayarında her zamanki gibi Otomatik kalır. Android 5 ve üstü.</li>
+<li><b>Yedekleme ve temalar:</b> yedeği geri yüklemek artık ekranında olan bir temayı silmez. Yedek başka bir ekranda etkinleştirilmiş temalar içeriyorsa StradaOS hangilerinin eksik olduğunu ve onları ücretsiz tekrar etkinleştirmek için hangi ID'ye ihtiyacımız olduğunu söyler.</li>
+<li><b>Yedekleme, güvenli klasör:</b> yedek, Android'in kaldırma sırasında sildiği bir klasörde kaldıysa StradaOS uyarır.</li>
+<li><b>Bu ekranın ID'si:</b> artık Ayarlar → Hakkında içinde, Google Play sürümünde de.</li>
+<li><b>Cristal ve Halo:</b> serbest pencereleri açtıysan ve uygulama tam ekranda açılıyorsa StradaOS neye bakacağını anlatır, ilk olarak ekranı kapatıp açmakla. Android çubukları hakkında da bir yardım var.</li>
+<li><b>Cristal:</b> harita yerinde başka uygulama varken uygulama çekmecesi artık kendi kendine kapanmıyor.</li>
+<li><b>Daireyi dolduran simgeler (yeni, fabrika ayarında kapalı):</b> Ayarlar → Uygulama çubuğu içinde, Klasik temasıyla. Açıldığında çubuk uygulamalarının simgelerine geçer.</li>
+<li><b>Başka dillerde metinler:</b> tema deneme penceresi artık kaç dakika sürdüğünü doğru söylüyor.</li>
+<li><b>Android 14'te GPS:</b> StradaOS ana ekrandan çıkarken GPS'i daha güvenli bir sırayla serbest bırakır.</li>
+</ul>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a>, Google Play veya bu GitHub'dan indir. StradaOS ücretsiz; ücretli temalar isteğe bağlı.</p>
+
+</section><section class="ver"><h2 id="v2.59.0">StradaOS 2.59.0 <span class="muted">· 28 Aralık 2026</span></h2>
+<p><b>Gerçek vakalardan çıkan düzeltmeler.</b> Bu sürümdeki her şey StradaOS kullanan birinin mesajıyla başladı. Yazdığın için teşekkürler!</p>
+<ul>
+<li><b>Tarayıcı bağlı değilken Halo teması:</b> OBD tarayıcısı Ayarlar'da açıksa ama bağlanmıyorsa dört veri artık «—» olarak kalmıyor. Birkaç saniye içinde yolculuğunun (GPS) verilerine geçiyor, tarayıcı bağlanınca motor verileri geri geliyor.</li>
+<li><b>Halo, verileri gizle:</b> Ayarlar → Kişiselleştirme → Halo ayarları → Ana ekran verileri içinde yeni seçenek, ya da verilere uzun basarak.</li>
+<li><b>Ekranın tarihi yanlışken tema kilidini açma:</b> önceden internet olmasa bile «İnternet yok» diyordu. Artık ekranının tarihini gösteriyor ve kontrol etmeni istiyor. O uyarıdan USB'deki dosyayı da kullanabilirsin.</li>
+<li><b>Google Play, «Satın alımları geri yükle»:</b> temalarını bulamazsa hangi Google hesabıyla satın aldığını adım adım nasıl kontrol edeceğini anlatıyor.</li>
+<li><b>Cristal ve Halo içinde Waze veya Maps:</b> «Yine de dene»ye dokunduysan ve uygulama tam ekranda açılıyorsa StradaOS nedenini anlatıyor ve yardımı tekrar öneriyor. Zaten çalışan ekranlarda hiçbir şey değişmiyor.</li>
+<li><b>Üst çubuktaki OBD verileri, Arapça'da:</b> açık olsalar bile görünmüyordu. Artık o çubuğu olan tüm temalarda görünüyor. Rapor için salemalqarnios'a teşekkürler (#174).</li>
+<li>Oynatıcı tanılaması artık ses seviyesini de içeriyor; bazı ekranların neden − ve + düğmelerine uymadığını bulmak için.</li>
+</ul>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a>, Google Play veya bu GitHub'dan indir. StradaOS ücretsiz; ücretli temalar isteğe bağlı.</p>
+
+</section><section class="ver"><h2 id="v2.58.0">StradaOS 2.58.0 <span class="muted">· 27 Aralık 2026</span></h2>
+<p><b>Topluluk sürümü.</b> Bu sürümdeki hemen hemen her şeyi StradaOS kullanan biri önerdi, kodladı ya da bildirdi.</p>
+<p><b>Daha fazla ekranda Bluetooth müziği</b></p>
+<p>StradaOS oynatıcısındaki şarkı, sanatçı ve düğmeler artık şunların fabrika Bluetooth'uyla çalışıyor:</p>
+<ul>
+<li><b>Microntek / HCT (MTCD, PX5)</b>. mohamedmohamedatia kendi ekranında test etti (#167). Teşekkürler!</li>
+<li><b>Goodocom / Soling</b> (Android 4.4). Osamagamal1911 kendi ekranında test etti (#132). Teşekkürler!</li>
+</ul>
+<p><b>Yeni eklendi: çalışıp çalışmadığını bize söyle</b></p>
+<ul>
+<li><b>nFore Bluetooth'lu ekranlar</b>, örneğin Changan Eado'daki: şarkı, sanatçı ve düğmeler. Bildirim için tarek99sz'ye teşekkürler (#169).</li>
+<li><b>FYT:</b> TS18'deki Bluetooth düğmeleri (#127) ve radyoyu sessize bırakan OBD bip sesleri ve uyarıları (#129). Bildirim için Sp1ke08'a teşekkürler.</li>
+</ul>
+<p>Bu düzeltmeler yalnızca o ekranlarda çalışır; diğerlerinde hiçbir şey değişmez. nFore ve Goodocom Android 4.4 kullanır ve GitHub sürümüyle gelir.</p>
+<p><b>Yenilikler</b></p>
+<ul>
+<li><b>Japonca:</b> StradaOS artık 14 dil konuşuyor. Çeviri: 4km0k.</li>
+<li><b>Sıcak havada OBD uyarıları daha adil:</b> aracınız dış sıcaklığı bildiriyorsa ve hava 35 °C'den sıcaksa, «emme havası çok sıcak» uyarısı biraz daha bekler. Dururken ya da trafikte 45 saniye üst üste bekler. Kendi limitlerinizi girdiyseniz onlara uyulur. Fikir: rhaulh.</li>
+<li><b>Cristal teması:</b> çubuktaki gezinme düğmesini kaldırabilirsiniz (Ayarlar → Kişiselleştirme → Cristal Ayarları). İstek: academiacounsel-ux (#164).</li>
+<li><b>Google Play sürümünde Wi-Fi:</b> Android, mağaza uygulamasının Wi-Fi'yi doğrudan açmasına izin vermez; artık ana ekrandan çıkmadan küçük paneli açılır (#163).</li>
+</ul>
+<p><b>Düzeltmeler</b></p>
+<ul>
+<li>İnternet yokken hava durumu artık ana ekrana her dönüşünüzde yeniden istenmiyor. Teşekkürler nisrulz.</li>
+<li>Telefon ne çaldığını söylemediğinde oynatıcı artık «Not Provided» göstermiyor (#110).</li>
+<li>Türkçe sürüm notları tamamlandı, mryusufcan ve imccyu'ya teşekkürler.</li>
+</ul>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a>, Google Play veya bu GitHub'dan indirin. StradaOS ücretsizdir; ücretli temalar isteğe bağlıdır.</p>
+
+</section><section class="ver"><h2 id="v2.57.0">StradaOS 2.57.0 <span class="muted">· 25 Aralık 2026</span></h2>
+<p><b>StradaOS'a çoklu görev geliyor!</b> Yeni ücretli tema <b>Halo</b> aynı anda iki şeyi görmenizi sağlar: herhangi bir Android'de harita ve videolarınız, ya da ekran serbest pencerelere izin veriyorsa Android 9 ve üzerinde iki uygulama — bölünmüş ekranı olmasa bile. Ortada hız göstergesi, noktalarla saat, sıradaki bakımınız, müzik ve yol verileri; hepsi görünürde.</p>
+<ul>
+<li><b>İstediğinizde açıp kapattığınız iki kart,</b> yan yana ya da üst üste. Her birinde <b>StradaOS haritasını</b> ya da hafızanızdaki veya USB'deki <b>video oynatıcıyı</b> seçersiniz.</li>
+<li><b>Android 9 ve üzerinde uygulamalarınız da:</b> örneğin bir kartta Waze, diğerinde müziğiniz, ikisi birden. Ekranın serbest pencerelere izin vermesi gerekir; kapalıysa StradaOS nasıl açacağınızı gösterir. Bazı ekranlarda bu seçenek yoktur ve bazı uygulamalar pencerede açılmayı kabul etmez.</li>
+<li><b>Tek kart büyük:</b> bir kartı gizleyin, diğeri büyür.</li>
+<li><b>Arka plan günün saatine göre değişir</b> (gündüz, akşam ve gece) ya da sabit bir tane seçersiniz.</li>
+<li><b>Bakımlar parmağınızla döndürdüğünüz bir çarkta.</b> Ayarlamak ya da yapıldı olarak işaretlemek için basılı tutun.</li>
+<li>Açık ve koyu sürüm, yatay ve dikey. Harita ve videolarla Android 4.1'den itibaren çalışır.</li>
+<li>Araç hareket halindeyken video görüntüsü kapanır, ses devam eder ve diğer temalarda olduğu gibi StradaOS devam etmek isteyip istemediğinizi sorar.</li>
+</ul>
+<p>Halo 5 USD (Ko-fi'da 2 tema 8 USD). <b>Ayarlar → Kişiselleştirme</b> bölümünde görürsünüz. Tüm ücretsiz temalar ve StradaOS özellikleri ücretsiz kalmaya devam eder.</p>
+<p><b>Ekran desteği</b></p>
+<ul>
+<li><b>Fabrika Müzik uygulamalı NWD ekranlar (örneğin K2401):</b> USB'deki müziğin başlığı, sanatçısı, süresi, albüm kapağı ve düğmeleri artık StradaOS oynatıcısından çalışıyor. Bildirim ve testler için Jeffer'a teşekkürler.</li>
+<li><b>TW / Topway ekranlar:</b> Bluetooth'taki son şarkı artık YouTube Music gibi başka bir uygulamada çalanın yerini almıyor. Teşekkürler jaheaga (#162).</li>
+<li>Bu iki düzeltme yalnızca o ekranlarda çalışır; diğerlerinde hiçbir şey değişmez.</li>
+</ul>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a>, Google Play veya bu GitHub'dan indirin. StradaOS ücretsizdir; ücretli temalar isteğe bağlıdır.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+</section><section class="ver"><h2 id="v2.56.0">StradaOS 2.56.0 <span class="muted">· 23 Aralık 2026</span></h2>
+<p><b>⚠️ Ko-fi'dan tema aldıysanız ve Google Play sürümüne geçmek istiyorsanız önemli.</b> StradaOS artık Android 6 ve üzeri ekranlar için <a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener">Google Play</a>'de. Şu şekilde geçerseniz temalarınız kaybolmaz:</p>
+<p><b>Yol 1, kaldırmadan (en kolayı):</b> Google Play'de sizinkinden daha yeni bir sürüm olduğunda, ekranda Google Play'den StradaOS'u arayın ve <b>Güncelle</b>'ye dokunun. Üzerine kurulur; temalarınız ve ayarlarınız korunur.</p>
+<p><b>Yol 2, kaldırmayı tercih ederseniz:</b></p>
+<p>1. Şu anki sürümünüzde: <b>Ayarlar → Sistem → Yedekleme → Yedek kaydet</b> (ekrana ya da USB'ye).</p>
+<p>2. StradaOS'u kaldırın.</p>
+<p>3. Aynı ekranda Google Play'den kurun.</p>
+<p>4. <b>Ayarlar → Sistem → Yedekleme → Yedeği geri yükle</b> ve dosyayı seçin. Aynı ekranda temalarınız da geri gelir; biri eksikse bize yazın.</p>
+<p><b>Yedek almadan kaldırdınız mı ya da ekranı mı değiştirdiniz?</b> Ko-fi'daki bağışınızın adını ya da e-postasını bize yazın; temanız için size ücretsiz bir Google Play kodu gönderelim: kodu Google Play'de kullanın (profil fotoğrafınız → Ödemeler ve abonelikler → Kodu kullan) ve StradaOS'ta <b>Ayarlar → Kişiselleştirme → Google Play satın alımlarını geri yükle</b>'ye dokunun.</p>
+<p>GitHub sürümünde kalırsanız hiçbir şey yapmanız gerekmez: her şey aynı kalır.</p>
+<p><b>Yenilikler</b></p>
+<ul>
+<li><b>Uygulamalarınızın tek ekranlarına kısayollar:</b> fabrika uygulamasının radyo, ekolayzer veya Bluetooth ekranını kendi adı ve simgesiyle ayrı düğme olarak çubuğa ya da çekmeceye koyun. Uygulama çekmecesi → «+ Kısayol» bölümünde oluşturulur; orada kaydetmeden önce deneyebilirsiniz. Üretici bir ekranı kilitlediyse StradaOS size bildirir (#141).</li>
+<li><b>Başka uygulamaların oluşturduğu kısayollar,</b> örneğin MacroDroid makroları. Android 8 ve üzerinde, StradaOS ana ekranınızsa diğer uygulamaların «Ana ekrana ekle» özelliği de çalışır (#155).</li>
+<li><b>Daha sabit harita:</b> GPS'in küçük dalgalanmalarında artık titremiyor, sokak adları daha az yanıp sönüyor ve köşelerde zamanında dönmeye devam ediyor. Teşekkürler vickoc911 (#143).</li>
+<li><b>OBD-II tarayıcı hataları anlaşılır kelimelerle</b> ve kendi dilinizde; USB kablosu, Bluetooth veya Wi-Fi üzerinden (#158).</li>
+<li><b>Ekranın kendi uygulaması çalan TW / Topway ekranlarında müzik düğmeleri</b> (örneğin Apple Music): önceki, sonraki, duraklat ve oynat artık çalan uygulamayı kontrol ediyor. Yalnızca o ekranlarda değişir. Testler için teşekkürler Phil Gable.</li>
+<li><b>Premium Cards dikey:</b> saat artık «10:00 PM» ile kesilmiyor.</li>
+</ul>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a> adresinden ya da bu GitHub'dan indirin. StradaOS ücretsizdir; ücretli temalar isteğe bağlıdır.</p>
+
+</section><section class="ver"><h2 id="v2.55.1">StradaOS 2.55.1 <span class="muted">· 21 Aralık 2026</span></h2>
+<ul>
+<li><b>NWD Bluetooth'lu Allwinner T3 ekranlarında müzik düğmeleri</b> (örneğin «Musica BT» uygulamalı K2001Q): önceki, duraklat ve sonraki artık StradaOS oynatıcısından Bluetooth müziğini kontrol ediyor. O ekranlar normal multimedya tuşlarını almıyor, bu yüzden StradaOS artık doğrudan fabrikanın Bluetooth servisine sesleniyor. Yalnızca o ekranlarda değişir; diğerlerinde her şey aynı kalır. Testler ve dışa aktarma için teşekkürler Vardarts (#157).</li>
+</ul>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a> adresinden ya da bu GitHub'dan indirin. StradaOS ücretsizdir; ücretli temalar isteğe bağlıdır.</p>
+
+</section><section class="ver"><h2 id="v2.55.0">StradaOS 2.55.0 <span class="muted">· 19 Aralık 2026</span></h2>
+<ul>
+<li><b>Yeni ücretsiz tema: Arco.</b> Vurgu renginle büyük bir yay şeklinde hız göstergesi: hızlanınca arkasında ışık izi bırakır, her 20 km/s'de bir halka salar. Yana kaydır, harita daire içinde açılır; hız göstergesi üstte küçülür, onu istediğin yere sürükleyebilir, tutamağıyla büyütüp küçültebilirsin. Altında bakımların (en yakın önce, oklarla) ve kapak resmi ile dalga şeklinde zaman çizgisi olan oynatıcı. Sağda Android Auto ve CarPlay, ses ve aracının fotoğrafı. Tek uygulama çubuğu, solda ya da sağda. marcellomazzini'nin taslağından doğdu (#88). Kişiselleştirme → Premium temalar → Arco.</li>
+<li><b>3B navigasyon:</b> rota çizgisi artık kaybolmuyor ve yeniden hesaplamada garip şeritler çizmiyor, rotadan çıkarsan ya da ters gidersen daha erken yeniden hesaplıyor ve yeni rota aracın gittiği yöne doğru çıkıyor. linorks-maker'a teşekkürler (#140).</li>
+<li><b>OBD-II:</b> araçta bir sıcaklık verisi yoksa (örneğin giriş sıcaklığı), artık «215 °C» görünmüyor ve sahte uyarı çıkmıyor: «—» görünüyor (#133).</li>
+<li><b>OBD-II:</b> üst çubuktaki veriler boşluk olan yerlerde daha büyük ve okunaklı görünüyor (#152).</li>
+</ul>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a> adresinden ya da bu GitHub'dan indir. StradaOS ücretsiz; ücretli temalar isteğe bağlı.</p>
+
+</section><section class="ver"><h2 id="v2.54.1">StradaOS 2.54.1 <span class="muted">· 19 Aralık 2026</span></h2>
+<ul>
+<li><b>Düzeltildi:</b> 2.54.0'dan beri bazı ekranlarda müzik kartının düğmeleri (önceki, sonraki ve duraklat) hiçbir temada çalışmıyordu. Başka bir uygulamada eski bir şarkı duraklatılmış halde bekliyorsa oluyordu: StradaOS o uygulamaya geçiyor ve düğmeler ona gidiyordu. Müzik kartı uygulamayı yine 2.53'teki gibi seçiyor.</li>
+<li>Z-Link 2.54.0'daki gibi kaldı: Z-Link üzerinden bir şey çalarken oynatıcı «Z-Link · Telefondan müzik» diyor.</li>
+<li>2.54.0'daki diğer her şey aynı (kendi kendine yeniden bağlanan OBD-II, daha hızlı uygulama çekmecesi, TS10 ekranlarda Cristal, NWD).</li>
+</ul>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a> adresinden ya da bu GitHub'dan indir. StradaOS ücretsiz; ücretli temalar isteğe bağlı.</p>
+
+</section><section class="ver"><h2 id="v2.54.0">StradaOS 2.54.0 <span class="muted">· 18 Aralık 2026</span></h2>
+<ul>
+<li><b>OBD-II tarayıcısı kendi kendine yeniden bağlanıyor.</b> Bağlantı takılırsa StradaOS bir dakikadan kısa sürede yeniden başlatıyor; tarayıcı kapanıp geri gelirse saniyeler içinde bağlanıyor; ekranı açtığında Android kapatmış olsa bile hizmet geri geliyor. «StradaOS açılışında bağlan» seçeneğini kapattıysan hiçbir şey kendi başına açılmıyor.</li>
+<li><b>Uygulama çekmecesi daha hızlı</b>, çok sayıda uygulama yüklüyken de. Yeni: simge boyutu ve sütun sayısı, çekmecede («Boyut») ya da Ayarlar → Uygulama çubuğu → Uygulama çekmecesi. Fabrika ayarında görünüm eskisi gibi.</li>
+<li><b>Z-Link (kablosuz CarPlay veya Android Auto):</b> Z-Link şarkı adını diğer uygulamalarla paylaşmıyor. Artık Z-Link'ten bir şey çaldığında oynatıcı «Hiçbir şey çalmıyor» yerine «Z-Link · Telefon müziği» diyor; önceki, sonraki ve duraklat da çalışmaya devam ediyor.</li>
+<li><b>NWD ekranları:</b> fabrika Bluetooth'undan gelen şarkı artık oynatıcıda görünüyor.</li>
+<li><b>Cristal teması:</b> Android 10 ile 14 arası bazı ekranlarda (örneğin TS10 radyolar), Ayarlar ya da çekmece açılırken Waze veya Google Maps penceresi üstte kalıyordu. Artık köşeye çekiliyor ve ana ekrana dönünce yerine geri geliyor. Cristal'ı satın almadan önce bir uyarı, diğer uygulamaların panelin yanında bir pencerede açıldığını açıklıyor.</li>
+<li><b>Fabrika Bluetooth uygulamasını dışa aktarma</b> (Ayarlar → Müzik) daha güvenilir: .zip dosyası sonda doğrulanıyor ve CarPlay ile Android Auto uygulamalarını içeriyor.</li>
+<li>Bazı ekranlarda, uygulama tam kapanırken bir StradaOS penceresi açıldığında yaşanan çökme düzeltildi.</li>
+</ul>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a> veya bu GitHub'dan indir. StradaOS ücretsizdir; ücretli temalar isteğe bağlıdır.</p>
+
+</section><section class="ver"><h2 id="v2.53.0">StradaOS 2.53.0 <span class="muted">· 16 Aralık 2026</span></h2>
+<ul>
+<li><b>Yeni ücretli tema «Cristal».</b> Harita tüm ekranı kaplıyor, gerisi cam üzerinde yüzüyor: uygulamaların olduğu bir çubuk, dalga zaman çizelgeli büyük bir oynatıcı, bakımlar, hava durumu, 12 kısayol ve motor verileriyle hız göstergesi. Panel bir yandan diğerine kaydırılıyor ya da tek dokunuşla gizleniyor. Açık, koyu ve dikey, kendi vurgu renginle. Tema Android 4.1'den itibaren çalışıyor; Android 12'den itibaren cam haritayla birlikte canlı hareket ediyor.</li>
+<li><b>Herhangi bir uygulamayı haritanın yerinde aç (yalnızca Cristal teması, Android 9 veya üzeri).</b> Sadece Waze ya da Google Maps değil: seçtiğin uygulama ana ekranın içinde, müziğinin yanında bir pencerede açılıyor. Açılışta kendiliğinden açılıyor, paneli hareket ettirdiğinde uyum sağlıyor ve sürükleyebildiğin yuvarlak bir düğme StradaOS haritasıyla uygulama arasında geçiş yapıyor.</li>
+<li>Ayarlar → Harita ve hava durumu → Ana ekran haritası bölümünden seçilir.</li>
+<li>Ekran serbest pencerelere izin vermeli. Kapalıysa StradaOS bunları nasıl açacağını gösteriyor. Bazı ekranlarda bu seçenek yok, bazı uygulamalar da pencerede açılmayı kabul etmiyor.</li>
+<li>Android 8 veya daha eski sürümlerde Cristal, StradaOS haritasını kullanıyor.</li>
+<li>Diğer temalarda hiçbir şey değişmiyor: uygulamalar her zamanki gibi tam ekran açılıyor.</li>
+<li><b>Harita artık titremiyor</b> çevrimdışı harita dosyası açılamadığında (örneğin izin eksikliği ya da USB takılı olmadığı için). Bu tüm temalarda yaşanıyordu.</li>
+<li><b>StradaOS Link:</b> telefon ekranını büyütürken bazen «Bağlanıyor…» ekranında kalıyordu. Düzeltildi.</li>
+</ul>
+<p>StradaOS'u yalnızca <a href="https://stradaos.org/" rel="noopener">stradaos.org</a> veya bu GitHub'dan indir. StradaOS ücretsizdir; ücretli temalar isteğe bağlıdır.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+</section><section class="ver"><h2 id="v2.52.0">StradaOS 2.52.0 <span class="muted">· 15 Aralık 2026</span></h2>
+<ul>
+<li><b>Üst çubukta motor verileri.</b> OBD-II tarayıcı bağlıyken yeni sayaç düğmesine dokun (Wi-Fi'nin yanında) ve her temada üstte canlı olarak 4 motor verisine kadar gör: varsayılan olarak akü, soğutma sıvısı, anlık tüketim ve yol ortalama tüketimi. Tekrar dokun, çubuk eskisi gibi kalır. Fikir için afwsfsfeng'e teşekkürler (#105).</li>
+<li><b>Ne göreceğini sen seç.</b> Ayarlar → Aracınız → OBD-II Tarayıcı → Üst çubuk yolunda en fazla 4 veriyi ve sırasını seçersin: akü, soğutma sıvısı, anlık veya ortalama tüketim, RPM, hız, yakıt seviyesi, yağ, emme havası, dış sıcaklık ve motor yükü. Yazılar hiç kesilmez: ekranına hepsi birlikte sığmıyorsa birkaç saniyede bir sırayla döner. Bir veri normalin dışına çıkarsa kehribar veya kırmızıya boyanır.</li>
+<li><b>Yol ortalama tüketimi.</b> StradaOS bunu motorun harcadığı yakıtla ve kat ettiğin yolla hesaplar. Araç 30 dakikadan fazla kapalı kaldıysa çalıştırınca sıfırdan başlar, ya da Ayarlar'dan istediğin an sıfırlarsın.</li>
+<li><b>Tarayıcıda imperial birimler.</b> Çubukta, araç panelinde, grafiklerde, uyarılarda ve raporda °F, mph, mil, psi ve mpg (ABD veya Birleşik Krallık). Varsayılan olarak StradaOS'ta zaten kullandığın birimlere uyar. shadowline-dot'a teşekkürler (#115).</li>
+<li><b>Sürekli bağlanıp kopan Wi-Fi tarayıcılar.</b> StradaOS artık aynı anda birkaç veri okurken veya yeniden başlatılınca kesilen tarayıcıları tanır, bunu hatırlar ve dayandıkları şekilde bağlanır. 4G'li ya da internetli başka ağı olan ekranlarda bağlantı tarayıcının Wi-Fi'ından gider ve Android artık onu bırakmaz. RGalindo2004'e teşekkürler (#137).</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.51.0">StradaOS 2.51.0 <span class="muted">· 13 Aralık 2026</span></h2>
+<ul>
+<li><b>Yeni resmi site: stradaos.org.</b> Kurulum kılavuzu, sık sorulan sorular, her sürümün yenilikleri ve gizlilik politikası içerir. Site projeyi ayakta tutmak için reklam gösterir; uygulama göstermez. StradaOS hâlâ ücretsiz ve açık kaynak: sadece stradaos.org veya GitHub'dan indir.</li>
+<li><b>Ücretli temaları ücretsiz dene.</b> Artık ücretli temaları (Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass ve gelecek tüm temalar) satın almaya karar vermeden önce 30 dakika deneyebilirsin. Ayarlar → Kişiselleştirme bölümünde «30 dk ücretsiz dene»ye dokun, kısa bir reklam izle, tema kendiliğinden uygulanır. O reklamı görmek de ödeme yapmadan StradaOS'u desteklemenin bir yolu. <i>Bu seçenek önümüzdeki günlerde açılır, yeniden güncellemen gerekmez.</i></li>
+<li><b>StradaOS hâlâ reklamsız.</b> Uygulama reklam göstermez, reklam kodu içermez. Tek reklam, tema denemek için senin istediğindir ve telefonunda çıkar (istersen ekranın tarayıcısında). Ana ekranda veya araç kullanırken asla çıkmaz. Reklam görmek istemezsen sorun yok: tüm özellikler ücretsiz kalır, temalar eskisi gibi satın alınabilir.</li>
+<li><b>Verilerin sende kalır.</b> Reklamı stradaos.org sayfasında Google yayınlar ve StradaOS verilerini almaz. Kodu sana vermek için sadece ekranın anonim ID'si kullanılır, o da 20 saatte silinir.</li>
+<li><b>Adil ve sürprizsiz.</b> Her tema günde 1 kez denenebilir. Dakikalar sadece ekran açıkken sayılır ve bitmeden 2 dakika önce uyarır. Süre bittiğinde araç kullanıyorsan tema araç durunca değişir.</li>
+<li><b>Her ekranda çalışır.</b> Telefonla QR kod okutursun. Ekranda internet varsa tema kendiliğinden etkinleşir; yoksa 8 harfli bir kod yazarsın. Android 5 veya daha yeni ekranlarda reklamı aynı ekranda da izleyebilirsin.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.50.0">StradaOS 2.50.0 <span class="muted">· 12 Aralık 2026</span></h2>
+<ul>
+<li><b>Harita stilleri.</b> Artık haritanın nasıl görüneceğini seçiyorsun: biri gündüz, biri gece için (Ayarlar → Harita ve hava durumu). <b>Temiz</b> (gündüz): çok açık gri, neredeyse renksiz. <b>Gece yarısı</b> (gece): neredeyse siyah, parlamasız. <b>Kontrast</b> (gündüz ve gece): daha kalın sokaklar ve daha büyük adlar, haritayı soluk gören ekranlar için. <b>Klasik</b> fabrika ayarı olarak kalıyor, yani seçmeyenin haritası değişmiyor. StradaOS'un kendi stilleri, üçüncü taraf lisansı yok. Çevrimdışı haritada (.map) tam görünüyorlar; internet haritasında renk filtresi olarak uygulanıyorlar.</li>
+<li><b>Hız uyarısı.</b> Artık 20 ile 165 km/sa (15 ile 100 mph) arası ve «Uyarıyı kaldır» ile kendiliğinden kalkabiliyor, 30 sn ya da 1 dakika sonra ötmeyi bırakıyor. Yavaşlayıp tekrar geçersen geri geliyor.</li>
+<li><b>Vurgu renginle Kobalt.</b> Ayarlar → Görünüm'de yeni anahtar (Kobalt açıkken): parlaklık, kartların camı ve çubuk vurgu rengini alıyor. Kapalı geliyor (her zamanki mavi).</li>
+<li><b>Sesli selamlama.</b> Selamlamadan önce yarım saniye sessizlik; ses kanalı değişirken sesi yutan ekranlar için. Yeni «Selamlama sesi» (Android 5+): müzik gibi ya da navigasyon gibi, altında son sesle ne olduğu yazıyor.</li>
+<li><b>Tüm temalarda «aşağı».</b> Harita yönüne göre dönerken, GPS'in henüz yönü olmasa bile (açılışta dururken) ve Android Auto ile CarPlay paneli kapalıyken de (ücretsiz temalar, Aurora ve Kobalt) araç aşağı bakar. Sokak adı aracın altında, kesişen sokakların adlarını kapatmadan duruyor; Sport Cockpit'te artık saat sekmesinin arkasında kalmıyor, Cabina'da harita atfı araca yer açmak için dairenin üstüne çıkıyor.</li>
+<li><b>Android Auto ve Bluetooth birlikte.</b> Open Headunit'ten şarkı bildiren ekranlarda, telefon aynı şarkıyı Bluetooth'tan gönderdiğinde etiket artık «Open Headunit» ile «Bluetooth» arasında zıplamıyor.</li>
+<li><b>Adlar hep düz (deneysel).</b> Ayarlar → Harita ve hava durumu → Çevrimdışı harita'da yeni anahtar: .map içindeki sokak, mahalle ve yer adları harita dönerken ya da eğilirken düz okunuyor. Kapalı geliyor; ekran yavaşsa öyle bırak. Teşekkürler small2cats (PR #107).</li>
+<li><b>Rusça</b> güncellendi, teşekkürler jadjer (PR #95).</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.49.0">StradaOS 2.49.0 <span class="muted">· 11 Aralık 2026</span></h2>
+<ul>
+<li><b>Google Maps'teki gibi kesişen sokaklar.</b> Sürerken geçeceğin sokakların adıyla balonlar çıkıyor («Cl. 11», «Cra. 19D»), kavşaktan yaklaşık bir blok önce, arkada kalınca kayboluyor. Çevrimdışı haritadan (.map) ya da yoksa internetten OpenStreetMap'ten geliyor. Ayarlar → Harita ve hava durumu → Kesişen sokaklar'dan kapatılıyor.</li>
+<li><b>Sokak adı aracın altında.</b> Yavaş ekranlarda çevrimdışı haritayla daha hızlı yanıt veriyor ve Harita tanılaması adın nereden geldiğini gösteriyor.</li>
+<li><b>Bağlantı varken internet haritası.</b> Ayarlar → Harita ve hava durumu → Çevrimdışı harita'da yeni anahtar: «Bağlantı varsa internet haritasını kullan». .map dosyası internet yokken yedek olarak kalıyor. Kapalı geliyor (her şey eskisi gibi).</li>
+<li><b>Duyulan bipler.</b> Yol hız sınırı bipleri, hız uyarısı ve yol uyarıları artık navigasyon sesi gibi çalıyor: müziği ya da radyoyu bir an kısıp sonra devam ediyor. Önceden bazı ekranlarda duyulmuyordu ya da radyo susup kalıyordu. Ayarlar → Harita ve hava durumu → Hız sınırları ve yol uyarıları'nda yeni: «Bipler nasıl çalsın» (eski haline dönmek için) ve «Bipi dene».</li>
+<li><b>Hızla uzaklaşma.</b> Küçük haritalarda ya da 3D'de harita hızlı giderken artık o kadar uzaklaşmıyor, sokaklar okunur kalıyor. Ayarlar → Harita ve hava durumu'nda seçiliyor: Otomatik, Her zaman (eskisi gibi) ya da Asla.</li>
+<li><b>FYT ekranlarda müzik</b> (com.syu.bt / com.syu.music). Bluetooth şarkısı, süresi ve düğmeleriyle, ve fabrika uygulamasının USB müziği artık müzik kartında çıkıyor.</li>
+<li><b>Çevrimdışı harita artık araç açılırken boş çıkmıyor.</b> Haritanın belleği ya da USB'si henüz hazır değilse StradaOS kendi kendine yeniden açmayı deniyor; artık Ayarlar'a girmek gerekmiyor.</li>
+<li><b>Ana ekran düğmesi.</b> Ekrandaki ev düğmesi Ayarlar'ı ve panelleri kapatıp gösterge panosuna dönüyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.48.0">StradaOS 2.48.0 <span class="muted">· 9 Aralık 2026</span></h2>
+<ul>
+<li><b>Yol hız sınırı, rota olsun ya da olmasın.</b> Haritanın üzerinde gittiğiniz sokağın hız sınırını gösteren yuvarlak levha çıkar (Faro ve Sport Cockpit'te hız göstergesinde) ve sınırı aşarsanız kırmızıya döner. Aştığınızda bir uyarı sesi açabilir, isterseniz seçtiğiniz eşikten itibaren tekrarlanan bir uyarı sesi de ekleyebilirsiniz. Veriler OpenStreetMap'ten gelir: bir yoldan ilk kez geçerken internet gerekir, sonra çevrimdışı kullanmak için kaydedilir. Yolun hız sınırı haritaya yüklenmemişse levha görünmez.</li>
+<li><b>Yol uyarıları.</b> Hız kameralarına, hemzemin geçitlere, kasislere, gişelere veya tünellere varmadan önce ekranın üstünde kalan mesafeyle birlikte bir uyarı çıkar. Hangileri için uyaracağını, yalnızca ekranda mı, sesle mi yoksa sesli anonsla mı uyaracağını ve ne kadar önceden uyaracağını siz seçersiniz. Kapalı gelir: Ayarlar → Harita ve hava durumu → Hız sınırları ve yol uyarıları bölümünden açın.</li>
+<li><b>Hız uyarısı.</b> Ayarlar → Aracınız → Birimler bölümünde bir hız seçebilirsiniz (örneğin 100 km/h). Bu hıza ulaştığınızda hangi tema olursa olsun ekranın üstünde kırmızı bir uyarı çıkar ve kapatabileceğiniz bir uyarı sesi duyulur. Kapalı gelir.</li>
+<li><b>«Aşağı» araba modu artık rotasız da.</b> Harita yönünüze göre dönerken «Aşağı» seçeneği artık yalnızca navigasyonda değil, her zaman önünüzde daha fazla yol gösterir.</li>
+<li><b>3B görünümde ok.</b> Araba oku artık havada yüzüyor gibi görünmek yerine yolun üzerine yatıyor.</li>
+<li><b>OBD-II tarayıcısıyla daha doğru kilometre.</b> Bazı yavaş tarayıcılarda mesafe bölümleri kayboluyor ve kilometre eksik kalıyordu. Artık bunlar da sayılıyor; tarayıcının ölçemediğini GPS ekliyor.</li>
+<li><b>GPS.</b> StradaOS artık ekranın diğer uygulamalar için edindiği konumu da kullanıyor; harita tanılaması da GPS'in kaç uydu gördüğünü gösteriyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.47.1">StradaOS 2.47.1 <span class="muted">· 7 Aralık 2026</span></h2>
+<ul>
+<li><b>StradaOS Google Play'e geliyor.</b> Bu sürüm Play Store'a geçişi hazırlıyor: aynı kodla GitHub ve Google Play'de aynı anda çıkıyor. GitHub sürümü aynı kalıyor: ücretsiz ve açık kaynak.</li>
+<li><b>Google Play'de daha fazla uyumlu ekran.</b> StradaOS artık Play Store'dan kurulum için ekranın Wi-Fi ya da ağ konumu barındırmasını istemiyor (GitHub'da bu hiç gerekmiyordu).</li>
+<li><b>Google Play'de temalar:</b> Play Store sürümünde bir tema satın alınamıyorsa uyarı, size yardımcı olabilmemiz için ayrıntı gösterir.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.47.0">StradaOS 2.47.0 <span class="muted">· 7 Aralık 2026</span></h2>
+<ul>
+<li><b>TW / Topway ekranlarda müzik.</b> Fabrika Bluetooth uygulaması <code>com.tw.bt</code> olan ekranlarda (örneğin birçok Volkswagen Jetta) oynatıcı artık Bluetooth'tan çalan şarkıyı, sanatçıyı ve süreyi gösteriyor; önceki, play/duraklat ve sonraki düğmeleri çalışıyor. Bluetooth uygulamasını dışa aktarıp denediği için Marco'ya teşekkürler.</li>
+<li><b>Android 10 ve üstünde «Açılışta StradaOS'u aç».</b> Android 10'dan itibaren bir uygulama açılışta kendini yalnızca «Diğer uygulamaların üzerinde göster» izniyle açabilir. Seçeneği açtığında StradaOS seni bu izni vermeye götürür.</li>
+<li><b>Yeni: «Ana ekrana dokununca StradaOS'a dön»</b> (Ayarlar → Sistem). StradaOS launcher olsa bile açılışta veya Ana ekrana dokununca fabrika menüsünü açan ekranlar için: o menü göründüğünde StradaOS kendiliğinden geri döner. StradaOS'un Erişilebilirlik hizmetini kullanır. Fabrika menüsüne girmek için: Ayarlar → Sistem → Fabrika launcher'ını aç.</li>
+<li><b>OBD-II tarayıcı:</b> tam tarama raporu StradaOS'ta seçtiğin dilde çıkar ve «Kodları sil» kodlar yalnızca beklemede olduğunda da görünür.</li>
+<li><b>Karşılama:</b> açılışta yavaş ekranlarda sesli selamlama, ekranın sesinin yüklenmesini bekler ve hazır değilse yeniden dener.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.46.0">StradaOS 2.46.0 <span class="muted">· 5 Aralık 2026</span></h2>
+<ul>
+<li><b>Yeni premium tema «Mirage Glass».</b> Seçtiğin duvar kağıdının üzerinde yüzen cam kartlar: StradaOS için yapılmış 9 arka plan (Gün batımı, Sıvı, Şehir, Kuzey Işıkları, Okyanus, Kumullar, Neon, Grafit ve Orman) ya da hafızadan, USB'den veya galeriden kendi resmin.</li>
+<li><b>Telefonunun ekranı yanda bir pencerede.</b> StradaOS Link bağlıyken telefonun pencerede görünür ve dokunulur; Geri, Ana ekran, Son kullanılanlar, Döndür ve Büyüt ile. Telefonu yatay çevirirsen ana ekran kendini yeniden düzenler. Telefon yoksa pencere canlı haritayı gösterir. Sola ya da sağa gider (⇄ düğmesi).</li>
+<li><b>Saat ve hava durumu, hız göstergesi ve oynatıcı.</b> Hız göstergesi seçtiğin stilde (dijital, analog veya karma) büyük olarak, bir sonraki bakımınla birlikte çıkar; oynatıcı albüm kapağını camın arkasına taşır.</li>
+<li><b>Görünümü sen seç:</b> ana ekranda boş bir alana uzun bas (ya da Ayarlar → Kişiselleştirme → Mirage Glass ayarları) ve arka planı, camın yoğunluğunu, arka planın ne kadar karartılacağını ve koyu, açık veya otomatik modu değiştir. Diğer ücretli temalar gibi bağışla açılır.</li>
+<li><b>Düzeltme:</b> bazı tabletler gibi çok hassas dokunmatik ekranlarda telefon paneline bir dokunuş uzun basma olarak algılanıp uygulamanın menüsünü açabiliyordu. Artık normal bir dokunuş olarak algılanıyor.</li>
+</ul>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+</section><section class="ver"><h2 id="v2.45.0">StradaOS 2.45.0 <span class="muted">· 4 Aralık 2026</span></h2>
+<ul>
+<li><b>Telefonunu araç ekranından kontrol et (yeni, ücretsiz).</b> <b>StradaOS Link 1.1</b> ile artık telefonunu sadece panelde görmüyorsun: araç ekranından dokunuyor, kaydırıyor, yazıyor ve haritayı hareket ettiriyorsun; videonun altında da telefonun <b>Geri, Ana ekran ve Son kullanılanlar</b> düğmeleri var. Telefonda Android 7 veya üstü gerekir ve StradaOS Link'te dokunmatik kontrolü bir kez açman gerekir (Erişilebilirlik; uygulama sana yol gösterir, Android 13 veya üstünde «Kısıtlı ayarlara izin ver» ile de). Android 5 ve 6'da panel hâlâ yalnızca izleme içindir.</li>
+<li><b>Döndür düğmesi</b> Geri, Ana ekran ve Son kullanılanlar'ın yanında: telefonu yatay konuma alır ve panel genişler, böylece küçük ekranlarda her şey daha büyük görünür (Maps, Waze, YouTube, klavye). Bir kez daha dokunmak eski haline döndürür. StradaOS Link'te «Diğer uygulamaların üzerinde göster» izni gerekir; orada «Telefonu yatay yap» ile de açılır. Yalnızca dikey çalışan uygulamalar (Instagram, Facebook) yatayda tuhaf görünebilir.</li>
+<li>StradaOS Link, yayın sırasında telefonun ekranını açık tutar: Android 15'ten itibaren telefonu kilitlemek yayını keser (Android bunu engellemeye izin vermiyor). Kesilirse telefonda bir bildirimle tek dokunuşla yeniden yayın yapılır.</li>
+<li>Telefondaki <b>StradaOS Link</b>'i de güncelle (<code>StradaOS-Link.apk</code>, aynı Release). Eski sürümler birlikte çalışmaya devam eder, ancak dokunmatik kontrol olmadan.</li>
+<li>Telefon paneli artık yalnızca üstteki çubuğundan kaydırılarak kapanıyor (video dokunuşlarını alıyor).</li>
+<li>Araç kullanırken telefon ekranını yalnızca harita, müzik ve aramalar için kullan.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.44.0">StradaOS 2.44.0 <span class="muted">· 3 Aralık 2026</span></h2>
+<ul>
+<li><b>Telefon ekranı (yeni, ücretsiz).</b> Telefonunda <b>StradaOS Link</b> uygulamasıyla, orada gördüğün her şey StradaOS'ta bir panelde çıkıyor, her temanın üzerinde: Google Maps, Waze, müziğin ve daha fazlası. Araç ekranı telefonun Wi-Fi erişim noktasına bağlanır (veri harcamaz). Panel telefonun dikey ya da yatay olmasına uyum sağlar, tam ekrana genişler ve yanında hava durumu, hız ve 6 kısayol getirir. Ayarlar → Bağlantı → «Telefon ekranı» bölümünden etkinleştir. StradaOS Link (<code>StradaOS-Link.apk</code>) ekrana değil, <b>telefona</b> kurulur.</li>
+<li>Şimdilik telefon ekranı <b>yalnızca görünür</b>: dokunmatik kontrol ve hareket halindeyken video ve oyunların otomatik kapatılması sonraki sürümde geliyor. Araç kullanırken yalnızca harita, müzik ve aramalar için kullan.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.43.0">StradaOS 2.43.0 <span class="muted">· 1 Aralık 2026</span></h2>
+<ul>
+<li><b>Aracın altında sokak adı</b>, Waze'deki gibi, rota olmadan da (teşekkürler, RGalindo2004). Çevrimdışı haritada .map dosyasından gelir, internet harcamaz; yoksa internetten sorulur. Ayarlar → Harita ve hava durumu → «Sokak adı» bölümünden kapatılır.</li>
+<li><b>3D harita (eğimli görünüm).</b> Ayarlar → Harita ve hava durumu → «Harita görünümü» bölümünde 3D seç: harita eğilir, ileride daha çok yol görürsün; «Harita yönü: Yönüne göre» ile daha iyi (teşekkürler, asasaa06-netizen). Gezinirken harita tekrar düzleşir. Ekran yavaşsa 2D'ye dön.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.42.0">StradaOS 2.42.0 <span class="muted">· 30 Kasım 2026</span></h2>
+<ul>
+<li><b>Temaya göre ayarlar.</b> Premium temada, o temanın kullanmadığı seçenekler soluk görünür ve nedenini söyler (örneğin, «Carbono ile oynatıcı haritanın üstünde gider»). Tema değiştirince kendiliğinden geri gelir.</li>
+<li><b>Sağ direksiyon.</b> Carbono uygulama çubuğunu sağa alabilir, Premium Cards oynatıcıyı sağa alabilir (teşekkürler, a808designs-cell). Premium Cards ve Sport Cockpit çubuğunun tarafı artık Ayarlar → Uygulama çubuğu bölümünde.</li>
+<li><b>Ayarlar üç grupta düzenlendi:</b> Ekran, Aracınız ve StradaOS. Harita düğmeleri Harita ve hava durumu'na geçti; ekran dinlenme hâli ve tam ekran, Sistem'e; çubuk simgeleri, Uygulama çubuğu'na; aracın rengi ve temanın harita yoğunluğu, Kişiselleştirme'ye.</li>
+<li><b>Sekmeli kişiselleştirme</b> «Ücretsiz temalar» ve «Premium temalar», satır başına iki tema ve her küçük resimde Koyu | Açık seçici.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.41.0">StradaOS 2.41.0 <span class="muted">· 29 Kasım 2026</span></h2>
+<ul>
+<li><b>Sahte sayfalara dikkat.</b> StradaOS ücretsizdir ve satılmaz: stradaos.com ve benzeri sayfalar bize ait değil. Tek resmi kaynaklar GitHub ve lordnordic-debug.github.io/StradaOS. Bu uyarı artık her yeni sürümün penceresinde çıkıyor, Ayarlar → Hakkında bölümünde de «Resmi indirme» var.</li>
+<li><b>Uygulamaların için kendi simgelerin.</b> Çekmecede bir uygulamaya basılı tut → «Simgeyi düzenle»: iki tema için aynı simge ya da açık tema için bir, koyu tema için başka bir simge. Çekmecede, çubukta ve premium temalarda görünür, yedeklemeye de dahil olur (teşekkürler, linorks-maker).</li>
+<li><b>Harita modu ayrı.</b> Ayarlar → Harita ve hava durumu → «Harita modu»: arayüzle aynı, her zaman koyu, her zaman açık, saate göre ya da sisteme göre. Örneğin koyu menüler ve gündüz açık harita.</li>
+<li><b>Bakımlar mil ya da km olarak</b>, hızdan ayrı (Aracınız → Birimler → Bakımlar), mil gösteren ithal araçlar için.</li>
+<li><b>Açılışta çal.</b> «Açılışta bir uygulama aç» ile müzik uygulaması kendiliğinden çalmaya başlayabilir (Sistem → Açılışta).</li>
+<li>Sağ üstteki hava durumu artık tarih ve hızla aynı hizada.</li>
+<li>«Açılışta bir uygulama aç» ile açılışta StradaOS, Android 4 ile 9 arasında ana ekrana düzgün dönüyor.</li>
+<li>Sport Cockpit: çevrimdışı harita atfı artık dairede kesilmiyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.40.0">StradaOS 2.40.0 <span class="muted">· 28 Kasım 2026</span></h2>
+<ul>
+<li><b>Yeni premium tema «Sport Cockpit».</b> Vurgu renginle kapsül bir gösterge paneli: spor hız göstergesi ve daire içinde harita, ortada logo, alt sekmede saat, hava durumu ve tarih.</li>
+<li><b>Kapsülü kaydır</b> haritayı büyütmek için (hız göstergesi köşede küçük kalır; yuvarlak haritaya da dokunabilirsin) ve «Harita ve video» ile videolarını gör. Rehberli navigasyon başlayınca büyük harita kendiliğinden açılır.</li>
+<li><b>OBD-II tarayıcı</b> ve «Hız göstergesi yanında devir» ile hızın altında devir çubuğu ve değeri görünür.</li>
+<li><b>Altta oynatıcı</b>, yuvarlak kapak resmi ve ses −/+ ile, ve <b>yaklaşan bakımların</b>, her biri için kalan süre/mesafe ile. Yanlarını değiştirebilirsin, uygulama çubuğu sola, sağa ya da alta gider (Ayarlar → Ana ekran).</li>
+<li>Üstte solda Android Auto ve CarPlay, sağda Wi-Fi, Bluetooth ve Ayarlar kalır. Yatay ve dikey, koyu ve açıkta çalışır ve diğer ücretli temalar gibi bir bağışla açılır.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.39.0">StradaOS 2.39.0 <span class="muted">· 27 Kasım 2026</span></h2>
+<ul>
+<li><b>Yeni premium tema «Premium Cards».</b> Neredeyse siyah bir arka plan üzerinde üç sütunlu sade kartlar (açık modda beyaz kartlı açık gri), vurgu renginizle.</li>
+<li><b>Yüksek oynatıcı</b>: büyük albüm kapağı, ses, kontroller ve şarkının dakikaları. Gizlemek için sola kaydırın (ya da okuna dokunun): müzik çalmaya devam eder, harita büyüyüp onun yerini alır. Haritanın kenarındaki sekmeyle geri çıkarırsınız.</li>
+<li><b>Harita</b>: üstte şehriniz, <b>büyük saat</b> ve altında tarih, <b>hava durumu</b> ile sonraki günler ve <b>bir sonraki bakım</b> için seçtiğiniz uygulamalara üç kısayol (dokunun «+»; uzun basarak değiştirin ya da kaldırın).</li>
+<li><b>Uygulama çubuğu altta, solda veya sağda</b> (Ayarlar → Ana ekran). Kenarlarda kartlar en alta kadar uzanır.</li>
+<li>Yatay ve dikey çalışır, Faro ve Carbono gibi bir bağışla kilidi açılır.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.38.0">StradaOS 2.38.0 <span class="muted">· 26 Kasım 2026</span></h2>
+<ul>
+<li><b>Açılışta karşılama</b> (Ayarlar → Sistem → Açılışta, fabrika ayarında kapalı). Siyah ekran, üzerinde StradaOS logosu ve adı. Arkadan yumuşak bir ışık geçer; logoyu, adı ve selamınızı yavaşça aydınlatır, sonunda her şey yanar. Yaklaşık 7 saniye sürer, ekrana dokununca atlanır.</li>
+<li><b>Sesli selamlama.</b> Ekranın sesiyle, launcher dilinde, internet olmadan adınızla selamlar. Ekranınızda o dil için ses yoksa yalnızca metin çıkar. Kapatılabilir. Adınızı Aracınız → Adınız bölümüne yazın.</li>
+<li>Ekran açılınca veya araç 5 dakika ya da daha fazla süre sonra tekrar çalıştırılınca görünür. Açılışta açtığınız uygulama bitmesini bekler.</li>
+<li><b>Fabrika Bluetooth uygulamasını dışa aktar</b> (Ayarlar → Müzik veya oynatıcı tanılaması). Ekranınızın Bluetooth müziği ana ekranda görünmüyorsa bu, o uygulamayı bir .zip dosyasına kaydeder (ekrana veya USB'ye); gönderin, StradaOS okumayı öğrensin. ADB gerekmez.</li>
+</ul>
+<p>Teşekkürler Audex-ia, karşılama fikri için; zer0bytz, sesli selamlama fikri için; LexicoON, Bluetooth uygulamasını dışa aktarma fikri için.</p>
+
+</section><section class="ver"><h2 id="v2.37.0">StradaOS 2.37.0 <span class="muted">· 26 Kasım 2026</span></h2>
+<ul>
+<li><b>Daha akıcı harita.</b> Yakınlaştırma artık ani sıçramıyor: yaklaşırken ya da uzaklaşırken kayarak ilerliyor, otomatik yakınlaştırmanın da hız sınırında ileri geri gidip gelmemesi için bir pay var.</li>
+<li><b>«Buraya git».</b> StradaOS navigasyonunda haritada herhangi bir noktaya uzun bas ve «Git» seç. Pencere iğnenin ters tarafında açılır, böylece nereye gittiğini görürsün.</li>
+<li><b>Rota başlayınca</b> harita, sen keşif yapıyor olsan bile kendiliğinden aracı takip etmeye döner.</li>
+<li><b>Araç konumu: Alt</b> (Ayarlar → Harita ve hava durumu). Haritayı yönüne göre kullanırken önünde daha fazla yol görürsün. Fabrika ayarında merkezde kalır.</li>
+</ul>
+<p>Teşekkürler linorks-maker, bu harita iyileştirmeleri için.</p>
+
+</section><section class="ver"><h2 id="v2.36.0">StradaOS 2.36.0 <span class="muted">· 25 Kasım 2026</span></h2>
+<ul>
+<li><b>Uygulama çubuğunda daha büyük simgeler.</b> Ayarlar → Uygulama çubuğu → Simge boyutu altında iki yeni boyut: «Çok büyük» ve «Kocaman». Adları da büyütüyor, çubuk bir kenardayken düğmeleri ortada topluyor. Alıştığın boyutlar değişmiyor. (Teşekkürler, shaharyarz.)</li>
+<li><b>Rusça.</b> StradaOS artık 13 dilde. (Teşekkürler, solovey1.)</li>
+<li><b>İnternetten kapak resmi (isteğe bağlı).</b> Bir şarkı kapak resmi olmadan gelirse, Bluetooth'ta neredeyse her zaman olduğu gibi, StradaOS bunu MusicBrainz, iTunes veya Deezer'da arayabilir. Android 4 radyolarda (test Picanto'su gibi) Deezer'da arar, çünkü bağlantısını kabul eden o. Kapalı geliyor: Ayarlar → Müzik → «İnternette kapak resmi ara» bölümünden aç. Yalnızca şarkı adı ve sanatçı gönderilir, her kapak resmi ekranda saklanır. (Teşekkürler, iznDev.)</li>
+<li><b>«Kapak resmi aramayı dene»</b> aynı yerde: hiç sonuç çıkmazsa hangi sunucunun neden başarısız olduğunu gösterir. Bize yollaman için StradaDiag/caratulas.txt dosyasına kaydedilir.</li>
+</ul>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+</section><section class="ver"><h2 id="v2.35.0">StradaOS 2.35.0 <span class="muted">· 25 Kasım 2026</span></h2>
+<ul>
+<li><b>Orta kartta harita ve video.</b> Kartı kaydırarak haritadan videolarınıza geçin (araç ekranının hafızasından veya USB'den). Ayarlar → Harita ve hava durumu → «Orta kartta: Harita ve video» bölümünden açın. (Teşekkürler, Jaacern.)</li>
+<li><b>Video seçme</b>: küçük resimler, süre ve klasörlerle, tıpkı bir dosya yöneticisi gibi; ileri veya geri sarmak için zaman çizelgesi.</li>
+<li><b>Sürüş güvenliği.</b> Araç hareket halindeyken video bulanıklaştırılarak kapatılır ve devam etmek isteyip istemediğiniz sorulur. GPS veya tarayıcı yoksa StradaOS bunu hareket olarak sayar.</li>
+<li><b>Gezilebilir harita.</b> Haritaya dokunup parmağınızla kaydırın, iki parmakla veya çift dokunarak yakınlaştırın; ortalama düğmesiyle (veya kendiliğinden, kalkışta) aracı yeniden takip etmeye dönün.</li>
+<li><b>OBD tarayıcı: her 5 saniyede bir yeniden bağlanma bitti.</b> Bazı genel ELM327'ler («v1.5») 2.34'ün hızlı okuması karşısında sessiz kalıyordu ve StradaOS sonsuz döngüde yeniden bağlanıyordu. Artık bunu algılıyor, kendiliğinden her zamanki okumaya dönüyor ve o tarayıcı için bunu hatırlıyor. Ayrıca Ayarlar → Aracınız → OBD-II Tarayıcı → Gelişmiş → «Sorgu başına birden çok veri oku» bölümünden elle de kapatabilirsiniz. (Teşekkürler, Pierre747.)</li>
+<li><b>Her sürümün yenilikleri, kendi dilinizde.</b> Bu bildirim artık ekran İspanyolca değilse İngilizce gösteriliyor.</li>
+<li><b>Video tanılama</b> (Ayarlar → Harita ve hava durumu): ekranınızın her videoyu oynatıp oynatamayacağını ve neden oynatamadığını söyler.</li>
+</ul>
+<p><b>Eski Android'li (4.x) veya düşük segment araç ekranlarında video.</b> Bir videonun görünüp görünmeyeceğine StradaOS değil, ekranın çipi karar verir: araç ekranının oynatıcısında da açılmıyorsa, ekran onu gösteremez. «Video seç» listesinde ekranınızın oynatamadıkları kırmızı görünür. Görünmeleri için:</p>
+<ul>
+<li><b>H.264 (AVC), yatay, 720p veya 1080p, 30 kare/saniye</b> ve AAC sese dönüştürün. Ücretsiz: HandBrake'te «Fast 720p30» veya «Fast 1080p30». CapCut'te: 1080p, 30 fps olarak dışa aktarın.</li>
+<li>Telefonla çekilmiş <b>dikey</b> videolardan (1080×1920), <b>60 fps</b>, <b>4K/8K</b>, <b>HEVC/H.265</b> ve <b>HDR</b> videolardan kaçının: Autochips AC8227 çipli araç ekranları (testteki Picanto'nunki gibi) en fazla H.264 seviye 4.1'e kadar destekler.</li>
+<li>Garip karakter içermeyen dosya adları bazı araç ekranlarında işe yarar.</li>
+<li>Son çare olarak VLC (Android 4.2 ve üzeri), donanım hızlandırma kapalı: videonun tam ekran düğmesini basılı tutun.</li>
+<li>Hangi ekranlarda bu sorun yok? Android 9 veya daha yeni sürüm ve güncel çipli olanlar (örneğin UIS7862, SC9863A, Rockchip PX6) genelde 1080p, 60 fps ve H.265 oynatır. Dikkat: birçok araç ekranı gerçek olmayan bir Android sürümü söyler; gerçeğini StradaOS → Ayarlar → Hakkında bölümünde görürsünüz (API numarası: 17 = Android 4.2).</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.34.0">StradaOS 2.34.0 <span class="muted">· 24 Kasım 2026</span></h2>
+<ul>
+<li><b>Daha hızlı OBD tarayıcı.</b> CAN'lı araçlarda tek sorguda 6'ya kadar veri ister: 1,4 yerine saniyede yaklaşık 5 okuma; böylece hız, devir ve uyarılar daha çabuk tepki verir. Tarayıcı bir yanıtı kaçırırsa yeniden bağlanmadan kendini toparlar; tarayıcınız veya aracınız gruplu sorguyu anlamıyorsa StradaOS kendiliğinden her zamanki okumaya döner. Grafiklerin yeni pencere süresi 15 sn. (Teşekkürler, Jaacern.)</li>
+<li><b>Hız göstergesinin yanında devir.</b> Hız göstergesinin yanında, tarayıcıdan gelen devirle küçük bir takometre; Carbono'da hızın yanında dijital olarak durur. Ayarlar → Ana ekran → «Hız göstergesinin yanında devir» bölümünden açılır. (Teşekkürler, Jaacern.)</li>
+<li><b>Bakımlar tarayıcıyla, internetsiz.</b> Aracınız odometresini OBD üzerinden veriyorsa StradaOS o tam kilometreyi kullanır. Vermiyorsa, kat edilen mesafeyi GPS yerine tarayıcının hızıyla toplar. (Fikir: Pierre747.)</li>
+<li>Soğutma sıvısı hızlı yükselme uyarısı artık 99 °C'de başlıyor: araç dururken daha az yanlış uyarı.</li>
+<li>Lehçe düzeltmesi (teşekkürler, darlo-Pl) ve README'de katkıda bulunanlar tablosu.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.33.0">StradaOS 2.33.0 <span class="muted">· 22 Kasım 2026</span></h2>
+<ul>
+<li><b>Yeni premium tema «Carbono».</b> Gece mavisi bir arka plan üzerinde temiz kartlar (açık modda açık mavi ipek). Aracınız büyük, üstten görünüm ve 8 renkte; dijital hız göstergesi ve en yakın iki bakımla birlikte. Harita, üzerinde yüzen müzik çalar ve hava durumu ile; küçük okla gizleyebilirsiniz. Android Auto ve CarPlay her zaman üstte görünür, tüm düğmeler sığmazsa kaydırılan hap şeklinde bir uygulama çubuğu var. Yatay ve dikey çalışır, bir bağışla açılır (Faro ile ikisi 8 USD).</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.32.0">StradaOS 2.32.0 <span class="muted">· 22 Kasım 2026</span></h2>
+<ul>
+<li><b>Eksiksiz çeviriler.</b> Son sürümlerin yeni bölümleri (OBD-II tarayıcı paneli, ana ekran kartları ve widget'ları, yolculuk ve IA) artık 12 dilde çevrildi; önceden birçok dilde İspanyolca görünüyordu. Müzik çalar ve harita tanılamaları da her dilde eksiksiz çıkıyor.</li>
+<li><b>Türkçe:</b> eksiksiz ve mağaza sayfasıyla birlikte. Teşekkürler <b>mryusufcan</b>.</li>
+<li><b>Lehçe:</b> bakımlarda (teşekkürler <b>darlo-Pl</b>), «Harita üzerinde hız göstergesi» ve otomatik temada düzeltmeler.</li>
+<li>Her değişiklikte dil dosyalarının otomatik denetimi; böylece çevrilmemiş cümleler fark edilmeden tekrar kalmayacak (teşekkürler <b>mryusufcan</b>).</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.31.0">StradaOS 2.31.0 <span class="muted">· 21 Kasım 2026</span></h2>
+<ul>
+<li><b>USB kablolu OBD-II tarayıcı.</b> Bluetooth ve Wi-Fi'nin yanında StradaOS artık USB kablolu ELM327 tarayıcılarla da konuşur (CH340, FTDI, PL2303, CP2102 çipleri ve standart seri portlular), ekstra uygulama gerekmeden. Bluetooth'u tarayıcıyı görmeyen ekranlar için çözüm, örneğin pek çok FYT (#51). Ayarlar → Aracınız → OBD-II Tarayıcı → Bağlantı → «USB kablolu tarayıcı» yolundan seçilir; Android ilk seferde kablo kullanımı için izin ister.</li>
+<li>Tarayıcı kılavuzu hangi kablonun alınacağını ve nasıl bağlanacağını 12 dilde açıklar.</li>
+<li>Az bellekli ekranlarda daha kararlı: uygulama listesi açılırken bir simge belleğe sığmazsa, kapanmak yerine genel bir simge gösterilir.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.30.0">StradaOS 2.30.0 <span class="muted">· 21 Kasım 2026</span></h2>
+<ul>
+<li><b>İnternetsiz hava durumu:</b> StradaOS son tahmini (5 gün, saat saat) saklar ve bağlantı olmadan açılırsa boş kalmak yerine o saate denk gelen tahmini gösterir. İnternet dönünce kendiliğinden güncellenir (#46).</li>
+<li><b>Android Auto veya CarPlay ile müzik:</b> Android Auto ya da CarPlay çalıyorsa ▶ artık ekranın müzik uygulamasını başlatmaz (önceden iki şarkı birden çalabiliyordu) (#50).</li>
+<li><b>Telefon bağlanınca Bluetooth sesi:</b> Android 5 ve üstünde, Bluetooth müzik uygulamasını bir an açtıktan sonra StradaOS olması gerektiği gibi kendiliğinden ana ekrana döner (#47).</li>
+<li>Oynatıcı tanılaması algıladığı Android Auto / CarPlay uygulamalarını gösterir.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.29.0">StradaOS 2.29.0 <span class="muted">· 21 Kasım 2026</span></h2>
+<ul>
+<li><b>OBD-II tarayıcısından gelen hızla hız göstergesi.</b> Tarayıcı bağlıyken ana ekran, GPS hızı yerine aracın gerçek hızını gösterir: daha doğru, gecikmesiz ve tünellerde de çalışır. Hızın yanında «OBD» görünür. Tarayıcı yanıt vermeyi bırakırsa kendiliğinden GPS'e döner. Ayarlar → Aracınız → OBD-II Tarayıcı → Gelişmiş → Hız göstergesi bölümünden kapatılabilir.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.28.1">StradaOS 2.28.1 <span class="muted">· 20 Kasım 2026</span></h2>
+<ul>
+<li>Tema kilidi açmada küçük ayarlamalar ve küçük iyileştirmeler.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.28.0">StradaOS 2.28.0 <span class="muted">· 20 Kasım 2026</span></h2>
+<ul>
+<li><b>Yeni dil: Lehçe (Polski).</b> Çeviri <b>darlo-Pl</b> katkısıyla geldi (PR #49); son sürümlerdeki yeni metinleri tamamladık, böylece tüm uygulama Lehçe oldu — OBD-II tarayıcı kılavuzu dahil.</li>
+<li>Lehçe ayrıca: ana ekran tarihi Lehçe biçiminde ve rehberli rota yönlendirmeleri Lehçe (ses, ekranda Lehçe ses yüklü olmasına bağlı).</li>
+<li>StradaOS artık 12 dilde.</li>
+<li><b>Macarca iyileştirildi:</b> çeviriyi gözden geçiren Kazsmerlaca'nın düzeltmeleri.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.27.0">StradaOS 2.27.0 <span class="muted">· 20 Kasım 2026</span></h2>
+<ul>
+<li><b>Faro teması mevcut:</b> Ko-fi'da 4 USD bağışla açılır. StradaOS'un tüm özellikleri hâlâ ücretsiz, Klasik, Aurora ve Kobalt temalarında olduğu gibi.</li>
+<li>Nasıl çalışır: Ayarlar → Kişiselleştirme → Faro → «Kilidi aç» bölümünde ekranının ID'sini görürsün; bağış mesajına yazarsın, sana «Kodum var» bölümüne gireceğin bir STRD-XXXX-XXXX kodu gelir (internet sadece o an gerekir). İnternet yoksa, lisans dosyası USB ile.</li>
+<li>Tema o ekranda kalır; aracını değiştirirsen veya sıfırlarsan sana ücretsiz yeni kod göndeririz.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.26.0">StradaOS 2.26.0 <span class="muted">· 20 Kasım 2026</span></h2>
+<h3>StradaOS 2.26.0 — OBD-II Tarayıcı</h3>
+<p><b>Jaacern</b>'e teşekkürler: tarayıcı motorunu (bağlantı, okuma, uyarılar, kodlar ve yapay zekâ) yazdı ve kendi aracında test etti.</p>
+<h3>Yeni</h3>
+<ul>
+<li><b>OBD-II tarayıcı</b>: klasik Bluetooth veya Wi-Fi üzerinden bir ELM327 ile: Ayarlar → Aracınız → OBD-II Tarayıcı. Kapalı gelir: kullanmazsanız hiçbir şey değişmez.</li>
+<li><b>Araç paneli</b> her temanın üzerinde, arkada bulanık ana ekranla: soğutma sıvısı, akü ve devir, motor verileri, uyarılar ve arıza kodları. Kenardaki sekme ile, uygulama çubuğundaki bir düğmeyle («Araç (OBD-II)») veya yalnızca ciddi bir uyarı olduğunda açılır.</li>
+<li><b>Sesli uyarılar</b> (motor ısındı, akü şarj olmuyor, yüksek devir…) Waze'deyken veya müzik dinlerken bile.</li>
+<li><b>Arıza kodları açıklamalı</b>, internet olmadan, ne yapılacağıyla birlikte, StradaOS'un 11 dilinde; motor kapalıyken silinebilir.</li>
+<li><b>Canlı veriler ve grafikler</b>: aracınızın verdiği her şey.</li>
+<li><b>İsteğe bağlı yapay zekâ</b>: kendi API anahtarınızla, aracınıza özel kodları açıklar.</li>
+<li><b>Tarayıcı rehberi</b> başlatıcının içinde, internet olmadan: hangi tarayıcıyı almalı (ve hangilerinden kaçınmalı), konektör nerede, her gösterge ve renk ne anlama gelir, uyarılar, kodlar, grafikler ve yapay zekâyı adım adım nasıl etkinleştirirsiniz (Groq ücretsiz, Claude veya OpenAI).</li>
+<li>Tarayıcı olmadan denemek için simüle edilmiş araç.</li>
+<li>Tarayıcının tamamı 11 dile çevrildi; dili değiştirirseniz mevcut uyarılar da değişir.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.25.2">StradaOS 2.25.2 <span class="muted">· 19 Kasım 2026</span></h2>
+<h3>StradaOS 2.25.2 — Magyar (Macarca)</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Macarca:</b> StradaOS artık magyar dilinde (Ayarlar → Sistem → Dil → Magyar), tarih de Macar biçiminde. <b>Kazsmerlaca</b>'ya teşekkürler: istedi ve gözden geçirmemize yardım ediyor. Artık 11 dil oldu.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.25.1">StradaOS 2.25.1 <span class="muted">· 19 Kasım 2026</span></h2>
+<h3>StradaOS 2.25.1 — FYT Ekranlar</h3>
+<p><b>linorks-maker</b> sayesinde; bu özellikleri EKIY T7 (FYT) ekranında yaptı ve test etti.</p>
+<h3>Yeni</h3>
+<ul>
+<li><b>Aracınız → Ekipman → Ekran markası</b> (Otomatik, Genel veya FYT). «Genel» olarak gelir: bir şey seçmezseniz her şey aynı kalır.</li>
+<li><b>FYT ekranlar: temanın «Sistem» modu artık aracın ışıklarını takip ediyor.</b> Bu ekranlarda Android'in karanlık modu kilitli; artık tema ışıklar açılıp kapanınca değişiyor.</li>
+<li><b>Üst çubukta araç verileri (FYT):</b> akü voltajı (CAN kutusu gerekmez) ve dış sıcaklık (CAN kutusu ile). Tüm temalarda, Faro dahil.</li>
+<li><b>Tema değiştirme gecikmesi</b> (Otomatik ve Sistem modları): her yön için 1 ile 5 saniye arası. Geceleyin aracı kapatınca ekranın bir anda açık temaya geçmesini önler. Kapalı olarak gelir.</li>
+</ul>
+<h3>Değişen</h3>
+<ul>
+<li>Ana ekran → Müzik çalar: düğmeler artık «Sol / Sağ», ekrandaki sırayla aynı.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.25.0">StradaOS 2.25.0 <span class="muted">· 19 Kasım 2026</span></h2>
+<h3>StradaOS 2.25.0 — Fabrika müzik çaları, Bluetooth ve Faro teması (yakında)</h3>
+<h3>Düzeltilen</h3>
+<ul>
+<li><b>HCN / Hengchen ekranlar (#5):</b> ana ekrandaki çalar artık fabrika müzik çalarından gelen şarkıyı gösteriyor: başlık, sanatçı, kapak resmi ve süre (testler için zer0bytz'e teşekkürler).</li>
+<li><b>Bluetooth ile telefondan müzik (Android 5+):</b> StradaOS, sistem Bluetooth'unun gönderdiği şarkıyı, sanatçıyı ve süreyi okuyor. Önceden geliyordu ama okuyamıyordu.</li>
+<li>Ekrandan bir şarkı çalarken, Bluetooth'ta duraklatılmış telefon artık çalardaki şarkının yerine geçmiyor.</li>
+</ul>
+<h3>Yeni</h3>
+<ul>
+<li><b>«Müzik çalıyor · Şarkıyı görmek için dokunun»:</b> Android 5+ üzerinde Spotify, YouTube Music veya başka bir uygulama çalıyorsa ve StradaOS'un «Bildirim erişimi» yoksa, çalar bunu bildirir ve izin ekranına götürür. Ekranda bu ayar yoksa, ADB ile nasıl açılacağını anlatır.</li>
+<li>Çalar tanılaması (müzik kartına uzun basın) bildirim erişimi olup olmadığını ve hangi uygulamanın hangi şarkıyı yayınladığını gösterir.</li>
+<li><b>Faro</b>, sıradaki premium tema, artık Kişiselleştirme bölümünde «Bağışla yakında kullanılabilir» olarak görünüyor: çapraz ışık huzmeli arka plan, geceleyin farlarını yakan üstten görünümlü bir araç, arka plana yedirilmiş harita, saatlik hava durumu ve yaklaşan bakımlarınız.</li>
+</ul>
+<h3>Not</h3>
+<ul>
+<li>Faro temasındaki araba görselleriyle uygulama yaklaşık 1 MB.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.24.1">StradaOS 2.24.1 <span class="muted">· 18 Kasım 2026</span></h2>
+<h3>StradaOS 2.24.1 — Düzeltmeler ve topluluk istekleri</h3>
+<h3>Düzeltildi</h3>
+<ul>
+<li><b>Android Auto ile zaman çizelgesi:</b> şarkıyı telefondan ileri ya da geri aldığında StradaOS'un zaman çizelgesi artık aynı noktaya atlıyor. Önceden kaldığı yerden saymaya devam ediyordu (Andrés, telefon USB ile ve Open Headunit).</li>
+<li><b>GPS sinyali yokken harita artık denizin ortasına gitmiyor (#37):</b> bazı ekranlar sinyal yokken 0,0 konumunu gönderiyor. StradaOS bunu yok sayıp son geçerli konumu kullanıyor; ekran GPS'siz açıldığında da o konumu saklıyor.</li>
+<li><b>Harita listesindeki Körfez ülkeleri (#34):</b> artık «Gcc States» yerine uygulamanın dilinde «Körfez ülkeleri (Suudi Arabistan, BAE, Kuveyt, Katar, Bahreyn, Umman)» olarak görünüyor. Listedeki diğer adlar da düzeltildi (Yeni Zelanda 1 ve 2, Fiji, ABD bölgeleri…).</li>
+</ul>
+<h3>Yeni</h3>
+<ul>
+<li><b>Ekran parlaklığına göre karanlık tema (#36):</b> Görünüm → Otomatik Mod → Zamanlamada «Ekran parlaklığı». Işıkları açınca parlaklığı düşen ekranlar için: mevcut parlaklığı gösterir ve hangi seviyenin altında karanlığa geçileceğini seçmene izin verir. Kapalı gelir.</li>
+<li><b>Gezinme çevirileri tamamlandı:</b> radar, hız sınırı ve olay bildirimleri artık Türkçe (mryusufcan sayesinde, PR #38), Portekizce, İtalyanca, Almanca, Malayca, Arapça, Fransızca ve Çince.</li>
+<li>Oynatıcı tanılaması (müzik kartına uzun bas) şarkı süresinin nereden geldiğini gösteriyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.24.0">StradaOS 2.24.0 <span class="muted">· 18 Kasım 2026</span></h2>
+<h3>StradaOS 2.24.0 — Kişiselleştirme: ana ekranın için temalar</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Kişiselleştirme</b> (Ayarlar → Kişiselleştirme): tek dokunuşla ana ekranının nasıl kurulacağını seç. 4 ücretsiz tema var (Klasik, Solda müzik, Geniş harita ve Minimalist), karanlık ve açık, yatay ve dikey önizlemeli.</li>
+<li><b>2 premium tema, herkese ücretsiz:</b></li>
+<li><b>Aurora:</b> bulanık ve tanecikli ışık yayı arka planı, yarı saydam kartlar, büyük saat, çevresinde zaman çizelgesi olan kapak resmi, karma hız göstergesi ve haritayı büyüten «Sadece harita» düğmesi.</li>
+<li><b>Kobalt:</b> üç sütunda gece mavisi. Harita, yuvarlak kapaklı oynatıcıya doğru bulanıklaşıyor ve araç kartın hız göstergesini, fotoğrafını ve sonraki bakımı gösteriyor. Sıcaklık haritanın üzerinde.</li>
+<li>İkisi de Görünüm'ün açık ya da karanlık modunu izliyor ve yatay, dikey ekranlara uyum sağlıyor.</li>
+<li>Neredeyse 9.000 indirme ve GitHub'da 356 yıldız için bir hediye. Sonraki premium temalar bir bağışla açılacak; tüm özellikler ücretsiz kalmaya devam ediyor.</li>
+</ul>
+<p>Güncelleme yapan hiçbir değişiklik görmez: Kişiselleştirme'den bir tema seçene kadar ana ekran aynı kalır. Her zamanki düzene dönmek için «Premium temayı kaldır»a dokun.</p>
+
+</section><section class="ver"><h2 id="v2.23.0">StradaOS 2.23.0 <span class="muted">· 16 Kasım 2026</span></h2>
+<h3>StradaOS 2.23.0 — StradaOS haritasında navigasyon</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Yerleşik navigasyon (isteğe bağlı):</b> Ayarlar → Harita ve hava durumu → Tercih edilen navigasyon uygulaması → «StradaOS haritasında». Adres ya da yer aramak için «Git…» düğmesi çıkar; alternatif rotalar arasından seçim yaparsın ve haritada adım adım sesli yönlendirme alırsın (konuşurken müzik kısılır), varış saati veya kalan süre, rotadan sapınca yeniden hesaplama, ara duraklar, Ev, İş, favoriler ve son aramalar.</li>
+<li><b>İnternet olmadan:</b> indirilen çevrimdışı haritayla (.map), ekranda ara ve rotayı hesapla. Bu rota «yaklaşık» olarak işaretlenir.</li>
+<li>Seçenekler: ücretli yolları veya otoyolları atla, kendi ücretsiz TomTom anahtarınla canlı trafik ve kendi rota sunucun (gelişmiş). Bunlar yalnızca StradaOS navigasyonu seçilince görünür.</li>
+<li>10 dile çevrildi.</li>
+</ul>
+<p>Temel kodu yazan nothanks91'e teşekkürler (#31, #35).</p>
+<p>Güncelleyen hiçbir değişiklik görmez: navigasyon kapalı gelir ve harita düğmesi yine Waze, Maps ya da seçtiğin uygulamayı açar.</p>
+
+</section><section class="ver"><h2 id="v2.22.0">StradaOS 2.22.0 <span class="muted">· 16 Kasım 2026</span></h2>
+<h3>StradaOS 2.22.0 — Dinlenme ekranı, uygulama sırası, otomatik dikey düzen ve Çince</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Dinlenme ekranı</b> (#27, #28): Ayarlar → Ana ekran → Dinlenme ekranı (varsayılan olarak kapalı). Ekrana bir süre dokunmazsan (1 ila 30 dakika), saat, tarih ve hızla kararır. Hız göstergesini seç (dijital, analog, karma veya hızsız), yazı boyutu ve rengi. Bir dokunuş onu kapatır ve o dokunuş alttaki hiçbir şeyi açmaz.</li>
+<li><b>Uygulamaları sırala</b> (#27): uygulama çekmecesinde «Sıra» düğmesi: A-Z (her zamanki gibi), Z-A, son kullanılanlar, son yüklenenler veya elle (basılı tut → Taşı).</li>
+<li><b>Gün doğumu ve gün batımına göre tema</b> (#33): «Otomatik» modda, karanlık saatler GPS ile hesaplanan gün doğumu ve gün batımını izleyebilir, internet olmadan. Sabit saatler seçenek olarak kalır.</li>
+<li><b>Çince</b> (gugezhushou789-dotcom'a teşekkürler, #32). StradaOS artık 10 dilde.</li>
+<li><b>Ekran düzeni:</b> neredeyse kare veya dikey ekranlarda (iklim çubuğu olan Tesla gibi) StradaOS kendiliğinden dikey başlar; Ayarlar → Ana ekran → Düzen'de Otomatik, Yatay veya Dikey seçilebilir. Kısa dikey ekranlarda haritaya daha çok yer kalır, çubuk ve kartlar daha kompakt olur. Testler için Jorge Morales'e teşekkürler.</li>
+</ul>
+<h3>Düzeltildi</h3>
+<ul>
+<li>Android Auto kablosu çıkarıldığında (Bluetooth + Android Auto ile telefon), Android Auto'nun kapak resmi artık Bluetooth şarkısında kalmıyor.</li>
+<li>Uyumluluk: «ekran Android X diyor ama içi…» uyarısı artık yalnızca gerçek sürüm uyuşmadığında çıkıyor.</li>
+</ul>
+<p>Güncelleyen StradaOS'u aynı görür: tüm yenilikler kapalı ya da eskisi gibi gelir, sen Ayarlar'dan seçene kadar.</p>
+
+</section><section class="ver"><h2 id="v2.21.2">StradaOS 2.21.2 <span class="muted">· 15 Kasım 2026</span></h2>
+<h3>StradaOS 2.21.2 — Android Auto yalnızca kabloyla ve diğer marka radyolarda daha az iş</h3>
+<h3>Düzeltmeler</h3>
+<ul>
+<li><b>Android Auto'da Bluetooth olmadan şarkı ve albüm kapağı:</b> telefon Open Headunit'e yalnızca kabloyla bağlıysa (Bluetooth ile eşleştirilmeden), StradaOS artık şarkıyı, sanatçıyı, albüm kapağını, süreyi ve çalıyor mu duraklatıldı mı bilgisini Open Headunit bildiriminden alıyor. Önceden ekranın Bluetooth uygulamasının hatırladığı son şarkıda kalıyordu (bazen başka bir telefonun şarkısı). Telefon Bluetooth + Android Auto ile bağlıyken her şey aynı kalıyor.</li>
+<li><b>Clinkway Bluetooth uygulaması olmayan radyolar:</b> StradaOS artık ekranda olmayan bu hizmeti her 2 saniyede bir açmaya çalışmıyor (CPU tasarrufu sağlar ve günlüğü temiz bırakır). diegort55 (#30) sayesinde.</li>
+<li>Oynatıcı tanılaması, Android Auto bildiriminden okunanları gösterir.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.21.1">StradaOS 2.21.1 <span class="muted">· 14 Kasım 2026</span></h2>
+<h3>StradaOS 2.21.1 — Gerçek tam ekran ve hız göstergesi düzeltmesi</h3>
+<h3>Yenilikler</h3>
+<ul>
+<li><b>Sistem çubuğunu gizle</b> (Ayarlar → Ana ekran → Tam ekran, Android 4.4 veya daha yeni): ekranın gezinme çubuğunu da gizler, altta ya da yanda (Ottocast'lardakiler gibi), tıpkı tam ekran Waze gibi. Kenardan kaydırınca bir an görünür. Kapalı olarak gelir. wsx79 (#26) ve bunu #14'te isteyen kişiye teşekkürler.</li>
+<li><b>Hız göstergesi düzeltmesi</b> (Ayarlar → Aracınız → Birimler): GPS hızına km/sa, mph veya bir yüzde ekler ya da çıkarır, böylece gösterge paneline uyar. Yalnızca görünen sayı değişir; kilometre ve bakımlar gerçek mesafeyle devam eder. wsx79 (#26) sayesinde.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.21.0">StradaOS 2.21.0 <span class="muted">· 14 Kasım 2026</span></h2>
+<h3>StradaOS 2.21.0 — Dikey düzen, yedekleme, yeni pencereler ve Fransızca</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Dikey düzen</b> — Tesla tipi ekranlar için: harita büyük ve üstte, araç ile oynatıcı altta, düğme çubuğu en altta. Yalnızca ekran dikeyken etkinleşir; yatayda her şey aynı kalır. Ayarlar kategorileri üstte tek satırda gösterir. Teşekkürler FCraiver (#17).</li>
+<li><b>Yedekleme ayarları</b> (Ayarlar → Sistem): ayarları, bakımları, kilometreyi, yağı ve araç fotoğrafını bir dosyaya kaydeder; ekran belleğine ya da USB'ye. Hiçbir şey internete yüklenmez. Ekranı fabrika ayarlarına döndürürsen tek dokunuşla geri yüklersin. İsteğe bağlı otomatik yedek de var. Fikir için teşekkürler ashoksoft.</li>
+<li><b>Açılışta uygulama aç</b> (Ayarlar → Sistem → Açılışta): StradaOS başlangıçta uygulamayı bir an açar (örneğin radyo, çalmaya başlasın diye) ve ana ekrana döner. Teşekkürler rvilonen-spec (#15).</li>
+<li><b>Fransızca</b>: StradaOS artık 9 dilde.</li>
+</ul>
+<h3>İyileştirildi</h3>
+<ul>
+<li><b>Yeni pencereler</b>: tüm alt pencereler (listeler, uyarılar, tanılamalar, tarih ve saat) StradaOS renkleri ve vurgusuyla yuvarlak köşeli kartlar; Android 4.1'de de Android 15'te de aynı, araçta dokunmak için büyük düğmeler.</li>
+<li><b>Çevrilmiş tanılamalar</b>: oynatıcı, harita ve uyumluluk tanılamaları artık seçilen dilde çıkar. Teşekkürler KahpotVanilla (#24).</li>
+<li><b>Tarih ve saat</b> sistem seçicileri yerine büyük ▲▼ oklarıyla seçilir.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.20.1">StradaOS 2.20.1 <span class="muted">· 13 Kasım 2026</span></h2>
+<h3>StradaOS 2.20.1 — Gün ve hafta bazlı bakımlar, Türkçe</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Gün, hafta veya ay bazlı bakımlar</b>: «Zamana göre» ya da «Hangisi önce gelirse» seçtiğinde sayıyı yazıp Gün, Hafta veya Ay seçersin. Örneğin yıkama zaten 2 haftada bir gelir. Aylık ayarladıkların aynı kalır.</li>
+<li><b>Türkçe</b>: StradaOS artık 8 dilde. Teşekkürler mryusufcan (#23).</li>
+</ul>
+<h3>İyileştirildi</h3>
+<ul>
+<li><b>Analog ve karma hız göstergesi</b>: araç kartında ortalanmış ve daha büyük; bakım, altında kendi küçük çubuğuna geçer ve tam adıyla görünür (önceden hız göstergesinin yanında kesiliyordu). Araç fotoğrafı aynı boyutta kalır.</li>
+<li><b>Arapça</b>: 2.17 metinleri, geri kalanla aynı kelimeleri kullanacak şekilde gözden geçirildi. Teşekkürler MartinDean07 (#21).</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.20.0">StradaOS 2.20.0 <span class="muted">· 13 Kasım 2026</span></h2>
+<h3>StradaOS 2.20.0 — Hız göstergesi ve bakımlar</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Analog veya karma hız göstergesi</b> (<i>Ayarlar → Ana ekran → Hız göstergesi</i>): yumuşak hareket eden, sarsıntısız ibre ve hızlanırken dolan, fren yapınca sönen vurgu renginde bir yay. Her zamanki dijital gösterge hâlâ mevcut. Teşekkürler RGalindo2004.</li>
+<li><b>Harita üzerinde hız göstergesi</b> — araç kartını gizlediğinizde: dört köşeden herhangi birinde ve üç boyutta. Teşekkürler Daniel.</li>
+<li><b>Bakımlar bölümü</b>: yağ değişimi (önceden ayarladığınız her şeyle birlikte) ve kendi bakımlarınız —filtreler, bujiler, frenler, antifriz, kayış, lastikler, akü, SOAT, teknik-mekanik muayene veya istediğiniz adı verdiğiniz başka bir şey—, her biri kendi simgesiyle. Kilometreye, zamana veya hangisi önce gelirse ona göre uyarırlar ve ana ekranda en yakın olan görünür. Fikir için teşekkürler Free_Acanthaceae_318.</li>
+<li><b>Ayarlar yeniden sıralandı</b>: Aracınız, Bakımlar, Ana ekran, Uygulama çubuğu, Görünüm, Bağlantı, Harita ve hava durumu, Müzik, Sistem ve Hakkında. Her seçenek arandığı yerde ve artık tekrar eden seçenek yok.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.19.0">StradaOS 2.19.0 <span class="muted">· 13 Kasım 2026</span></h2>
+<h3>StradaOS 2.19.0 — Çubuk artık size göre</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Çubukta 4'ten 10'a kadar düğme</b> (<i>Ayarlar → Erişimler ve uygulamalar</i>). «Apps» her zaman son sırada kalır; 7 ile her şey eskisi gibi. Teşekkürler Tinoyevski ve MIGSGx.</li>
+<li><b>Çubuk simgelerinin boyutu</b>: küçük, normal veya büyük.</li>
+<li><b>Uygulama simgeleri</b>: her düğme açtığı uygulamanın simgesini gösterebilir (radyo, kamera, dosyalar…). Teşekkürler Reinaldo ve Lucas Cacciola.</li>
+<li><b>Simge paketleri</b>: çubuk ve uygulama çekmecesi için kurulu bir paket seçin (Nova veya ADW formatı). Teşekkürler Reinaldo ve MIGSGx.</li>
+<li><b>Gizli çubuk</b>: kartlar en alta kadar uzanır ve Apps düğmesi yukarı, dişli simgesinin yanına geçer. Teşekkürler MIGSGx.</li>
+<li><b>Yazı boyutu</b> S, M, L veya XL, <i>Görünüm</i> bölümünde ve ilk kurulum sihirbazında. Teşekkürler Tinoyevski.</li>
+</ul>
+<h3>Düzeltildi</h3>
+<ul>
+<li>Ayarlar'da metinler artık sağdaki düğmelere yapışık kalmıyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.18.0">StradaOS 2.18.0 <span class="muted">· 13 Kasım 2026</span></h2>
+<h3>StradaOS 2.18.0 — Ana ekran size göre</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Bağlantı düğmeleri seçilebilir</b>: Android Auto ve CarPlay, yalnızca biri ya da hiçbiri (<i>Ayarlar → Görünüm</i>). Biri ya da hiçbiri seçilince <b>hava durumu</b> haritanın boş alanını kaplar: sıcaklık, durum, en yüksek ve en düşük, tam genişlikte kalırsa sonraki saatler. Teşekkürler Reinaldo ve MIGSGx.</li>
+<li><b>Hava durumu ayrıntısı</b>: üstteki ya da haritadaki hava durumuna dokunun; hissedilen sıcaklık, nem, rüzgâr, sonraki 12 saat ve yağış olasılığıyla sonraki günleri görürsünüz.</li>
+<li><b>Hız ve servis gizlenebilir</b>, GPS'siz araç veya ekranlar için: araç fotoğrafı o alanı kaplar. Teşekkürler Hairy_Trainer24.</li>
+<li><b>Ana ekranda yağı gizle</b> (yağ değişimi uyarısı yine çıkar) ve harita yer açsın diye <b>oynatıcı kartını gizle</b>. Teşekkürler MIGSGx.</li>
+<li>Haritanın <b>navigasyon düğmesi</b>: normal, büyük, çok büyük veya gizli; ayrıca solda, sağda veya sürücü tarafında. Teşekkürler Tinoyevski.</li>
+<li><b>Araç fotoğrafı olduğu gibi</b>: arka plan artık otomatik kaldırılmaz; fotoğraf tam kullanılır, köşeleri yuvarlak, arka planı kaldırmak isteğe bağlı. Teşekkürler Tinoyevski.</li>
+</ul>
+<h3>Düzeltmeler</h3>
+<ul>
+<li>Telefonla çekilen fotoğraflar artık ters çıkmıyor.</li>
+<li>«Araç fotoğrafını koymak için dokun» yazısı her yazı tipinde ortalanıyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.17.0">StradaOS 2.17.0 <span class="muted">· 12 Kasım 2026</span></h2>
+<h3>StradaOS 2.17.0 — Saatinize göre tema, Wi-Fi ve Bluetooth görünürde</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Saate göre tema</b>: <i>Ayarlar → Görünüm → Tema → Otomatik</i> içinde karanlık modun hangi saatte başlayacağını, aydınlığın hangi saatte döneceğini seçersiniz (önceden 18.00–06.00 sabitti). Teşekkürler Guybrush ve Tinoyevski.</li>
+<li><b>«Sistem» teması</b>: StradaOS ekranın karanlık modunu izler ve anında değişir (bazı ekranlar farlar yanınca etkinleştirir).</li>
+<li><b>Wi-Fi ve Bluetooth simgeleri üstte</b>, hava durumunun yanında: bağlı olup olmadıklarını görürsünüz; tek dokunuş açar ya da kapatır (bağlantı varsa önce sorar), basılı tutunca ayarları açılır. <i>Görünüm</i> içinde gizlenebilir. Teşekkürler Reinaldo ve Daniel.</li>
+<li><b>Düğme çubuğu</b>: düğme adlarını gizleme seçeneği, daha alçak kompakt çubuk ve oynatıcıya bağlı olmadan sola ya da sağa sabitlenen yan çubuk. Teşekkürler Druids07.</li>
+<li><b>Arapça</b>: StradaOS artık 7 dilde. Teşekkürler MartinDean07.</li>
+</ul>
+<h3>Düzeltmeler</h3>
+<ul>
+<li>Harita tanılaması seçilen dilde çıkıyor (#11).</li>
+<li>Oynatıcıdaki başlık ve sanatçı ▶ düğmesinin yanında artık kesilmiyor (#18).</li>
+<li>Araç kartı yokken ve GPS sinyali olmadığında, üstte hiçbir şey yerine «-- km/h» görünür (#18).</li>
+<li>Ayarlar'da seçicilerin seçenekleri Android 11 ve sonrasında artık son harfi kesmiyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.16.0">StradaOS 2.16.0 <span class="muted">· 10 Kasım 2026</span></h2>
+<h3>StradaOS 2.16.0 — Çevrimdışı harita</h3>
+<p>Hepsi <i>Ayarlar → Harita ve hava durumu → Çevrimdışı harita</i> içinde:</p>
+<h3>Yeni</h3>
+<ul>
+<li><b>Ülkenizin haritasını uygulamadan indirin</b>: kıta ve ülke seçersiniz (haritanın boyutu ve tarihiyle birlikte) ve StradaOS bunu OpenStreetMap'ten (mapsforge) ücretsiz indirir. İndirme sürerken ekranı kullanmaya devam edebilirsiniz; sinyal kesilir ya da aracı kapatırsanız kaldığı yerden devam eder. Bitince kendiliğinden etkinleşir.</li>
+<li><b>Ana ekranda çevrimdışı harita</b>: indirilen haritayla (ya da bir USB'ye veya belleğe kopyalanan <code>.map</code> dosyasıyla) ana ekran haritası internet olmadan tam görünür, açık ve koyu temada.</li>
+<li>İndirmeyi <b>duraklat, sürdür veya iptal et</b> ve yer açmak için indirilen bir haritayı <b>sil</b>.</li>
+<li><b>Haritada yumuşak hareket</b>: ok ve harita GPS okumaları arasında sıçramak yerine sürekli ilerler.</li>
+</ul>
+<h3>İyileştirildi</h3>
+<ul>
+<li>GPS kaybolduğunda daha net uyarılar («GPS sinyali yok · son konum»).</li>
+<li>Bir ayar değiştirildiğinde Ayarlar sayfası başa dönmek yerine kaldığı yerde kalır.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.15.0">StradaOS 2.15.0 <span class="muted">· 9 Kasım 2026</span></h2>
+<h3>StradaOS 2.15.0 — Ana ekranınızı tasarlayın</h3>
+<p>Hepsi <i>Ayarlar → Görünüm → Ana ekran düzeni</i> içinde:</p>
+<h3>Yeni</h3>
+<ul>
+<li><b>Oynatıcı solda veya sağda</b>: elinizin altında olsun diye sürücü tarafına koyun.</li>
+<li><b>Araç kartını gizleyin</b>: hız ve yağ üst çubuğa geçer, harita ve oynatıcı yer kazanır.</li>
+<li><b>Android Auto ve CarPlay katlanabilir</b>: küçük bir ok onları gizler, tüm haritayı görürsünüz; tekrar göstermek için oka dokunun veya yukarı kaydırın.</li>
+<li><b>Normal, Kompakt veya Yanal düğme çubuğu</b>: kompakt olan kartlara daha fazla yükseklik bırakır; yanal olan düğmeleri yana alır ve 1280×480 gibi kısa ekranlarda her şeyi büyütür.</li>
+<li><b>Dikey oynatıcı</b>: yanal çubukla birlikte albüm kapağı ve düğmeler kartı doldurmak için büyür.</li>
+</ul>
+<h3>Düzeltildi</h3>
+<ul>
+<li>Ayarlar ve uygulama çekmecesi yanal çubukla normal boyutunu korur (önceden kesilebiliyorlardı).</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.14.0">StradaOS 2.14.0 <span class="muted">· 9 Kasım 2026</span></h2>
+<h3>StradaOS 2.14.0 — Daha rahat müzik, internetsiz harita ve güvenli çıkışlar</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Şarkı değiştirmek için oynatıcıyı kaydır</b>: sola kaydırınca sonrakine, sağa kaydırınca öncekine geçer. Müzik düğmeleri daha büyük.</li>
+<li><b>▶ müzik uygulamanı açar</b> (Android 5 ve üzeri): hiçbir şey çalmıyorsa tercih ettiğin müzik uygulamasından çalmasını ister, yanıt vermezse uygulamayı açar.</li>
+<li><b>Çekmeceden kaldır</b>: bir uygulamaya basılı tut ve «Kaldır»ı seç.</li>
+<li><b>StradaOS'tan çık</b> (<i>Ayarlar → Sistem</i>): «Fabrika başlatıcısını aç», «StradaOS'u devre dışı bırak» (Android pencereleri olmadan, kilitli kalan ekranlar için) ve «StradaOS'u kaldır».</li>
+<li><b>Malayca dili (Bahasa Melayu)</b>, 9M2PJU'ya teşekkürler.</li>
+</ul>
+<h3>Düzeltilenler</h3>
+<ul>
+<li>Başka bir uygulama çalmaya başladığında (örneğin arka planda bir video) oynatıcı artık önceki şarkıda kalmıyor.</li>
+<li><b>İnternetsiz harita</b>: StradaOS'u çevrimdışı açsan bile artık daha önce gittiğin yolları gösteriyor (önceden boş kalabiliyordu).</li>
+<li>«Ana ekran» yardımı, Android 10 ve üzerinde fabrika modundan StradaOS seçmeyi artık önermiyor; bazı ekranlarda bu, diğer uygulamaların açılmamasına yol açıyor.</li>
+<li>Kurulum dosyası biraz daha hafif.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.13.0">StradaOS 2.13.0 <span class="muted">· 8 Kasım 2026</span></h2>
+<h3>StradaOS 2.13.0 — Çekmecedeki uygulamaları gizle ve son yağ değişimini düzelt</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Çekmecedeki uygulamaları gizle.</b> <i>Uygulamalar</i> içinde bir uygulamaya basılı tut ve «Çekmeceden gizle»yi seç. Yüklü kalır ve çalışmaya devam eder, ayrıca bunları çubuktaki düğmelere koyabilirsin. Yeniden göstermek için çekmecenin üstündeki «Gizliler»e dokun ya da <i>Ayarlar → Erişimler ve uygulamalar → Gizli uygulamalar</i> bölümüne gir; orada aramalı bir liste var. Bir uygulamaya basılı tutunca Android'deki bilgilerini de açabilirsin.</li>
+<li><b>Yağ değişimi: «Son değişimi düzelt».</b> Yağ menüsünden veya <i>Ayarlar → Aracınız</i> içinden mevcut kilometreye dokunmadan son değişimin kilometresini değiştirir. Menü artık son değişimi de gösteriyor.</li>
+</ul>
+<h3>İyileştirilenler</h3>
+<ul>
+<li>Hatırlatıcıyı ilk kez ayarlarken StradaOS gösterge panelinin kilometre mi mil mi gösterdiğini sorar (önceden ekran dilinden tahmin ediyordu ve birçok ekran ABD İngilizcesiyle geliyor).</li>
+<li>Son değişim mevcut kilometrenin üzerinde kalırsa StradaOS kaydetmeden önce kontrol etmeni ister.</li>
+</ul>
+<h3>Düzeltilenler</h3>
+<ul>
+<li>Açık modda pencerelerdeki alanların metni (kilometre, adlar, arama) artık beyaz üstüne beyaz çıkmıyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.12.0">StradaOS 2.12.0 <span class="muted">· 7 Kasım 2026</span></h2>
+<h3>StradaOS 2.12.0 — Yağ değişimi hatırlatıcısı, yönüne göre harita, İtalyanca ve Almanca</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Yağ değişimi hatırlatıcısı</b>, hızın yanında. Gösterge panelindeki kilometreyi bir kez yaz, yağı ne sıklıkla değiştirdiğini gir; StradaOS GPS ile gittiğin yolu ekler, ne kadar kaldığını gösterir ve zamanı gelince uyarır: «Yaptım» (sayım baştan başlar) ya da «Henüz değil» (100 km sonra tekrar hatırlatır). km veya mil ile çalışır ve kilometreyi istediğin zaman gösterge panelindekine göre düzeltebilirsin. Kutucuğa dokunarak ya da <i>Ayarlar → Aracınız</i> içinden aç.</li>
+<li><b>Harita yönüne göre dönebilir</b>: <i>Ayarlar → Harita ve hava durumu → Harita yönü</i>. «Kuzey yukarı» varsayılan olarak kalır.</li>
+<li><b>İtalyanca ve Almanca</b>: artık 5 dil var; <i>Ayarlar → Görünüm → Dil</i> listesinden seçilir.</li>
+</ul>
+<h3>Güvenlik</h3>
+<ul>
+<li>Uygulamadan indirilen güncellemeler artık kurulmadan önce doğrulanıyor: yalnızca resmi depodan gelen ve yüklü sürümle aynı imzaya sahip olanlar kabul edilir. Ayrıca şifresiz bağlantılarda daha az veri gönderiliyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.11.1">StradaOS 2.11.1 <span class="muted">· 6 Kasım 2026</span></h2>
+<h3>StradaOS 2.11.1 — Harita, Android 9'lu ekranlarda yeniden yükleniyor</h3>
+<h3>Düzeltildi</h3>
+<ul>
+<li><b>Harita bazı Android 9 ekranlarında yüklenmiyordu</b> (birçoğu «Android 10 veya 11» der): GPS ve internet çalışsa da tüm harita sunucuları güvenli bağlantı hatası veriyordu. Artık StradaOS, Android 5 ve üstünde sistemin kendi güvenli bağlantısını kullanıyor.</li>
+<li>Android 4'te harita daha fazla sunucuya bağlanır, bu yüzden daha hızlı yüklenir.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.11.0">StradaOS 2.11.0 <span class="muted">· 6 Kasım 2026</span></h2>
+<h3>StradaOS 2.11.0 — Geniş ekranlar, harita sorunu açıklıyor ve mph</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Geniş ekranlar için tasarım</b> (12,3", 1920×720 ve benzeri): ortadaki harita tüm genişliği kullanır, ses sağda kalır, alttaki düğmeler bir uçtan öbürüne dağılır. Artık boş şerit kalmıyor.</li>
+<li><b>Harita neden görünmediğini söylüyor:</b> «Konum izni yok», «Konum kapalı» veya «GPS sinyali yok». Yazıya dokun, StradaOS seni düzeltmeye götürür. Harita tanılaması (basılı tut) izni, GPS'i ve son sinyali gösterir.</li>
+<li><b>Hız km/s veya mph:</b> <i>Ayarlar → Görünüm → Birimler</i>. «Otomatik»te ABD ve Birleşik Krallık'ta mph kullanır.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.10.1">StradaOS 2.10.1 <span class="muted">· 6 Kasım 2026</span></h2>
+<h3>StradaOS 2.10.1 — StradaOS'u tek dokunuşla başlangıç yap</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>StradaOS ana ekranın değilse uyarır ve bir düğmeyle düzeltir.</b> «Şimdi sabitle»ye dokun, StradaOS'u seç, sonra «Her zaman». Android 10 veya daha yenide sistem penceresi çıkar: «StradaOS başlangıç uygulaması olarak kullanılsın mı?». Sihirbazın sonunda da sorulur. Böylece açılışta veya Ana ekrana dokununca fabrika menüsü çıkmaz.</li>
+<li><i>Ayarlar → Sistem → Başlangıç ekranı</i>: StradaOS'un başlangıç olup olmadığını gösterir ve her zaman fabrika menüsüyle açılan ekranlar için <b>«Açılışta StradaOS'u aç»</b> seçeneği (Android 4 ila 9).</li>
+<li><i>Ayarlar → Harita ve hava durumu → Performans</i>: yavaş ekranlarda <b>canlı haritayı kapat</b> (hız göstergesi çalışmaya devam eder).</li>
+<li><i>Ayarlar → Müzik</i>: müzik uygulamasından çıkınca <b>Bluetooth müziği</b> kesiliyorsa veya ana ekranda görünmüyorsa yardım.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.10.0">StradaOS 2.10.0 <span class="muted">· 6 Kasım 2026</span></h2>
+<h3>StradaOS 2.10.0 — Senin çubuğun, senin uygulamaların, senin dilin</h3>
+<h3>Yeni</h3>
+<ul>
+<li><b>Alt çubuk sana göre.</b> Alttaki herhangi bir düğmeye basılı tut, ne açacağını seç: ekranındaki herhangi bir uygulama (simgesi ve adıyla görünür) ya da bir StradaOS işlevi (Radyo, Bluetooth, Kamera, Müzik, Navigasyon, Android Auto, CarPlay…). Adını da değiştirebilir, sıfırlayabilirsin. <i>Ayarlar → Erişimler ve uygulamalar</i> bölümünde.</li>
+<li><b>Tercih edilen uygulamalar.</b> Müzik uygulamanı seç (oynatıcıya dokununca açılır) ve navigasyon uygulamanı seç (Waze, Maps, OsmAnd…), yeni harita düğmesiyle açılır.</li>
+<li><b>Diller: İspanyolca, İngilizce ve Portekizce.</b> <i>Ayarlar → Görünüm → Dil</i> bölümünde ya da sihirbazın ilk adımında. Zaten StradaOS kullanıyorsan, İspanyolcada kalır.</li>
+<li>Uygulama seçme listeleri artık her uygulamanın simgesini gösteriyor.</li>
+</ul>
+<h3>Düzeltildi</h3>
+<ul>
+<li>Android 10 ve üstü ekranlarda «Ayarlar» düğmesi markanın ayarlarını açar (2.9.8).</li>
+</ul>
+<h3>Test etmeye yardım edenler için</h3>
+<ul>
+<li>Normalin yanına kurulan «StradaOS Prueba» test sürümü, ve Android 4.1'den 14'e otomatik testler (bkz. <code>docs/PRUEBAS.md</code>).</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.9.8">StradaOS 2.9.8 <span class="muted">· 6 Kasım 2026</span></h2>
+<h3>StradaOS 2.9.8 — «Ayarlar» düğmesi aracın ekranının ayarlarını açar</h3>
+<h3>Düzeltildi</h3>
+<ul>
+<li><b>Android 10 ve üstü ekranlar:</b> alt çubuktaki «Ayarlar» düğmesi (ve <i>Ayarlar → Sistem → Cihaz ayarları</i>) artık gizli Android Ayarlarını değil, fabrika launcherının açtığı markanın ayarlar uygulamasını açar. Android 14'lü bir TS10 ekranında bu gizli Ayarları açmak, yeniden başlatana kadar tüm uygulamaları (ve geri vites kamerasını) siyah bırakıyordu.</li>
+<li>Ekranda tanınabilir bir ayarlar uygulaması yoksa, StradaOS gizlileri açmak yerine seçmeni ister.</li>
+<li>Android 4–9'da düğme eskisi gibi çalışıyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.9.7">StradaOS 2.9.7 <span class="muted">· 6 Kasım 2026</span></h2>
+<h3>StradaOS 2.9.7 — Hata kaydı ve yeni ekranlarda koruma</h3>
+<h3>Yenilik</h3>
+<ul>
+<li><b>Hata kaydı</b> <i>Ayarlar → Hakkında</i>: StradaOS beklenmedik şekilde kapanırsa veya ekran 8 saniyeden fazla yanıt vermezse, ne olduğunu kaydeder (ekipman izin verirse <code>StradaDiag/fallos.txt</code> dosyasına da yazar). Test edemediğimiz ekranlardaki hataları düzeltmek için kullanılır.</li>
+</ul>
+<h3>Koruma</h3>
+<ul>
+<li>Eğer pencere sürekli boyut değiştirirse (sistem çubukları tam ekran isteğinde görünür ve kaybolursa), StradaOS sürekli yeniden inşa etmek yerine tam ekran isteğini durdurur.</li>
+</ul>
+<h3>Yardım</h3>
+<ul>
+<li>Sıkça sorulan sorular: ekran siyah kalırsa ne yapılmalı (yeniden başlat ve istenirse kaldır).</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.9.6">StradaOS 2.9.6 <span class="muted">· 6 Kasım 2026</span></h2>
+<h3>StradaOS 2.9.6 — Android Auto kablosu çıkarıldığında Bluetooth geri gelir</h3>
+<h3>Düzeltme</h3>
+<ul>
+<li><b>Android Auto'yu çıkardığınızda, oynatıcı artık «Android Auto»da kalmıyor.</b> Open Headunit kablo çıkarıldıktan sonra açık kalır, bu yüzden StradaOS şimdi telefonun USB ile Android Auto modunda bağlı olup olmadığını kontrol eder. Kablo çıkarıldığında etiket «Bluetooth»a geçer ve Android Auto kapak resmi kaldırılır.</li>
+<li><b>Ses yalnızca Bluetooth'a geri gelir.</b> Android Auto'yu çıkardığınızda, StradaOS ekranın Bluetooth müzik uygulamasını bir an açar ve geri döner, böylece sesi elle açmadan Bluetooth üzerinden devam ettirir. <i>Ayarlar → Müzik → Android Auto'yu çıkardığınızda Bluetooth'a geri dön</i> seçeneği ile kapatılabilir.</li>
+</ul>
+<h3>Tanı</h3>
+<ul>
+<li><i>Oynatıcı tanısı</i> telefonun USB ile Android Auto modunda bağlı olup olmadığını ve StradaOS'un Android Auto'yu bağlı olarak görüp görmediğini gösterir.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.9.5">StradaOS 2.9.5 <span class="muted">· 5 Kasım 2026</span></h2>
+<h3>StradaOS 2.9.5 — Android Auto ile stabil medya oynatıcı</h3>
+<h3>Düzeltildi</h3>
+<ul>
+<li><b>Yazı artık «Android Auto» ve «Bluetooth» arasında titremiyor.</b> Android Auto bağlıyken, telefon her saniye aynı şarkıyı Bluetooth üzerinden gönderiyor. Artık, Android Auto şarkıyı çalarken, Bluetooth sadece süreyi ve durumu güncelliyor: etiket, kapak resmi ve ⏮ ⏯ ⏭ butonları Android Auto'da kalıyor.</li>
+<li>Android Auto'da şarkı değiştirirken, etiket Open Headunit bildirimini bekliyor, «Bluetooth»a atlamıyor.</li>
+<li>Android Auto bağlıyken, otomatik Bluetooth sesi (deneme seçeneği) artık sesi Bluetooth'a geçirmeye çalışmıyor.</li>
+</ul>
+<h3>Tanı</h3>
+<ul>
+<li><i>Müzik → Medya oynatıcı tanısı</i> Open Headunit'in çalışıp çalışmadığını gösteriyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.9.4">StradaOS 2.9.4 <span class="muted">· 5 Kasım 2026</span></h2>
+<h3>StradaOS 2.9.4 — F-Droid mağazalarına hazır</h3>
+<h3>Yenilikler</h3>
+<ul>
+<li><b>IzzyOnDroid ve F-Droid için hazır.</b> StradaOS'u bu mağazalardan (F-Droid, Droid-ify, Neo Store…) yüklediğinde, güncellemeler mağaza üzerinden gelir. GitHub'daki sürüm bildirimleri kapalıdır ve isteğe bağlıdır: etkinleştirmeden önce, StradaOS nereden indirildiğini açıklar.</li>
+<li>GitHub veya web sayfasından yüklediysen, her şey aynı kalır: uygulama üzerinden bildirim alır ve güncellenirsin.</li>
+</ul>
+<h3>Düzeltildi</h3>
+<ul>
+<li>Uyumluluk: «Android Android 4.2» diyordu.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.9.3">StradaOS 2.9.3 <span class="muted">· 5 Kasım 2026</span></h2>
+<h3>StradaOS 2.9.3 — Başlangıç tekrar ilk gördüğünüz şey</h3>
+<h3>Düzeltmeler</h3>
+<ul>
+<li><b>«Bluetooth Ses» artık aracı çalıştırdığınızda otomatik açılmıyor.</b> 2.9.1'den beri, telefon çalarken başlatıldığında, StradaOS bunu «çalmaya başladı» olarak algılıyordu, «Bluetooth Ses» açılıyordu ve bazen geri dönmüyordu. Artık gördüğünüz ilk durum sayılmıyor ve ilk dakikada hiçbir şey yapmıyor.</li>
+<li><b>Telefon çaldığında otomatik geçiş varsayılan olarak kapalıdır</b> ve «testte» olarak işaretlenmiştir. Kia Picanto gibi ekranlarda, sistem başka bir kaynak (radyo) sesliyken telefonun çalmaya başladığını bildirmiyor. Her zaman çalışan şey ise <b>StradaOS'un başlangıcında ▶'ya dokunmak</b>: sesi Bluetooth'a geçirir ve radyoyu duraklatır.</li>
+</ul>
+<h3>Yenilikler</h3>
+<ul>
+<li><b>Her düğme hangi uygulamayı açar?</b> Başlangıç asistanı artık Radyo, Bluetooth, Bluetooth Müzik, Kamera, Dosyalar ve Android Auto'nun hangi uygulamayı açtığını ekranınızda gösteriyor ve herhangi birini bir dokunuşla değiştirmeye izin veriyor. Ayrıca <b>Ayarlar → Erişimler ve uygulamalar → Tüm düğmeleri gözden geçir</b> kısmında da mevcut ve her düğme otomatik olarak algılanan uygulamayı gösteriyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.9.2">StradaOS 2.9.2 <span class="muted">· 5 Kasım 2026</span></h2>
+<h3>StradaOS 2.9.2 — Güvenilir güncelleme bildirimleri ve uyumluluk tablosu</h3>
+<h3>Düzeltmeler</h3>
+<ul>
+<li><b>Güncelleme bildirimleri:</b> Android 4.x olan ekranlarda, StradaOS bazen «Son sürümü kullanıyorsunuz» diyordu, oysa yeni bir sürüm vardı, çünkü eski bir kopyayı okuyordu. Artık tüm kaynakları kontrol ediyor ve en yeni sürümü alıyor. «Güncellemeleri kontrol et» her kaynağın ne yanıt verdiğini gösteriyor.</li>
+<li><b>Radyo üzerinden Bluetooth Ses:</b> Radyo'dan geliyorsanız ve telefonda play'e basıyorsanız, ses Bluetooth'a geçmiyordu. Artık geçiyor: «Bluetooth Ses» bir an açılıyor ve bulunduğunuz yere geri dönüyor. Bir çağrı sırasında bunu yapmıyor.</li>
+</ul>
+<h3>Yenilikler</h3>
+<ul>
+<li><b>Uyumluluk</b> (Ayarlar → Sistem veya Hakkında'da «Ekrandaki Android»e dokunarak): Hangi Android sürümünün veya ekran markasının hangi işlevi desteklediğine dair bir liste ve ekranınızdaki durumu, hangi özelliklerin etkinleştirilmesi gerektiğini gösteriyor. Ayrıca ekran başka bir şey söylese de gerçek Android'i gösteriyor.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.9.1">StradaOS 2.9.1 <span class="muted">· 5 Kasım 2026</span></h2>
+<h3>StradaOS 2.9.1 — Bluetooth ses düzeltmesi</h3>
+<h3>Düzeltildi</h3>
+<ul>
+<li><b>Duraklatmadan sonra çalma:</b> otomatik ses açıkken, ana ekrandaki ▶ butonu duraklatmadan sonra tekrar çalmıyordu. Şimdi eski gibi çalışıyor.</li>
+<li><b>Ses Bluetooth'a geçmiyordu:</b> 2.9.0, fabrika servisine geçiş istiyordu, ancak bu ekranlarda sistem yalnızca «Bluetooth Ses» ekranı öne geçtiğinde kaynağı değiştiriyordu. Artık, telefon çalmaya başladığında ve ses Bluetooth değilse (örneğin, radyo dinliyorsanız), StradaOS <b>«Bluetooth Ses» ekranını bir an açıyor ve bulunduğunuz yere geri dönüyor</b> (ana ekran, Waze, Haritalar…). Eğer ses zaten Bluetooth ise, hiçbir şey açmıyor.</li>
+<li>Geri görüş kamerası önde olduğunda veya uygulama değiştirirken etkinleşmiyor.</li>
+</ul>
+<h3>Test etmek için</h3>
+<ul>
+<li>Seçenek tekrar etkinleştirildi: <b>Ayarlar → Müzik → Bluetooth Ses → Sesi otomatik olarak Bluetooth'a geçirme</b>. Aynı yerde <b>«Şimdi dene»</b> var.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.9.0">StradaOS 2.9.0 <span class="muted">· 5 Kasım 2026</span></h2>
+<h3>StradaOS 2.9.0 — Fabrika uygulamasını açmadan Bluetooth ses 🎵</h3>
+<h3>Yenilikler</h3>
+<ul>
+<li><b>Telefon müziği play tuşuna basar basmaz çalıyor.</b> Birçok ekranda Bluetooth sesi yalnızca fabrika «Bluetooth Ses» uygulaması açıldığında hoparlörlerden geliyordu. Artık StradaOS, telefon çalmaya başladığında değişikliği otomatik yapıyor, Waze, Haritalar veya başka bir uygulamada olsanız bile.</li>
+<li>Clinkway / Autochips ekranları (Kia Picanto gibi): otomatik, hiçbir şey açmadan. <b>Ayarlar → Müzik → Bluetooth Ses</b> kısmından kapatılabilir.</li>
+<li>Diğer markalar (test aşamasında): telefon bağlandığında <b>bir anlığına Bluetooth müzik uygulamasını açma ve ana ekrana geri dönme</b> seçeneği, uygulama ve süre ayarlanabilir.</li>
+<li><b>Ana ekrandaki ▶ butonu</b> ses kaynağı Bluetooth olduğunda ve duraklatıldığında sesi Bluetooth'a geçiriyor.</li>
+<li><b>Bluetooth tanılaması:</b> oynatıcı tanılaması Bluetooth olaylarını gösteriyor ve <i>Sistem → Tanılamayı dışa aktar</i> <code>bluetooth.txt</code> dosyasını aktif hizmetlerle kaydediyor. Daha fazla ekran desteği için yararlıdır.</li>
+</ul>
+<p>&gt; Önceki sürümün üzerine kurulur, ayarlarınız kaybolmaz.</p>
+
+</section><section class="ver"><h2 id="v2.8.0">StradaOS 2.8.0 <span class="muted">· 4 Kasım 2026</span></h2>
+<h3>StradaOS 2.8.0 — İlk halka açık sürüm 🎉</h3>
+<h3>Yenilikler</h3>
+<ul>
+<li><b>GitHub'da açık proje</b> (GPL-3.0): ücretsiz ve her Android araç ekranı için.</li>
+<li><b>Güncelleme bildirimleri:</b> StradaOS'u internete bağlı açtığınızda, yeni sürüm varsa değişiklikleriyle birlikte bildirir. İndirebilir ve kurabilirsiniz ya da cep telefonundan indirmek için <b>QR kodu</b> gösterebilir (Android 4.x ekranlar için kullanışlı).</li>
+<li><b>Ayarlar → Hakkında</b> yeniden tasarlandı: güncellemeleri kontrol etme, otomatik kontrol, GitHub'da yıldız verme, bağış yapma, sorun bildirme ve kredi.</li>
+<li>«StradaOS'tan memnun musun?» kutucuğu (nadiren görünür ve erteleyebilirsiniz).</li>
+</ul>
+<h3>Önceki sürümlerin tümünü içerir</h3>
+<ul>
+<li>Araçla birlikte ana ekran, hız göstergesi, canlı harita, hava durumu ve müzik çalar.</li>
+<li>Karanlık / aydınlık / otomatik mod, vurgu renkleri ve yan menü ayarları.</li>
+<li>Android Auto (Open Headunit veya ekran uygulaması) ve CarPlay (ekran veya adaptör).</li>
+<li>Bluetooth ve Android Auto ile parça ve kapak resmi.</li>
+</ul>
+<p>&gt; Eğer daha önce manuel olarak kurduysanız, bu sürüm ayarlarınızı kaybetmeden üzerine kurulur.</p></section></article></div><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Ekranınızda deneyin</h2><p>Ücretsiz, hesap yok, Android 4.1'den itibaren. Beğenmezseniz kaldırın, her şey olduğu gibi kalır.</p></div><div class="fila"><a class="btn btn-a" href="/tr/descargar.html"><i data-ico="download" data-s="22"></i>İndir</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/?lang=tr"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS ücretsizdir, açık kaynaktır (GPL-3.0) ve satılmaz. Yalnızca stradaos.org, Google Play veya GitHub&#x27;dan indirin. Kolombiya&#x27;da yapıldı 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Ürün</b><a href="/tr/descargar.html">İndir</a><a href="/tr/guias/">Rehberler</a><a href="/tr/guia.html">Kurulum rehberi</a><a href="/tr/novedades.html">Yenilikler</a></div><div><b>Proje</b><a href="/tr/acerca.html">Hakkında</a><a href="/tr/donar.html">Bağış yap</a><a href="/tr/contacto.html">İletişim</a><a href="/tr/preguntas.html">SSS</a></div><div><b>Topluluk</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Sorun bildir</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Yasal</b><a href="/tr/privacidad.html">Gizlilik</a><a href="/tr/terminos.html">Kullanım şartları</a></div></div>
+<p class="legal">Bağımsız proje; Google, Apple ya da herhangi bir araç veya ekran üreticisiyle bağlantılı değildir. Android Auto, Google LLC&#x27;nin; CarPlay, Apple Inc.&#x27;in tescilli markasıdır. Sürerken ekranı kullanmayın.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Başa dön"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+<script src="/vivo-textos.js"></script>
+<script src="/web.js"></script>
+<script defer src="/vivo.js"></script>
+<script>
+(function(){
+  var O={"es": "/novedades.html", "en": "/en/novedades.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629", "tr": "T\u00fcrk\u00e7e"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ", "tr": "Bu sayfa şu dillerde de var"},cur='tr';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>

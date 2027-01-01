@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>Araç Android ekranları tek tek incelendi: ne bozuluyordu ve nasıl düzeldi · StradaOS</title>
+<meta content="On yedi gerçek radyo, çipi, gerçek Android&#x27;i ve aracıyla: ne çalışmıyordu, nedeni neydi, hangi StradaOS sürümü düzeltti ve ne hâlâ beklemede." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="Araç Android ekranları tek tek incelendi: ne bozuluyordu ve nasıl düzeldi · StradaOS" property="og:title"/>
+<meta content="On yedi gerçek radyo, çipi, gerçek Android&#x27;i ve aracıyla: ne çalışmıyordu, nedeni neydi, hangi StradaOS sürümü düzeltti ve ne hâlâ beklemede." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/tr/guias/pantallas-revisadas.html" property="og:url"/>
+<meta content="tr_TR" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/tr/guias/pantallas-revisadas.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guias/pantallas-revisadas.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/pantallas-revisadas.html"/>
+<link rel="alternate" hreflang="tr" href="https://stradaos.org/tr/guias/pantallas-revisadas.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guias/pantallas-revisadas.html"/>
+<link href="/web.css" rel="stylesheet"/>
+
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Araç Android ekranları tek tek incelendi: ne bozuluyordu ve nasıl düzeldi", "description": "On yedi gerçek radyo, çipi, gerçek Android'i ve aracıyla: ne çalışmıyordu, nedeni neydi, hangi StradaOS sürümü düzeltti ve ne hâlâ beklemede.", "inLanguage": "tr", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/tr/guias/pantallas-revisadas.html", "image": "https://stradaos.org/img/og.png"}</script>
+</head>
+<body>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/?lang=tr"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/?lang=tr">Ana sayfa</a></li><li><a href="/tr/guias/" class="on" aria-current="page">Rehberler</a></li><li><a href="/tr/preguntas.html">SSS</a></li><li><a href="/tr/novedades.html">Yenilikler</a></li><li><a href="/tr/acerca.html">Hakkında</a></li><li><a href="/tr/donar.html">Bağış yap</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Diller"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>TR</button><div class="lang-menu"><a href="/guias/pantallas-revisadas.html" hreflang="es" lang="es"><b>ES</b>Español</a><a href="/en/guias/pantallas-revisadas.html" hreflang="en" lang="en"><b>EN</b>English</a><a href="/tr/guias/pantallas-revisadas.html" hreflang="tr" lang="tr" class="on"><b>TR</b>Türkçe</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Açık ve koyu mod arasında geçiş yap"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/tr/descargar.html" aria-label="İndir"><i data-ico="download" data-s="20"></i><span>İndir</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menü"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menü"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><a class="mig" href="/tr/guias/">Rehberler</a><h1>Araç Android ekranları vaka vaka incelendi</h1><p class="muted">Rehber · 7 dakikalık okuma</p></div><div class="wrap dh-v"><div class="trio" aria-hidden="true"><img src="/img/comunidad/carro-winca.webp" alt="" loading="eager"/><img src="/img/comunidad/carro-tata-nexon.webp" alt="" loading="eager"/><img src="/img/comunidad/carro-lada-granta.webp" alt="" loading="eager"/></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>Bu sayfada</b><ol><li><a href="#s1">Tablo</a></li><li><a href="#s2">Neredeyse tüm vakalarda tekrarlananlar</a></li><li><a href="#s3">«Nasıl düzeldi» sütunu nasıl okunur</a></li><li><a href="#s4">Radyonuz listede yok mu?</a></li></ol></aside><article class="doc"><p>«Radyomda çalışır mı?» diye aramak neredeyse hiç işe yarar bir yanıt vermez, çünkü kutunun markası çok az şey söyler. Belirleyici olan <b>platform</b>: çip artı fabrika yazılımı. Bu liste, kullanıcıların <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">GitHub</a> üzerinde açtığı ve her birinin belirttiği donanımla birlikte yazdığı herkese açık bildirimlerden çıktı. Düzeltilemeyenleri de ekledik.</p>
+
+<h2 id="s1">Tablo</h2>
+<table class="tbl">
+<thead><tr><th>Platform ve gerçek Android</th><th>Araç</th><th>Ne bozuluyordu</th><th>Nasıl düzeldi</th></tr></thead>
+<tbody>
+<tr><td>Autochips AC8227, Clinkway uygulamaları · Android 4.2</td><td>Kia Picanto 2019</td><td>Fabrika uygulamasını açmadan Bluetooth'tan ses gelmiyordu</td><td>2.9.0'da çözüldü. Test ekranımız bu</td></tr>
+<tr><td>HCN / Hengchen, AC8227L · Android 8.1</td><td>Toyota Corolla Fielder 2014</td><td>Düğmeler çalışıyordu ama başlık gelmiyordu</td><td>2.25.0'da çözüldü</td></tr>
+<tr><td>FYT, UIS7862 · Android 10 · 1920×720</td><td>Mazda 6 2016</td><td>Bluetooth'tan şarkı da düğmeler de yok</td><td>2.49.0'da çözüldü. İlk seferde ses gelmesi için fabrikanın Bluetooth uygulamasını açmak gerekiyor</td></tr>
+<tr><td>FYT, UIS8581A (TS18) · Android 10, ama 13 diyor</td><td>Renault Logan 2024</td><td>USB'den de Bluetooth'tan da şarkı yok, haritanın bip sesleri radyoyu sessize bırakıyordu</td><td>Şarkı 2.49.0'da; düğmeler ve bip sesleri 2.58.0'da</td></tr>
+<tr><td>Topway (<code>com.tw.bt</code>)</td><td>Volkswagen Jetta</td><td>Bluetooth'tan şarkı da düğmeler de yok</td><td>2.47.0'da çözüldü</td></tr>
+<tr><td>Topway TS10S, UIS7862A · Android 12</td><td>Mazda CX-5 2019</td><td>Bluetooth'taki eski bir şarkı YouTube Music'teki şarkının önüne geçiyordu</td><td>2.57.0'da çözüldü. Bazı durumlarda Bluetooth kaynağı seçilene kadar telefonun sesi gelmiyor: beklemede</td></tr>
+<tr><td>Topway, Unisoc sp7731e · Android 8.1</td><td>Belirtilmedi</td><td>Başlık yok ve ▶ hiç duraklatmıyordu</td><td>Başlık 2.62.0'da doğrulandı; duraklatma o sürümde var, doğrulama bekliyor</td></tr>
+<tr><td>NWD, Allwinner T3 · Android 10</td><td>Hyundai Tucson 2013</td><td>Şarkı geliyordu ama düğmeler hiçbir şey yapmıyordu</td><td>2.55.1'de çözüldü, sahibi doğruladı</td></tr>
+<tr><td>NWD, K2401</td><td>Belirtilmedi</td><td>Fabrikanın USB müzik uygulaması görünmüyordu</td><td>2.57.0'da çözüldü</td></tr>
+<tr><td>Microntek / HCT MTCD, Rockchip PX5 · Android 6.0.1</td><td>Hyundai Sonata 2014</td><td>Bluetooth bağlantısız görünüyordu ve şarkı yoktu</td><td>2.58.0'da çözüldü, doğrulandı. FM radyo hâlâ beklemede</td></tr>
+<tr><td>Goodocom / Soling, Allwinner T3 · Android 4.4.2</td><td>Belirtilmedi (Symphony radyo)</td><td>▶ düğmesi müziği başlatmıyordu</td><td>2.58.0'da çözüldü, doğrulandı</td></tr>
+<tr><td>Bluetooth nFore · Android 4.4.2</td><td>Changan Eado 2020</td><td>iPhone ile başlık da düğmeler de yok</td><td>2.58.0'da çözüldü, doğrulandı</td></tr>
+<tr><td>ROTISS, Unisoc SP9853i · Android 8.1</td><td>Honda Breeze</td><td>Başlık boş geliyordu ve müzik uygulaması seçilemiyordu</td><td>2.62.0'da çözüldü, doğrulandı</td></tr>
+<tr><td>Dikey ekran, CPU 8239 · Android 13</td><td>Toyota Land Cruiser 2008</td><td>OBD-II tarayıcı araç çalıştırılınca geri dönmüyordu</td><td>2.54.0'da çözüldü, doğrulandı</td></tr>
+<tr><td>Genel MT8321 · Android 9</td><td>Benzinli, CAN</td><td>Emme havasında yanlış «215 °C» uyarısı</td><td>2.55.0'da düzeltildi</td></tr>
+<tr><td>Allwinner T3L ve Android 5.1.2'li T3</td><td>Toyota ve Buick Verano 2017</td><td>Bluetooth'tan şarkı hiç gelmiyor</td><td>İnceleniyor</td></tr>
+<tr><td>Fabrika Honda radyosu · Android 6.0.1</td><td>Honda Insight 2022</td><td>«Yükle» düğmesi yanıt vermiyor</td><td>Çözüm yok: her şey markanın yüklemeleri engellediğini gösteriyor</td></tr>
+</tbody>
+</table>
+
+<h2 id="s2">Neredeyse tüm vakalarda tekrarlananlar</h2>
+<p><b>Kutunun Android sürümü çoğu zaman yanlış.</b> Bir kullanıcı «uygulamaya göre 13 diyor, ben 10 olduğundan şüpheleniyorum» diye yazmıştı ve haklıydı. Bir diğeri «Android 15 (API 28)» bildirdi, ki bu imkânsız: API 28, Android 9'dur. API numarası yalan söylemez; nasıl bakılacağını <a href="/tr/guias/pantalla-android-real.html">ekranınızın gerçekte hangi Android sürümünde olduğunu</a> anlatıyoruz.</p>
+<p><b>En sık rastlanan sorun Bluetooth müziği,</b> ve bu sesin bozulmasından değil, her üreticinin başlığı ve düğmeleri farklı bir yerde saklamasından kaynaklanıyor. Tablodaki on yedi vakanın büyük çoğunluğu bu türden. Sizinki de öyleyse, <a href="/tr/guias/bluetooth-por-fabricante.html">her üreticinin müziği nasıl dağıttığını</a> okumaya devam edin.</p>
+<p><b>Aynı çipe sahip iki radyo birbirinin tam tersi davranabilir.</b> UIS7862 bir FYT'de ve bir Topway'de görülüyor ve ikisi birbirine hiç benzemeyen düzeltmeler gerektirdi. Allwinner T3 en az üç platformda karşımıza çıkıyor. Bu yüzden «aynı işlemcisi olanı» almak hiçbir şeyi garanti etmez.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s3">«Nasıl düzeldi» sütunu nasıl okunur</h2>
+<ul>
+<li><b>Çözüldü:</b> değişiklik belirtilen sürümde var. O sürüm ya da daha yenisi sizdeyse hiçbir şeyi etkinleştirmeniz gerekmez.</li>
+<li><b>Doğrulandı:</b> ayrıca o radyonun sahibi kendi aracında denedi ve bize yazdı.</li>
+<li><b>Düzeltildi:</b> nedeni bulduk ve giderdik, ama o radyoya sahip kimse bize sonucu anlatmadı.</li>
+<li><b>İnceleniyor ya da beklemede:</b> ne olduğunu ya da bir kısmını biliyoruz ve henüz bir düzeltme yok.</li>
+</ul>
+<p>Her platforma yönelik düzeltme yalnızca o platformda etkinleşir. Bunun nedenini kötü yoldan öğrendik: 2.54.0 sürümünde, bir bağlantı uygulaması için düşünülen bir kural hepsinde etkin kaldı ve müzik düğmeleriyle hiç ilgisi olmayan bir kullanıcının düğmelerini bozdu. 2.54.1'de düzeltildi ve o zamandan beri her değişiklik, değişmemesi gereken «normal» bir radyoda da test ediliyor.</p>
+
+<h2 id="s4">Radyonuz listede yok mu?</h2>
+<p>Listede olmaması çalışmayacağı anlamına gelmez. Radyoların çoğu özel bir düzeltme olmadan çalışır ve sahipleri hiç yazmaz. StradaOS, Android 4.1 ya da daha yenisini ister ve her uygulama gibi kaldırılır, yani denemek hiçbir şeyi riske atmaz.</p>
+<p>Bir şey ters giderse bu dört bilgi platformunuzu bulmamızı ve bazen tek sürümde çözmemizi sağlar:</p>
+<ol class="steps">
+<li>StradaOS → Ayarlar → Hakkında bölümünde görünen API numarası.</li>
+<li>Radyonun ayarlarındaki «Cihaz bilgisi» ekranının, çipin ve MCU sürümünün göründüğü bir fotoğrafı.</li>
+<li>Hangi uygulamanın ses çıkardığı ve sesin nasıl geldiği: Bluetooth, USB, Android Auto ya da kurulu bir uygulama.</li>
+<li>Müzik çalarken oynatıcının tanılama ekranının fotoğrafı (Ayarlar → Müzik).</li>
+</ol>
+<p>Ayrıntılı adımlar <a href="/tr/contacto.html">İletişim</a> sayfasında. Yeni bir vaka çözüldüğünde bu tabloya ekleyeceğiz.</p>
+
+<div class="note">Araç ve cihaz verileri her kullanıcının bildiriminde yazdığı verilerdir. İsim yayınlamıyoruz. Sözü edilen markalar sahiplerine aittir ve StradaOS ile ilgisi yoktur.</div></article></div><nav class="wrap more"><h2>Daha fazla rehber</h2><div class="carril"><a class="gcard" href="/tr/guias/pantalla-android-real.html"><i class="mn"><img src="/img/guias/pantalla-android-real-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Ekranınız gerçekten Android mi? Hangi sürümü olduğunu nasıl öğrenirsiniz</b></a><a class="gcard" href="/tr/guias/error-al-instalar-apk.html"><i class="mn"><img src="/img/comunidad/carro-lada-granta.webp" alt="" loading="lazy" width="720" height="422"/></i><b>«Paket ayrıştırılırken hata» ve araç radyosuna APK yüklerken karşılaşılan diğer sorunlar</b></a><a class="gcard" href="/tr/guias/cambiar-pantalla-de-inicio.html"><i class="mn"><img src="/img/comunidad/carro-toyota-camry.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Radyonun ana ekranını tuzağa düşmeden değiştirmek</b></a><a class="gcard" href="/tr/guias/tipos-de-pantalla.html"><i class="mn"><img src="/img/comunidad/carro-tata-nexon.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Araç Android radyoları: en yaygın aileler ve her birinden ne beklemeli</b></a><a class="gcard" href="/tr/guias/bluetooth-por-fabricante.html"><i class="mn"><img src="/img/comunidad/carro-buick.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Android radyolarda her üretici Bluetooth müziğini nasıl dağıtır</b></a><a class="gcard" href="/tr/guias/musica-bluetooth.html"><i class="mn"><img src="/img/guias/musica-bluetooth-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Araç radyosunda Bluetooth ile müzik: başlık, albüm kapağı ve düğmeler</b></a><a class="gcard" href="/tr/guias/sonido-y-volumen.html"><i class="mn"><img src="/img/comunidad/carro-polonia.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Radyonun sesi söz dinlemiyor ya da ses kesiliyor: içeride neler oluyor</b></a><a class="gcard" href="/tr/guias/escaner-obd2.html"><i class="mn"><img src="/img/guias/escaner-obd2-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Hangi OBD-II tarayıcı alınır ve araç radyosuna nasıl bağlanır</b></a><a class="gcard" href="/tr/guias/obd2-datos-falsos.html"><i class="mn"><img src="/img/obd-panel-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>OBD-II tarayıcının sahte verileri: 215 °C, 0 volt ve her 5 saniyede kopan bağlantılar</b></a><a class="gcard" href="/tr/guias/android-4.html"><i class="mn"><img src="/img/guias/android-4-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Android 4.1, 4.2 ve 4.4 ekranlarda StradaOS</b></a><a class="gcard" href="/tr/guias/android-auto-carplay.html"><i class="mn"><img src="/img/guias/android-auto-carplay-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Çin Android radyolarında Android Auto ve CarPlay: ne mümkün, ne değil</b></a><a class="gcard" href="/tr/guias/mapa-sin-conexion.html"><i class="mn"><img src="/img/guias/mapa-sin-conexion-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Araç radyosunda çevrimdışı harita ve sesli navigasyon</b></a><a class="gcard" href="/tr/guias/stradaos-link.html"><i class="mn"><img src="/img/guias/stradaos-link-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS Link: telefonunuzun ekranı araç teybinizde, kablosuz</b></a><a class="gcard" href="/tr/guias/temas.html"><i class="mn"><img src="/img/guias/temas-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS temaları: ücretsiz, ücretli ve satın almadan önce nasıl denenir</b></a><a class="gcard" href="/tr/guias/mantenimientos.html"><i class="mn"><img src="/img/guias/mantenimientos-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Ekranda araç bakımları: yağ, frenler, zorunlu sigorta ve daha fazlası, hiçbirini unutmadan</b></a></div></nav><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Ekranınızda deneyin</h2><p>Ücretsiz, hesap yok, Android 4.1'den itibaren. Beğenmezseniz kaldırın, her şey olduğu gibi kalır.</p></div><div class="fila"><a class="btn btn-a" href="/tr/descargar.html"><i data-ico="download" data-s="22"></i>İndir</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/?lang=tr"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS ücretsizdir, açık kaynaktır (GPL-3.0) ve satılmaz. Yalnızca stradaos.org, Google Play veya GitHub&#x27;dan indirin. Kolombiya&#x27;da yapıldı 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Ürün</b><a href="/tr/descargar.html">İndir</a><a href="/tr/guias/">Rehberler</a><a href="/tr/guia.html">Kurulum rehberi</a><a href="/tr/novedades.html">Yenilikler</a></div><div><b>Proje</b><a href="/tr/acerca.html">Hakkında</a><a href="/tr/donar.html">Bağış yap</a><a href="/tr/contacto.html">İletişim</a><a href="/tr/preguntas.html">SSS</a></div><div><b>Topluluk</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Sorun bildir</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Yasal</b><a href="/tr/privacidad.html">Gizlilik</a><a href="/tr/terminos.html">Kullanım şartları</a></div></div>
+<p class="legal">Bağımsız proje; Google, Apple ya da herhangi bir araç veya ekran üreticisiyle bağlantılı değildir. Android Auto, Google LLC&#x27;nin; CarPlay, Apple Inc.&#x27;in tescilli markasıdır. Sürerken ekranı kullanmayın.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Başa dön"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+
+<script src="/web.js"></script>
+
+<script>
+(function(){
+  var O={"es": "/guias/pantallas-revisadas.html", "en": "/en/guias/pantallas-revisadas.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629", "tr": "T\u00fcrk\u00e7e"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ", "tr": "Bu sayfa şu dillerde de var"},cur='tr';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>Kurulum ve kullanım kılavuzu · StradaOS</title>
+<meta content="StradaOS&#x27;u aracınızın Android ekranına USB bellek ile nasıl kuracağınızı, ana ekran olarak nasıl ayarlayacağınızı ve harita, müzik, Android Auto, temalar ve OBD-II tarayıcıyı nasıl yapılandıracağınızı anlatır." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="Kurulum ve kullanım kılavuzu · StradaOS" property="og:title"/>
+<meta content="StradaOS&#x27;u aracınızın Android ekranına USB bellek ile nasıl kuracağınızı, ana ekran olarak nasıl ayarlayacağınızı ve harita, müzik, Android Auto, temalar ve OBD-II tarayıcıyı nasıl yapılandıracağınızı anlatır." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/tr/guia.html" property="og:url"/>
+<meta content="tr_TR" property="og:locale"/>
+<meta content="website" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/tr/guia.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guia.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guia.html"/>
+<link rel="alternate" hreflang="tr" href="https://stradaos.org/tr/guia.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guia.html"/>
+<link href="/web.css" rel="stylesheet"/>
+<link href="/vivo.css" rel="stylesheet"/>
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+</head>
+<body>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/?lang=tr"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/?lang=tr">Ana sayfa</a></li><li><a href="/tr/guias/">Rehberler</a></li><li><a href="/tr/preguntas.html">SSS</a></li><li><a href="/tr/novedades.html">Yenilikler</a></li><li><a href="/tr/acerca.html">Hakkında</a></li><li><a href="/tr/donar.html">Bağış yap</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Diller"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>TR</button><div class="lang-menu"><a href="/guia.html" hreflang="es" lang="es"><b>ES</b>Español</a><a href="/en/guia.html" hreflang="en" lang="en"><b>EN</b>English</a><a href="/tr/guia.html" hreflang="tr" lang="tr" class="on"><b>TR</b>Türkçe</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Açık ve koyu mod arasında geçiş yap"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/tr/descargar.html" aria-label="İndir"><i data-ico="download" data-s="20"></i><span>İndir</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menü"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menü"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><h1>Kurulum ve kullanım kılavuzu</h1><p class="muted">Fabrika ekranından StradaOS'a yaklaşık 10 dakikada geçmek için ihtiyacınız olan her şey; hiçbir şeyi flash'lamadan.</p></div><div class="wrap dh-v"><div data-incl="30"><div class="unidad"><div class="unidad-p"><div data-vivo="faro"></div></div><i class="brillo"></i></div></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>Bu sayfada</b><ol><li><a href="#s1">1. Başlamadan önce: ekranımda çalışır mı?</a></li><li><a href="#s2">2. StradaOS'u indirin</a></li><li><a href="#s3">3. USB bellek ile kurulum</a></li><li><a href="#s4">4. Ana ekran olarak ayarlayın</a></li><li><a href="#s5">5. İlk kullanım sihirbazı</a></li><li><a href="#s6">6. Android Auto ve CarPlay</a></li><li><a href="#s7">7. Bluetooth ile müzik</a></li><li><a href="#s8">8. Çevrimdışı harita ve navigasyon</a></li><li><a href="#s9">9. Temalar ve kişiselleştirme</a></li><li><a href="#s10">10. OBD-II tarayıcı (isteğe bağlı)</a></li><li><a href="#s11">11. Telefonunuzun ekranı StradaOS Link ile</a></li><li><a href="#s12">12. Yedekleme ve güncellemeler</a></li><li><a href="#s13">13. Bir şey çalışmıyorsa</a></li><li><a href="#s14">14. StradaOS kullanımını bırakmak</a></li></ol></aside><article class="doc"><div class="box">
+<p><b>Kısaca:</b> yaklaşık 3,5 MB'lık bir dosya indirirsiniz, USB bellek ile ekrana aktarırsınız, diğer uygulamalar gibi kurarsınız ve StradaOS'u ana ekran olarak seçersiniz. Beğenmezseniz kaldırırsınız ve ekran eskisi gibi kalır.</p>
+</div>
+
+<h2 id="s1">1. Başlamadan önce: ekranımda çalışır mı?</h2>
+<p>StradaOS, <b>Android 4.1 veya daha yeni</b> sürümlü araç ekranlarında çalışır. Birçok Çin malı radyonun kutusunda «Android 6», «Android 10» ya da daha yenisi yazar; ama içeride Android 4.2 veya 4.4 çalışır. Önemli değil: StradaOS tam onlar için yapıldı ve modern ekranlarda da çalışır.</p>
+<ul>
+<li>Ekranınızın hangi sürümde olduğunu öğrenmek için ekranın ayarlarına girin ve <i>Cihaz hakkında</i> ya da <i>Bilgi</i> bölümünü arayın.</li>
+<li>Ekranınız uygulama kurmuyorsa («MP5» denen modeller) Android değildir ve StradaOS orada çalışamaz.</li>
+<li>Bir USB belleğe ya da ekranda internete ihtiyacınız var (örneğin telefonunuzun erişim noktası).</li>
+</ul>
+
+<h2 id="s2">2. StradaOS'u indirin</h2>
+<p>Ekranınız Android 6 veya daha yeni ve Play Store'a sahipse <a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener">Google Play</a> üzerinden kurabilir ve doğrudan ana ekran olarak ayarlamaya geçebilirsiniz. Yoksa APK'yı kullanın.</p>
+<p>Yalnızca <b>stradaos.org</b> adresinden ya da <a href="https://github.com/lordnordic-debug/StradaOS/releases/latest" rel="noopener">GitHub'daki sürümler</a> sayfasından indirin. Dosyanın adı <code>StradaOS-x.y.z.apk</code> şeklindedir. StradaOS ücretsizdir ve satılmaz: bir site sizden bunun için ücret isterse o bizim değildir.</p>
+<a class="btn" href="/?lang=tr#instalar">İndirmeye git</a>
+<p>Bu sayfayı Facebook ya da Instagram üzerinden açtıysanız ve indirme başlamıyorsa, sorun o uygulamanın dahili tarayıcısıdır: <b>⋯</b> veya <b>⋮</b> simgesine dokunun ve <b>«Tarayıcıda aç»</b> seçeneğini seçin.</p>
+
+<h2 id="s3">3. USB bellek ile kurulum</h2>
+<ol class="steps">
+<li><code>StradaOS-x.y.z.apk</code> dosyasını bilgisayardan ya da telefondan USB belleğe kopyalayın.</li>
+<li>Belleği araç ekranına takın ve ekranın <b>Dosyalar</b> uygulamasını açın (bazen «Gezgin» ya da «Dosya yöneticisi» olarak adlandırılır).</li>
+<li>Dosyayı ekranın <b>dahili belleğine</b> kopyalayın. Bazı ekranlar doğrudan USB'den kurulum yapmaz.</li>
+<li>Dosyaya dokunun. Bir güvenlik uyarısı çıkarsa <i>Ayarlar → Güvenlik</i> bölümüne gidin ve <b>Bilinmeyen kaynaklar</b> seçeneğini açın (Android 8 veya daha yenide Dosyalar uygulamasına uygulama yükleme izni verin).</li>
+<li><b>Yükle</b> ve ardından <b>Aç</b> düğmesine dokunun.</li>
+</ol>
+<p><b>USB olmadan:</b> ekranın interneti varsa tarayıcısını açın, <b>stradaos.org</b> adresine gidin ve İndir'e dokunun. Sayfadaki QR kodu telefonunuzla da tarayabilirsiniz.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s4">4. Ana ekran olarak ayarlayın</h2>
+<ol class="steps">
+<li>Ekranın <b>Ana ekran</b> düğmesine (ev simgesine) dokunun.</li>
+<li>Hangi uygulamanın kullanılacağı sorulduğunda <b>StradaOS</b>'u ve ardından <b>Her zaman</b>'ı seçin.</li>
+<li>Sormazsa ekran ayarlarında <i>Uygulamalar → Varsayılan uygulamalar → Ana ekran</i> bölümünü arayın ve StradaOS'u seçin.</li>
+</ol>
+<p>Aracı açtığınızda fabrika menüsü yeniden geliyorsa StradaOS'u açın ve <b>Ayarlar → Sistem → Açılışta StradaOS'u aç</b> seçeneğini etkinleştirin. Android 10 veya daha yenide StradaOS'u ekranın «fabrika modu»ndan (Launcher, Interfaz veya UI) seçmeyin: bazı markalarda bu, diğer uygulamaların açılamamasına yol açar.</p>
+
+<h2 id="s5">5. İlk kullanım sihirbazı</h2>
+<p>İlk açılışta StradaOS sizi birkaç kısa soruyla yönlendirir: dil (13 dil var), kilometre veya mil, aracınız, telefonu hangi uygulamayla bağladığınız ve çevrimdışı harita isteyip istemediğiniz. Tümü sonradan üç grupta düzenlenmiş <b>Ayarlar</b> bölümünden değiştirilebilir: Ekran, Aracınız ve StradaOS.</p>
+
+<h2 id="s6">6. Android Auto ve CarPlay</h2>
+<p>StradaOS hiçbir uygulamayı dayatmaz: Android Auto düğmesi sizin seçtiğiniz uygulamayı açar.</p>
+<ul>
+<li><b>Ekranınızda zaten Android Auto veya CarPlay varsa</b> (örneğin fabrika uygulaması ya da EasyConnection ile) <i>Ayarlar → Bağlantı</i> bölümünden seçin.</li>
+<li><b>Yoksa:</b> <a href="https://github.com/andreknieriem/headunit-revived/releases" rel="noopener">Open Headunit</a> uygulamasını (ücretsiz) kurun, telefonu veri aktaran bir USB kablosuyla bağlayın ve <b>Android Auto</b>'ya dokunun. <i>Ayarlar → Müzik</i> bölümünde çalan şarkının albüm kapağını etkinleştirebilirsiniz.</li>
+<li><b>CarPlay</b> için ekranın içinde Apple çipi ya da bir adaptör gerekir. Hiçbir uygulama bu donanım olmadan bunu sağlayamaz.</li>
+</ul>
+
+<h2 id="s7">7. Bluetooth ile müzik</h2>
+<p>Telefonu her zamanki gibi ekranın Bluetooth uygulamasından eşleştirin. StradaOS başlığı, sanatçıyı ve süreyi büyük düğmelerle gösterir. İki öneri:</p>
+<ul>
+<li>Bluetooth uygulamasından <b>Ana ekran</b> ile çıkın, Geri ile değil: bazı ekranlarda «Geri» müziği keser.</li>
+<li>Bluetooth'ta telefon albüm kapağını göndermez; Android Auto ile, ekrana kurulan müzik uygulamalarıyla ya da etkinleştirirseniz internette aranarak gösterilir (<i>Ayarlar → Müzik</i>).</li>
+</ul>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s8">8. Çevrimdışı harita ve navigasyon</h2>
+<p>Canlı harita internet gerektirir. Veri olmadan kullanmak için ülkenizin haritasını <b>Ayarlar → Harita ve hava durumu → Çevrimdışı harita</b> bölümünden indirin (ücretsizdir, OpenStreetMap kaynaklıdır). İndirilen haritayla bir yer arayabilir ve StradaOS'un sesli olarak adım adım yönlendirmesini sağlayabilirsiniz; bu navigasyon kapalı gelir ve siz seçene kadar harita düğmesi Waze ya da Maps'i açmaya devam eder.</p>
+<p><i>Harita ve hava durumu</i> bölümünde gündüz ve gece harita stilini, aracın altta mı ortada mı görüneceğini, hız uyarısını ve geçtiğiniz sokakların adlarını da seçersiniz.</p>
+
+<h2 id="s9">9. Temalar ve kişiselleştirme</h2>
+<p><b>Ayarlar → Kişiselleştirme</b> bölümünde temayı seçersiniz. Clásico (10 renkle), Aurora, Kobalt ve Arco ücretsizdir. Diğerleri (Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass, Cristal ve Halo) ücretlidir ve projeyi desteklemeye yarar; hiçbir işlev onlara bağlı değildir. <i>Görünüm</i>, <i>Ana ekran</i> ve <i>Uygulama çubuğu</i> bölümlerinde açık veya koyu modu, vurgu rengini, aracınızın fotoğrafını ve her düğmenin neyi açacağını değiştirirsiniz.</p>
+
+<h2 id="s10">10. OBD-II tarayıcı (isteğe bağlı)</h2>
+<p>Bir ELM327 tarayıcıyla (klasik Bluetooth, Wi-Fi veya USB kablo) StradaOS sıcaklık, akü ve RPM gösterir, sesli uyarı verir ve arıza kodlarını internet olmadan açıklar. Kapalı gelir. Kullanmak için:</p>
+<ol class="steps">
+<li>Tarayıcıyı OBD soketine (direksiyonun altında) takın ve kontağı açın.</li>
+<li>Bluetooth: 1234 veya 0000 anahtarıyla eşleştirin. Wi-Fi: ekranı tarayıcının ağına bağlayın (neredeyse her zaman 192.168.0.10, bağlantı noktası 35000). USB: takın ve izni onaylayın.</li>
+<li><b>Ayarlar → Aracınız → OBD-II tarayıcı</b> bölümünden seçin.</li>
+</ol>
+<p>Yalnızca kendi uygulamasıyla çalışan «Bluetooth 4.0 / BLE» tarayıcılar uyumlu değildir.</p>
+
+<h2 id="s11">11. Telefonunuzun ekranı StradaOS Link ile</h2>
+<p>StradaOS Link, Android telefonunuzun ekranını Wi-Fi üzerinden araç ekranında gösteren ücretsiz bir uygulamadır; Google Maps, Waze ya da başka bir uygulamayı kullanmak içindir. <b>Ayarlar → Bağlantı → Telefon ekranı</b> seçeneğini açın, telefonu ve ekranı aynı ağa bağlayın (örneğin telefonun erişim noktasına) ve uygulamanın adımlarını izleyin. Araç kullanırken telefonunuza bakarak zaman geçirmeyin.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s12">12. Yedekleme ve güncellemeler</h2>
+<ul>
+<li><b>Yedekleme:</b> <i>Ayarlar → Sistem → Yedekleme</i> bölümünde tüm yapılandırmanızı ekrana ya da bir USB belleğe dosya olarak kaydedersiniz. Hiçbir şey internete yüklenmez.</li>
+<li><b>Güncellemeler:</b> yeni bir sürüm çıktığında StradaOS bunu bir QR kod ve yeniliklerle birlikte bildirir. Üzerine kurulur, yapılandırma kaybolmaz. <a href="/tr/novedades.html">tüm yeniliklere</a> göz atın.</li>
+</ul>
+
+<h2 id="s13">13. Bir şey çalışmıyorsa</h2>
+<ol class="steps">
+<li><a href="/tr/preguntas.html">sıkça sorulan sorulara</a> bakın: en sık görülenler orada.</li>
+<li><b>Ayarlar → Hakkında</b> bölümünde StradaOS sürümünü ve ekranınızın API numarasını not edin.</li>
+<li><b>Ayarlar → Sistem → Tanılamayı dışa aktar</b> bölümünde <code>StradaDiag</code> klasörü oluşturulur. Bunu bir USB belleğe kopyalayın.</li>
+<li>Neler olduğunu bir <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">GitHub raporunda</a> anlatın; ekranınızın modelini ve mümkünse klasörü ve bir fotoğrafı ekleyin.</li>
+</ol>
+
+<h2 id="s14">14. StradaOS kullanımını bırakmak</h2>
+<p><b>Ayarlar → Sistem</b> bölümünde fabrika menüsüne dönebilir veya StradaOS'u kaldırabilirsiniz. Ekran bir gün siyah kalırsa yeniden başlatın (ekrandaki <b>RES</b> düğmesi ya da aracı kapatıp açın). StradaOS ekranın sistemini asla değiştirmez.</p></article></div><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Ekranınızda deneyin</h2><p>Ücretsiz, hesap yok, Android 4.1'den itibaren. Beğenmezseniz kaldırın, her şey olduğu gibi kalır.</p></div><div class="fila"><a class="btn btn-a" href="/tr/descargar.html"><i data-ico="download" data-s="22"></i>İndir</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/?lang=tr"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS ücretsizdir, açık kaynaktır (GPL-3.0) ve satılmaz. Yalnızca stradaos.org, Google Play veya GitHub&#x27;dan indirin. Kolombiya&#x27;da yapıldı 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Ürün</b><a href="/tr/descargar.html">İndir</a><a href="/tr/guias/">Rehberler</a><a href="/tr/guia.html">Kurulum rehberi</a><a href="/tr/novedades.html">Yenilikler</a></div><div><b>Proje</b><a href="/tr/acerca.html">Hakkında</a><a href="/tr/donar.html">Bağış yap</a><a href="/tr/contacto.html">İletişim</a><a href="/tr/preguntas.html">SSS</a></div><div><b>Topluluk</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Sorun bildir</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Yasal</b><a href="/tr/privacidad.html">Gizlilik</a><a href="/tr/terminos.html">Kullanım şartları</a></div></div>
+<p class="legal">Bağımsız proje; Google, Apple ya da herhangi bir araç veya ekran üreticisiyle bağlantılı değildir. Android Auto, Google LLC&#x27;nin; CarPlay, Apple Inc.&#x27;in tescilli markasıdır. Sürerken ekranı kullanmayın.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Başa dön"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+<script src="/vivo-textos.js"></script>
+<script src="/web.js"></script>
+<script defer src="/vivo.js"></script>
+<script>
+(function(){
+  var O={"es": "/guia.html", "en": "/en/guia.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629", "tr": "T\u00fcrk\u00e7e"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ", "tr": "Bu sayfa şu dillerde de var"},cur='tr';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>

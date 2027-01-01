@@ -1,0 +1,53 @@
+<!--title: Android radyolarda her üretici Bluetooth müziğini nasıl dağıtır-->
+<!--desc: Topway, FYT, Microntek, NWD, Hengchen, Clinkway, Goodocom ve CarService: her biri hangi fabrika uygulamasını kullanır, başlık neden diğer uygulamalara ulaşmaz ve paket adından sizinkini nasıl tanırsınız.-->
+<!--date: 2027-01-01-->
+<h1>Android radyolarda her üretici Bluetooth müziğini nasıl dağıtır</h1>
+<p class="muted">Rehber · 7 dakikalık okuma</p>
+
+<p>Telefonda herhangi bir uygulama hangi şarkının çaldığını sorabilir: Android'in bunu yapmanın standart bir yolu vardır. Araç radyolarında da bu kapı vardır, ama birçok üretici onu kullanmaz. Fabrika Bluetooth uygulaması başlığı bilir, kendi ekranında gösterir ve bunu kimseye söylemez. Bu yazı, sekiz platformdan radyo sahiplerinin bize gönderdiği fabrika uygulamalarını incelerken bulduklarımızı bir araya getirir.</p>
+
+<h2>Standart yol ve neden işe yaramıyor</h2>
+<p>Android 5'ten beri bir müzik uygulaması bir <b>medya oturumu</b> yayınlar: başlık, sanatçı, süre, çalıyor mu yoksa duraklatılmış mı ve hangi düğmeleri kabul ediyor. Spotify, YouTube Music veya Poweramp bunu iyi yapar; bu yüzden bildirim erişimi verildikten sonra şarkıları her başlatıcıda görünür.</p>
+<p>Fabrika Bluetooth'unda aynı sorunun dört varyantını gördük:</p>
+<ul>
+<li><b>Oturum yok.</b> Radyo çalıyor, Android ise hiçbir şeyin çalmadığını sanıyor.</li>
+<li><b>Oturum var ama boş.</b> Bir ROTISS'te Android müzik çaldığını biliyordu, başlık ise boş geliyordu. Bir Hengchen'de oturumda sıfır veri vardı.</li>
+<li><b>Oturum var ve yalan söylüyor.</b> Android 8.1'li bir Topway'de müzik çalarken durum eski bir «duraklatıldı»da kalıyordu; bu yüzden düğme her zaman «çal» gönderiyor, hiç «duraklat» göndermiyordu.</li>
+<li><b>Başlık takılı kalıyor.</b> Bir Topway TS10S'te Bluetooth uygulaması, telefon artık bağlı olmasa bile her sorulduğunda son şarkıyı tekrarlıyordu.</li>
+</ul>
+
+<h2>Platformunuzu nasıl tanırsınız</h2>
+<p>Radyonun ticari adı yardımcı olmaz, ama uygulamalarının <b>paket adı</b> olur. Bunu Ayarlar → Uygulamalar bölümünde (bazen «Sistem süreçlerini göster» seçeneğini açmak gerekir) veya StradaOS'un teşhisi dışa aktarırken oluşturduğu <code>StradaDiag</code> klasöründe görürsünüz.</p>
+<table class="tbl">
+<thead><tr><th>Bu paketi görüyorsanız</th><th>Platformunuz</th><th>Şarkıyı nasıl paylaşır</th></tr></thead>
+<tbody>
+<tr><td><code>com.clw.btmusic</code></td><td>Clinkway uygulamalı Autochips</td><td>Başlık, süre ve düğmelere yanıt veren kendi hizmeti</td></tr>
+<tr><td><code>com.tw.bt</code></td><td>Topway (TS10, TS10S ve diğerleri)</td><td>Sormak gerekir; eski sürümler yanıt vermez, yalnızca şarkı değişince bildirir</td></tr>
+<tr><td><code>com.syu.bt</code>, <code>com.syu.music</code></td><td>FYT / SYU (TS18 dahil)</td><td>Radyo, Bluetooth ve USB'nin paylaştığı bir cihaz hizmeti</td></tr>
+<tr><td><code>com.microntek.btmusic</code></td><td>Microntek / HCT (MTCD, PX5)</td><td>Microntek'e özgü dahili bildirimler</td></tr>
+<tr><td><code>com.nwd…</code></td><td>NWD (K2001, K2401, K2501)</td><td>Başlık için bildirimler ve düğmeler için ayrı bir hizmet</td></tr>
+<tr><td><code>com.hcn…</code></td><td>HCN / Hengchen</td><td><code>sourceinfo</code> adlı bir sistem hizmeti</td></tr>
+<tr><td><code>com.goodocom…</code></td><td>Goodocom / Soling (Android 4.4)</td><td>Kendi Bluetooth müzik hizmeti</td></tr>
+<tr><td><code>com.car.bt</code>, <code>com.car.service</code></td><td>ROTISS gibi CarService kullanan radyolar</td><td>Tüm kaynaklar için ortak bir hizmet</td></tr>
+</tbody>
+</table>
+
+<!--ad-->
+
+<h2>Kendinizin düzeltebileceği şeyler</h2>
+<ol class="steps">
+<li><b>Bildirim erişimi verin.</b> Ekrana kurulu uygulamalarda «hiçbir şey görünmüyor» sorununun en sık nedeni budur. StradaOS'ta: Ayarlar → Müzik → Herhangi bir uygulamadan müzik.</li>
+<li><b>Bluetooth uygulamasından Geri ile değil, Ana ekran ile çıkın.</b> FYT'lerde ve başka radyolarda Geri uygulamayı kapatır ve sesi keser.</li>
+<li><b>Açtıktan sonra Bluetooth uygulamasını bir kez açın.</b> FYT ve Microntek'te sesi o uygulama yönlendirir. StradaOS, telefon bağlanınca onu açıp geri dönebilir (Ayarlar → Müzik → Bluetooth sesi); Android 10 veya daha yenide sistem bir uygulamanın kendi kendine öne gelmesine izin vermez.</li>
+<li><b>Bir kez şarkı değiştirin.</b> Eski Topway'lerde radyo yalnızca değişim anında bildirir. Başlatıcıyı müzik zaten çalarken açtıysanız başlık bir sonraki şarkıyla gelir.</li>
+</ol>
+
+<h2>Bir şarkı, iki yol</h2>
+<p>Android Auto'yu telefon aynı zamanda Bluetooth ile de bağlıyken kullanırsanız aynı şarkı iki kez gelir: her bağlantıdan bir kez. Open Headunit'li bir radyoda oynatıcı birkaç saniyede bir «Android Auto» ile «Bluetooth» arasında gidip geliyordu. Çözüm başlıkları karşılaştırmak oldu: eşitse albüm kapağını da getiren Android Auto kaynağı kalır, Bluetooth yalnızca süreyi ekler.</p>
+
+<h2>Peki ya tablette?</h2>
+<p>Sıradan bir tablet başka bir cihazdan Bluetooth ile müzik alamaz, çünkü Android o «hoparlör» rolünü yalnızca üreticinin bunun için hazırladığı cihazlarda, örneğin araç radyolarında etkinleştirir. Bir kullanıcı dört telefonu iki tablete eşleştirdi ve hepsi birkaç saniye içinde bağlantıyı kesti: bu bir arıza değildi, sadece ortak hiçbir ses profilleri yoktu. Tablette müziği tabletin kendisinde çalın ya da yalnızca telefonda çalanı görmek ve kontrol etmek istiyorsanız KDE Connect kullanın.</p>
+
+<h2>Neden tek bir çözüm yok</h2>
+<p>Tablodaki her satır ayrı bir dil. Onu konuşmak için fabrika uygulamasının nasıl kullandığına bakmak gerekir; bu yüzden StradaOS o uygulamayı bir dosyaya aktarabilir (Ayarlar → Müzik → Fabrika Bluetooth uygulamasını dışa aktar). O dosya ve teşhisin bir fotoğrafıyla birkaç gün içinde koca platformlar ekledik; onlar olmadan geriye yalnızca tahmin etmek kalır. Dosya fabrika uygulamalarını ve cihazın teknik bir raporunu içerir.</p>
+<p>Her radyonun durumu <a href="@/guias/pantallas-revisadas.html">vaka vaka incelenen ekranlar</a> sayfasında, albüm kapağı ve düğmelerin temelleri ise <a href="@/guias/musica-bluetooth.html">radyoda Bluetooth ile müzik</a> sayfasında.</p>

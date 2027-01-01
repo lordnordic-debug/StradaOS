@@ -111,7 +111,7 @@ c:{musica:[['Actualiza StradaOS','Cada versión aprende a leer más pantallas. L
 gps:[['Actualiza StradaOS','Desde la 2.63 el mapa también funciona con la ubicación por internet, y la velocidad se calcula si tu GPS no la da.'],['Da el permiso de ubicación','Ajustes de StradaOS → Mapa y clima → ¿El mapa o la velocidad no funcionan? Toca lo que salga con ✗.'],['Enciende la ubicación en «Alta precisión»','En los ajustes de Android de la pantalla → Ubicación. Así también usa internet.'],['Espera 5 minutos a cielo abierto','Bajo techo el GPS no recibe señal. Google Maps puede ubicarte por internet aunque el GPS no reciba.'],['Toma una foto del Diagnóstico del mapa','Ajustes → Mapa y clima → Avanzado → Diagnóstico del mapa.']],
 instalar:[['Descarga el archivo otra vez desde stradaos.org','Si se cortó, Android dice «Error al analizar».'],['Comprueba la versión real de Android','Hace falta Android 4.1 o más nuevo. La app gratuita CPU-Z muestra el número de API.'],['Cópialo a una USB y ábrelo desde la pantalla','Algunos navegadores viejos no descargan bien.'],['Toma una foto del aviso completo','']],
 otra:[['Actualiza StradaOS','Puede que ya esté arreglado.'],['Apaga y enciende la pantalla',''],['Toma fotos o un video corto de lo que pasa','']]}},
-en:{otro:'Español',titulo:'Help and reports · StradaOS',
+en:{otro:'Türkçe',titulo:'Help and reports · StradaOS',
 h1:"What isn't working on your head unit?",p1:"First we go through what usually fixes it. If it's still the same, you send us the report right here.",
 musica:"Music doesn't show or the buttons don't respond",gps:"The map or the speed doesn't work",instalar:"It won't install or it closes",otra:'Something else',
 tengo:'Already sent one? Type its number',ver:'See the answer',
@@ -130,15 +130,34 @@ no:"We couldn't find that number. Check that it's complete.",estados:{'en revisi
 c:{musica:[['Update StradaOS','Every version learns to read more units. Yours may already be included.'],['Allow notification access','StradaOS settings → Music → No music showing? Tap whatever shows ✗.'],['Play a song and change it once','Many units only announce the song when it changes.'],['Leave the player source on “Automatic”','Settings → Music → Player source.'],['With a song playing, export the factory Bluetooth app','Settings → Music → Export the factory Bluetooth app. Save it to a USB drive: it is what helps us most.']],
 gps:[['Update StradaOS','From 2.63 the map also works with internet location, and the speed is calculated if your GPS does not provide it.'],['Allow the location permission','StradaOS settings → Map & weather → Map or speed not working? Tap whatever shows ✗.'],['Set location to “High accuracy”','In the unit’s Android settings → Location. That way it also uses the internet.'],['Wait 5 minutes under open sky','GPS gets no signal indoors. Google Maps can find you over the internet even when the GPS gets nothing.'],['Take a photo of the Map diagnostics','Settings → Map & weather → Advanced → Map diagnostics.']],
 instalar:[['Download the file again from stradaos.org','If it was cut off, Android says “Parse error”.'],['Check the real Android version','You need Android 4.1 or newer. The free CPU-Z app shows the API number.'],['Copy it to a USB drive and open it on the unit','Some old browsers do not download properly.'],['Take a photo of the whole message','']],
-otra:[['Update StradaOS','It may already be fixed.'],['Turn the unit off and on',''],['Take photos or a short video of what happens','']]}}};
-var $=function(i){return document.getElementById(i)},L=/^es/i.test(navigator.language||'es')?'es':'en',q=new URLSearchParams(location.search),tema='otra',list=[];
-if(q.get('l')==='en'||q.get('l')==='es')L=q.get('l');
-function paint(){var t=T[L];document.documentElement.lang=L;document.title=t.titulo;$('lang').textContent=t.otro;
+otra:[['Update StradaOS','It may already be fixed.'],['Turn the unit off and on',''],['Take photos or a short video of what happens','']]}},tr:{otro:'Español',titulo:'Yardım ve bildirimler · StradaOS',
+h1:'Ekranınızda ne çalışmıyor?',p1:'Önce neredeyse her zaman sorunu çözen şeylere birlikte bakalım. Sorun sürerse bildirimi tam buradan bize gönderin.',
+musica:'Müzik görünmüyor veya düğmeler yanıt vermiyor',gps:'Harita veya hız çalışmıyor',instalar:'Kurulmuyor veya kapanıyor',otra:'Başka bir şey',
+tengo:'Daha önce gönderdiyseniz numarasını yazın',ver:'Yanıtı gör',
+h2:'Bunu araç ekranında deneyin',p2:'Her adımı yaptığınızda işaretleyin. Bitince ekranı kapatıp açın ve tekrar bakın.',
+sigue:'Hâlâ çalışmıyor',listo:'Artık çalışıyor!',hb:'Harika!',pb:"StradaOS'u kullandığınız için teşekkürler. Başka bir sorun olursa buradayız.",volver:'Geri',
+h3:'Ne olduğunu anlatın',p3:'Dosyalar ve iyi bir açıklamayla neredeyse her zaman, size tekrar sormadan nedeni buluruz.',
+f1:'Ne oluyor ve ne bekliyordunuz?',f2:'Ekran ve araç',f2s:'Marka, model veya işlemci (biliyorsanız)',f3:'StradaOS sürümü ve API numarası',f3s:'Ayarlar → Hakkında',
+f4:'Dosyalar',f4s:'«Fabrika Bluetooth uygulamasını dışa aktar» .zip dosyası ve tanılama fotoğrafları. 95 MB\'a kadar en fazla 8 dosya.',
+f5:'Yanıt verebilmemiz için e-postanız veya kullanıcı adınız (isteğe bağlı)',f5s:'Yanıtı bildirim numaranızla da burada kontrol edebilirsiniz.',
+priv:"Bu verileri yalnızca StradaOS'u düzeltmek için kullanırız ve 12 ay sonra sileriz. Belge veya şifre göndermeyin.",privl:'Gizlilik',enviar:'Bildirimi gönder',
+h4:'Teşekkürler! Aldık',p4:'Bu sizin numaranız. Saklayın: bununla yanıtı aynı sayfada görebilirsiniz.',inicio:'Ana sayfaya git',
+ho:'Gönderim şu anda kullanılamıyor',po:"Bu arada bize GitHub'dan veya e-postayla yazın ve dosyaları ekleyin.",
+subiendo:'{0}/{1} yükleniyor…',grande:"Bu dosya 95 MB'tan büyük: ",tipo:'Bu tür dosya gönderilemez: ',muchos:'En fazla 8 dosya olabilir.',
+red:'Gönderilemedi. İnternetinizi kontrol edip tekrar deneyin.',limite:'Bugün zaten birkaç bildirim gönderdiniz. Yarın tekrar deneyin.',tarde:'Bildirim ulaştı ama bu dosyalar yüklenemedi: ',
+no:'Bu numarayı bulamadık. Eksiksiz olduğunu kontrol edin.',estados:{'en revisión':'İnceleniyor. Henüz yanıt yok.',respondido:'Yanıtlandı',resuelto:'Çözüldü'},
+c:{musica:[["StradaOS'u güncelleyin",'Her sürüm daha fazla ekranı okumayı öğrenir. Sizinki zaten eklenmiş olabilir.'],['Bildirim erişimini verin','StradaOS Ayarları → Müzik → Müzik görünmüyor mu? ✗ çıkan şeye dokunun.'],['Bir şarkı koyun ve bir kez değiştirin','Birçok ekran şarkıyı yalnızca değiştiğinde bildirir.'],['Oynatıcı kaynağını «Otomatik» olarak bırakın','Ayarlar → Müzik → Oynatıcı kaynağı.'],['Bir şarkı çalarken fabrika Bluetooth uygulamasını dışa aktarın',"Ayarlar → Müzik → Fabrika Bluetooth uygulamasını dışa aktar. Bir USB'ye kaydedin: bize en çok yardımcı olan şey budur."]],
+gps:[["StradaOS'u güncelleyin","2.63'ten itibaren harita internet konumuyla da çalışır; GPS vermiyorsa hız hesaplanır."],['Konum iznini verin','StradaOS Ayarları → Harita ve hava durumu → Harita veya hız çalışmıyor mu? ✗ çıkan şeye dokunun.'],['Konumu «Yüksek doğruluk» olarak açın','Ekranın Android ayarlarında → Konum. Böylece interneti de kullanır.'],['Açık havada 5 dakika bekleyin','Kapalı alanda GPS sinyal almaz. GPS sinyal almasa bile Google Haritalar sizi internetten bulabilir.'],['Harita tanılamasının fotoğrafını çekin','Ayarlar → Harita ve hava durumu → Gelişmiş → Harita tanılaması.']],
+instalar:[["Dosyayı stradaos.org'dan tekrar indirin",'Kesildiyse Android «Ayrıştırma hatası» der.'],['Gerçek Android sürümünü kontrol edin','Android 4.1 veya daha yenisi gerekir. Ücretsiz CPU-Z uygulaması API numarasını gösterir.'],["USB'ye kopyalayıp ekrandan açın",'Bazı eski tarayıcılar düzgün indirmez.'],['Uyarının tamamının fotoğrafını çekin','']],
+otra:[["StradaOS'u güncelleyin",'Belki zaten düzeltilmiştir.'],['Ekranı kapatıp açın',''],['Olanların fotoğraflarını veya kısa bir videosunu çekin','']]}}};
+var $=function(i){return document.getElementById(i)},langs=['es','en','tr'],nav=(navigator.language||'es').toLowerCase(),L=/^es/.test(nav)?'es':/^tr/.test(nav)?'tr':'en',q=new URLSearchParams(location.search),tema='otra',list=[];
+if(langs.indexOf(q.get('l'))>=0)L=q.get('l');
+function paint(){var t=T[L];document.documentElement.lang=L;document.title=t.titulo;$('lang').textContent=t.otro;var pl=document.querySelector('[data-t="privl"]');if(pl)pl.href=L==='tr'?'/tr/privacidad.html':L==='en'?'/en/privacidad.html':'/privacidad.html';
 document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.getAttribute('data-t')]});checks()}
 function show(id){['s1','s2','s2b','s3','s4','off'].forEach(function(x){$(x).classList.toggle('hide',x!==id)});scrollTo(0,0)}
 function checks(){var b=$('chk');b.textContent='';T[L].c[tema].forEach(function(c){var l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span'),h=document.createElement('b');
 i.type='checkbox';h.textContent=c[0];s.appendChild(h);s.appendChild(document.createTextNode(c[1]));l.appendChild(i);l.appendChild(s);b.appendChild(l)})}
-$('lang').onclick=function(){L=L==='es'?'en':'es';paint()};
+$('lang').onclick=function(){L=langs[(langs.indexOf(L)+1)%langs.length];paint()};
 document.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){tema=b.getAttribute('data-k');checks();show('s2')}});
 $('good').onclick=function(){show('s2b')};
 $('bad').onclick=function(){show('s3');fetch(API+'/estado').then(function(r){return r.json()}).then(function(j){if(!j.ok)show('off')}).catch(function(){show('off')})};

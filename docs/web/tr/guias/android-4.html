@@ -1,0 +1,53 @@
+<!--title: Android 4.1, 4.2 ve 4.4 ekranlarda StradaOS-->
+<!--desc: Android 4.x'li bir araç teybinde nelerin çalışıp nelerin çalışmadığı, bazılarında harita veya hava durumunun neden bozulduğu, nasıl hızlandırılacağı ve Play Store olmadan nasıl kurulup güncelleneceği.-->
+<!--date: 2026-12-21-->
+<h1>Android 4.1, 4.2 ve 4.4 ekranlarda StradaOS</h1>
+<p class="muted">Kılavuz · 7 dakika okuma</p>
+
+<p>StradaOS, Android 4.2 (API 17) ve Autochips AC8227 çipli bir teypte doğdu; jenerik ekranlı binlerce araçta bulunan teybin aynısı. Bu yüzden her sürüm önce Android 4.1 ve 4.2'de test edilir. Ancak bu sürümlerin hiçbir uygulamanın aşamayacağı sınırları vardır; zaman kaybetmemek için bunları bilmek gerekir. Teybinizin hangi sürümde olduğunu henüz bilmiyorsanız, <a href="@/guias/pantalla-android-real.html">ekranınızın gerçekte hangi Android sürümüne sahip olduğunu nasıl öğreneceğinizle</a> başlayın.</p>
+
+<h2>Çalışanlar</h2>
+<ul>
+<li>StradaOS'un tamamı: ana ekran, temalar, canlı ve çevrimdışı harita, sesli navigasyon, hız göstergesi, hava durumu, oynatıcı, OBD-II tarayıcı, bakımlar ve yedeklemeler.</li>
+<li>Fabrika uygulamalarının müziği (radyo, Bluetooth, USB) ana ekrandaki oynatıcıda, kendi düğmeleriyle.</li>
+<li>Teybin işlemcisi videoya dayanıyorsa Open Headunit ile kablolu Android Auto.</li>
+<li>Telefonun ekranını görmek için StradaOS Link.</li>
+</ul>
+
+<h2>Çözümü olmayanlar</h2>
+<ul>
+<li><b>Play Store.</b> Google, Android 4.x desteğini bıraktı ve mağaza artık uygulama indirmiyor. Hiçbir uygulama, StradaOS dahil, onu geri getiremez.</li>
+<li><b>Modern uygulamalar.</b> Yeni Waze, Google Maps, Spotify veya YouTube Android 5, 6 ya da üstünü ister. İnternette dolaşan eski sürümler, servisleri değiştiği için genellikle çalışmaz olur. Bunları kullanmanın pratik yolu telefondan: Android Auto ya da StradaOS Link ile.</li>
+<li><b>Donanımsız CarPlay.</b> Her Android sürümünde teypte bir Apple çipi ya da USB adaptör gerekir.</li>
+</ul>
+
+<h2>Harita veya hava durumu neden bozulabilir (ve StradaOS ne yapar)</h2>
+<p>Bugün neredeyse tüm internet servisleri modern şifreli bağlantılar ister (güncel sertifikalarla TLS 1.2). Android 4.1 ile 4.4 bu teknolojiyi kapalı getirir ya da sertifikaları süresi geçmiş olur; bu yüzden birçok eski uygulama hiçbir şey yüklemez. StradaOS bunu kendi çözer: TLS 1.2'yi etkinleştirir, kendi kök sertifikalarını taşır ve bir harita sunucusu bağlantıyı reddederse otomatik olarak başkasını dener. Yine de iki şeye dikkat edin:</p>
+<ul>
+<li><b>Teybin tarihi ve saati.</b> Ekran eski bir tarihle açılırsa güvenli bağlantılar başarısız olur, çünkü sertifikalar «gelecekten» görünür. Ekran ayarlarında ağdan veya GPS'ten otomatik saati açın.</li>
+<li><b>Gerçek internet.</b> Telefonun erişim noktası iyi çalışır. StradaOS haritasına basılı tutun, teşhisini görün: hangi sunucunun yanıt verip hangisinin vermediğini söyler.</li>
+</ul>
+<p>Teybiniz neredeyse hiç internet çekmiyorsa <a href="@/guias/mapa-sin-conexion.html">çevrimdışı haritayı indirin</a>: hiçbir sunucuya bağlı değildir, ayrıca işlemciyi daha az yorar.</p>
+
+<!--ad-->
+
+<h2>Android 4.x'te müzik</h2>
+<p>Android 5'ten beri uygulamalar ne çaldıklarını standart bir sistemle bildirir («medya oturumları»). Android 4.1 ve 4.2'de bu sistem yoktur; bu yüzden StradaOS başka yollar kullanır: birçok fabrika uygulamasının hâlâ kullandığı eski Android uzaktan kumandası ve teyp üreticilerinin kendi bildirimleri (örneğin Autochips çipli ekranlarda Clinkway). Bu yüzden bu teyplerde başlık ve düğmeler fabrikanın radyosu, Bluetooth'u ve USB'siyle çalışır. Android Auto'da çalan şey, Ayarlar → Müzik bölümündeki albüm kapağı seçeneğini açarsanız görünür. Daha fazlası: <a href="@/guias/musica-bluetooth.html">Bluetooth ile müzik ve oynatıcı düğmeleri</a>.</p>
+
+<h2>Nasıl daha hızlı çalışır</h2>
+<p>Android 4.x'li teyplerde genellikle 1 GB RAM ve sade dört çekirdekli bir işlemci olur. StradaOS yaklaşık 3,5 MB'tır ve ağır kütüphaneler olmadan saf Java ile yazılmıştır; ama teybi en çok canlı harita yorar. Yavaşlık fark ederseniz:</p>
+<ol class="steps">
+<li>En hafifi olan <b>Klasik</b> temayı kullanın.</li>
+<li>Ayarlar → Harita ve hava durumu bölümünde, <b>Performans</b> altından canlı haritayı kapatın: ana ekran çok daha hafifler ve hız göstergesi çalışmaya devam eder.</li>
+<li>Harita isterseniz internet haritası yerine <b>çevrimdışı haritayı</b> kullanın.</li>
+<li>Animasyonları ve geçtiğiniz sokakların adlarını kapatın.</li>
+<li>Kullanmıyorsanız telefondaki fabrika «yansıtma» uygulamasını kapatın: birçok teypte açık kalıp bellek yer.</li>
+</ol>
+
+<h2>Play Store olmadan kurma ve güncelleme</h2>
+<p>Bir USB bellek ile kurulur (adımlar <a href="@/guia.html">kurulum kılavuzunda</a>). Bu teyplere özgü iki ayrıntı: APK'yı kurmadan önce dahili belleğe kopyalayın, çünkü birçok teyp USB'den kurmaz; ve Güvenlik bölümünde <i>Bilinmeyen kaynaklar</i> seçeneğini açın. Güncellemek için hiçbir şeyi tekrarlamak gerekmez: StradaOS yeni sürüm olup olmadığına bakar ve teybin tarayıcısı indiremezse, telefonla indirip USB ile aktarmanız için bir QR kod gösterir. Yapılandırma kaybolmadan üzerine kurulur.</p>
+
+<h2>Açılışta fabrika menüsü geri geliyorsa</h2>
+<p>Birçok Android 4.x teyp, başka bir başlatıcı seçseniz bile açılışta kendi menüsünü açar. <b>Ayarlar → Sistem → StradaOS'u açılışta aç</b> seçeneğini etkinleştirin; StradaOS teyp açılmayı bitirir bitirmez öne gelir.</p>
+
+<div class="note">Özetle: Android 4.x'te StradaOS size modern bir ana ekran ve tüm işlevlerini verir, ama yeni uygulamaların telefondan gelmesi gerekir. Teybin tarihine dikkat edin, hız istiyorsanız çevrimdışı haritayı kullanın.</div>

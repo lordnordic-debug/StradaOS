@@ -1,0 +1,47 @@
+<!--title: StradaOS'u indir-->
+<!--desc: Araba Android ekranınız için StradaOS'u ücretsiz indirin: gereksinimler, dosyanın resmi olup olmadığını nasıl doğrulayacağınız, telefon için StradaOS Link ve önceki sürümler.-->
+<h1>StradaOS'u indir</h1>
+<p class="muted">Ücretsiz, hesapsız ve uygulama içinde reklamsız. Android 4.1'den itibaren çalışır.</p>
+
+<div class="gp-f"><a class="gp" href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener"><img alt="StradaOS'u Google Play'den indir" height="54" src="@img/google-play-es.svg" width="182"/></a><a class="btn" href="https://github.com/lordnordic-debug/StradaOS/releases/latest" rel="noopener">Son sürümü indir (APK)</a></div>
+<p class="muted">Google Play: Android 6 veya üzeri. APK: Android 4.1'den itibaren.</p>
+<p class="muted">Dosyanın adı <code>StradaOS-x.y.z.apk</code> ve boyutu yaklaşık 3,5 MB. Her zaman resmi GitHub deposunun sürümler bölümünden gelir.</p>
+
+<div class="box">
+<p><b>Yalnızca üç resmi yer var:</b> bu sayfa (stradaos.org), <a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener">Google Play</a> ve <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a>. StradaOS satılmaz. Bir sayfa sizden StradaOS için ücret alıyor veya bir «StradaOS Pro» sunuyorsa bizim değildir.</p>
+</div>
+
+<h2>İndirmeden önce: ekranınızda çalışır mı?</h2>
+<ul>
+<li><b>Android 4.1 veya daha yeni.</b> Çoğu radyo kutusunda «Android 10» yazar, içeride Android 4.2 veya 4.4 çalışır. Önemli değil: StradaOS tam onlar için yapıldı. Ekranınızda hangisi olduğunu bilmiyorsanız, <a href="@/guias/pantalla-android-real.html">ekranınızda gerçekte hangi Android olduğunu nasıl öğreneceğinizi</a> okuyun.</li>
+<li><b>APK dosyası kurmaya izin vermesi.</b> «MP5» ekranlar (uygulama mağazası veya dosya yöneticisi olmayanlar) Android değildir ve işe yaramaz.</li>
+<li><b>Bir USB bellek</b> veya ekranda internet, örneğin telefonun erişim noktası.</li>
+<li>Her boyut ve konum: yatay, dikey veya çok geniş (1280×480).</li>
+</ul>
+
+<h2>Kısaca nasıl kurulur</h2>
+<ol class="steps">
+<li>APK'yı bilgisayara veya telefona indirin ve bir USB belleğe kopyalayın.</li>
+<li>Arabanın ekranında dosya uygulamasını açın ve APK'yı dahili belleğe kopyalayın (çoğu radyo doğrudan USB'den kurmaz).</li>
+<li>Dosyaya dokunun. Bir uyarı çıkarsa ekranın güvenlik ayarlarında <i>Bilinmeyen kaynaklar</i>'a izin verin.</li>
+<li>Kurun, ekranın Ana ekran düğmesine dokunun ve <b>StradaOS → Her zaman</b> seçin.</li>
+</ol>
+<p>Ekran açılışta fabrika menüsüne dönerse ne yapılacağı dahil tüm adımlar <a href="@/guia.html">kurulum ve kullanım kılavuzunda</a>.</p>
+
+<!--ad-->
+
+<h2>Dosyanın resmi olduğunu nasıl doğrularsınız</h2>
+<p>Her sürüm GitHub'da otomatik olarak derlenir ve aynı anahtarla imzalanır; bu yüzden değiştirilmiş bir kopya sizinkinin <b>üzerine kurulamaz</b>: Android reddeder. Elle doğrulamak isterseniz imza sertifikasının SHA-256 parmak izi şudur:</p>
+<p><code style="word-break:break-all">1B:8B:AE:C0:FD:B9:E7:9A:03:FC:0A:E2:C7:7D:B1:C3:C4:B1:EF:AA:F2:69:24:2C:8A:20:4C:B7:FE:60:5D:99</code></p>
+<p>Android araçlarının bulunduğu bir bilgisayarda <code>apksigner verify --print-certs StradaOS-x.y.z.apk</code> aynı parmak izini göstermelidir. Tüm kod <a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">depoda</a> görülebilir.</p>
+
+<h2>Telefon için StradaOS Link</h2>
+<p>StradaOS Link, Android telefonunuz (5 veya üzeri) için ücretsiz bir uygulamadır ve telefon ekranını StradaOS içinde Wi-Fi ile, internet ve kablo olmadan gösterir. Android 7 veya üzerinde telefonunuza araba ekranından dokunabilirsiniz de.</p>
+<div class="gp-f"><a class="gp" href="https://play.google.com/store/apps/details?id=com.stradaos.link" rel="noopener"><img alt="StradaOS Link'i Google Play'den indir" height="54" src="@img/google-play-es.svg" width="182"/></a><a class="btn" href="https://github.com/lordnordic-debug/StradaOS/releases/latest/download/StradaOS-Link.apk" rel="noopener">StradaOS Link'i indir (APK)</a></div>
+<p>Nasıl kurulur: <a href="@/guias/stradaos-link.html">StradaOS Link adım adım</a>.</p>
+
+<h2>Google Play</h2>
+<p>StradaOS artık <a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener">Google Play</a>'de; Play Store bulunan Android 6 veya üzeri ekranlar için. Google Play ve GitHub sürümleri aynı koddan çıkar; yalnızca nasıl güncellendikleri ve ücretli temaların nasıl satın alındığı değişir. Android 4 veya 5 radyolar StradaOS'u APK ile kurabilir. Telefon uygulaması StradaOS Link de <a href="https://play.google.com/store/apps/details?id=com.stradaos.link" rel="noopener">Google Play</a>'de.</p>
+
+<h2>Güncellemeler ve önceki sürümler</h2>
+<p>Güncellemek için bu sayfaya dönmeniz gerekmez: yeni bir sürüm çıktığında StradaOS ekranda yenilikleriyle ve radyo indiremezse diye bir QR koduyla bildirir. Ayarlar kaybolmadan üzerine kurulur. Nelerin değiştiği <a href="@/novedades.html">Yenilikler</a> bölümünde, önceki her sürüm de birine dönmek isterseniz <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a>'da bulunmaya devam eder.</p>

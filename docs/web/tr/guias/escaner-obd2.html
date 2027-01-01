@@ -1,0 +1,52 @@
+<!--title: Hangi OBD-II tarayıcı alınır ve araç radyosuna nasıl bağlanır-->
+<!--desc: Klasik Bluetooth, BLE, Wi-Fi veya USB: Android radyoda hangi ELM327 tarayıcı çalışır, nasıl eşleştirilir, StradaOS hangi verileri ve uyarıları gösterir ve arıza kodları internetsiz nasıl okunur.-->
+<!--date: 2026-12-21-->
+<h1>Hangi OBD-II tarayıcı alınır ve araç radyosuna nasıl bağlanır</h1>
+<p class="muted">Rehber · 8 dakikalık okuma</p>
+
+<p>2000'li yılların ortasından beri üretilen neredeyse tüm araçlarda, genellikle direksiyonun altında, <b>OBD-II</b> adlı bir teşhis soketi bulunur. Birkaç dolarlık küçük bir tarayıcıyla radyo motor sıcaklığını, akü voltajını, devri ve arıza kodlarını okuyabilir, bir sorun varsa sizi sesle uyarabilir. Bu rehber, bir Android radyoyla gerçekten çalışacak bir tarayıcı seçmenize yardımcı olur; çoğu kişinin yanıldığı yer tam burasıdır.</p>
+
+<h2>Önce bağlantı türü</h2>
+<table class="tbl">
+<thead><tr><th>Tür</th><th>İşe yarar mı?</th><th>Ayrıntılar</th></tr></thead>
+<tbody>
+<tr><td>Klasik Bluetooth (SPP, «2.0», «3.0»)</td><td>Evet, en çok önerilen</td><td>Kulaklık gibi, 1234 veya 0000 şifresiyle eşleştirilir. Android 4.1'den beri çalışır.</td></tr>
+<tr><td>Wi-Fi</td><td>Evet</td><td>Radyo tarayıcının ağına bağlanır (neredeyse her zaman 192.168.0.10, port 35000). Bu sırada radyonun Wi-Fi üzerinden interneti olmaz.</td></tr>
+<tr><td>USB kablosu</td><td>Evet</td><td>Radyonuzun Bluetooth'u tarayıcıyı görmüyorsa ideal (birçok FYT'de olur). CH340, FTDI, PL2303 veya CP2102 çipli birini arayın.</td></tr>
+<tr><td>Yalnızca Bluetooth 4.0 / BLE veya «yalnızca iPhone»</td><td>Hayır</td><td>Yalnızca kendi telefon uygulamalarıyla çalışmak üzere yapılmıştır.</td></tr>
+</tbody>
+</table>
+<p>Topluluğun iyi sonuçlarla kullandığı modeller: Vgate iCar Pro Bluetooth 3.0, Veepeak Mini Bluetooth ve OBDLink LX veya MX+. «ELM327 v2.1» yazan çok ucuz kopyalar bazen çalışır bazen çalışmaz: bazıları tüm komutları anlamaz veya kendiliğinden bağlantıyı keser. Yeni alacaksanız biraz fazla ödemeye değer.</p>
+
+<h2>Adım adım nasıl bağlanır</h2>
+<ol class="steps">
+<li>Tarayıcıyı OBD-II soketine (direksiyonun altında, bazen bir kapağın arkasında) takın ve kontağı açın ya da motoru çalıştırın.</li>
+<li><b>Bluetooth:</b> ekranın Bluetooth ayarlarından 1234 veya 0000 şifresiyle eşleştirin. <b>Wi-Fi:</b> ekranı tarayıcının ağına bağlayın. <b>USB:</b> bağlayın ve izni kabul edin.</li>
+<li>StradaOS'ta <b>Ayarlar → Aracınız → OBD-II tarayıcı</b> bölümüne gidin, motor monitörünü açın ve tarayıcınızı seçin.</li>
+<li>Araç panelini ekranın kenarındaki sekmeden açın. Üç büyük gösterge (soğutma suyu, akü ve devir) birkaç saniye içinde hareket etmeye başlamalıdır.</li>
+</ol>
+<p>Henüz tarayıcınız yok mu? Aynı bölümde, satın almadan önce her şeyin nasıl çalıştığını görmek için bir <b>benzetimli araç</b> var.</p>
+
+<!--ad-->
+
+<h2>StradaOS size neler gösterir</h2>
+<ul>
+<li><b>Her temanın üzerinde bir panel</b>: soğutma suyu, akü ve devir yeşil, kehribar veya kırmızı renkte; ayrıca aracınızın sağladığı diğer veriler: hız, motor yükü, tüketim, yakıt, emme havası veya yağ.</li>
+<li><b>Üst çubukta veriler</b>, etkinleştirirseniz, paneli açmadan seçtiklerinizi göz önünde tutmak için.</li>
+<li><b>Grafikler</b>: aynı anda en fazla üç veri için, 1 ila 30 dakika arasında.</li>
+<li><b>Sesli ve konuşmalı uyarılar</b>, Waze'deyken veya müzik dinlerken bile: motorda aşırı ısınma (100 °C'den itibaren), şarj olmayan akü (motor çalışırken 12,6 V veya altı), çok yüksek devir veya yeni bir arıza kodu. Bir uyarı yalnızca değer bir süre aralığın dışında kalırsa çalar; böylece bir saniyelik bir sıçrama sizi korkutmaz. Her uyarı ve her eşik değiştirilebilir.</li>
+</ul>
+
+<h2>Arıza kodları, internetsiz</h2>
+<p>Motor arıza lambası yandığında aracın bilgisayarı <code>P0420</code> gibi bir kod saklar. StradaOS bunları okur (onaylanmış ve bekleyen kodları) ve her birini çevrimdışı açıklar: yaklaşık 80 yaygın kod, ciddiyeti ve ne yapılacağı İspanyolca olarak; 2000'den fazla genel kod ise İngilizce açıklamasıyla. Kendi modelinize özel bir açıklama isterseniz kendi anahtarınızla bir yapay zekâ yapılandırabilirsiniz (Groq'un ücretsiz bir seçeneği var; Claude veya OpenAI da olur). Yanıt bir sonraki sefer için ekranda saklanır.</p>
+<p>Kodları StradaOS'tan silebilirsiniz, ancak yalnızca motor kapalıyken ve onayladıktan sonra. Bir kodu silmek nedeni düzeltmez: sorun devam ederse lamba yeniden yanar.</p>
+
+<h2>Bağlantı kesilirse veya bağlanmazsa</h2>
+<ul>
+<li><b>Listede görünmüyor:</b> birçok radyoda Bluetooth yalnızca telefonları arar. Fabrikanın Bluetooth uygulamasından eşleştirmeyi deneyin veya USB tarayıcı kullanın.</li>
+<li><b>Bağlanıyor ama veri gelmiyor:</b> motor veya kontak açık olmalıdır. Ayarlar → OBD-II tarayıcı → Gelişmiş bölümünde otomatik algılama başarısız olursa protokolü elle seçebilirsiniz.</li>
+<li><b>Zamanla bağlantı kopuyor:</b> 2.54 sürümünden itibaren StradaOS ekran açıldığında, Bluetooth geri geldiğinde veya 45 saniye veri gelmediğinde kendiliğinden yeniden bağlanır.</li>
+<li><b>Araç aküsü:</b> bazı tarayıcılar araç kapalıyken de akım çeker. Aracı birkaç gün kullanmayacaksanız tarayıcıyı çıkarın.</li>
+</ul>
+
+<div class="note">Tarayıcı size bilgi verir, aracınızı tamir etmez. Ciddi bir uyarıda (motor çok sıcak veya akü şarj olmuyor) güvenli bir yerde durun ve bir tamirciye danışın.</div>

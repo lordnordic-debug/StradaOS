@@ -1,0 +1,51 @@
+<!--title: OBD-II tarayıcının sahte verileri: 215 °C, 0 volt ve her 5 saniyede kopan bağlantılar-->
+<!--desc: Bir ELM327'nin imkânsız okumaları ne anlama gelir, bazı kopyalar neden döngüde bağlantıyı keser, sorunun araçta mı, tarayıcıda mı yoksa uygulamada mı olduğu nasıl anlaşılır ve her durumda ne yapmalı.-->
+<!--date: 2027-01-01-->
+<h1>OBD-II tarayıcısının sahte verileri: 215 °C, 0 volt ve döngüde kopan bağlantılar</h1>
+<p class="muted">Rehber · 6 dakikalık okuma</p>
+
+<p>Motor soğuk ve araç dururken radyo uyarır: «Emme sıcaklığı çok yüksek: 215 °C». Korkutucu, ama sayı hatayı ele veriyor. Ucuz bir OBD-II tarayıcı çoğu zaman işe yarar veriler sunar, arada bir de imkânsız rakamlar. Bunlar çözmek zorunda kaldığımız gerçek vakalar ve onları gerçek bir arızadan ayırmanın yolu.</p>
+
+<h2>215 °C: araç «bende bu veri yok» diyor</h2>
+<p>OBD-II protokolü sıcaklıkları tek bir baytta, 0 ile 255 arasında gönderir ve dereceyi bulmak için 40 çıkarmak gerekir. Bir araçta sensör yoksa yanıt vermemesi gerekir. Bazıları ise en büyük değerle yanıtlar: 255 − 40 = <b>215 °C</b>. 254 ile 214 °C çıkar.</p>
+<p>Bunu, mevcut veri listesinde giriş havası sıcaklığı olan <code>0F</code> bulunmayan bir aracın sahibi keşfetti. Sayıyı aklınızda tutun: <b>OBD sıcaklıklarında 215 °C sıcaklık değil, eksik sensör demektir.</b> StradaOS bunu 2.55.0 sürümünden beri «—» olarak gösterir; soğutma suyu, yağ, dış hava ve katalizör için de aynı. Başka bir uygulama kullanıp bunu görürseniz gönül rahatlığıyla yok sayabilirsiniz.</p>
+
+<h2>Kontak açılınca 0 volt</h2>
+<p>Başka bir tarayıcı ilk saniyelerde 0,0 V yanıtı veriyor ve düşük voltaj uyarısı her 20 saniyede bir tekrarlanıyordu. Mantık bunu eler: tarayıcı, ölçtüğü akünün kendisinden beslenir. Gerçekten 6 V'un altında olsa kapalı olur ve hiçbir şeye yanıt veremezdi.</p>
+<p>12 V'luk bir sistemde dikkate değer rakamlar:</p>
+<table class="tbl">
+<thead><tr><th>Okuma</th><th>Motor kapalı</th><th>Motor çalışıyor</th></tr></thead>
+<tbody>
+<tr><td>15 V'un üzeri</td><td>Olmaması gerekir</td><td>Regülatör bozuk olabilir: kontrol ettirin</td></tr>
+<tr><td>13,5 ila 14,8 V</td><td>Yeni kapatılmış ya da şarj cihazı takılı</td><td>Normal, alternatör şarj ediyor</td></tr>
+<tr><td>12,4 ila 12,8 V</td><td>Akü dolu</td><td>Alternatör şarj etmiyor olabilir</td></tr>
+<tr><td>12 V'un altı</td><td>Akü zayıf</td><td>Dikkat: hareket halinde kapanabilir</td></tr>
+</tbody>
+</table>
+<p>Bazı modern araçlar yakıt tasarrufu için şarjı anlık olarak bilerek düşürür. Bu yüzden bir anlık okumadan çok sürekli okuma önemlidir.</p>
+
+<!--ad-->
+
+<h2>Bağlanıyor ve her 5 saniyede kopuyor</h2>
+<p>Bir Volkswagen Golf VI'da «ELM327 v1.5» kullanan bir kullanıcının kaydı sonsuz döngüde tekrarlıyordu: bağlandı, beş saniye, «tarayıcı yanıt vermiyor», yeniden bağlandı. Uygulamanın önceki sürümüyle aynı tarayıcı sorunsuz çalışıyordu.</p>
+<p>Fark okuma hızındaydı. Verileri daha hızlı yenilemek için bir uygulama tek soruda altıya kadar değer isteyebilir. Protokol CAN veriyollu araçlarda buna izin verir, ama birçok kopya desteklemez: anlamadıklarını söylemek yerine susarlar. Bazı Wi-Fi tarayıcılarda da aynısını gördük; bağlanırken uygulama onları yeniden başlattığında kesilenler de oldu.</p>
+<p>StradaOS bu sessizliği algılar, tek tek veri okumaya döner ve bunu o tarayıcı için hatırlar. Başka bir uygulama kullanıyorsanız «hızlı okuma», «sorgu başına birden çok PID» veya «multi-PID» adlı bir seçenek arayın ve kapatın.</p>
+
+<h2>Saçma tüketimler</h2>
+<p>Bir sürücü Mazda CX-5'te galon başına 122 km ortalamalar görüyordu. Bizim iki hatamız üst üste gelmişti. Motor kapalıyken sensörler son okumalarını korur ve program benzin eklemeye devam ediyordu. Tarayıcı 5 ile 15 saniye arasında gecikince de kilometreleri sayıyor, yakıtı saymıyordu. İkisi düzeltilince ortalama, gösterge panelinin gösterdiği yaklaşık 39'un karşısında galon başına 45,8 km'ye düştü.</p>
+<p>Kalan o fark normaldir. Araçların çoğu ne kadar yakıt harcadığını bildirmez: uygulama bunu motora giren havadan veya manifold basıncından <b>hesaplar</b>. Bir yolculuğu diğeriyle karşılaştırmaya yarar, benzin pompasıyla dalaşmaya değil.</p>
+
+<h2>Sorun araçta mı, tarayıcıda mı, uygulamada mı?</h2>
+<ol class="steps">
+<li><b>Sayının bir sınır değeri olup olmadığına bakın.</b> 215, −40, 0 ve 255 baytın uçlarıdır, ölçüm değil.</li>
+<li><b>Geri kalanına bakın.</b> Devir ve soğutma suyu mantıklı görünüyor, tek bir veri saçmaysa bağlantı iyidir ve o veri aracınızda yoktur.</li>
+<li><b>Aynı tarayıcıyla başka bir uygulama deneyin.</b> Orada kesilmiyorsa sorun ilkinin onu nasıl istediğindedir.</li>
+<li><b>Tarayıcıyı başka bir araçta deneyin.</b> İkisinde de arızalanıyorsa sorun tarayıcıdır.</li>
+<li><b>Başka bir şeyin onu kullanmadığından emin olun.</b> Bir Bluetooth ELM327 aynı anda tek bir uygulamaya hizmet eder. Telefon bağlı kalırsa radyo bağlanamaz.</li>
+</ol>
+
+<h2>Ne zaman ciddiye almalı</h2>
+<p>Gerçek bir arıza farklı davranır: değer <b>yavaş yavaş yükselir</b>, öyle kalır ve genellikle gösterge ibresi ya da motor arıza lambası gibi başka bir işaretle birlikte gelir. Yokuşta 90'dan 105 °C'ye çıkıp inmeyen soğutma suyu, güvenli bir yerde durmak için sebeptir. Bu yüzden StradaOS uyarıları, uyarmadan önce değerin bir süre aralık dışında kalmasını bekler.</p>
+<p>Yeni bir tarayıcı alacaksanız önce <a href="@/guias/escaner-obd2.html">Android radyoda hangi OBD-II tarayıcının işe yaradığını</a> okuyun.</p>
+
+<div class="note">Bu rehber verileri yorumlamaya yardımcı olur; bir tamircinin teşhisinin yerini tutmaz.</div>

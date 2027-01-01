@@ -1,0 +1,60 @@
+<!--title: Araç Android ekranları tek tek incelendi: ne bozuluyordu ve nasıl düzeldi-->
+<!--desc: On yedi gerçek radyo, çipi, gerçek Android'i ve aracıyla: ne çalışmıyordu, nedeni neydi, hangi StradaOS sürümü düzeltti ve ne hâlâ beklemede.-->
+<!--date: 2027-01-01-->
+<h1>Araç Android ekranları vaka vaka incelendi</h1>
+<p class="muted">Rehber · 7 dakikalık okuma</p>
+
+<p>«Radyomda çalışır mı?» diye aramak neredeyse hiç işe yarar bir yanıt vermez, çünkü kutunun markası çok az şey söyler. Belirleyici olan <b>platform</b>: çip artı fabrika yazılımı. Bu liste, kullanıcıların <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">GitHub</a> üzerinde açtığı ve her birinin belirttiği donanımla birlikte yazdığı herkese açık bildirimlerden çıktı. Düzeltilemeyenleri de ekledik.</p>
+
+<h2>Tablo</h2>
+<table class="tbl">
+<thead><tr><th>Platform ve gerçek Android</th><th>Araç</th><th>Ne bozuluyordu</th><th>Nasıl düzeldi</th></tr></thead>
+<tbody>
+<tr><td>Autochips AC8227, Clinkway uygulamaları · Android 4.2</td><td>Kia Picanto 2019</td><td>Fabrika uygulamasını açmadan Bluetooth'tan ses gelmiyordu</td><td>2.9.0'da çözüldü. Test ekranımız bu</td></tr>
+<tr><td>HCN / Hengchen, AC8227L · Android 8.1</td><td>Toyota Corolla Fielder 2014</td><td>Düğmeler çalışıyordu ama başlık gelmiyordu</td><td>2.25.0'da çözüldü</td></tr>
+<tr><td>FYT, UIS7862 · Android 10 · 1920×720</td><td>Mazda 6 2016</td><td>Bluetooth'tan şarkı da düğmeler de yok</td><td>2.49.0'da çözüldü. İlk seferde ses gelmesi için fabrikanın Bluetooth uygulamasını açmak gerekiyor</td></tr>
+<tr><td>FYT, UIS8581A (TS18) · Android 10, ama 13 diyor</td><td>Renault Logan 2024</td><td>USB'den de Bluetooth'tan da şarkı yok, haritanın bip sesleri radyoyu sessize bırakıyordu</td><td>Şarkı 2.49.0'da; düğmeler ve bip sesleri 2.58.0'da</td></tr>
+<tr><td>Topway (<code>com.tw.bt</code>)</td><td>Volkswagen Jetta</td><td>Bluetooth'tan şarkı da düğmeler de yok</td><td>2.47.0'da çözüldü</td></tr>
+<tr><td>Topway TS10S, UIS7862A · Android 12</td><td>Mazda CX-5 2019</td><td>Bluetooth'taki eski bir şarkı YouTube Music'teki şarkının önüne geçiyordu</td><td>2.57.0'da çözüldü. Bazı durumlarda Bluetooth kaynağı seçilene kadar telefonun sesi gelmiyor: beklemede</td></tr>
+<tr><td>Topway, Unisoc sp7731e · Android 8.1</td><td>Belirtilmedi</td><td>Başlık yok ve ▶ hiç duraklatmıyordu</td><td>Başlık 2.62.0'da doğrulandı; duraklatma o sürümde var, doğrulama bekliyor</td></tr>
+<tr><td>NWD, Allwinner T3 · Android 10</td><td>Hyundai Tucson 2013</td><td>Şarkı geliyordu ama düğmeler hiçbir şey yapmıyordu</td><td>2.55.1'de çözüldü, sahibi doğruladı</td></tr>
+<tr><td>NWD, K2401</td><td>Belirtilmedi</td><td>Fabrikanın USB müzik uygulaması görünmüyordu</td><td>2.57.0'da çözüldü</td></tr>
+<tr><td>Microntek / HCT MTCD, Rockchip PX5 · Android 6.0.1</td><td>Hyundai Sonata 2014</td><td>Bluetooth bağlantısız görünüyordu ve şarkı yoktu</td><td>2.58.0'da çözüldü, doğrulandı. FM radyo hâlâ beklemede</td></tr>
+<tr><td>Goodocom / Soling, Allwinner T3 · Android 4.4.2</td><td>Belirtilmedi (Symphony radyo)</td><td>▶ düğmesi müziği başlatmıyordu</td><td>2.58.0'da çözüldü, doğrulandı</td></tr>
+<tr><td>Bluetooth nFore · Android 4.4.2</td><td>Changan Eado 2020</td><td>iPhone ile başlık da düğmeler de yok</td><td>2.58.0'da çözüldü, doğrulandı</td></tr>
+<tr><td>ROTISS, Unisoc SP9853i · Android 8.1</td><td>Honda Breeze</td><td>Başlık boş geliyordu ve müzik uygulaması seçilemiyordu</td><td>2.62.0'da çözüldü, doğrulandı</td></tr>
+<tr><td>Dikey ekran, CPU 8239 · Android 13</td><td>Toyota Land Cruiser 2008</td><td>OBD-II tarayıcı araç çalıştırılınca geri dönmüyordu</td><td>2.54.0'da çözüldü, doğrulandı</td></tr>
+<tr><td>Genel MT8321 · Android 9</td><td>Benzinli, CAN</td><td>Emme havasında yanlış «215 °C» uyarısı</td><td>2.55.0'da düzeltildi</td></tr>
+<tr><td>Allwinner T3L ve Android 5.1.2'li T3</td><td>Toyota ve Buick Verano 2017</td><td>Bluetooth'tan şarkı hiç gelmiyor</td><td>İnceleniyor</td></tr>
+<tr><td>Fabrika Honda radyosu · Android 6.0.1</td><td>Honda Insight 2022</td><td>«Yükle» düğmesi yanıt vermiyor</td><td>Çözüm yok: her şey markanın yüklemeleri engellediğini gösteriyor</td></tr>
+</tbody>
+</table>
+
+<h2>Neredeyse tüm vakalarda tekrarlananlar</h2>
+<p><b>Kutunun Android sürümü çoğu zaman yanlış.</b> Bir kullanıcı «uygulamaya göre 13 diyor, ben 10 olduğundan şüpheleniyorum» diye yazmıştı ve haklıydı. Bir diğeri «Android 15 (API 28)» bildirdi, ki bu imkânsız: API 28, Android 9'dur. API numarası yalan söylemez; nasıl bakılacağını <a href="@/guias/pantalla-android-real.html">ekranınızın gerçekte hangi Android sürümünde olduğunu</a> anlatıyoruz.</p>
+<p><b>En sık rastlanan sorun Bluetooth müziği,</b> ve bu sesin bozulmasından değil, her üreticinin başlığı ve düğmeleri farklı bir yerde saklamasından kaynaklanıyor. Tablodaki on yedi vakanın büyük çoğunluğu bu türden. Sizinki de öyleyse, <a href="@/guias/bluetooth-por-fabricante.html">her üreticinin müziği nasıl dağıttığını</a> okumaya devam edin.</p>
+<p><b>Aynı çipe sahip iki radyo birbirinin tam tersi davranabilir.</b> UIS7862 bir FYT'de ve bir Topway'de görülüyor ve ikisi birbirine hiç benzemeyen düzeltmeler gerektirdi. Allwinner T3 en az üç platformda karşımıza çıkıyor. Bu yüzden «aynı işlemcisi olanı» almak hiçbir şeyi garanti etmez.</p>
+
+<!--ad-->
+
+<h2>«Nasıl düzeldi» sütunu nasıl okunur</h2>
+<ul>
+<li><b>Çözüldü:</b> değişiklik belirtilen sürümde var. O sürüm ya da daha yenisi sizdeyse hiçbir şeyi etkinleştirmeniz gerekmez.</li>
+<li><b>Doğrulandı:</b> ayrıca o radyonun sahibi kendi aracında denedi ve bize yazdı.</li>
+<li><b>Düzeltildi:</b> nedeni bulduk ve giderdik, ama o radyoya sahip kimse bize sonucu anlatmadı.</li>
+<li><b>İnceleniyor ya da beklemede:</b> ne olduğunu ya da bir kısmını biliyoruz ve henüz bir düzeltme yok.</li>
+</ul>
+<p>Her platforma yönelik düzeltme yalnızca o platformda etkinleşir. Bunun nedenini kötü yoldan öğrendik: 2.54.0 sürümünde, bir bağlantı uygulaması için düşünülen bir kural hepsinde etkin kaldı ve müzik düğmeleriyle hiç ilgisi olmayan bir kullanıcının düğmelerini bozdu. 2.54.1'de düzeltildi ve o zamandan beri her değişiklik, değişmemesi gereken «normal» bir radyoda da test ediliyor.</p>
+
+<h2>Radyonuz listede yok mu?</h2>
+<p>Listede olmaması çalışmayacağı anlamına gelmez. Radyoların çoğu özel bir düzeltme olmadan çalışır ve sahipleri hiç yazmaz. StradaOS, Android 4.1 ya da daha yenisini ister ve her uygulama gibi kaldırılır, yani denemek hiçbir şeyi riske atmaz.</p>
+<p>Bir şey ters giderse bu dört bilgi platformunuzu bulmamızı ve bazen tek sürümde çözmemizi sağlar:</p>
+<ol class="steps">
+<li>StradaOS → Ayarlar → Hakkında bölümünde görünen API numarası.</li>
+<li>Radyonun ayarlarındaki «Cihaz bilgisi» ekranının, çipin ve MCU sürümünün göründüğü bir fotoğrafı.</li>
+<li>Hangi uygulamanın ses çıkardığı ve sesin nasıl geldiği: Bluetooth, USB, Android Auto ya da kurulu bir uygulama.</li>
+<li>Müzik çalarken oynatıcının tanılama ekranının fotoğrafı (Ayarlar → Müzik).</li>
+</ol>
+<p>Ayrıntılı adımlar <a href="@/contacto.html">İletişim</a> sayfasında. Yeni bir vaka çözüldüğünde bu tabloya ekleyeceğiz.</p>
+
+<div class="note">Araç ve cihaz verileri her kullanıcının bildiriminde yazdığı verilerdir. İsim yayınlamıyoruz. Sözü edilen markalar sahiplerine aittir ve StradaOS ile ilgisi yoktur.</div>
