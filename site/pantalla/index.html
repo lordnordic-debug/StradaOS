@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex" name="robots"/>
+<title>Tu radio Android, como nueva · StradaOS</title>
+<meta content="StradaOS le da mapa con navegación, velocímetro, tu música y avisos de mantenimiento a la pantalla Android de tu carro. Gratis y de código abierto." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<link href="../img/favicon.png" rel="icon"/>
+<style>
+@font-face{font-family:R;font-weight:400;font-display:swap;src:url(../fonts/roboto-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:R;font-weight:700;font-display:swap;src:url(../fonts/roboto-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:R;font-weight:900;font-display:swap;src:url(../fonts/roboto-latin-900-normal.woff2) format("woff2")}
+:root{--bg:#0A0B0E;--panel:#14171D;--line:rgba(255,255,255,.1);--t:#F2F3F5;--m:#A6ACB6;--a:#E62A0B;--y:#FFDE00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font:400 17px/1.5 R,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;padding-bottom:110px}
+.wrap{width:min(560px,100% - 32px);margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;padding:16px 0}
+.top img{width:34px;height:34px;border-radius:9px}
+.top b{font-size:18px}
+h1{font-weight:900;font-size:clamp(30px,9vw,42px);line-height:1.08;letter-spacing:-.01em;margin:4px 0 12px}
+h2{font-weight:900;font-size:24px;line-height:1.2;margin:40px 0 14px}
+p{color:#D5D8DD}
+.foto{display:block;width:100%;height:auto;border-radius:18px;margin:18px 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 20px;border-radius:14px;font-weight:700;font-size:18px;line-height:1.2;text-align:center;text-decoration:none;color:#fff;margin:10px 0}
+.b1{background:var(--a)}
+.b2{background:var(--panel);border:1px solid var(--line)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.nota{color:var(--m);font-size:15px;margin-top:8px}
+.dato{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:22px}
+.lista{list-style:none}
+.lista li{padding:12px 0;border-bottom:1px solid var(--line);color:#D5D8DD}
+.lista li:last-child{border:0}
+.lista b{color:var(--t);display:block}
+.pasos{padding-left:24px}
+.pasos li{margin:0 0 12px;color:#D5D8DD}
+.pasos li::marker{color:var(--y);font-weight:700}
+.caja{background:var(--panel);border-radius:16px;padding:18px;margin:14px 0}
+.caja h3{font-size:18px;margin-bottom:10px}
+.fb{display:none;background:#2B2503;border-radius:12px;padding:12px 14px;font-size:15px;color:#FFF3A6;margin-top:10px}
+.pie{color:var(--m);font-size:14px;margin:40px 0 20px}
+.pie a,.nota a,.caja p a{color:#FF8A70}
+#aviso{position:fixed;left:0;right:0;bottom:0;background:#1B1F27;border-top:1px solid var(--line);padding:14px 0 calc(14px + env(safe-area-inset-bottom));display:none;z-index:5}
+#aviso p{font-size:14px;line-height:1.4;margin-bottom:10px}
+#aviso a{color:#FF8A70}
+#aviso div div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#aviso button{min-height:46px;border-radius:11px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:700 15px R,system-ui,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><img alt="" height="34" src="../img/logo-192.png" width="34"/><b>StradaOS</b></div>
+<h1>No compres una nueva radio. Si la tuya es Android, haz esto.</h1>
+<p>Instala StradaOS y tu pantalla queda con mapa y navegación, velocímetro, tu música y avisos de mantenimiento. Es gratis y de código abierto.</p>
+<img alt="StradaOS en la pantalla de un Kia Picanto: velocímetro, mantenimientos y música" class="foto" height="608" src="picanto.webp" width="900"/>
+<a class="btn b1" data-ev="play" href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" id="play">Descargar en Google Play</a>
+<a class="btn b2" data-ev="apk" href="https://github.com/lordnordic-debug/StradaOS/releases/latest" id="apk"><span>Descargar el APK (<span id="mb">3,5</span>&nbsp;MB)</span></a>
+<p class="nota"><b>Google Play</b> si tu pantalla tiene Android 6 o más nuevo. <b>APK</b> para cualquier pantalla desde Android 4.1.</p>
+<p class="fb" id="fb">¿No empieza la descarga? Toca los tres puntos de arriba y elige «Abrir en el navegador».</p>
+<p class="dato"><b id="desc">Más de 100.000</b> descargas en GitHub.</p>
+
+<h2>Se instala en la pantalla del carro, no en el celular</h2>
+<div class="caja">
+<h3>Si tu pantalla tiene Play Store</h3>
+<ol class="pasos"><li>Conéctala al Wi-Fi o comparte internet desde tu celular.</li><li>Abre Play Store en la pantalla y busca «StradaOS».</li><li>Instálala, ábrela y elígela como pantalla de inicio.</li></ol>
+</div>
+<div class="caja">
+<h3>Si no tiene Play Store o da error</h3>
+<ol class="pasos"><li>Descarga aquí el APK y cópialo a una memoria USB.</li><li>Conecta la USB a la pantalla y abre el archivo desde el gestor de archivos.</li><li>Acepta «Instalar apps desconocidas» y listo.</li></ol>
+</div>
+<a class="btn b2" data-ev="wa" href="https://wa.me/?text=StradaOS%20para%20la%20pantalla%20del%20carro%3A%20https%3A%2F%2Fstradaos.org" id="wa">Guardar el enlace en WhatsApp</a>
+
+<h2>Lo que gana tu pantalla</h2>
+<ul class="lista">
+<li><b>Mapa y navegación paso a paso</b>También sin internet, descargando el mapa de tu país.</li>
+<li><b>Avisos de mantenimiento</b>Cambio de aceite, filtros, frenos y los que agregues.</li>
+<li><b>Tu música y el velocímetro a la vista</b>En el inicio, con controles grandes.</li>
+<li><b>Temas para cambiarle la cara</b>Varios son gratis. Los premium son opcionales y los pruebas antes de comprar.</li>
+</ul>
+
+<h2>¿Funciona en la mía?</h2>
+<ul class="lista">
+<li><b>Sí, si es una pantalla Android</b>Trae menú de apps, Wi-Fi y ajustes de Android, desde la versión 4.1.</li>
+<li><b>No, si es una radio MP5 o solo CarPlay</b>Esas no tienen Android y no permiten instalar apps.</li>
+<li><b>¿Y si no me gusta?</b>La desinstalas como cualquier app y tu pantalla queda como estaba.</li>
+</ul>
+<a class="btn b1" data-ev="play" href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" id="play2">Descargar en Google Play</a>
+<p class="pie">StradaOS es gratis y no se vende. Descárgala solo desde <a href="https://stradaos.org/">stradaos.org</a>, Google Play o GitHub. Configúrala con el carro detenido. <a href="../privacidad.html">Privacidad</a></p>
+</main>
+<div id="aviso" role="region" aria-label="Aviso de medición"><div class="wrap"><p>¿Nos dejas usar el píxel de Meta en esta página para saber si el anuncio sirvió? La app no lleva rastreadores. <a href="../privacidad.html">Más información</a></p><div><button id="no" type="button">No, gracias</button><button id="si" type="button">Sí, acepto</button></div></div></div>
+<script>
+/* Página de los anuncios de Meta. El píxel solo existe aquí y solo carga si la persona acepta.
+   PIXEL vacío = no se carga nada y no se muestra el aviso. */
+(function(){
+  var PIXEL='';
+  var d=document,$=function(i){return d.getElementById(i)},K='px_meta',ok=null;
+  try{ok=localStorage.getItem(K)}catch(e){}
+  function carga(){
+    if(!PIXEL||window.fbq)return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,d,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('set','autoConfig',false,PIXEL);   // sin captura automática de botones ni formularios
+    fbq('init',PIXEL);fbq('track','PageView');
+  }
+  function elige(v){ok=v;try{localStorage.setItem(K,v)}catch(e){}$('aviso').style.display='none';if(v==='si')carga()}
+  if(PIXEL){if(ok==='si')carga();else if(ok!=='no')$('aviso').style.display='block'}
+  $('si').onclick=function(){elige('si')};$('no').onclick=function(){elige('no')};
+  // Google Play recibe de qué anuncio vino la visita (sin identificar a nadie): se ve en Play Console
+  var q=new URLSearchParams(location.search),g=function(k,x){return (q.get(k)||x).replace(/[^\w.\-]/g,'').slice(0,60)};
+  var ref='utm_source='+g('utm_source','meta')+'&utm_medium='+g('utm_medium','paid')+'&utm_campaign='+g('utm_campaign','pantalla')+'&utm_content='+g('utm_content','sin');
+  ['play','play2'].forEach(function(i){$(i).href+='&referrer='+encodeURIComponent(ref)});
+  d.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||!window.fbq)return;
+    var t=a.getAttribute('data-ev');
+    if(t==='wa')fbq('trackCustom','GuardarEnlace');else fbq('track','Lead',{content_name:t});
+  });
+  if(/FBAN|FBAV|Instagram/.test(navigator.userAgent))$('fb').style.display='block';
+  fetch('https://api.github.com/repos/lordnordic-debug/StradaOS/releases/latest').then(function(r){return r.json()}).then(function(r){
+    var a=(r.assets||[]).filter(function(x){return /^StradaOS-[\d.]+\.apk$/.test(x.name)})[0];
+    if(a){$('apk').href=a.browser_download_url;$('mb').textContent=(a.size/1048576).toFixed(1).replace('.',',')}
+  }).catch(function(){});
+  fetch('../datos.json').then(function(r){return r.json()}).then(function(j){
+    if(j.descargas>1e5)$('desc').textContent=Number(j.descargas).toLocaleString('es-CO');
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
