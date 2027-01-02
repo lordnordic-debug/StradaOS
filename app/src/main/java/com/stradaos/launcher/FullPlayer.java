@@ -654,11 +654,11 @@ final class FullPlayer extends FrameLayout {
 
     private final class Fan extends FrameLayout {
         final boolean slant;
-        final float cw, ch;
+        final float cw, ch, pad;            // pad = aire alrededor de cada carátula para su sombra y su inclinación
         float cx, cy, spread;
         private final List<Card> cards = new ArrayList<Card>();
 
-        Fan(Context c, boolean slant, float cw, float ch) { super(c); this.slant = slant; this.cw = cw; this.ch = ch; setClipChildren(false); setClipToPadding(false); }
+        Fan(Context c, boolean slant, float cw, float ch) { super(c); this.slant = slant; this.cw = cw; this.ch = ch; pad = slant ? 26 + ch * 0.09f : 34; setClipChildren(false); setClipToPadding(false); }
 
         void place(float cx, float cy, float spread) { this.cx = cx; this.cy = cy; this.spread = spread; }
 
@@ -681,6 +681,8 @@ final class FullPlayer extends FrameLayout {
             if (!open) { x = 0; ry = 0; if (o != 0) al = 0; }
             k.off = o;
             k.setClickable(al > 0 && o != 0);
+            // Android 4.1 y 4.2: girada en 3D, la letra se pierde y los bordes se engordan; como imagen ya dibujada sale bien
+            if (PlayerKit.SDK < 18 && !still && !slant) k.setLayerType(o == 0 ? LAYER_TYPE_NONE : LAYER_TYPE_HARDWARE, null);
             if (!animate || still) {
                 k.animate().cancel();
                 k.setTranslationX(x * s); k.setScaleX(sc); k.setScaleY(sc); k.setRotationY(ry); k.setAlpha(al);
@@ -700,7 +702,8 @@ final class FullPlayer extends FrameLayout {
                 boolean fresh = k == null;
                 if (fresh) {
                     k = new Card(getContext(), key);
-                    put(this, k, cx - cw / 2, cy, cw, ch);
+                    put(this, k, cx - cw / 2 - pad, cy - pad, cw + 2 * pad, ch + 2 * pad);
+                    k.pad = pad * s;
                     if (!slant) k.setCameraDistance(1100 * s * Math.max(1, cw / 236f));
                     final Card kk = k;
                     k.setOnClickListener(new OnClickListener() { public void onClick(View v) { pick(kk.off, kk.item); } });
@@ -730,12 +733,20 @@ final class FullPlayer extends FrameLayout {
         SongQueue.Item item;
         private Bitmap art;
         private boolean center;
+        float pad;                          // en píxeles
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final RectF r = new RectF();
         private final Matrix m = new Matrix();
+        private final Path strip = new Path();
 
         Card(Context c, String key) { super(c); this.key = key; }
+
+        /** El aire de la sombra no se toca: deja pasar el toque a la carátula de atrás. */
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            if (e.getActionMasked() == MotionEvent.ACTION_DOWN && (e.getX() < pad || e.getY() < pad || e.getX() > getWidth() - pad || e.getY() > getHeight() - pad)) return false;
+            return super.onTouchEvent(e);
+        }
 
         void bind(SongQueue.Item it, boolean center) {
             item = it;
@@ -762,7 +773,8 @@ final class FullPlayer extends FrameLayout {
         }
 
         @Override protected void onDraw(Canvas c) {
-            float w = getWidth(), h = getHeight();
+            float w = getWidth() - 2 * pad, h = getHeight() - 2 * pad;
+            c.translate(pad, pad);
             String ti = item == null ? center ? t("Nada sonando") : t("Siguiente") : item.title, ar = item == null ? null : item.artist;
             if (fan != null && fan.slant) {
                 float sk = -0.158f, band = h * 0.23f, rad = 10 * s;
@@ -781,11 +793,11 @@ final class FullPlayer extends FrameLayout {
                     p.getShader().setLocalMatrix(m);
                     c.drawRoundRect(r, rad, rad, p);
                 }
-                c.save();
-                c.clipRect(-h, h - band, w + h, h);
                 p.reset(); p.setAntiAlias(true); p.setColor(0xB8080A10);
-                c.drawRoundRect(r, rad, rad, p);
-                c.restore();
+                strip.reset();                      // con un trazado y no recortando: Android 4.1 no recorta bien lo inclinado
+                r.set(0, h - band, w, h);
+                strip.addRoundRect(r, new float[]{0, 0, 0, 0, rad, rad, rad, rad}, Path.Direction.CW);
+                c.drawPath(strip, p);
                 line(c, ti, w / 2, h - band / 2, w * 0.88f, 20 * w / (236 * s), 0xFFFFFFFF, PlayerKit.medium());
                 c.restore();
                 return;
