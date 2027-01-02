@@ -697,13 +697,30 @@ final class PlayerKit {
 
     /** Sombra suave debajo de una tarjeta (una sola imagen estirada, sin capas). */
     static void shadow(Canvas c, Paint p, RectF r, float rad, float blur, int color) {
+        int w = Math.round(r.width()), h = Math.round(r.height());
+        if (w <= 0 || h <= 0 || blur < 1) return;
+        // se difumina una sola vez, en chico, y se estira: queda suave y cuesta casi nada en cada cuadro
+        float k = Math.min(1, 8f / blur), pad = blur * 1.4f;
+        String key = w + "x" + h + "/" + Math.round(rad) + "/" + Math.round(blur) + "/" + color;
+        Bitmap b;
+        synchronized (SHADOWS) { b = SHADOWS.get(key); }
+        if (b == null) {
+            try {
+                b = Bitmap.createBitmap(Math.max(1, Math.round((w + 2 * pad) * k)), Math.max(1, Math.round((h + 2 * pad) * k)), Bitmap.Config.ARGB_8888);
+                Paint q = new Paint(Paint.ANTI_ALIAS_FLAG);
+                q.setColor(color);
+                q.setMaskFilter(new android.graphics.BlurMaskFilter(Math.max(0.5f, blur * 0.85f * k), android.graphics.BlurMaskFilter.Blur.NORMAL));
+                new Canvas(b).drawRoundRect(new RectF(pad * k, pad * k, (pad + w) * k, (pad + h) * k), rad * k, rad * k, q);
+            } catch (Throwable e) { return; }
+            synchronized (SHADOWS) { SHADOWS.put(key, b); }
+        }
         p.reset();
         p.setAntiAlias(true);
-        int n = 6;
-        for (int i = n; i > 0; i--) {
-            float g = blur * i / n;
-            p.setColor(a(color, Color.alpha(color) / 255f / n));
-            c.drawRoundRect(new RectF(r.left - g, r.top - g, r.right + g, r.bottom + g), rad + g, rad + g, p);
-        }
+        p.setFilterBitmap(true);
+        c.drawBitmap(b, null, new RectF(r.left - pad, r.top - pad, r.right + pad, r.bottom + pad), p);
     }
+
+    private static final java.util.LinkedHashMap<String, Bitmap> SHADOWS = new java.util.LinkedHashMap<String, Bitmap>(16, 0.75f, true) {
+        @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, Bitmap> e) { return size() > 16; }
+    };
 }

@@ -52,6 +52,7 @@ jobs:
           - { api: 36, arch: x86_64, target: google_apis, script: regresion, part: 1 }
           - { api: 36, arch: x86_64, target: google_apis, script: regresion, part: 2 }
           - { api: 36, arch: x86_64, target: google_apis, script: regresion, part: 3 }
+          - { api: 36, arch: x86_64, target: google_apis, script: regresion, part: c264 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

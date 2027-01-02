@@ -306,7 +306,12 @@ final class FullPlayer extends FrameLayout {
             : new PlayerKit.Back(getContext(), s, base, new PlayerKit.Light(-180, H - 540, 640, 640, 2, 0.5f, PlayerKit.D1, 15), new PlayerKit.Light(W - 504, -220, 680, 680, 1, light ? 0.3f : 0.36f, PlayerKit.D2, 19));
         put(back, 0, 0, W, H);
         float D, dx, dy;
-        if (vertical) { D = Math.min(512, H * 0.53f); dx = (W - D) / 2; dy = 24; }
+        float low = 32;                     // margen de abajo; en pantallas muy altas el conjunto se centra
+        if (vertical) {
+            D = Math.min(600, Math.min(W - 80, H * 0.53f)); dx = (W - D) / 2; dy = 24;
+            float more = H - low - (dy + D + 8) - 92 - 36 - 84 - 30 - 92 - 170;
+            if (more > 0) { dy += more * 0.45f; low += more * 0.55f; }
+        }
         else { D = Math.min(W / 2 - 40, 452 + (H - 600) * 0.6f); dx = 40 + Math.max(0, (W / 2 - 20 - 40 - D) / 2); dy = 76 + Math.max(0, (H - 72 - 76 - D) / 2); }
         FrameLayout g = new FrameLayout(getContext());
         g.setClipChildren(false);
@@ -331,10 +336,10 @@ final class FullPlayer extends FrameLayout {
         Typeface f = PlayerKit.font(getContext(), "unbounded");
         int pInk = light ? 0xFFFFFFFF : 0xFF14101C;
         if (vertical) {
-            float y = dy + D + 8, free = H - 32 - y, th = Math.min(92, free - 32 - 84 - 30 - 92 - 24);
+            float y = dy + D + 8, free = H - low - y, th = Math.min(92, free - 32 - 84 - 30 - 92 - 24);
             title = txt(33, 20, 2, 0, 1, ink, f); in(title, 40, y, W - 80, th); y += th + 6;
             artist = txt(22, 15, 1, 0, 0, PlayerKit.a(ink, 0.82f), PlayerKit.regular()); in(artist, 56, y, W - 112, 30);
-            y = H - 32 - 92;
+            y = H - low - 92;
             row(W / 2, y + 46, 30, 64, 76, 92, 26, 38, 40, accent(), pInk);
             y -= 30 + Math.max(0, (free - th - 36 - 84 - 30 - 92) / 3);
             timesRow(56, y, W - 112, 18, PlayerKit.a(ink, 0.9f));
@@ -418,7 +423,7 @@ final class FullPlayer extends FrameLayout {
             top(24, 20, W - 24, true, false);
             return;
         }
-        float qx = W - 348 - Math.max(0, (W - 1024) * 0.08f), k = Math.min(1.35f, 1 + (H - 600) / 420f + (W - 1024) / 1600f), c = 236 * k;
+        float qx = W - 348 - Math.max(0, (W - 1024) * 0.08f), k = Math.min((qx - 38) / 611f, Math.min(1.35f, 1 + (H - 600) / 420f + (W - 1024) / 1600f)), c = 236 * k;   // 611 = lo que ocupan las tres carátulas
         fan = new Fan(getContext(), true, c, c);
         float fy = 90 + (H - 136 - 90 - 20 - c) / 2;
         put(fan, 0, fy - 10, qx, c + 60);
@@ -533,11 +538,13 @@ final class FullPlayer extends FrameLayout {
     private void vinilo() {
         int sub = light ? 0xFF5D454C : 0xFFCFC6CD, b = light ? 7 : 6, l2 = light ? 0xFFFFFFFF : 2;
         float a2 = light ? 0.95f : 0.38f;
-        float z, x, y;
+        float z, x, y, low = 34;
         if (vertical) {
-            z = Math.min(400, H * 0.415f);
+            z = Math.min(450, H * 0.415f);
             back = new PlayerKit.Back(getContext(), s, b, new PlayerKit.Light(-240, -260, 900, 820, 1, 0.48f, PlayerKit.D1, 17), new PlayerKit.Light(40, H - 480, 800, 700, l2, a2, PlayerKit.D2, 15));
             x = (W - z * 1.42f) / 2; y = 104;
+            float more = H - low - (y + z + 34) - 104 - 34 - 72 - 30 - 96 - 130;      // muy alta: el conjunto se centra
+            if (more > 0) { y += more * 0.45f; low += more * 0.55f; }
         } else {
             z = Math.min(430, 330 + (H - 600) * 0.5f + (W - 1024) * 0.12f);
             back = new PlayerKit.Back(getContext(), s, b, new PlayerKit.Light(-260, -280, 760, 760, 1, 0.48f, PlayerKit.D1, 17), new PlayerKit.Light(W - 504, H - 480, 700, 640, l2, a2, PlayerKit.D2, 15));
@@ -562,12 +569,12 @@ final class FullPlayer extends FrameLayout {
         int pBg = light ? 0xFF26141A : 0xFFFFFFFF, pInk = light ? 0xFFFFFFFF : 0xFF1A1014;
         remain = true;
         if (vertical) {
-            float ty = y + z + 34, free = H - 34 - ty, th = Math.min(104, free - 34 - 72 - 30 - 96 - 20), g = Math.max(4, (free - th - 34 - 72 - 30 - 96) / 2);
+            float ty = y + z + 34, free = H - low - ty, th = Math.min(104, free - 34 - 72 - 30 - 96 - 20), g = Math.max(4, (free - th - 34 - 72 - 30 - 96) / 2);
             title = txt(46, 26, 2, -1, 1, ink, PlayerKit.bold()); in(title, 56, ty, W - 112, th); ty += th + 4;
             artist = txt(23, 16, 1, -1, 0, sub, PlayerKit.regular()); in(artist, 56, ty, W - 112, 30); ty += 30 + g;
             in(seek(8, 56), 56, ty, W - 112, 72);
             timesRow(56, ty + 74, W - 112, 17, sub);
-            row(W / 2, H - 34 - 48, (W - 112 - 62 * 2 - 76 * 2 - 96) / 4, 62, 76, 96, 27, 38, 42, pBg, pInk);
+            row(W / 2, H - low - 48, (W - 112 - 62 * 2 - 76 * 2 - 96) / 4, 62, 76, 96, 27, 38, 42, pBg, pInk);
             return;
         }
         float cx = x + z * 1.43f + 30, w = Math.min(600, W - cx - 48), cy = 104 + Math.max(0, (H - 148 - 372) / 2);
@@ -684,8 +691,8 @@ final class FullPlayer extends FrameLayout {
             SongQueue q = host.songs();
             List<Card> keep = new ArrayList<Card>();
             for (int o = -2; o <= 2; o++) {
-                SongQueue.Item it = q.get(o);
-                boolean blind = it == null && o == 1 && q.ahead();
+                SongQueue.Item it = item(o);
+                boolean blind = it == null && o == 1 && (none() || q.ahead());
                 if (it == null && !(blind && !slant) && o != 0) continue;
                 String key = it == null ? o == 0 ? "nada" : "ciega" : it.key();
                 Card k = null;
@@ -787,11 +794,12 @@ final class FullPlayer extends FrameLayout {
             r.set(0, 12 * s, w, h + 12 * s);
             PlayerKit.shadow(c, p, r, rad, 14 * s, light ? 0x42462832 : 0x66000000);
             r.set(0, 0, w, h);
-            p.reset(); p.setAntiAlias(true); p.setColor(light ? 0xFFFFFFFF : 0xFF3A333D);
+            // el borde es un relleno y no un trazo: girada en 3D, Android 4.x engorda los trazos
+            p.reset(); p.setAntiAlias(true); p.setColor(light ? 0xFFE9E8E9 : 0xFF7D787F);
             c.drawRoundRect(r, rad, rad, p);
-            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.5f * s); p.setColor(light ? 0x1A241A22 : 0x57FFFFFF);
-            r.inset(0.75f * s, 0.75f * s);
-            c.drawRoundRect(r, rad, rad, p);
+            r.inset(1.5f * s, 1.5f * s);
+            p.setColor(light ? 0xFFFFFFFF : 0xFF3A333D);
+            c.drawRoundRect(r, rad - 1.5f * s, rad - 1.5f * s, p);
             r.set(g, g, g + a, g + a);
             image(c, 19 * k * s, pal);
             float y0 = g + a, mid = (y0 + h - g) / 2, big = (vertical ? 25 : 19) * k, sm = (vertical ? 18 : 15) * k;
@@ -879,10 +887,10 @@ final class FullPlayer extends FrameLayout {
         if (panelList == null) return;
         panelList.removeAllViews();
         SongQueue q = host.songs();
-        List<SongQueue.Item> l = q.list(40), old = q.before(20);
+        List<SongQueue.Item> l = list(40), old = before(20);
         if (l.isEmpty()) note(panelList, "No hay nada sonando.");
         for (int i = 0; i < l.size(); i++) panelList.addView(new Row(getContext(), l.get(i), i, false), rowLp(74));
-        if (!q.shared()) note(panelList, host.session() ? "Esta app de música no comparte lo que sigue." : "Con esta fuente no se sabe qué sigue.");
+        if (!q.shared() && !none()) note(panelList, host.session() ? "Esta app de música no comparte lo que sigue." : "Con esta fuente no se sabe qué sigue.");
         if (!old.isEmpty()) {
             note(panelList, "Ya sonaron");
             for (int i = 0; i < old.size(); i++) panelList.addView(new Row(getContext(), old.get(i), -1 - i, false), rowLp(74));
@@ -901,12 +909,12 @@ final class FullPlayer extends FrameLayout {
         if (inlineQueue == null) return;
         inlineQueue.removeAllViews();
         SongQueue q = host.songs();
-        List<SongQueue.Item> l = q.list(inlineRows);
+        List<SongQueue.Item> l = list(inlineRows);
         int n = 0;
         for (; n < l.size(); n++) inlineQueue.addView(new Row(getContext(), l.get(n), n, true), rowLp(inlineRowH));
-        if (!q.shared()) {
+        if (none() || !q.shared()) {
             // sin cola: debajo de la que suena va lo que ya sonó
-            List<SongQueue.Item> old = q.before(inlineRows - n);
+            List<SongQueue.Item> old = before(inlineRows - n);
             for (int i = 0; i < old.size(); i++) inlineQueue.addView(new Row(getContext(), old.get(i), -1 - i, true), rowLp(inlineRowH));
         }
     }
@@ -936,7 +944,7 @@ final class FullPlayer extends FrameLayout {
             if (isPressed()) c.drawColor(PlayerKit.a(base, 0.08f));
             if (inline) {
                 p.setTypeface(PlayerKit.medium()); p.setTextSize(20 * s); p.setColor(PlayerKit.a(col, fade));
-                int n = host.songs().number() + off + 1;
+                int n = host.songs().number() + off + (none() ? 2 : 1);
                 c.drawText(n < 1 ? "" : n < 10 ? "0" + n : String.valueOf(n), 0, h / 2 - (p.ascent() + p.descent()) / 2, p);
                 x = 48 * s;
             } else {
@@ -966,6 +974,17 @@ final class FullPlayer extends FrameLayout {
                 c.drawText(TextUtils.ellipsize(it.artist, p, tw, TextUtils.TruncateAt.END).toString(), x, h / 2 + 18 * s, p);
             }
         }
+    }
+
+    // Con nada sonando, la última canción pasa a ser «la anterior»: en el medio no se muestra algo que ya no suena.
+    private boolean none() { return host.title() == null && host.artist() == null; }
+    private SongQueue.Item item(int o) { return !none() ? host.songs().get(o) : o < 0 ? host.songs().get(o + 1) : null; }
+    private List<SongQueue.Item> list(int max) { return none() ? new ArrayList<SongQueue.Item>() : host.songs().list(max); }
+    private List<SongQueue.Item> before(int max) {
+        if (!none() || max < 1) return host.songs().before(max);
+        List<SongQueue.Item> l = host.songs().before(max - 1);
+        if (host.songs().current() != null) l.add(0, host.songs().current());
+        return l;
     }
 
     /** Pide la carátula de una canción de la cola, una sola vez. */
@@ -1031,9 +1050,9 @@ final class FullPlayer extends FrameLayout {
         for (int o = -2; o <= 2; o++) want(q.get(o));
         if (fan != null) fan.set(animate);
         if (nextT != null) {
-            SongQueue.Item n = q.get(1);
+            SongQueue.Item n = item(1);
             nextC.set(n == null ? null : n.cover, pal);
-            nextT.set(n == null || n.title == null ? t(q.ahead() ? "Siguiente canción" : "Última de la lista") : n.title);
+            nextT.set(n == null || n.title == null ? t(none() || q.ahead() ? "Siguiente canción" : "Última de la lista") : n.title);
         }
         fillInline();
         if (panelOpen) fillQueue();

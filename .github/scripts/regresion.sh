@@ -2157,8 +2157,10 @@ if part c264; then
     llega() { local n0=$(van "$2") k; toca $3 $4 1; for k in $(seq 1 8); do [ "$(van "$2")" -gt "$n0" ] && { bien "$1" "$2"; return; }; sleep 1; done; mal "$1" "no llegó «$2»"; }
     sleep 3; cf cola 1; step c264-cola-real-0 inicio 4; step c264-cola-real fp:tema:vitrina 6
     llega "Vitrina: tocar la que sigue" "COLAFALSA.*salto 4" 715 250; shot c264-real-siguiente; sleep 2; llega "Vitrina: tocar la de dos atrás" "COLAFALSA.*salto 2" 205 250; shot c264-real-salto
-    llega "línea de tiempo: adelantar" "COLAFALSA.*mover 1[0-9][0-9]" 800 498; llega "aleatorio" "COLAFALSA.*SET_SHUFFLE_MODE -1/1" 104 510; llega "repetir: toda la lista" "COLAFALSA.*SET_REPEAT_MODE 2/-1" 396 510
-    llega "repetir: esta canción" "COLAFALSA.*SET_REPEAT_MODE 1/-1" 396 510; shot c264-real-modos; llega "pausa" "COLAFALSA.*pausa" 250 510; shot c264-real-pausa; llega "reproducir" "COLAFALSA.*play" 250 510; llega "siguiente" "COLAFALSA.*siguiente" 322 510; llega "anterior" "COLAFALSA.*anterior" 178 510
+    # Android 12+ muestra su barra de apps abajo y el lienzo queda más bajo
+    YS=498; YB=510; [ "$API" -ge 31 ] && { YS=448; YB=459; }
+    llega "línea de tiempo: adelantar" "COLAFALSA.*mover 1[0-9][0-9]" 800 $YS; llega "aleatorio" "COLAFALSA.*SET_SHUFFLE_MODE -1/1" 104 $YB; llega "repetir: toda la lista" "COLAFALSA.*SET_REPEAT_MODE 2/-1" 396 $YB
+    llega "repetir: esta canción" "COLAFALSA.*SET_REPEAT_MODE 1/-1" 396 $YB; shot c264-real-modos; llega "pausa" "COLAFALSA.*pausa" 250 $YB; shot c264-real-pausa; llega "reproducir" "COLAFALSA.*play" 250 $YB; llega "siguiente" "COLAFALSA.*siguiente" 322 $YB; llega "anterior" "COLAFALSA.*anterior" 178 $YB
     step c264-real-cola fp:cola 4; llega "cola: tocar un renglón" "COLAFALSA.*salto 5" 850 340; step c264-real-cola-x fp:atras 2; step c264-real-diagonal fp:tema:diagonal 5; llega "Diagonal: tocar la cola" "COLAFALSA.*salto 6" 830 236
     cf cola 0; step c264-real-sin-cola fp:tema:vitrina 6; toca 760 250 2; shot c264-real-sin-cola-2; step c264-real-brasa fp:tema:brasa 5
     cf fin 1; adb uninstall com.falso.cola >/dev/null 2>&1; if [ "$API" -ge 27 ]; then adb shell cmd notification disallow_listener $LSN; else adb shell settings delete secure enabled_notification_listeners; fi
@@ -2179,6 +2181,8 @@ if part c264; then
   fi
   # ── idiomas largos y letra grande ──
   step c264-i-demo fp:demo:2 3; for l in de ru ar fr; do step c264-i-$l idioma:$l 6; step c264-i-$l-fp fp:tema:brasa 4; for e in 0 1 2; do step c264-i-$l-eq$e fp:eq:$e 3; done; adb shell input keyevent 4; sleep 1; step c264-i-$l-temas fp:temas 6; step c264-i-$l-x fp:atras 1; step c264-i-$l-aj ajustes:8 4; done; step c264-i-es idioma:es 6
+  # letra 3XL con un título larguísimo
+  step c264-xl pref:font_size=5 6; step c264-xl-demo fp:demo:5 3; for k in $SKINS; do step c264-xl-$k fp:tema:$k 4; done; step c264-xl-eq fp:eq:2 3; step c264-xl-temas fp:temas 6; step c264-xl-temas-x fp:atras 2; step c264-xl-x fp:cerrar 3; step c264-xl-fin pref:font_size= 6
   step c264-i-fin fp:demo-fin 2; step c264-i-base inicio 3
   kill $LC 2>/dev/null; grep -c '^FALLA' $CA | sed 's/^/fallas de 2.64: /'
 fi

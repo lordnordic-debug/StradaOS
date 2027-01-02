@@ -112,7 +112,9 @@ final class EqView extends View {
         tp.setTypeface(f); tp.setColor(color); tp.setTextSize(size * s); tp.setTextAlign(Paint.Align.LEFT);
         tp.setFakeBoldText(false);
         float w = tp.measureText(t);
-        if (w > max * s) { tp.setTextSize(Math.max(size * 0.65f, size * max * s / w) * s); w = tp.measureText(t); }
+        // la letra no se achica justo en proporción (Android redondea cada letra): se baja hasta que quepa
+        float z = size;
+        while (w > max * s && z > size * 0.65f) { z = Math.max(size * 0.65f, Math.min(z * 0.98f, z * max * s / w)); tp.setTextSize(z * s); w = tp.measureText(t); }
         if (w > max * s + 1) { t = TextUtils.ellipsize(t, tp, max * s, TextUtils.TruncateAt.END).toString(); w = tp.measureText(t); }
         float px = x * s - (align == 0 ? w / 2 : align > 0 ? w : 0);
         c.drawText(t, px, y * s - (tp.ascent() + tp.descent()) / 2, tp);
@@ -462,8 +464,13 @@ final class EqView extends View {
             text(c, t(Eq.FX[i]), bx + 16, by + 26, bw - 32 - 62, 17, ok ? ink : PlayerKit.a(ink, 0.5f), mono, -1);
             String d = t(ok ? Eq.FX_D[i] : i == Eq.WIDE ? "Esta pantalla no lo permite" : "Necesita Android 9 o más nuevo");
             float dz = 14, room = bh - 46 - 84;
-            while (dz > 10.5f && para2(d, bw - 32 - (room < 34 ? 62 : 8), dz) > Math.max(18, room)) dz -= 0.5f;
-            para(c, d, bx + 16, by + 42, bw - 32 - (room < 34 ? 62 : 8), dz, sub);
+            // tarjeta baja (pantallas verticales): la explicación y el valor van en el mismo renglón
+            boolean low = room < 34;
+            if (low) text(c, d, bx + 16, by + bh - 76, bw - 32 - 12 - text(c, fxVal(i), bx + bw - 16, by + bh - 76, (bw - 32) * 0.45f, 16, live ? ink : sub, mono, 1), 13, sub, mono, -1);
+            else {
+                while (dz > 10.5f && para2(d, bw - 32, dz) > room) dz -= 0.5f;
+                para(c, d, bx + 16, by + 49, bw - 32, dz, sub);
+            }
             // interruptor
             box(c, bx + bw - 16 - 56, by + 12, 56, 32, 16, live ? red : grey, 0);
             p.reset(); p.setAntiAlias(true); p.setColor(0xFFFFFFFF);
@@ -472,7 +479,7 @@ final class EqView extends View {
                 if (!ok) { host.hint(k == Eq.WIDE ? "Esta pantalla no lo permite" : "Necesita Android 9 o más nuevo"); return; }
                 Eq.fxOn[k] = !Eq.fxOn[k]; fxChanged();
             } }, null, false);
-            text(c, fxVal(i), bx + 16, by + bh - 14 - 46 - 18, bw - 32, 18, live ? ink : sub, mono, -1);
+            if (!low) text(c, fxVal(i), bx + 16, by + bh - 14 - 46 - 18, bw - 32, 18, live ? ink : sub, mono, -1);
             hbar(c, bx + 16, by + bh - 14 - 46, bw - 32, 46, Eq.fxV[i] / 100f, live, !ok ? null : new Slide() { public void on(float f) {
                 int v = Math.round(f * 100);
                 if (k == Eq.BAL || k == Eq.PRE) { if (Math.abs(v - 50) < 4) v = 50; }

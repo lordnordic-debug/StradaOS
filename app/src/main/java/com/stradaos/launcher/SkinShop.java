@@ -61,9 +61,14 @@ final class SkinShop extends FrameLayout {
         PlayerKit.Txt t = new PlayerKit.Txt(c, s, 28, 18, 1, Layout.Alignment.ALIGN_NORMAL, 0, ink, PlayerKit.bold());
         t.set(I18n.t("Temas del reproductor"));
         put(t, 80, 16, W - 110, 52);
-        int cols = vertical ? 2 : 3, rows = (Skins.IDS.length + cols - 1) / cols;
-        float fh = vertical ? 190 : 104, gx = 18, gy = 16, top = 82, room = H - top - fh - 16, cw = (W - 56 - gx * (cols - 1)) / cols;
-        float ratio = hh / (float) w, label = 34, th = Math.min(cw * ratio, (room - gy * (rows - 1)) / rows - label), tw = th / ratio;
+        float fh = vertical ? 190 : 104, gx = 18, gy = 16, top = 82, room = H - top - fh - 16, ratio = hh / (float) w, label = 34, th = 0;
+        int cols = 3, rows = 2;
+        for (int n = vertical ? 2 : 3; n <= 3; n++) {        // de pie, dos o tres por fila: como queden más grandes
+            int m = (Skins.IDS.length + n - 1) / n;
+            float z = Math.min((W - 56 - gx * (n - 1)) / n * ratio, (room - gy * (m - 1)) / m - label);
+            if (z > th) { th = z; cols = n; rows = m; }
+        }
+        float tw = th / ratio;
         float total = tw * cols + gx * (cols - 1), x0 = (W - total) / 2, block = (th + label) * rows + gy * (rows - 1), y0 = top + Math.max(0, (room - block) / 2);
         for (int i = 0; i < Skins.IDS.length; i++) {
             final String id = Skins.IDS[i];

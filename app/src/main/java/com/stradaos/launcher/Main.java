@@ -16335,7 +16335,7 @@ public class Main extends Activity {
         if (ppanel != null) ppanel.setSpeed(kmh < 2 ? 0 : conv, ok);
         try { speedWarn(ok && kmh >= 2 ? conv : 0); } catch (Throwable ignored) { }
         try { limitCheck(ok && kmh >= 2 ? conv : 0); } catch (Throwable ignored) { }
-        try { if (ok) eqSpeed(kmh); } catch (Throwable ignored) { }   // 2.64: «Según la velocidad» del ecualizador
+        try { if (ok && !eqSpeedTest) eqSpeed(kmh); } catch (Throwable ignored) { }   // 2.64: «Según la velocidad» del ecualizador
         if (speedTv == null) return;
         float v = conv;
         speedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--");
@@ -17718,6 +17718,7 @@ public class Main extends Activity {
     }
 
     private long eqSpeedAt;
+    private boolean eqSpeedTest;       // regresión: la velocidad la pone el gancho y no el GPS del emulador
 
     /** «Según la velocidad»: sube el volumen de a un paso al ir más rápido y lo devuelve al bajar. */
     private void eqSpeed(float kmh) {
@@ -17798,7 +17799,7 @@ public class Main extends Activity {
         else if (v.startsWith("eq-fx:")) { int i = Integer.parseInt(v.substring(6, 7)); Eq.fxOn[i] = !v.endsWith("-0"); Eq.save(); Eq.applyNow(); if (eqView != null) eqView.invalidate(); }
         else if (v.startsWith("eq-prueba:")) { Eq.test = Integer.parseInt(v.substring(10)); Eq.release(); Eq.applyNow(); if (eqView != null) eqView.invalidate(); }
         else if ("eq-perfiles".equals(v)) { openEq(); eqProfiles(eqView); }
-        else if (v.startsWith("eq-vel:")) { eqSpeedAt = 0; eqSpeed(Float.parseFloat(v.substring(7))); }
+        else if (v.startsWith("eq-vel:")) { eqSpeedTest = true; eqSpeedAt = 0; eqSpeed(Float.parseFloat(v.substring(7))); }
         else if (v.startsWith("vol:")) fpVolSet(Float.parseFloat(v.substring(4)) / 100f);
         else if (v.startsWith("probar:")) fpTrial(v.substring(7));
         else if (v.startsWith("probar-ya:")) { Skins.tryStart(this, v.substring(10)); fpUse(v.substring(10)); h.post(fpTry); }
