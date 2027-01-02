@@ -1,8 +1,8 @@
 /* Página de los anuncios de Meta (stradaos.org/pantalla).
-   El píxel solo existe aquí y solo carga si la persona acepta. PIXEL vacío = no se carga nada ni se pregunta. */
+   El píxel solo existe aquí y solo carga si la persona acepta. */
 (function(){
 'use strict';
-var PIXEL='';
+var PIXEL='1661692961814106';   // «Píxel StradaOS pantalla», portafolio Strada OS
 var d=document,$=function(i){return d.getElementById(i)},quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ── Píxel ── */
