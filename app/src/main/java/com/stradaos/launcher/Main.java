@@ -222,6 +222,8 @@ public class Main extends Activity {
         if (testBench() && getIntent() != null && "saltar".equals(getIntent().getStringExtra("prueba")))
             prefs.edit().putBoolean("setup_done", true).apply();
         migrateOrSetup();
+        Eq.load(this);                           // 2.64: apagado de fábrica; encendido, vuelve a aplicar lo guardado
+        if (Eq.on) h.postDelayed(new Runnable() { public void run() { if (!isFinishing()) Eq.applyNow(); } }, 1200);
         if (Canal.PLAY) Pay.init(this, new Runnable() { public void run() { playOwnedChanged(); } });
         testHook(getIntent());
         applyTheme();
@@ -541,6 +543,8 @@ public class Main extends Activity {
         odoRunning = false;
         if (odoPending > 0) prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
         Nav.shutdownTts();
+        h.removeCallbacks(fpTry);
+        Eq.release();   // 2.64: sin StradaOS, el sonido vuelve a ser el de la pantalla
         try { LinkServer.stop(); } catch (Throwable ignored) { }
         Guard.stopWatchdog();
         super.onDestroy();
@@ -554,6 +558,7 @@ public class Main extends Activity {
         trialPollNow();   // 2.51: volvió del navegador o del celular con la prueba pedida
         resumed = true;
         front = true;
+        FactoryBt.visible = true;
         if (winHeld) {
             winHeld = false;
             if (winShown && SDK < 29 && SystemClock.elapsedRealtime() - winTouchAt > 1200) { h.removeCallbacks(winClosed); h.postDelayed(winClosed, 900); }
@@ -768,6 +773,7 @@ public class Main extends Activity {
     private void pauseAll() {
         resumed = false;
         front = false;
+        FactoryBt.visible = false;
         if (videoCard != null) videoCard.onPause();
         Obd.removeListener(obdWatch);
         if (obdDlg != null) obdDlg.stopDiscovery();
@@ -917,6 +923,7 @@ public class Main extends Activity {
                     ComponentName g = btMusicApp();
                     btExportRun(BtExport.candidates(Main.this, g != null ? g.getPackageName() : null), Backup.primary());
                 }
+                else if (v.startsWith("fp:")) fpHook(v.substring(3));   // 2.64: reproductor, sus temas y el ecualizador
                 else if (v.startsWith("boton:")) dockMenu(Integer.parseInt(v.substring(6)), null);
                 else if (v.startsWith("elegir:")) pickDock(Integer.parseInt(v.substring(7)), null);
                 else if ("cajon".equals(v)) openDrawer();
@@ -1884,6 +1891,7 @@ public class Main extends Activity {
     private void goDashboard() {
         try {
             if (welcome != null) return;   // la bienvenida termina sola
+            fpCloseAll();
             if (mirageWallOpen()) closeMirageWall();
             if (videoBig != null && videoCard != null) videoMode(videoCard, 0);
             if (liveMap != null && liveMap.isExploring()) liveMap.follow();
@@ -1897,6 +1905,7 @@ public class Main extends Activity {
     @Override
     public void onBackPressed() {
         if (welcome != null) { welcome.skip(); return; }   // 2.38: Atrás salta la bienvenida
+        if (fpBack()) return;                              // 2.64: ecualizador, temas del reproductor y reproductor
         if (hlTray != null) { hlUnpick(); return; }
         if (mirageWallOpen()) { closeMirageWall(); return; }   // 2.46: la ventana del fondo de Mirage Glass
         if (videoBig != null && videoCard != null) { videoMode(videoCard, 0); return; }
@@ -2071,6 +2080,7 @@ public class Main extends Activity {
     private void build(int W, int H) {
         winBtn = null;
         build0(W, H);
+        try { fpButton(); fpRebuilt(); } catch (Throwable e) { Guard.log("Reproductor: " + e); }   // 2.64
         attachVehicle();
         attachPhone();
         winSoon(160);
@@ -4979,7 +4989,7 @@ public class Main extends Activity {
     /** Funciones que puede tener un botón: id, nombre, ícono. */
     static final String[][] DOCK_FNS = {
         {"radio", "Radio", "radio"}, {"bt", "Bluetooth", "bluetooth"}, {"cam", "Cámara", "photo_camera"},
-        {"music", "Música", "music_note"}, {"nav", "Navegación", "map"}, {"aa", "Android Auto", "navigation"},
+        {"music", "Música", "music_note"}, {"player", "Reproductor", "album"}, {"nav", "Navegación", "map"}, {"aa", "Android Auto", "navigation"},
         {"carplay", "CarPlay", "phone_iphone"}, {"web", "Navegador web", "public"}, {"files", "Archivos", "folder"},
         {"nav_home", "Ir a Casa", "location_on"}, {"nav_work", "Ir a Trabajo", "directions_car"},
         {"obd", "Vehículo (OBD-II)", "car_repair"}, {"phone", "Celular", "phone_android"},
@@ -7391,7 +7401,7 @@ public class Main extends Activity {
 
     /** Algo de StradaOS está abierto encima del inicio. */
     private boolean winBusy() {
-        return settingsView != null || drawer != null || Dlg.open > 0 || welcome != null || videoBig != null || idleView != null
+        return settingsView != null || drawer != null || Dlg.open > 0 || welcome != null || videoBig != null || idleView != null || fp != null || eqView != null
             || (vpanel != null && vpanel.isOpen()) || (ppanel != null && ppanel.isOpen()) || mirageWallOpen();
     }
 
@@ -10098,6 +10108,8 @@ public class Main extends Activity {
         timePosTv = tv("", 12, 0xDBFFFFFF, false);
         place(card, trackTv, 0, 0, 10, 10);
         place(card, artistTv, 0, 0, 10, 10);
+        hlFull = fpBtnOn() ? fpExpand(42, false) : null;   // 2.64: reproductor a pantalla completa
+        if (hlFull != null) place(card, hlFull, 0, 0, 42, 42);
         hlPrev = mgCtlBtn(Faro.I_PREV, 44, 26, false);
         hlNext = mgCtlBtn(Faro.I_NEXT, 44, 26, false);
         FrameLayout play = new FrameLayout(this);
@@ -10123,6 +10135,8 @@ public class Main extends Activity {
     }
 
     /** Lo de adentro del reproductor según su tamaño: en la banda angosta solo queda play. */
+    private View hlFull;   // 2.64: abre el reproductor a pantalla completa
+
     private void hlPlayerIn() {
         float w = hlU.player.width(), hh = hlU.player.height(), big = Math.min(52, hh - 16), sm = Math.min(44, big);
         boolean all = w >= 270;
@@ -10132,6 +10146,11 @@ public class Main extends Activity {
         if (all) { hlPut(hlNext, Halo.box(x, (hh - sm) / 2, sm, sm), false); x -= big + 6; }
         hlPut(hlPlay, Halo.box(x, (hh - big) / 2, big, big), false);
         if (all) { x -= sm + 6; hlPut(hlPrev, Halo.box(x, (hh - sm) / 2, sm, sm), false); }
+        if (hlFull != null) {
+            boolean fits = all && x - 52 - hlU.pad >= 120;
+            hlFull.setVisibility(fits ? View.VISIBLE : View.GONE);
+            if (fits) { x -= 48; hlPut(hlFull, Halo.box(x, (hh - 42) / 2, 42, 42), false); }
+        }
         float tw = x - 10 - hlU.pad, ft = hlU.fTitle, fa = hlU.fTitle > 24 ? 16 : 14, th = ft * 1.3f, ah = fa * 1.35f, y = (hh - th - ah - 2) / 2;
         hlSize(trackTv, ft); hlSize(artistTv, fa);
         hlPut(trackTv, Halo.box(hlU.pad, y, tw, th), false);
@@ -10827,6 +10846,11 @@ public class Main extends Activity {
         if (horiz) {
             float bw = Math.min(w * 0.62f, w - 40), cy = hh / 2, big = 50;
             float ctlW = 44 + 22 + big + 22 + 44, tx = p, tw = bw - ctlW - 18;
+            if (fpBtnOn()) {   // 2.64: reproductor a pantalla completa, a la derecha de la tarjeta
+                View fb = fpExpand(44, false);
+                if (w - bw >= 84) place(card, fb, w - 20 - 44, cy - 22, 44, 44);
+                else if (tw > 180) { tw -= 54; place(card, fb, tx + tw + 8, cy - 22, 44, 44); }
+            }
             place(card, trackTv, tx, cy - 32, tw, 24);
             place(card, artistTv, tx, cy - 6, tw, 18);
             place(card, faroBar, tx - 4, cy + 18, tw + 8, 14);
@@ -10837,6 +10861,7 @@ public class Main extends Activity {
             place(card, next, cx + 44 + 22 + big + 22, cy - 22, 44, 44);
         } else {
             float big = 54, ctlY = hh - 16 - big;
+            if (fpBtnOn() && hh > 250) place(card, fpExpand(50, false), w - 16 - 50, 16, 50, 50);   // 2.64
             float lineY = ctlY - 10 - 16 - 14;
             place(card, cdPosTv, p, lineY + 16, 60, 16);
             place(card, cdDurTv, w - p - 60, lineY + 16, 60, 16);
@@ -14096,11 +14121,11 @@ public class Main extends Activity {
             col.addView(m0);
         }
         final boolean pack = Prem.bundle();   // con dos o más temas de pago: 8 USD por dos
-        TextView m1 = tv(I18n.t(pack ? "1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}."
+        TextView m1 = tv(I18n.t(Skins.known(id) ? "1. Dona 5 USD en Ko-fi y desbloquea dos temas del reproductor: escanea el código con tu celular o entra a {}." : pack ? "1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}."
             : "1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.").replace("{}", url.replace("https://", "")), 13, SOFT, false);
         multiLine(m1);
         col.addView(m1);
-        TextView m2 = tv(pack ? "2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:"
+        TextView m2 = tv(pack || Skins.known(id) ? "2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:"
             : "2. En el mensaje de la donación escribe el ID de esta pantalla:", 13, SOFT, false);
         multiLine(m2);
         m2.setPadding(0, (int) (10 * s), 0, (int) (4 * s));
@@ -14121,7 +14146,7 @@ public class Main extends Activity {
         android.widget.ScrollView sv = new android.widget.ScrollView(this);
         sv.addView(box);
         new TB(this, dlg()).wide()
-            .setTitle(I18n.t("Desbloquear {}").replace("{}", Prem.name(id)))
+            .setTitle(I18n.t("Desbloquear {}").replace("{}", thName(id)))
             .setView(sv)
             .setPositiveButton("Tengo un código", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) { codeDialog(id); } })
@@ -14152,7 +14177,7 @@ public class Main extends Activity {
     private void playUnlock(final String id) {
         if (playBusy) return;
         if (Pay.pending(this, id)) {
-            new TB(this, dlg()).setTitle(I18n.t("Desbloquear {}").replace("{}", Prem.name(id)))
+            new TB(this, dlg()).setTitle(I18n.t("Desbloquear {}").replace("{}", thName(id)))
                 .setMessage("Tu pago está pendiente. Cuando Google lo confirme, el tema se desbloquea solo.")
                 .setPositiveButton("OK", null)
                 .setNeutralButton("Revisar ahora", new DialogInterface.OnClickListener() {
@@ -14188,9 +14213,9 @@ public class Main extends Activity {
         String price = Pay.price(id);
         boolean known = price != null;
         String msg = I18n.t("Compra {} una sola vez con Google Play. Es tuyo para siempre en todas las pantallas y celulares con tu cuenta de Google.")
-            .replace("{}", Prem.name(id));
+            .replace("{}", thName(id));
         new TB(this, dlg()).raw()
-            .setTitle(I18n.t("Desbloquear {}").replace("{}", Prem.name(id)))
+            .setTitle(I18n.t("Desbloquear {}").replace("{}", thName(id)))
             .setMessage(msg + premNote(id) + "\n\n" + I18n.t("Todas las funciones de StradaOS siguen siendo gratis."))
             .setPositiveButton(known ? I18n.t("Comprar · {}").replace("{}", price) : I18n.t("Comprar"), new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) { playBuy(id); } })
@@ -14220,12 +14245,13 @@ public class Main extends Activity {
     }
 
     private void playBought(final String id) {
+        fpLicense();
         if (settingsView != null && settingsCat == C_STYLE) showSettings(C_STYLE);
         new TB(this, dlg()).raw()
             .setTitle(I18n.t("¡Listo!"))
-            .setMessage(I18n.t("{} es tuyo. Gracias por apoyar StradaOS.").replace("{}", Prem.name(id)))
+            .setMessage(I18n.t("{} es tuyo. Gracias por apoyar StradaOS.").replace("{}", thName(id)))
             .setPositiveButton(I18n.t("Aplicar ahora"), new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { applyPremium(id); } })
+                public void onClick(DialogInterface d, int w) { applyAny(id); } })
             .setNegativeButton(I18n.t("Después"), null)
             .show();
     }
@@ -14276,6 +14302,7 @@ public class Main extends Activity {
     private void playOwnedChanged() {
         h.post(new Runnable() { public void run() {
             if (isFinishing()) return;
+            fpLicense();
             if (prefs.getString("premium_theme", null) != null) rebuild();
             if (settingsView != null && settingsCat == C_STYLE) showSettings(C_STYLE);
         }});
@@ -14350,12 +14377,13 @@ public class Main extends Activity {
 
     private void unlocked(final String id, java.util.List<String> themes) {
         final String th = themes != null && themes.contains(id) ? id : themes != null && !themes.isEmpty() ? themes.get(0) : id;
+        fpLicense();
         if (settingsView != null && settingsCat == C_STYLE) showSettings(C_STYLE);
         new TB(this, dlg())
             .setTitle("¡Listo!")
-            .setMessage(I18n.t("{} quedó desbloqueado en esta pantalla. Gracias por apoyar StradaOS.").replace("{}", Prem.known(th) ? Prem.name(th) : th))
+            .setMessage(I18n.t("{} quedó desbloqueado en esta pantalla. Gracias por apoyar StradaOS.").replace("{}", Prem.known(th) || Skins.known(th) ? thName(th) : th))
             .setPositiveButton("Aplicar ahora", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { if (Prem.known(th)) applyPremium(th); } })
+                public void onClick(DialogInterface d, int w) { applyAny(th); } })
             .setNegativeButton("Después", null)
             .show();
     }
@@ -14420,6 +14448,7 @@ public class Main extends Activity {
 
     /** Versión de Play: cerró la compra sin pagar. Si aún no ha probado el tema, puede probarlo antes de decidir. */
     private void trialAfterCancel(final String id) {
+        if (Skins.known(id)) { if (!Skins.tryUsed(this, id) && !fpUnlocked(id)) fpTrial(id); return; }   // 2.64
         if (Trial.offer(this, id) != Trial.FREE) return;
         new TB(this, dlg()).raw()
             .setTitle(I18n.t("¿Quieres probarlo antes?"))
@@ -14746,6 +14775,7 @@ public class Main extends Activity {
         else if ("strada".equals(id)) openSettings();
         else if ("web".equals(id)) openBrowser();
         else if ("music".equals(id)) openMusicApp();
+        else if ("player".equals(id)) fpOpen();
         else if ("nav".equals(id)) openNavApp();
         else if ("aa".equals(id)) openAndroidAuto();
         else if ("carplay".equals(id)) openCarPlay();
@@ -16305,6 +16335,7 @@ public class Main extends Activity {
         if (ppanel != null) ppanel.setSpeed(kmh < 2 ? 0 : conv, ok);
         try { speedWarn(ok && kmh >= 2 ? conv : 0); } catch (Throwable ignored) { }
         try { limitCheck(ok && kmh >= 2 ? conv : 0); } catch (Throwable ignored) { }
+        try { if (ok) eqSpeed(kmh); } catch (Throwable ignored) { }   // 2.64: «Según la velocidad» del ecualizador
         if (speedTv == null) return;
         float v = conv;
         speedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--");
@@ -17252,7 +17283,533 @@ public class Main extends Activity {
         return (sec / 60) + ":" + (sec % 60 < 10 ? "0" : "") + (sec % 60);
     }
 
+    // ───────────────────────── reproductor a pantalla completa, sus temas y el ecualizador (2.64) ─────────────────────────
+    // La pista es la misma de la tarjeta (showTrack → renderTrack). El botón de la carátula abre FullPlayer encima del inicio;
+    // SkinShop («Temas del reproductor») y EqView (ecualizador) van encima. Con el reproductor abierto el inicio no se dibuja.
+
+    private final SongQueue songs = new SongQueue();
+    private FullPlayer fp;
+    private SkinShop shop;
+    private EqView eqView;
+    private View fpBtn;
+    private boolean fpOn, fpDemo;
+    private String fpSig = "";
+    private long fpQueueAt;
+
+    private boolean fpBtnOn() { return prefs.getBoolean("fp_btn", true); }
+
+    /** Tema del reproductor elegido; si ya no está desbloqueado (terminó la prueba), el de fábrica. */
+    private String fpSkin() {
+        String id = prefs.getString("fp_skin", Skins.STRADA);
+        return Skins.known(id) && fpUnlocked(id) ? id : Skins.STRADA;
+    }
+
+    private boolean fpOwned(String id) { return Skins.free(id) || debugUnlock() || Lic.has(this, id) || Canal.PLAY && Pay.owns(this, id); }
+    private boolean fpUnlocked(String id) { return fpOwned(id) || Skins.trying(this, id) && Skins.tryLeftMin(this) > 0; }
+
+    /** Nombre de un tema, sea de inicio o del reproductor. */
+    private static String thName(String id) { return Skins.known(id) ? Skins.name(id) : Prem.name(id); }
+    private void applyAny(String id) { if (Skins.known(id)) fpUse(id); else if (Prem.known(id)) applyPremium(id); }
+
+    /** La carátula de ahora: la de la fuente o, si no trae, la de internet que ya se bajó para esta canción. */
+    private Bitmap fpArt() {
+        if (curArt != null) return curArt;
+        return curTitle != null && curArtist != null && coverArt != null && CoverFetch.key(curArtist, curTitle).equals(coverKey) ? coverArt : null;
+    }
+
+    /** 0 app o USB, 1 Bluetooth, 2 Android Auto o CarPlay. */
+    private int fpKind() {
+        String x = curSource == null ? "" : curSource.toLowerCase(Locale.US);
+        if ("aa".equals(curOrigin) || "rcc".equals(curOrigin) && x.contains("headunit") || x.contains("android auto") || x.contains("carplay")
+            || x.contains("headunit") || MediaWatcher.ZLINK_SRC.equalsIgnoreCase(x)) return 2;
+        return "bt".equals(curOrigin) || x.contains("bluetooth") ? 1 : 0;
+    }
+
+    private boolean fpPlaying() {
+        if (playingState != null) return playingState;
+        try { return ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive(); } catch (Throwable e) { return false; }
+    }
+
+    private boolean fpSession() { return fpDemo || SDK >= 21 && "ms".equals(curOrigin) && mediaWatcher != null; }
+
+    /** Cada aviso de la pista pasa por aquí (también con el reproductor cerrado: arma el historial). */
+    private void fpTrack() {
+        boolean none = curTitle == null && curArtist == null;
+        Bitmap art = fpArt();
+        boolean fresh = !none && songs.now(curTitle, curArtist, durMs, art);
+        int k = fpKind();
+        if (!none) Eq.setSource(k == 1 ? Eq.BT : k == 2 ? Eq.AA : Eq.APPS);
+        if (fp == null) return;
+        long now = SystemClock.elapsedRealtime();
+        if (fresh || now - fpQueueAt > 4000) fpQueue();
+        String sig = curTitle + "|" + curArtist + "|" + System.identityHashCode(art) + "|" + curSource + "|" + durMs + "|" + curOrigin;
+        if (fresh || !sig.equals(fpSig)) { fpSig = sig; fp.song(); } else fp.state();
+    }
+
+    private void fpQueue() {
+        if (fpDemo) return;
+        fpQueueAt = SystemClock.elapsedRealtime();
+        if (fpSession()) MsCtl.read(songs, curTitle); else songs.queue(null, -1);
+    }
+
+    private final FullPlayer.Host fpHost = new FullPlayer.Host() {
+        public String title() { return curTitle; }
+        public String artist() {
+            boolean aaOff = curSource != null && curSource.toLowerCase(ES).contains("headunit") && ("Conectado".equalsIgnoreCase(curArtist) || "Connected".equalsIgnoreCase(curArtist));
+            return aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : curArtist;
+        }
+        public String source() { return curTitle == null && curArtist == null || curSource == null ? "" : I18n.t(curSource); }
+        public int sourceKind() { return fpKind(); }
+        public Bitmap art() { return curTitle == null && curArtist == null ? null : fpArt(); }
+        public boolean playing() { return fpPlaying(); }
+        public long pos() { return posKnown ? currentPos() : -1; }
+        public long dur() { return curTitle == null && curArtist == null ? -1 : durMs; }
+        public boolean session() { return fpSession(); }
+        public void media(int which) {
+            mediaClick(which > 0 ? KeyEvent.KEYCODE_MEDIA_NEXT : which < 0 ? KeyEvent.KEYCODE_MEDIA_PREVIOUS : KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE).onClick(fp);
+        }
+        public void seek(long ms) {
+            if (SDK < 21 || !MsCtl.seek(ms)) return;
+            posBaseMs = ms; posBaseAt = SystemClock.elapsedRealtime(); posKnown = true; posSrc = "reproductor";
+        }
+        public float vol() { return fpVol(); }
+        public void volStep(int dir) { cardsVolume(dir); fpVolFixed(); Eq.volumeMoved(); }
+        public void volSet(float f) { fpVolSet(f); }
+        public void openEq() { Main.this.openEq(); }
+        public void openShop() { Main.this.openShop(); }
+        public void opened() { fpCover(true); }
+        public void closing() { fpCover(false); }
+        public void closed() { fpGone(); }
+        public void hint(String es) { toast(es); }
+        public String clock() {
+            String f = prefs.getString("clock", "auto");
+            boolean h24 = "24".equals(f) || "auto".equals(f) && android.text.format.DateFormat.is24HourFormat(Main.this);
+            return I18n.sdf(h24 ? "HH:mm" : "h:mm").format(clockDemo != null ? clockDemo : new Date());
+        }
+        public boolean light() { return LIGHT; }
+        public int accent() { return RED; }
+        public boolean motion() { return prefs.getBoolean("fp_motion", true); }
+        public boolean online() { return prefs.getBoolean("cover_online", false); }
+        public SongQueue songs() { return songs; }
+    };
+
+    // ── volumen: el mismo camino que los botones − y + de los temas (cardsVolume), que conoce las pantallas con volumen propio ──
+
+    private float fpVol() {
+        if (Tw.present && Tw.volOwn) return Tw.volNow < 0 ? -1 : Math.min(1, Tw.volNow / (float) Math.max(1, Tw.volTop));
+        try {
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            return am.getStreamVolume(AudioManager.STREAM_MUSIC) / (float) Math.max(1, am.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
+        } catch (Throwable e) { return -1; }
+    }
+
+    private int fpVolWant = -1;
+    private int fpVolLeft;
+    private final Runnable fpVolRun = new Runnable() { public void run() {
+        // pantallas TW: su servicio solo sabe subir y bajar de a uno
+        if (fpVolWant < 0 || Tw.volNow < 0 || Tw.volNow == fpVolWant || --fpVolLeft < 0) { fpVolWant = -1; return; }
+        cardsVolume(Tw.volNow < fpVolWant ? 1 : -1);
+        h.postDelayed(this, 110);
+    }};
+
+    private void fpVolSet(float f) {
+        if (Tw.present && Tw.volOwn) {
+            fpVolWant = Math.round(f * Tw.volTop); fpVolLeft = 40;
+            h.removeCallbacks(fpVolRun); h.postDelayed(fpVolRun, 60);
+            return;
+        }
+        try {
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            int mx = Math.max(1, am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)), to = Math.round(f * mx), was = am.getStreamVolume(AudioManager.STREAM_MUSIC);
+            if (to == was) return;
+            if (!testVolStuck) am.setStreamVolume(AudioManager.STREAM_MUSIC, to, 0);
+            int now = am.getStreamVolume(AudioManager.STREAM_MUSIC);
+            volLast = was + " → " + now + " (arrastrado a " + to + ")";
+            if (now == was) { if (Tw.present) cardsVolume(to > was ? 1 : -1); else fpVolFixed(); }   // en las TW, cardsVolume descubre si el volumen es del equipo
+            updateCardsVol();
+            Eq.volumeMoved();
+        } catch (Throwable e) { volLast = String.valueOf(e); }
+    }
+
+    private boolean fpVolTold;
+    private void fpVolFixed() {
+        if (fpVolTold || SDK < 21 || Tw.present) return;
+        try { if (!((AudioManager) getSystemService(AUDIO_SERVICE)).isVolumeFixed()) return; } catch (Throwable e) { return; }
+        fpVolTold = true;
+        toast("Esta pantalla maneja su propio volumen: usa sus botones o los del volante.");
+    }
+
+    // ── botón en la carátula de la tarjeta ──
+
+    private PlayerKit.Btn fpExpand(float d, boolean dark) {
+        PlayerKit.Btn b = new PlayerKit.Btn(this, s, PlayerKit.EXPAND, d * 0.46f, 0xFFFFFFFF, dark ? 0xD10E1016 : 0x38FFFFFF, I18n.t("Abrir el reproductor a pantalla completa"));
+        if (!dark) b.ring = 0x59FFFFFF;
+        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { fpOpen(); } });
+        fpBtn = b;
+        return b;
+    }
+
+    /** Pone el botón sobre la carátula, sea cual sea el tema. Halo y Mirage Glass lo llevan en su propio reproductor. */
+    private void fpButton() {
+        if (playerArt == null || playerArt instanceof Mirage.Cover || !showPlayer || !fpBtnOn()) return;
+        if (!(playerArt.getParent() instanceof FrameLayout) || !(playerArt.getLayoutParams() instanceof FrameLayout.LayoutParams)) return;
+        FrameLayout card = (FrameLayout) playerArt.getParent();
+        FrameLayout.LayoutParams a = (FrameLayout.LayoutParams) playerArt.getLayoutParams(), k = (FrameLayout.LayoutParams) (card.getLayoutParams() instanceof FrameLayout.LayoutParams ? card.getLayoutParams() : null);
+        float x = a.leftMargin / s, y = a.topMargin / s, w = a.width / s, hh = a.height / s, side = Math.min(w, hh);
+        if (side < 20) return;
+        float cw = k != null && k.width > 0 ? k.width / s : x + w + 60;
+        float cx, cy, d;
+        boolean round = playerArt.isRound() && !(playerArt instanceof Cristal.Cover);
+        if (side < 104) {
+            // carátula chica: toda ella abre el reproductor y el botoncito solo lo indica
+            d = Math.max(26, side * 0.44f);
+            cx = x + w / 2 + side / 2 - d / 2 - 2; cy = y + hh / 2 + side / 2 - d / 2 - 2;
+            playerArt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { fpOpen(); } });
+        } else {
+            d = side >= 190 ? 54 : 46;
+            if (round) {                                  // en la diagonal del círculo, afuera del anillo si hay campo
+                float q = (side / 2 + d / 2 - 2) * 0.707f;
+                cx = Math.min(cw - 10 - d / 2, x + w / 2 + q); cy = Math.min(y + hh / 2 + q, y + hh / 2 + side / 2 + 6 - d / 2);
+            } else { cx = x + w / 2 + side / 2 - d / 2 - 8; cy = y + hh / 2 + side / 2 - d / 2 - 8; }
+        }
+        PlayerKit.Btn b = fpExpand(d, true);
+        place(card, b, cx - d / 2, cy - d / 2, d, d);
+    }
+
+    // ── abrir y cerrar ──
+
+    private void fpOpen() {
+        if (fp != null || root == null || board == null || root.getWidth() <= 0) return;
+        closeDrawer();
+        if (settingsView != null) closeSettings();
+        android.graphics.RectF from = null;
+        View card = playerArt != null && showPlayer && playerArt.getParent() instanceof View ? (View) playerArt.getParent() : null;
+        if (card != null && card.isShown() && card.getWidth() > 0) {
+            int[] a = new int[2], b = new int[2];
+            card.getLocationInWindow(a); root.getLocationInWindow(b);
+            float x = a[0] - b[0] - root.getPaddingLeft(), y = a[1] - b[1] - root.getPaddingTop();
+            from = new android.graphics.RectF(Math.max(0, x), Math.max(0, y), Math.min(boxW, x + card.getWidth()), Math.min(boxH, y + card.getHeight()));
+        }
+        if (from == null || from.width() < 20 || from.height() < 20) from = new android.graphics.RectF(boxW * 0.35f, boxH * 0.35f, boxW * 0.65f, boxH * 0.65f);
+        fpQueue();
+        fpShow(from);
+        if (!prefs.getBoolean("fp_seen", false)) prefs.edit().putBoolean("fp_seen", true).apply();
+        h.removeCallbacks(fpTry);
+        h.post(fpTry);
+    }
+
+    private void fpShow(android.graphics.RectF from) {
+        fpSig = "";
+        fp = new FullPlayer(this, fpHost, fpSkin(), LIGHT, boxW, boxH, false);
+        int at = root.getChildCount();
+        for (View v : new View[]{shop, eqView, idleView, welcome}) if (v != null && root.indexOfChild(v) >= 0) at = Math.min(at, root.indexOfChild(v));
+        root.addView(fp, at, new FrameLayout.LayoutParams(-1, -1));
+        fp.open(from);
+        winCheck();
+    }
+
+    /** Con el reproductor tapando todo, el inicio deja de dibujarse (mapa, relojes…): en pantallas sencillas se nota. */
+    private void fpCover(boolean on) {
+        fpOn = on;
+        // la ventana del celular de Mirage Glass es una superficie aparte: esconderla cortaría la transmisión
+        if (board != null && (mgLink == null || !on)) board.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
+    }
+
+    private void fpGone() {
+        final FullPlayer f = fp;
+        fp = null;
+        fpCover(false);
+        if (f != null && root != null) root.removeView(f);
+        h.removeCallbacks(fpTry);
+        Skins.tryTick(this, false);
+        winCheck();
+    }
+
+    /** El inicio se volvió a armar (cambió el tamaño, el tema, el modo claro…): el reproductor también, sin animación. */
+    private void fpRebuilt() {
+        boolean p = fp != null && !fp.isClosing(), sh = shop != null, e = eqView != null;
+        int src = e ? eqView.source() : 0;
+        fp = null; shop = null; eqView = null; fpOn = false;
+        if (p) fpShow(null);
+        if (sh) openShop();
+        if (e) { openEq(); eqView.source(src); }
+    }
+
+    private void fpCloseAll() {
+        closeShop();
+        closeEq();
+        if (fp != null) fp.close();
+    }
+
+    private boolean fpBack() {
+        if (eqView != null) { closeEq(); return true; }
+        if (shop != null) { closeShop(); return true; }
+        return fp != null && fp.back();
+    }
+
+    // ── temas del reproductor ──
+
+    private void openShop() {
+        if (shop != null || root == null) return;
+        shop = new SkinShop(this, new SkinShop.Host() {
+            public void close() { closeShop(); }
+            public String using() { return fpSkin(); }
+            public boolean unlocked(String id) { return fpOwned(id); }
+            public String price(String id) { return !Canal.PLAY ? null : Pay.price(id) != null ? Pay.price(id) : "3 USD"; }
+            public void use(String id) { fpUse(id); }
+            public void buy(String id) { unlockDialog(id); }
+            public void trial(String id) { fpTrial(id); }
+            public boolean canTry(String id) { return !fpOwned(id) && !Skins.tryUsed(Main.this, id); }
+            public FullPlayer.Host player() { return fpHost; }
+        }, LIGHT, boxW, boxH);
+        root.addView(shop, new FrameLayout.LayoutParams(-1, -1));
+        shop.setAlpha(0);
+        shop.animate().alpha(1).setDuration(180);
+        if (Canal.PLAY) Pay.prices(this, new Pay.Cb() { public void done(int code) { if (shop != null) shop.refresh(); } });
+    }
+
+    private void closeShop() {
+        if (shop == null) return;
+        final SkinShop v = shop;
+        shop = null;
+        v.animate().alpha(0).setDuration(150).withEndAction(new Runnable() { public void run() { if (root != null) root.removeView(v); } });
+    }
+
+    /** Pone el tema; con el reproductor abierto se ve enseguida. */
+    private void fpUse(String id) {
+        prefs.edit().putString("fp_skin", id).apply();
+        if (shop != null) closeShop();
+        if (fp != null && !fp.isClosing()) { root.removeView(fp); fp = null; fpShow(null); }
+        else if (fp == null) { if (settingsView != null) closeSettings(); fpOpen(); }
+    }
+
+    /** Cambió lo desbloqueado (código, compra o reembolso). */
+    private void fpLicense() {
+        if (shop != null) shop.refresh();
+        if (fp != null && !fp.isClosing() && !fp.skin.equals(fpSkin())) { root.removeView(fp); fp = null; fpShow(null); }
+    }
+
+    private void fpTrial(final String id) {
+        float v = currentKmh();
+        if (!Float.isNaN(v) && v > 5) { toast("Puedes probar un tema con el carro detenido."); return; }
+        String now = Skins.trying(this);
+        new TB(this, dlg()).raw().wide()
+            .setTitle(I18n.t("Probar {}").replace("{}", Skins.name(id)))
+            .setMessage(I18n.t("Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.").replace("{1}", "20").replace("{}", Skins.name(id))
+                + "\n\n" + I18n.t("La prueba es una sola vez por tema y los minutos solo cuentan con el reproductor abierto. Al terminar vuelve el tema Strada.")
+                + (now != null ? "\n\n" + I18n.t("Si empiezas, se termina la prueba de {}.").replace("{}", Skins.name(now)) : ""))
+            .setPositiveButton(I18n.t("Empezar la prueba"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                Skins.tryStart(Main.this, id);
+                fpUse(id);
+                h.removeCallbacks(fpTry);
+                h.post(fpTry);
+            } })
+            .setNegativeButton(I18n.t("Cancelar"), null)
+            .show();
+    }
+
+    private final Runnable fpTry = new Runnable() { public void run() {
+        h.removeCallbacks(this);
+        if (isFinishing() || fp == null) return;
+        String id = Skins.trying(Main.this);
+        if (id == null) return;
+        if (fpOwned(id) && !debugUnlock()) { Skins.tryEnd(Main.this); return; }   // lo compró durante la prueba
+        float v = currentKmh();
+        // con el carro andando el tema no cambia; la próxima vez que se abra el reproductor ya sale el de fábrica
+        if (Skins.tryTick(Main.this, resumed) && (Float.isNaN(v) || v <= 3)) { fpTryOver(id); return; }
+        h.postDelayed(this, 5000);
+    }};
+
+    private void fpTryOver(final String id) {
+        Skins.tryEnd(this);
+        if (id.equals(prefs.getString("fp_skin", null))) prefs.edit().remove("fp_skin").apply();
+        fpLicense();
+        new TB(this, dlg()).raw()
+            .setTitle(I18n.t("Terminó la prueba de {}").replace("{}", Skins.name(id)))
+            .setMessage(I18n.t("Gracias por probarlo. Si te gustó, puedes tenerlo para siempre en esta pantalla."))
+            .setPositiveButton(I18n.t("Comprar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { unlockDialog(id); } })
+            .setNegativeButton(I18n.t("Cerrar"), null)
+            .show();
+    }
+
+    // ── ecualizador ──
+
+    /** El Bluetooth de estas pantallas suena por la placa (no pasa por Android). */
+    private boolean btByBoard() { return clwBt || Tw.present || FytBt.present || NwdBt.check(this) || FactoryBt.present() || Hcn.present; }
+
+    private void openEq() {
+        if (eqView != null || root == null) return;
+        eqView = new EqView(this, new EqView.Host() {
+            public void close() { closeEq(); }
+            public void factory() { eqFactory(); }
+            public boolean board(int src) { return src == Eq.BT && btByBoard(); }
+            public void profiles(EqView v) { eqProfiles(v); }
+            public void hint(String es) { toast(es); }
+        }, LIGHT, boxW, boxH);
+        root.addView(eqView, new FrameLayout.LayoutParams(-1, -1));
+        eqView.setAlpha(0);
+        eqView.animate().alpha(1).setDuration(180);
+        winCheck();
+    }
+
+    private void closeEq() {
+        if (eqView == null) return;
+        final EqView v = eqView;
+        eqView = null;
+        v.animate().alpha(0).setDuration(150).withEndAction(new Runnable() { public void run() { if (root != null) root.removeView(v); } });
+        winCheck();
+        if (settingsView != null && settingsCat == C_MUSIC) showSettings(C_MUSIC);
+    }
+
+    /** Lista de perfiles: los míos, guardar el de ahora y los ajustes listos. */
+    private void eqProfiles(final EqView v) {
+        final List<String> l = new ArrayList<String>();
+        final List<Runnable> r = new ArrayList<Runnable>();
+        for (int i = 0; i < 3; i++) if (Eq.mine[i] != null) {
+            final Eq.Curve c = Eq.mine[i];
+            l.add("★  " + I18n.t("Mío") + " " + (i + 1));
+            r.add(new Runnable() { public void run() { v.use(c); } });
+        }
+        for (final String n : Eq.PRESETS) { l.add(I18n.t(n)); r.add(new Runnable() { public void run() { v.use(Eq.preset(n)); } }); }
+        new TB(this, dlg()).raw()
+            .setTitle(I18n.t("Perfil"))
+            .setItems(l.toArray(new String[0]), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { r.get(w).run(); } })
+            .setPositiveButton(I18n.t("Guardar el de ahora"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { eqSaveAs(v); } })
+            .setNegativeButton(I18n.t("Cerrar"), null)
+            .show();
+    }
+
+    private void eqSaveAs(final EqView v) {
+        String[] it = new String[3];
+        for (int i = 0; i < 3; i++) it[i] = I18n.t("Mío") + " " + (i + 1) + (Eq.mine[i] == null ? "  ·  " + I18n.t("vacío") : "  ·  " + I18n.t("se reemplaza"));
+        new TB(this, dlg()).raw()
+            .setTitle(I18n.t("¿Dónde lo guardas?"))
+            .setItems(it, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                Eq.Curve c = Eq.cur(v.source());
+                c.name = "Mío " + (w + 1);
+                Eq.mine[w] = c.copy();
+                Eq.save();
+                v.invalidate();
+            } })
+            .setNegativeButton(I18n.t("Cancelar"), null)
+            .show();
+    }
+
+    /** El ecualizador de la pantalla: una app suya con ese nombre o el panel de sonido de Android. */
+    private void eqFactory() {
+        for (ResolveInfo r : apps) {
+            String n = String.valueOf(r.loadLabel(getPackageManager())).toLowerCase(ES), p = r.activityInfo.packageName.toLowerCase(Locale.US);
+            if (n.equals("eq") || n.contains("ecualiz") || n.contains("equaliz") || n.contains("эквалай") || n.contains("均衡") || n.contains("音效") || n.contains("dsp")
+                || p.endsWith(".eq") || p.contains(".eq.") || p.contains("equalizer") || p.contains(".dsp")) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(new ComponentName(r.activityInfo.packageName, r.activityInfo.name)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    return;
+                } catch (Throwable ignored) { }
+            }
+        }
+        try {
+            Intent i = new Intent("android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL");
+            i.putExtra("android.media.extra.PACKAGE_NAME", getPackageName());
+            i.putExtra("android.media.extra.AUDIO_SESSION", 0);
+            i.putExtra("android.media.extra.CONTENT_TYPE", 0);
+            if (getPackageManager().resolveActivity(i, 0) != null) { startActivityForResult(i, 4264); return; }
+        } catch (Throwable ignored) { }
+        toast("No encontramos el ecualizador de esta pantalla. Casi siempre está en los ajustes de sonido o en el menú de fábrica.");
+    }
+
+    private long eqSpeedAt;
+
+    /** «Según la velocidad»: sube el volumen de a un paso al ir más rápido y lo devuelve al bajar. */
+    private void eqSpeed(float kmh) {
+        long now = SystemClock.elapsedRealtime();
+        if (now - eqSpeedAt < 2500) return;
+        boolean use = Eq.on && Eq.fxOn[Eq.SPEED];
+        int has = prefs.getInt("eq_vel_extra", 0);
+        // de otro encendido de la pantalla: el volumen ya volvió a ser el suyo
+        if (has != 0 && prefs.getLong("eq_vel_at", 0) > now) has = 0;
+        if (!use && has == 0) return;
+        int top = Math.round(Eq.fxV[Eq.SPEED] / 10f), want = use ? Math.round(top * Math.max(0, Math.min(1, (kmh - 30) / 80f))) : 0;
+        // para bajar se espera a estar claramente por debajo, así no va y viene en el límite
+        if (want < has && use && Math.round(top * Math.max(0, Math.min(1, (kmh - 24) / 80f))) >= has) return;
+        if (want == has || want > has && !fpPlaying()) return;
+        eqSpeedAt = now;
+        int dir = want > has ? 1 : -1;
+        float was = fpVol();
+        cardsVolume(dir);
+        if (dir > 0 && was >= 1) return;                   // ya estaba al máximo: no hay nada que devolver después
+        prefs.edit().putInt("eq_vel_extra", has + dir).putLong("eq_vel_at", now).apply();
+    }
+
+    // ── Ajustes → Música ──
+
+    private void fpSettings(LinearLayout body) {
+        LinearLayout f = section(body, "Reproductor a pantalla completa");
+        row(f, "Abrir el reproductor", "También con el botón que está sobre la carátula, en todos los temas", null, new Runnable() { public void run() { fpOpen(); } });
+        row(f, "Temas del reproductor", "Strada es gratis. Los demás se pueden probar 20 minutos", Skins.name(fpSkin()), new Runnable() { public void run() { openShop(); } });
+        row(f, "Ecualizador", "Gratis: 10 bandas, ajustes listos y efectos. Actúa sobre el sonido de Android", Eq.on ? "Encendido" : "Apagado", new Runnable() { public void run() { openEq(); } });
+        toggle(f, "Botón en la carátula", "Abre el reproductor a pantalla completa desde el inicio", fpBtnOn(), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("fp_btn", i == 1).apply(); rebuild(); showSettings(settingsCat);
+        }});
+        toggle(f, "Fondos animados", "Las luces del fondo se mueven. Apágalos si tu pantalla va lenta", prefs.getBoolean("fp_motion", true), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("fp_motion", i == 1).apply(); showSettings(settingsCat);
+        }});
+    }
+
+    // ── regresión ──
+
+    /** Canciones de muestra con las fotos de fondo de Mirage Glass (solo el gancho «fp:demo»). */
+    private void fpDemo(int n, boolean queue) {
+        String[][] d = {{"Luces de la Novena", "Luna de Asfalto"}, {"Marea Eléctrica", "Coral Voltaje"}, {"Kilómetro Cero", "Motel Zafiro"}, {"Órbita Lenta", "Motel Zafiro"},
+            {"Humo Violeta", "Sala Lunar"}, {"Una canción con un título de verdad muy largo para ver cómo se acomoda", "Un grupo que también tiene un nombre larguísimo & Los Invitados"}, {"Fuego Lento", "Los Faroles"}};
+        List<SongQueue.Item> l = new ArrayList<SongQueue.Item>();
+        String[] f = null;
+        try { f = getAssets().list("mirage"); } catch (Throwable ignored) { }
+        for (int i = 0; i < d.length; i++) {
+            SongQueue.Item x = new SongQueue.Item();
+            x.title = d[i][0]; x.artist = d[i][1]; x.ms = 180000 + i * 17000; x.id = i;
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inSampleSize = 3;
+            if (f != null && f.length > 0 && i != 4) try { x.cover = BitmapFactory.decodeStream(getAssets().open("mirage/" + f[i % f.length]), null, o); } catch (Throwable ignored) { }
+            l.add(x);
+        }
+        fpDemo = true;
+        SongQueue.Item c = l.get(n % l.size());
+        songs.queue(queue ? l : null, queue ? n % l.size() : -1);
+        curTitle = c.title; curArtist = c.artist; curArt = c.cover; curSource = "Bluetooth"; curOrigin = "ms"; durMs = c.ms; playingState = true;
+        posBaseMs = (long) (c.ms * 0.38); posBaseAt = SystemClock.elapsedRealtime(); posKnown = true;
+        renderTrack();
+        if (fp != null) fp.song();
+    }
+
+    private void fpHook(String v) {
+        if (v.startsWith("demo:")) fpDemo(Integer.parseInt(v.substring(5)), true);
+        else if (v.startsWith("demo-sola:")) fpDemo(Integer.parseInt(v.substring(10)), false);
+        else if ("demo-fin".equals(v)) { fpDemo = false; songs.queue(null, -1); curOrigin = null; curTitle = curArtist = curSource = null; curArt = null; durMs = -1; playingState = false; renderTrack(); }
+        else if ("abrir".equals(v)) fpOpen();
+        else if ("cerrar".equals(v)) { if (fp != null) fp.close(); }
+        else if ("atras".equals(v)) onBackPressed();
+        else if ("cola".equals(v)) { if (fp != null) fp.queue(true); }
+        else if ("temas".equals(v)) openShop();
+        else if (v.startsWith("tema:")) { prefs.edit().putString("fp_skin", v.substring(5)).apply(); if (fp != null) { root.removeView(fp); fp = null; fpShow(null); } else fpOpen(); }
+        else if (v.startsWith("claro:")) { prefs.edit().putString("theme", v.endsWith("1") ? "light" : "dark").apply(); applyThemeNow(); applyAccent(); rebuild(); }
+        else if (v.startsWith("eq:")) { openEq(); eqView.tab(Integer.parseInt(v.substring(3))); }
+        else if (v.startsWith("eq-on:")) { Eq.on = v.endsWith("1"); Eq.save(); Eq.applyNow(); if (eqView != null) eqView.invalidate(); }
+        else if (v.startsWith("eq-perfil:")) { Eq.curves[Eq.source][Eq.ab[Eq.source]] = Eq.preset(v.substring(10)); Eq.save(); Eq.applyNow(); if (eqView != null) eqView.invalidate(); }
+        else if (v.startsWith("eq-fx:")) { int i = Integer.parseInt(v.substring(6, 7)); Eq.fxOn[i] = !v.endsWith("-0"); Eq.save(); Eq.applyNow(); if (eqView != null) eqView.invalidate(); }
+        else if (v.startsWith("eq-prueba:")) { Eq.test = Integer.parseInt(v.substring(10)); Eq.release(); Eq.applyNow(); if (eqView != null) eqView.invalidate(); }
+        else if ("eq-perfiles".equals(v)) { openEq(); eqProfiles(eqView); }
+        else if (v.startsWith("eq-vel:")) { eqSpeedAt = 0; eqSpeed(Float.parseFloat(v.substring(7))); }
+        else if (v.startsWith("vol:")) fpVolSet(Float.parseFloat(v.substring(4)) / 100f);
+        else if (v.startsWith("probar:")) fpTrial(v.substring(7));
+        else if (v.startsWith("probar-ya:")) { Skins.tryStart(this, v.substring(10)); fpUse(v.substring(10)); h.post(fpTry); }
+        else if ("probar-fin".equals(v)) { Skins.tryLeft(this, 0); h.post(fpTry); }
+        else if (v.startsWith("comprar:")) unlockDialog(v.substring(8));
+        android.util.Log.i("StradaCaso", "fp " + v + " → " + (fp != null ? "abierto " + fp.skin : "cerrado") + " · botón " + (fpBtn != null && fpBtn.isShown() ? "sí" : "no")
+            + " · tema " + fpSkin() + " · prueba " + Skins.trying(this) + " · vol " + fpVol() + " · extra " + prefs.getInt("eq_vel_extra", 0) + " · eq " + Eq.report());
+    }
+
     private void renderTrack() {
+        try { fpTrack(); } catch (Throwable e) { Guard.log("Reproductor, pista: " + e); }   // 2.64
         if (trackTv == null) return;
         if (curTitle == null && curArtist == null) {
             notifHint = wantsNotifAccess();
@@ -21000,6 +21557,7 @@ public class Main extends Activity {
         row(c, "Diagnóstico del reproductor", "Fuente activa, lector de notificaciones y Bluetooth", null, new Runnable() { public void run() { showPlayerDiag(); } });
         row(c, "Exportar la app de Bluetooth de fábrica", "Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que StradaOS aprenda a leerla. Sin ADB",
             null, new Runnable() { public void run() { btExport(); } });
+        fpSettings(body);
         LinearLayout b = section(body, "Audio Bluetooth");
         row(b, "¿La música Bluetooth se corta o no aparece?", "Qué hacer en cada caso", null, new Runnable() { public void run() { btHelp(); } });
         toggle(b, "Volver al Bluetooth al desconectar Android Auto", "Al quitar el cable, abre un instante la app de música Bluetooth para que el sonido siga por Bluetooth",
@@ -21359,8 +21917,8 @@ public class Main extends Activity {
         java.util.LinkedHashMap<String, String> m = Lic.lost(this);
         StringBuilder names = new StringBuilder(), ids = new StringBuilder();
         for (java.util.Map.Entry<String, String> e : m.entrySet()) {
-            if (!Prem.known(e.getKey()) || Canal.PLAY && Pay.owns(this, e.getKey())) continue;
-            names.append(names.length() > 0 ? ", " : "").append(Prem.name(e.getKey()));
+            if (!Prem.known(e.getKey()) && !Skins.known(e.getKey()) || Canal.PLAY && Pay.owns(this, e.getKey())) continue;
+            names.append(names.length() > 0 ? ", " : "").append(thName(e.getKey()));
             if (ids.indexOf(e.getValue()) < 0) ids.append(ids.length() > 0 ? ", " : "").append(e.getValue());
         }
         android.util.Log.i("StradaCaso", "temas de otro ID: " + (names.length() == 0 ? "ninguno" : names.toString()));
@@ -21378,6 +21936,8 @@ public class Main extends Activity {
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
         if (SDK >= 21 && mediaWatcher != null) { MediaWatcher.fixed = prefs.getString("player_app", null); mediaWatcher.start(); }
+        Eq.reload(this);                          // 2.64
+        Eq.applyNow();
         applyThemeNow();
         applyAccent();
         try { lm.removeUpdates(odoListener); } catch (Throwable ignored) { }
@@ -24641,7 +25201,7 @@ public class Main extends Activity {
             row(dg, "Datos propios", "Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro", own > 0 ? String.valueOf(own) : null, obdGo("obd_own"));
             // 2.52 (#105, #115): los datos en la barra de arriba y las unidades
             LinearLayout pa = section(body, "En pantalla");
-            rowIc(pa, "speed", "Barra de arriba", "Hasta 4 datos del motor en vivo arriba, en cualquier tema",
+            rowIc(pa, "speed", "Barra de arriba", "Hasta 8 datos del motor en vivo arriba, en cualquier tema",
                 obdBarOn() ? I18n.t("Encendida") + " · " + ObdBar.chosen(prefs).size() : I18n.t("Apagada"), obdGo("obd_bar"));
             row(pa, "Unidades", "Para los datos del escáner, los gráficos y las alertas", obdUnitsName(), new Runnable() { public void run() { pickObdUnits(); } });
             LinearLayout mo = section(body, "Más");

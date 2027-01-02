@@ -205,6 +205,15 @@ public class I18n {
         return out;
     }
 
+    /** 2.64: número con esos decimales y la coma o el punto del idioma («+4,5»). */
+    static String decimal(float v, int digits) {
+        java.text.NumberFormat f = java.text.NumberFormat.getInstance(num != null ? num : Locale.getDefault());
+        f.setMinimumFractionDigits(digits);
+        f.setMaximumFractionDigits(digits);
+        f.setGroupingUsed(false);
+        return f.format(v);
+    }
+
     /** Números enteros con el locale de los números (dígitos latinos en árabe). */
     static String integer(long v) {
         return java.text.NumberFormat.getIntegerInstance(num).format(v);

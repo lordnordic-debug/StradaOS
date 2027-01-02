@@ -295,6 +295,9 @@ public class MediaWatcher {
     /** 2.56.1 (solo NWD, ver Main.nwdMusicHold): la música USB se detuvo; si otra app está sonando, se muestra. */
     void showIfPlaying() { if (current != null && playing(current)) emit(); }
 
+    /** 2.64: la sesión que se muestra (para la cola, adelantar, aleatorio y repetir del reproductor a pantalla completa; ver MsCtl). */
+    static MediaController shown() { MediaWatcher w = instance; return w == null ? null : w.current; }
+
     /** true si hay una sesión activa de cualquier app (aunque esté en pausa). */
     public boolean hasSession() { return current != null; }
 

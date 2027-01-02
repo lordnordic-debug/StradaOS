@@ -16,7 +16,7 @@ on:
         description: 'ID de la pantalla (XXXX-XXXX), tal como sale en StradaOS'
         required: true
       temas:
-        description: 'Temas: faro, carbono, cards, cockpit, mirage, cristal o halo. Varios separados por comas (por ejemplo faro,mirage), o «todos»'
+        description: 'De inicio: faro, carbono, cards, cockpit, mirage, cristal, halo (o «todos»). Del reproductor: orbita, vitrina, diagonal, brasa, vinilo. Varios separados por comas (faro,orbita)'
         required: true
         default: 'faro'
 
@@ -56,12 +56,14 @@ jobs:
             [ -n "$t" ] && PAGO="$PAGO,$t"
           done
           PAGO=${PAGO#,}
-          echo "Temas de pago: $PAGO"
+          # 2.64: temas del reproductor a pantalla completa (lista aparte: «todos» sigue siendo solo los de inicio)
+          REP=$(grep 'static final String\[\] PAID' $J/Skins.java | grep -o '"[a-z]*"' | tr -d '"' | paste -sd, -)
+          echo "Temas de pago: $PAGO · del reproductor: $REP"
           [ -n "$PAGO" ] || { echo "::error::No encontré temas de pago en Prem.java"; exit 1; }
           TEMAS=$(printf '%s' "$RAW_TEMAS" | tr 'A-Z' 'a-z' | tr -d ' ')
           [ "$TEMAS" = "todos" ] && TEMAS=$PAGO
           for t in $(printf '%s' "$TEMAS" | tr ',' ' '); do
-            case ",$PAGO," in *",$t,"*) ;; *) echo "::error::Tema desconocido: $t (temas de pago: $PAGO)"; exit 1;; esac
+            case ",$PAGO,$REP," in *",$t,"*) ;; *) echo "::error::Tema desconocido: $t (temas de pago: $PAGO,$REP)"; exit 1;; esac
           done
           echo "id=$ID" >> "$GITHUB_OUTPUT"
           echo "temas=$TEMAS" >> "$GITHUB_OUTPUT"

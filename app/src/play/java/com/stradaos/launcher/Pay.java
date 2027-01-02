@@ -77,9 +77,11 @@ final class Pay {
     private static Runnable onChange;
     static String lastDebug = "";
 
-    static String product(String theme) { return "tema_" + theme; }
+    /** 2.64: los temas del reproductor (Skins) son «rep_<id>», 3 USD cada uno. */
+    static String product(String theme) { return (Skins.known(theme) ? "rep_" : "tema_") + theme; }
 
     private static String theme(String product) {
+        if (product != null && product.startsWith("rep_")) { String k = product.substring(4); return Skins.known(k) && !Skins.free(k) ? k : null; }
         if (product == null || !product.startsWith("tema_")) return null;
         String t = product.substring(5);
         return Prem.known(t) && !Prem.free(t) ? t : null;
@@ -88,6 +90,7 @@ final class Pay {
     private static List<String> paid() {
         List<String> l = new ArrayList<>();
         for (String id : Prem.IDS) if (!Prem.free(id)) l.add(id);
+        for (String id : Skins.PAID) l.add(id);
         return l;
     }
 

@@ -20,7 +20,8 @@ public class Mando extends BroadcastReceiver {
         if (i.hasExtra("conecta")) {
             final int on = i.getIntExtra("conecta", 0);
             String p = c.getPackageName();
-            if (p.equals("com.nforetek.bt")) App.avisa("com.nforetek.bt.aidl.INfCallbackAvrcp", 2, new App.Llena() { public void en(Parcel d) {
+            if (p.equals("com.hcn.bluetoothservice")) com.hcn.bluetooth.service.BluetoothMusicService.conectado = on == 1;
+            else if (p.equals("com.nforetek.bt")) App.avisa("com.nforetek.bt.aidl.INfCallbackAvrcp", 2, new App.Llena() { public void en(Parcel d) {
                 d.writeString("00:11:22:33:44:55"); d.writeInt(120); d.writeInt(on == 1 ? 140 : 110); } });
             else if (p.equals("com.goodocom.gocsdkfinal")) App.avisa("com.soling.autosdk.bt.music.IBTMusicListener", 5, new App.Llena() { public void en(Parcel d) { d.writeInt(on); } });
             else if (p.equals("com.car.service")) app.RemoteService.todos("bt.a2dpState", on == 1 ? 2 : 0);

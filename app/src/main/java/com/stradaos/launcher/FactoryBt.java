@@ -34,6 +34,9 @@ import android.os.SystemClock;
  * <li><b>CarService</b> (2.62, #179, lincentRoll: ROTISS, sp9853i, Android 8.1): {@code com.car.service} reparte la canción a quien
  *     se anote ({@code com.car.ipc.IRemote}: 1 = orden, 3 = anotarse, 4 = salirse), como hace su propia app «Música»
  *     ({@code com.car.music}). Android sí ve el Bluetooth, pero con la canción en blanco.</li>
+ * <li><b>HCN con servicio Bluetooth</b> (2.64, #200, zzytom: MT8127, Android 5.1.1): {@code com.hcn.bluetoothservice} solo manda teclas al
+ *     celular; nunca le pide el título. Se usan play/pausa, anterior, siguiente y si está conectado y sonando (6 órdenes). Las demás
+ *     órdenes de ese servicio cambian la fuente de la placa o apagan el Wi-Fi: NO se llaman.</li>
  * </ul>
  *
  * Los números de cada orden cambian de una versión de fábrica a otra, y una orden equivocada podría contestar una llamada.
@@ -45,11 +48,16 @@ final class FactoryBt {
 
     interface Listener { void onFactoryBt(); }   // en el hilo principal
 
-    static final int NONE = 0, MTC = 1, NFORE = 2, GOC = 3, CARS = 4;
-    private static final String[] NAMES = {"", "Microntek", "nFore", "Goodocom", "CarService"};
+    static final int NONE = 0, MTC = 1, NFORE = 2, GOC = 3, CARS = 4, HCNB = 5;
+    private static final String[] NAMES = {"", "Microntek", "nFore", "Goodocom", "CarService", "HCN"};
     private static final String MTC_SVC = "android.microntek.mtcser", MTC_APP = "com.microntek.btmusic";
     private static final String NF_PKG = "com.nforetek.bt", GOC_PKG = "com.goodocom.gocsdkfinal";
     static final String CAR_PKG = "com.car.service", CAR_BT = "com.car.bt";
+    private static final String HCN_PKG = "com.hcn.bluetoothservice", HCN_APP = "com.hcn.autobt.client.music", HCN_CMD = "com.hcn.bluetooth.service.IBluetoothMusicService";
+    /** HCN: la tarjeta cuando suena el celular (esa pantalla no sabe qué canción es). */
+    static final String HCN_TITLE = "Música por Bluetooth";
+    /** StradaOS está a la vista: solo entonces se le pregunta a la HCN si suena (cada 2 s). */
+    static volatile boolean visible;
 
     /** Qué familia es (NONE en cualquier otra pantalla). */
     static volatile int kind = NONE;
@@ -94,6 +102,7 @@ final class FactoryBt {
             else if (!Canal.PLAY && has(c, NF_PKG)) k = NFORE;
             else if (!Canal.PLAY && has(c, GOC_PKG)) k = GOC;
             else if (has(c, CAR_PKG) && has(c, CAR_BT)) k = CARS;
+            else if (!Canal.PLAY && has(c, HCN_PKG) && has(c, HCN_APP)) k = HCNB;
         }
         kind = k;
         return k != NONE;
@@ -178,6 +187,7 @@ final class FactoryBt {
             final boolean on = Boolean.TRUE.equals(playing);
             w.post(new Runnable() { public void run() {
                 if (kind == CARS) carCall(b, 1, which > 0 ? "bt.btavNext" : which < 0 ? "bt.btavPrev" : "bt.btavPlayPause");
+                else if (kind == HCNB) call(b, HCN_CMD, which > 0 ? 3 : which < 0 ? 2 : 1, null, false);
                 else if (kind == NFORE) call(b, NF_CMD, which > 0 ? 14 : which < 0 ? 15 : on ? 13 : 11, null, false);
                 else call(b, GOC_CMD, which > 0 ? 12 : which < 0 ? 11 : on ? 9 : 10, null, true);
             }});
@@ -276,9 +286,10 @@ final class FactoryBt {
     /** ¿Los números de las órdenes de la app instalada son los que se estudiaron? Solo lee constantes, no ejecuta la app. */
     private static boolean matches() {
         try {
-            String pkg = kind == MTC ? MTC_SVC : kind == NFORE ? NF_PKG : kind == CARS ? CAR_PKG : GOC_PKG;
+            String pkg = kind == MTC ? MTC_SVC : kind == NFORE ? NF_PKG : kind == CARS ? CAR_PKG : kind == HCNB ? HCN_PKG : GOC_PKG;
             ClassLoader cl = app.createPackageContext(pkg, Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY).getClassLoader();
             if (kind == MTC) return same(cl, MTC_IF, "getAVState", 3, "getMusicInfo", 47);
+            if (kind == HCNB) return same(cl, HCN_CMD, "PlayPause", 1, "Prev", 2, "Next", 3, "isA2dpConnected", 4, "isAvrcpConnected", 5, "isA2dpPlaying", 6);
             if (kind == CARS) return same(cl, CAR_CMD, "cmd", 1, "get", 2, "register", 3, "unregister", 4) && same(cl, CAR_CB, "update", 1);
             if (kind == NFORE) return same(cl, NF_CMD, "registerAvrcpCallback", 2, "unregisterAvrcpCallback", 3, "getAvrcpConnectionState", 4,
                     "reqAvrcpPlay", 11, "reqAvrcpPause", 13, "reqAvrcpForward", 14, "reqAvrcpBackward", 15,
@@ -309,6 +320,7 @@ final class FactoryBt {
             Intent i = new Intent();
             if (kind == MTC) i.setClassName(MTC_SVC, "android.microntek.mtcser.BlueToothService");
             else if (kind == CARS) { i.setAction(CAR_PKG); i.setClassName(CAR_PKG, "app.RemoteService"); }
+            else if (kind == HCNB) i.setClassName(HCN_PKG, "com.hcn.bluetooth.service.BluetoothMusicService");
             else if (kind == NFORE) { i.setAction("com.nforetek.bt.service.NfServiceAvrcp"); i.setClassName(NF_PKG, "com.nforetek.bt.service.NfServiceAvrcp"); }
             else { i.setAction("com.soling.auto.BT_MUSIC_SERVICE"); i.setClassName(GOC_PKG, "com.goodocom.gocsdkfinal.btMusic.BtMusicService"); }
             final Intent it = i;
@@ -346,6 +358,13 @@ final class FactoryBt {
         if (b == null) return;
         if (kind == MTC) { mtcRead(b); return; }
         if (kind == CARS) { state = carCall(b, 3, null) ? "conectado" : "la app de fábrica no respondió"; return; }   // contesta con todo lo que sabe
+        if (kind == HCNB) {
+            boolean up = call(b, HCN_CMD, 4, null, false) != ERR;
+            state = up ? "conectado" : "la app de fábrica no respondió";
+            Handler w = work;
+            if (up) ask.run(); else if (w != null && ++tries < 24) w.postDelayed(this, 5000);
+            return;
+        }
         boolean ok;
         if (kind == NFORE) ok = call(b, NF_CMD, 2, nforeCb, false) == 1;
         else ok = call(b, GOC_CMD, 27, gocCb, false) != ERR;
@@ -365,6 +384,7 @@ final class FactoryBt {
     private static final Runnable ask = new Runnable() { public void run() {
         IBinder b = svc;
         if (b == null) return;
+        if (kind == HCNB) { hcnPoll(b); return; }
         if (kind == NFORE) { call(b, NF_CMD, 27, null, false); call(b, NF_CMD, 28, null, false); }
         else if (kind == GOC) {
             call(b, GOC_CMD, 25, null, false);
@@ -471,6 +491,31 @@ final class FactoryBt {
     private static final Runnable carSong = new Runnable() { public void run() { song(carT, carA, carAl); changed(); } };
 
     private static final int ERR = Integer.MIN_VALUE;
+
+    // ───────────────────────── HCN con servicio Bluetooth (#200) ─────────────────────────
+
+    /** ¿Conectado? ¿Sonando? El servicio no avisa si suena: se pregunta cada 2 s, solo con StradaOS a la vista. En el hilo aparte. */
+    private static void hcnPoll(IBinder b) {
+        Handler w = work;
+        if (w == null) return;
+        w.removeCallbacks(ask);
+        if (visible) {
+            int c = call(b, HCN_CMD, 4, null, false), p = c > 0 ? call(b, HCN_CMD, 6, null, false) : 0;
+            if (c != ERR && p != ERR) {
+                final boolean on = c != 0, play = p != 0;
+                ui.post(new Runnable() { public void run() {
+                    if (kind != HCNB || listener == null) return;
+                    boolean was = Boolean.TRUE.equals(connected), wasP = Boolean.TRUE.equals(playing);
+                    if (on == was && play == wasP && connected != null) return;
+                    if (on != was || connected == null) link(on, was != on);
+                    playing = play;
+                    if (on && play) title = I18n.t(HCN_TITLE);
+                    changed();
+                }});
+            }
+        }
+        w.postDelayed(ask, 2000);
+    }
 
     /** Una orden sin datos (o con el oyente). Devuelve el número de la respuesta (0 si no trae) o ERR si falló. */
     private static int call(IBinder b, String iface, int code, IBinder arg, boolean oneway) {

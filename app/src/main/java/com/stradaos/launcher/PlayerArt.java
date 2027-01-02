@@ -131,6 +131,9 @@ public class PlayerArt extends View {
         invalidate();
     }
 
+    /** 2.64: la carátula se ve redonda (con o sin anillo), no cuadrada. */
+    boolean isRound() { return !square && !tile; }
+
     public void setArt(Bitmap b) {
         bitmap = b;
         invalidate();

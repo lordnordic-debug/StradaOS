@@ -2088,6 +2088,100 @@ if part c263; then
   step c263-t-fin tema-premium: 6; step c263-t-base diseno:base 5
   kill $LC 2>/dev/null; grep -c '^FALLA' $CA | sed 's/^/fallas de 2.63: /'
 fi
+# ════ 2.64 ════ parte propia «c264» (con solo=c264 corre sola): reproductor a pantalla completa, sus temas, ecualizador y la HCN del #200.
+if part c264; then
+  CA=$OUT/casos264.txt; : > $CA; CL=$OUT/casos264-registro.txt; : > $CL
+  adb logcat -v brief -s StradaCaso:I StradaPista:I COLAFALSA:I BTFALSO:I >> $CL 2>/dev/null & LC=$!; sleep 1
+  van() { tr -d '\r' < $CL | grep -cE "$1"; }
+  bien() { echo "BIEN  | $1 | $2" | tee -a $CA; }
+  mal() { echo "FALLA | $1 | $2" | tee -a $CA $OUT/CIERRES.txt; }
+  # caso «qué es» «renglón que debe salir» etiqueta gancho [espera] [segundos]
+  caso() {
+    local q=$1 pat=$2 n0=$(van "$2") k; step "c264-$3" "$4" ${5:-3}
+    for k in $(seq 1 ${6:-12}); do [ "$(van "$pat")" -gt "$n0" ] && { bien "$q" "$(tr -d '\r' < $CL | grep -E "$pat" | tail -1 | cut -c1-260)"; return; }; sleep 1; done
+    mal "$q" "no salió «$pat»; lo último: $(tail -1 $CL | tr -d '\r' | cut -c1-260)"
+  }
+  toca() { adb shell input tap $1 $2; sleep ${3:-2}; }
+  SKINS="strada orbita vitrina diagonal brasa vinilo"
+  step c264-limpio musica-reiniciar 4
+  # ── el botón de la carátula en cada tema de inicio ──
+  step c264-demo fp:demo:2 3
+  for t in '' aurora cobalto faro carbono cards cockpit arco mirage cristal halo; do step c264-p-${t:-clasico} tema-premium:$t 6; step c264-h-${t:-clasico} inicio 3; caso "botón en la tarjeta: ${t:-clasico}" "fp nada .*botón sí" b-${t:-clasico} fp:nada 1; done
+  step c264-p-fin tema-premium: 6
+  # ── cada tema del reproductor: abrir (a medio camino y abierto), claro, cola ──
+  step c264-abre-0 fp:abrir 0; caso "abre" "fp nada .*abierto strada" abierto fp:nada 2
+  for k in $SKINS; do step c264-o-$k fp:tema:$k 4; done
+  step c264-cola fp:cola 3; step c264-cola-cierra fp:atras 2; step c264-largo fp:demo:5 4; step c264-sin-caratula fp:demo:4 4
+  for k in $SKINS; do step c264-oscuro-largo-$k fp:tema:$k 3; done
+  step c264-claro fp:claro:1 7; step c264-claro-demo fp:demo:3 3; for k in $SKINS; do step c264-c-$k fp:tema:$k 4; done
+  step c264-temas fp:temas 6; step c264-temas-cierra fp:atras 2
+  step c264-sola fp:demo-sola:1 3; for k in vitrina diagonal brasa; do step c264-sola-$k fp:tema:$k 4; done; step c264-sola-cola fp:cola 3; step c264-sola-cola-cierra fp:atras 2
+  step c264-oscuro fp:claro:0 7; step c264-cierra-0 fp:cerrar 0; sleep 2; caso "cierra con Atrás" "fp nada .*→ cerrado" cerrado fp:nada 1
+  # ── ecualizador ──
+  caso "el ecualizador viene apagado" "eq apagado · apagado" eq-nuevo fp:nada 1
+  for e in 0 1 2; do step c264-eq-off-$e fp:eq:$e 3; done
+  caso "ecualizador encendido: Android lo acepta" "eq encendido · (DynamicsProcessing|Equalizer)" eq-on fp:eq-on:1 3
+  caso "ajuste listo Urbano" "eq encendido .*Urbano \[6[.,]0 7[.,]0" eq-urbano fp:eq-perfil:Urbano 2
+  for e in 0 1 3 5; do step c264-eq-fx$e fp:eq-fx:$e 1; done; for e in 0 1 2; do step c264-eq-$e fp:eq:$e 3; done
+  step c264-eq-fx2 fp:eq-fx:2 2; step c264-eq-perfiles fp:eq-perfiles 3 1
+  caso "como en Android 8 o anterior" "eq encendido · Equalizer" eq-viejo fp:eq-prueba:1 2; step c264-eq-viejo-fx fp:eq:2 3
+  step c264-eq-nolo fp:eq-prueba:2 2; step c264-eq-nolo-1 fp:eq:1 3; step c264-eq-normal fp:eq-prueba:0 2
+  # el volumen sube con la velocidad y vuelve al bajar
+  step c264-vol fp:vol:40 2; step c264-vel-fx fp:eq-fx:7 2; step c264-vel-1 fp:eq-vel:120 2; caso "según la velocidad: sube" "extra 2" vel-2 fp:eq-vel:120 2
+  step c264-vel-3 fp:eq-vel:0 2; caso "según la velocidad: vuelve" "extra 0" vel-4 fp:eq-vel:0 2
+  caso "ecualizador apagado: suelta el sonido" "eq apagado · apagado" eq-fin fp:eq-on:0 2; adb shell input keyevent 4; sleep 2
+  step c264-ajustes ajustes:8 4; scroll; shot c264-ajustes-2
+  # ── vertical (tipo Tesla), pantalla ancha y 4:3 ──
+  if [ "$API" -ge 18 ]; then
+    adb shell wm size 768x1024 >/dev/null 2>&1; sleep 9; step c264-v-demo fp:demo:2 3; for k in $SKINS; do step c264-v-$k fp:tema:$k 4; done; step c264-v-cola fp:cola 3; step c264-v-cola-x fp:atras 2
+    step c264-v-temas fp:temas 6; step c264-v-temas-x fp:atras 2; for e in 0 1 2; do step c264-v-eq-$e fp:eq:$e 3; done; adb shell input keyevent 4; sleep 2
+    adb shell wm size 720x1440 >/dev/null 2>&1; sleep 9; step c264-v2-demo fp:demo:5 3; for k in $SKINS; do step c264-v2-$k fp:tema:$k 4; done
+    step c264-v2-claro fp:claro:1 7; step c264-v2-demo3 fp:demo:3 3; for k in $SKINS; do step c264-v2c-$k fp:tema:$k 4; done; step c264-v2-oscuro fp:claro:0 7
+    adb shell wm size 1280x480 >/dev/null 2>&1; sleep 9; step c264-a-demo fp:demo:1 3; for k in $SKINS; do step c264-a-$k fp:tema:$k 4; done; step c264-a-eq fp:eq:1 3; step c264-a-eq2 fp:eq:2 3; adb shell input keyevent 4; sleep 2; step c264-a-temas fp:temas 6; step c264-a-temas-x fp:atras 2
+    adb shell wm size 1024x768 >/dev/null 2>&1; sleep 9; step c264-43-demo fp:demo:6 3; for k in $SKINS; do step c264-43-$k fp:tema:$k 4; done; step c264-43-eq fp:eq:1 3; adb shell input keyevent 4; sleep 2
+    adb shell wm size 1024x600 >/dev/null 2>&1; sleep 9
+  fi
+  # ── prueba gratis de 20 minutos y compra ──
+  step c264-lic lic-prueba:1 3; step c264-t0 fp:tema:strada 3; step c264-t-temas fp:temas 6; step c264-t-temas-x fp:atras 2
+  caso "sin desbloquear, el tema de pago no se pone" "abierto strada .*tema strada" t-bloqueado fp:tema:vinilo 3
+  step c264-t-comprar fp:comprar:orbita 3 1; step c264-t-ventana fp:probar:orbita 3 1
+  caso "prueba: el tema se pone" "abierto orbita .*prueba orbita" t-prueba fp:probar-ya:orbita 3
+  step c264-t-fin fp:probar-fin 9; shot c264-t-fin-aviso; adb shell input keyevent 4; sleep 2; caso "se acaba la prueba: vuelve Strada" "abierto strada .*prueba null" t-vuelve fp:nada 1
+  step c264-t-temas2 fp:temas 6; step c264-t-temas2-x fp:atras 2; step c264-lic0 lic-prueba:0 3; step c264-demo-fin fp:demo-fin 3; step c264-nada fp:tema:strada 3; for k in orbita vitrina diagonal brasa vinilo; do step c264-nada-$k fp:tema:$k 3; done; step c264-nada-x fp:cerrar 3
+  # ── una app de música de verdad: cola, saltar, adelantar, aleatorio, repetir ──
+  if [ "$API" -ge 21 ]; then
+    bash .github/scripts/cola-falsa/build.sh /tmp/cola.apk >> $OUT/equipo.txt 2>&1 && adb install -r /tmp/cola.apk >> $OUT/equipo.txt 2>&1
+    LSN=$PKG/com.stradaos.launcher.MediaListener
+    if [ "$API" -ge 27 ]; then adb shell cmd notification allow_listener $LSN; else adb shell settings put secure enabled_notification_listeners $LSN; fi
+    cf() { adb shell am start -n com.falso.cola/.Z --es $1 $2 >/dev/null 2>&1; sleep 5; }
+    llega() { local n0=$(van "$2") k; toca $3 $4 1; for k in $(seq 1 8); do [ "$(van "$2")" -gt "$n0" ] && { bien "$1" "$2"; return; }; sleep 1; done; mal "$1" "no llegó «$2»"; }
+    sleep 3; cf cola 1; step c264-cola-real-0 inicio 4; step c264-cola-real fp:tema:vitrina 6
+    llega "Vitrina: tocar la que sigue" "COLAFALSA.*salto 4" 760 250; shot c264-real-siguiente; sleep 2; llega "Vitrina: tocar la de dos atrás" "COLAFALSA.*salto 2" 180 250; shot c264-real-salto
+    llega "línea de tiempo: adelantar" "COLAFALSA.*mover 1[0-9][0-9]" 800 498; llega "aleatorio" "COLAFALSA.*SET_SHUFFLE_MODE -1/1" 104 510; llega "repetir: toda la lista" "COLAFALSA.*SET_REPEAT_MODE 2/-1" 396 510
+    llega "repetir: esta canción" "COLAFALSA.*SET_REPEAT_MODE 1/-1" 396 510; shot c264-real-modos; llega "pausa" "COLAFALSA.*pausa" 250 510; shot c264-real-pausa; llega "reproducir" "COLAFALSA.*play" 250 510; llega "siguiente" "COLAFALSA.*siguiente" 322 510; llega "anterior" "COLAFALSA.*anterior" 178 510
+    step c264-real-cola fp:cola 4; llega "cola: tocar un renglón" "COLAFALSA.*salto 5" 850 340; step c264-real-cola-x fp:atras 2; step c264-real-diagonal fp:tema:diagonal 5; llega "Diagonal: tocar la cola" "COLAFALSA.*salto 6" 830 236
+    cf cola 0; step c264-real-sin-cola fp:tema:vitrina 6; toca 760 250 2; shot c264-real-sin-cola-2; step c264-real-brasa fp:tema:brasa 5
+    cf fin 1; adb uninstall com.falso.cola >/dev/null 2>&1; if [ "$API" -ge 27 ]; then adb shell cmd notification disallow_listener $LSN; else adb shell settings delete secure enabled_notification_listeners; fi
+    step c264-real-fin fp:cerrar 3
+  fi
+  # ── #200: HCN MT8127 (Android 5.1): solo botones, estado y conexión ──
+  if [ "$API" -le 23 ]; then
+    for p in com.hcn.bluetoothservice com.hcn.autobt.client.music; do bash .github/scripts/bt-falso/build.sh /tmp/h-$p.apk $p >> $OUT/equipo.txt 2>&1 && adb install -r /tmp/h-$p.apk >> $OUT/equipo.txt 2>&1; done
+    adb shell am start -n com.hcn.bluetoothservice/com.falso.bt.Z >/dev/null 2>&1; sleep 2
+    step c264-hcn-antes bt-fabrica:0 5; n0=$(van 'pista-visible|Música por Bluetooth')
+    step c264-hcn-antes-2 inicio 3; caso "#200 ANTES: no sale nada" "StradaPista.*«null»" hcn-antes-3 pista-visible 2
+    step c264-hcn bt-fabrica:1 10; step c264-hcn-2 inicio 4; caso "#200: sale «Música por Bluetooth» sonando" "StradaPista.*«Música por Bluetooth» .* bt / Bluetooth .*suena" hcn-suena pista-visible 2
+    caso "#200: pausa" "BTFALSO.*boton 1" hcn-pausa boton-musica:0 5; caso "#200: queda en pausa" "StradaPista.*«Música por Bluetooth».*pausa" hcn-pausa-2 pista-visible 2
+    caso "#200: siguiente" "BTFALSO.*boton 3" hcn-sig boton-musica:1 3; caso "#200: anterior" "BTFALSO.*boton 2" hcn-ant boton-musica:-1 3; step c264-hcn-diag diag-reproductor 5 1
+    adb shell am broadcast -f 32 -n com.hcn.bluetoothservice/com.falso.bt.Mando --ei conecta 0 >/dev/null 2>&1; sleep 5; caso "#200: el celular se desconecta" "StradaPista.*«null»" hcn-sale pista-visible 2
+    [ "$(van PELIGRO)" = 0 ] && bien "#200: no se llama ninguna orden peligrosa" sí || mal "#200: se llamó una orden peligrosa" "$(tr -d '\r' < $CL | grep PELIGRO | head -3)"
+    adb uninstall com.hcn.bluetoothservice >/dev/null 2>&1; adb uninstall com.hcn.autobt.client.music >/dev/null 2>&1; step c264-hcn-fin musica-reiniciar 4
+  fi
+  # ── idiomas largos y letra grande ──
+  step c264-i-demo fp:demo:2 3; for l in de ru ar fr; do step c264-i-$l idioma:$l 6; step c264-i-$l-fp fp:tema:brasa 4; for e in 0 1 2; do step c264-i-$l-eq$e fp:eq:$e 3; done; adb shell input keyevent 4; sleep 1; step c264-i-$l-temas fp:temas 6; step c264-i-$l-x fp:atras 1; step c264-i-$l-aj ajustes:8 4; done; step c264-i-es idioma:es 6
+  step c264-i-fin fp:demo-fin 2; step c264-i-base inicio 3
+  kill $LC 2>/dev/null; grep -c '^FALLA' $CA | sed 's/^/fallas de 2.64: /'
+fi
 # el asistente va al final: su primer paso (idioma) no se cierra con «atrás» y taparía los pasos siguientes
 if part 2; then step asistente asistente 5; fi
 sleep 3; kill $GEO $CR 2>/dev/null
