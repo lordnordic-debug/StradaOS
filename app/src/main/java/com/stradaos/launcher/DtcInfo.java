@@ -117,6 +117,7 @@ public class DtcInfo {
         {"openai", "OpenAI", "https://api.openai.com/v1", ""},
         {"gemini", "Google Gemini", "https://generativelanguage.googleapis.com/v1beta/openai", ""},
         {"openrouter", "OpenRouter", "https://openrouter.ai/api/v1", ""},
+        {"aiapi-network", "AI API (aiapi.network)", "https://api.aiapi.network/v1", "glm-5.3-flash"},
         {"custom", "Otra compatible con OpenAI", "", ""},
     };
 

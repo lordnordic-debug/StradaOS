@@ -77,7 +77,7 @@ pantalla de inicio: el vehículo se ve en un **panel que se despliega encima de 
 *Ajustes → Tu vehículo → Escáner OBD-II → Inteligencia artificial*. Dos proveedores:
 
 - **Claude (Anthropic):** solo la API key. El modelo por defecto es `claude-opus-5-5`; se puede cambiar en *Modelo*.
-- **Groq, OpenAI, Gemini, OpenRouter** u otra API compatible con OpenAI. La lista de modelos se pide al proveedor (*Modelo*),
+- **Groq, OpenAI, Gemini, OpenRouter, AI API (aiapi.network)** u otra API compatible con OpenAI. La lista de modelos se pide al proveedor (*Modelo*),
   así no hay que escribir nombres. Groq recomienda `openai/gpt-oss-120b`, que responde en unos 2 segundos.
 - **Probar la IA:** pregunta por un P0711 de ejemplo y muestra la respuesta, el tiempo y el modelo.
 
