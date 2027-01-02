@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="noindex" name="robots"/>
+<title>No compres una nueva radio · StradaOS</title>
+<meta content="StradaOS le da mapa con navegación, velocímetro, tu música y avisos de mantenimiento a la pantalla Android de tu carro. Gratis y de código abierto." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<link href="../img/favicon.png" rel="icon"/>
+<link as="font" crossorigin href="../fonts/roboto-latin-900-normal.woff2" rel="preload" type="font/woff2"/>
+<link as="image" href="carro.webp" rel="preload"/>
+<link href="pantalla.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="cab"><div class="nav"><span class="marca"><img alt="" height="34" src="../img/logo-192.png" width="34"/>StradaOS</span><a class="btn btn-s" href="#instalar">Instalar gratis</a></div></div>
+
+<header class="hero">
+<div class="cielo" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap hero-g">
+<div class="h-tit"><h1>No compres una nueva radio.<br/><em class="hl">Dale vida a la tuya.</em></h1></div>
+<div class="h-vid">
+<div class="unidad"><div class="unidad-p"><video autoplay id="carro" loop muted playsinline poster="carro.webp" preload="auto" src="carro.mp4" width="720" height="576" aria-label="La pantalla de un Kia Picanto: primero con el menú de fábrica y después con StradaOS"></video></div>
+<div class="seg" role="group" aria-label="Comparar la pantalla antes y después"><button aria-pressed="true" id="b0" type="button">Como venía</button><button aria-pressed="false" id="b1" type="button">Con StradaOS</button></div></div>
+</div>
+<div class="h-cta">
+<a class="btn btn-a" href="#instalar" id="cta1"><i data-i="download"></i>Instalar gratis</a>
+<p class="lead">StradaOS es una app para pantallas Android de carro. Le pone <b>mapa con navegación, velocímetro, tu música y avisos de mantenimiento</b> a la radio que ya tienes.</p>
+<ul class="checks"><li>Desde Android 4.1</li><li>Sin anuncios</li><li>Sin cuentas</li><li>Se desinstala como cualquier app</li></ul>
+<p class="ojo">Solo para radios y tablets con Android. <a href="#instalar">¿La mía sirve?</a></p>
+</div>
+</div>
+</header>
+
+<main>
+<section class="gente" id="gente">
+<div class="wrap"><h2>Ya está en carros <em class="hl">de todo el mundo.</em></h2>
+<div class="nums"><div><b id="desc" data-n="109892">109.892</b><span>descargas en GitHub</span></div><div><b id="est" data-n="1802">1.802</b><span>estrellas en GitHub</span></div></div>
+<p class="sub">Fotos que publicaron sus propios dueños.</p></div>
+<div class="fotos" id="fotos" tabindex="0" role="region" aria-label="Fotos de usuarios, desliza para ver más">
+<figure><img alt="StradaOS en un Tata Nexon" height="560" loading="lazy" src="tata-nexon.webp" width="746"/><figcaption><b>Tata Nexon</b>Con su propio carro en la foto</figcaption></figure>
+<figure><img alt="StradaOS en un Lada Granta" height="560" loading="lazy" src="lada-granta.webp" width="420"/><figcaption><b>Lada Granta</b>En pleno tráfico</figcaption></figure>
+<figure><img alt="StradaOS en la pantalla ancha de un Buick" height="560" loading="lazy" src="buick.webp" width="746"/><figcaption><b>Buick</b>En una pantalla muy ancha</figcaption></figure>
+<figure><img alt="StradaOS en una radio WINCA" height="560" loading="lazy" src="winca.webp" width="420"/><figcaption><b>Radio WINCA</b>Con datos del motor</figcaption></figure>
+<figure><img alt="StradaOS en un Toyota Camry" height="560" loading="lazy" src="toyota-camry.webp" width="746"/><figcaption><b>Toyota Camry</b>En una pantalla añadida</figcaption></figure>
+<figure><img alt="StradaOS en polaco con el tema Aurora" height="560" loading="lazy" src="polonia.webp" width="995"/><figcaption><b>Polonia</b>Con todo en polaco</figcaption></figure>
+</div>
+</section>
+
+<section>
+<div class="wrap"><h2>Lo útil, <em class="hl">siempre a la vista.</em></h2>
+<div class="tarjetas">
+<article><div class="dib"><div class="vivo-c" data-demo="cobalto" data-esc="guiar"><img alt="" height="600" loading="lazy" src="mapa.webp" width="800"/></div></div><div class="tx"><h3>Mapa con navegación</h3><p>Te guía giro a giro en la pantalla. Y si descargas el mapa de tu país, lo tienes aunque no haya señal.</p></div></article>
+<article><div class="dib"><img alt="Pantalla real con los avisos de lavado y cambio de aceite" height="600" loading="lazy" src="aceite.webp" width="800"/></div><div class="tx"><h3>Te avisa del próximo mantenimiento</h3><p>Aceite, filtros, frenos, seguro. Cuenta los kilómetros con el GPS y te dice cuánto falta.</p></div></article>
+<article><div class="dib"><img alt="StradaOS al atardecer con velocímetro y música" height="600" loading="lazy" src="halo.webp" width="800"/></div><div class="tx"><h3>Tu música y tu velocidad</h3><p>Controles grandes para no perder de vista la vía. Waze, Spotify y tus demás apps siguen ahí.</p></div></article>
+</div></div>
+</section>
+
+<section class="temas" id="temas">
+<div class="luz" aria-hidden="true"></div>
+<div class="wrap"><h2>Toca un tema <em class="hl">y míralo funcionar.</em></h2>
+<div class="tabs" id="lista" role="group" aria-label="Temas"></div>
+<div class="unidad"><div class="unidad-p"><div id="vivo"><img alt="StradaOS funcionando" height="600" loading="lazy" src="../img/tema-clasico-oscuro-es.webp" width="1024"/></div></div></div>
+<div class="ficha" aria-live="polite"><p class="nomt"><b id="nombre"></b><em id="etq"></em></p><p id="texto"></p></div>
+<a class="btn btn-a" href="#instalar" id="cta2"></a>
+</div>
+</section>
+
+<section id="precio">
+<div class="wrap"><h2>Empieza gratis. <em class="hl">Paga solo si un tema te encanta.</em></h2>
+<div class="planes">
+<article><h3>StradaOS</h3><p class="valor">Gratis</p><p class="cada">Para siempre, sin anuncios</p>
+<ul class="checks col"><li>Mapa, navegación y mapas sin conexión</li><li>Velocímetro y avisos de mantenimiento</li><li>Música, acceso a Android Auto y datos del motor con escáner OBD-II</li><li>4 temas: Clásico, Arco, Aurora y Cobalto</li><li>Todas las actualizaciones</li></ul>
+<a class="btn btn-a" href="#instalar" id="cta3">Instalar gratis</a></article>
+<article class="oro"><h3>Temas premium</h3><p class="valor">5 USD <small>por tema</small></p><p class="cada">Un solo pago, sin mensualidad</p>
+<ul class="checks col"><li><b>20 minutos de prueba gratis</b> en tu propia pantalla</li><li>Halo: dos apps a la vez, con Android 9 o más nuevo</li><li>Cristal, Mirage Glass, Sport Cockpit, Carbono, Faro y Premium Cards</li><li>Cada uno en versión clara y oscura</li></ul>
+<a class="btn btn-g" href="#temas">Verlos funcionando</a></article>
+</div>
+<p class="nota">El precio final puede variar un poco según tu país y los impuestos.</p></div>
+</section>
+
+<section id="instalar">
+<div class="wrap estrecho"><h2>¿Funciona en tu pantalla? <em class="hl">Revísalo en 10 segundos.</em></h2>
+<div class="quiz" id="quiz">
+<div class="barra" aria-hidden="true"><i id="avance"></i></div>
+<div class="paso" data-p="1"><h3 tabindex="-1">¿Abre apps como YouTube o Waze sin conectar el celular?</h3><div class="resp"><button data-ir="2" type="button">Sí</button><button data-ir="no" type="button">No, necesita el celular</button><button data-ir="duda" type="button">No estoy seguro</button></div></div>
+<div class="paso" data-p="2" hidden><h3 tabindex="-1">¿La Play Store abre bien en la pantalla?</h3><div class="resp"><button data-ir="play" type="button">Sí, abre bien</button><button data-ir="apk" type="button">No la tiene o da error</button></div></div>
+<div class="paso" data-p="duda" hidden><h3 tabindex="-1">Búscalo en los ajustes de la pantalla</h3><p>Entra a <b>Ajustes</b> y luego a <b>Acerca del dispositivo</b>. ¿Aparece una versión de Android?</p><div class="resp"><button data-ir="2" type="button">Sí, aparece</button><button data-ir="no" type="button">No aparece</button></div></div>
+<div class="paso fin-p" data-p="play" hidden><p class="si">Sirve en tu pantalla</p><h3 tabindex="-1">Instálala desde Play Store</h3><ol><li>Conecta la pantalla a internet, por ejemplo con tu celular.</li><li>Abre Play Store <b>en la pantalla</b> y busca <b>StradaOS</b>.</li><li>Instálala, toca el botón de inicio y elige <b>StradaOS</b> y <b>Siempre</b>.</li></ol>
+<a class="btn btn-a" data-ev="play" href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" id="play" rel="noopener">Ver en Google Play</a><p class="nota">Google Play pide Android 6 o más nuevo. Si no te aparece, <button class="txt" data-ir="apk" type="button">usa el APK</button>.</p></div>
+<div class="paso fin-p" data-p="apk" hidden><p class="si">Sirve desde Android 4.1</p><h3 tabindex="-1">Instálala con una memoria USB</h3><ol><li>Descarga el APK y pásalo a una memoria USB.</li><li>En la pantalla, abre la app de archivos y cópialo a la memoria interna.</li><li>Tócalo, permite <b>Orígenes desconocidos</b> e instala.</li><li>Toca el botón de inicio y elige <b>StradaOS</b> y <b>Siempre</b>.</li></ol>
+<a class="btn btn-a" data-ev="apk" href="https://github.com/lordnordic-debug/StradaOS/releases/latest" id="apk" rel="noopener"><i data-i="download"></i><span>Descargar APK (<span id="mb">3,5</span>&nbsp;MB)</span></a><p class="nota fb" id="fb">¿No empieza la descarga? Toca los tres puntos de arriba y elige «Abrir en el navegador».</p></div>
+<div class="paso" data-p="no" hidden><h3 tabindex="-1">Lo más probable es que no sea Android</h3><p>Las radios MP5, las que solo muestran CarPlay o Android Auto y muchas pantallas originales del carro no dejan instalar apps, así que StradaOS no funciona en ellas. En una tablet Android montada en el tablero, sí.</p><div class="resp"><a class="btn btn-g" href="../guias/tipos-de-pantalla.html">Comparar tipos de pantalla</a></div></div>
+<div class="pie-q"><button class="txt" hidden id="atras" type="button">Volver a empezar</button><a data-ev="wa" href="https://wa.me/?text=Para%20la%20pantalla%20del%20carro%3A%20abrir%20Play%20Store%20y%20buscar%20StradaOS%2C%20o%20entrar%20a%20https%3A%2F%2Fstradaos.org%2Fdescargar.html" hidden id="wa" rel="noopener">¿No estás en el carro? Guárdalo en WhatsApp</a></div>
+</div>
+</div>
+</section>
+
+<section class="dudas">
+<div class="wrap estrecho"><h2>Lo que todos <em class="hl">preguntan.</em></h2>
+<details><summary>¿De verdad es gratis?</summary><p>Sí. El mapa, la música, el velocímetro, los avisos y cuatro temas son gratis y sin anuncios. Solo pagas si quieres un tema premium, y lo pruebas 20 minutos antes de decidir.</p></details>
+<details><summary>¿Puede dañar mi radio?</summary><p>StradaOS se instala como una app normal. No cambia el sistema y no necesita root. Si la desinstalas, vuelves al menú que tenías.</p></details>
+<details><summary>¿Pierdo la radio, la cámara de reversa o Waze?</summary><p>No. La radio, el Bluetooth, la cámara y tus apps siguen en la pantalla. StradaOS solo reemplaza el menú de inicio.</p></details>
+<details><summary>Mi radio es vieja y lenta, ¿sirve?</summary><p>Está hecha para esas radios: pesa unos 3,5 MB y funciona desde Android 4.1. Se probó en un Kia Picanto con Android 4.2, el del vídeo.</p></details>
+<details><summary>¿Necesito internet en el carro?</summary><p>Para instalarla, buscar rutas, ver el clima y descargar el mapa de tu país. Sin conexión siguen funcionando el mapa descargado, el velocímetro y los avisos.</p></details>
+<details><summary>¿Cómo compro un tema si mi radio no tiene Play Store?</summary><p>Con una donación en Ko-fi: 5 USD por un tema u 8 USD por dos. Recibes un código para tu pantalla.</p></details>
+<details><summary>¿Cómo sé que es la oficial?</summary><p>Descárgala solo desde stradaos.org, Google Play o GitHub, donde el código es público. StradaOS no se vende: stradaos.com no es nuestro.</p></details>
+</div>
+</section>
+
+<section class="final"><div class="wrap estrecho"><img alt="" class="lg" height="104" src="../img/logo-192.png" width="104"/><h2>Tu pantalla del carro, <em class="hl">como nueva.</em></h2><a class="btn btn-a" href="#instalar"><i data-i="download"></i>Instalar gratis</a><p class="pie">Hecho en Colombia. Configúrala con el carro detenido.<br/><a href="https://stradaos.org/">Página oficial</a><a href="../privacidad.html">Privacidad</a></p></div></section>
+</main>
+
+<div class="fab" id="fijo"><a class="btn btn-a" href="#instalar"><i data-i="download"></i>Instalar gratis</a></div>
+<div id="aviso" role="region" aria-label="Permiso para medir el anuncio" hidden><p>¿Nos dejas usar el píxel de Meta para saber si este anuncio sirvió? La app no lleva rastreadores. <a href="../privacidad.html">Más información</a></p><div><button id="no" type="button">No, gracias</button><button id="si" type="button">Sí, acepto</button></div></div>
+<script src="pantalla.js"></script>
+</body>
+</html>
