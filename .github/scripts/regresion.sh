@@ -2120,11 +2120,13 @@ if part c264; then
   # ── ecualizador ──
   caso "el ecualizador viene apagado" "eq apagado · apagado" eq-nuevo fp:nada 1
   for e in 0 1 2; do step c264-eq-off-$e fp:eq:$e 3; done
-  caso "ecualizador encendido: Android lo acepta" "eq encendido · (DynamicsProcessing|Equalizer)" eq-on fp:eq-on:1 3
+  # el emulador de Android 4.1 no trae ecualizador: ahí se comprueba que la app lo diga sin cerrarse
+  EQV="Equalizer"; EQK="(DynamicsProcessing|Equalizer)"; [ "$API" -le 16 ] && { EQV="no se pudo"; EQK="no se pudo"; }
+  caso "ecualizador encendido: Android lo acepta (o la app avisa)" "eq encendido · $EQK" eq-on fp:eq-on:1 3
   caso "ajuste listo Urbano" "eq encendido .*Urbano \[6[.,]0 7[.,]0" eq-urbano fp:eq-perfil:Urbano 2
   for e in 0 1 3 5; do step c264-eq-fx$e fp:eq-fx:$e 1; done; for e in 0 1 2; do step c264-eq-$e fp:eq:$e 3; done
   step c264-eq-fx2 fp:eq-fx:2 2; step c264-eq-perfiles fp:eq-perfiles 3 1
-  caso "como en Android 8 o anterior" "eq encendido · Equalizer" eq-viejo fp:eq-prueba:1 2; step c264-eq-viejo-fx fp:eq:2 3
+  caso "como en Android 8 o anterior" "eq encendido · $EQV" eq-viejo fp:eq-prueba:1 2; step c264-eq-viejo-fx fp:eq:2 3
   step c264-eq-nolo fp:eq-prueba:2 2; step c264-eq-nolo-1 fp:eq:1 3; step c264-eq-normal fp:eq-prueba:0 2
   # el volumen sube con la velocidad y vuelve al bajar
   step c264-vol fp:vol:40 2; step c264-vel-fx fp:eq-fx:7 2; step c264-vel-1 fp:eq-vel:120 2; caso "según la velocidad: sube" "extra 2" vel-2 fp:eq-vel:120 2
