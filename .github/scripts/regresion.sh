@@ -2160,7 +2160,7 @@ if part c264; then
     sleep 3; cf cola 1; step c264-cola-real-0 inicio 4; step c264-cola-real fp:tema:vitrina 6
     llega "Vitrina: tocar la que sigue" "COLAFALSA.*salto 4" 715 250; shot c264-real-siguiente; sleep 2; llega "Vitrina: tocar la de dos atrás" "COLAFALSA.*salto 2" 205 250; shot c264-real-salto
     # Android 12+ muestra su barra de apps abajo y el lienzo queda más bajo
-    YS=498; YB=510; X1=104; X2=178; X3=250; X4=322; X5=396; [ "$API" -ge 31 ] && { YS=448; YB=459; X1=93; X2=154; X3=225; X4=295; X5=355; }
+    YS=498; YB=510; X1=104; X2=178; X3=250; X4=322; X5=396; [ "$API" -ge 31 ] && { YS=448; YB=459; X1=93; X2=154; X3=225; X4=295; X5=355; }; [ "$API" -ge 36 ] && { YS=472; YB=483; X1=99; X2=163; X3=237; X4=310; X5=374; }
     llega "línea de tiempo: adelantar" "COLAFALSA.*mover 1[0-9][0-9]" 800 $YS; llega "aleatorio" "COLAFALSA.*SET_SHUFFLE_MODE -1/1" $X1 $YB; llega "repetir: toda la lista" "COLAFALSA.*SET_REPEAT_MODE 2/-1" $X5 $YB
     llega "repetir: esta canción" "COLAFALSA.*SET_REPEAT_MODE 1/-1" $X5 $YB; shot c264-real-modos; llega "pausa" "COLAFALSA.*pausa" $X3 $YB; shot c264-real-pausa; llega "reproducir" "COLAFALSA.*play" $X3 $YB; llega "siguiente" "COLAFALSA.*siguiente" $X4 $YB; llega "anterior" "COLAFALSA.*anterior" $X2 $YB
     step c264-real-cola fp:cola 4; llega "cola: tocar un renglón" "COLAFALSA.*salto 5" 850 340; step c264-real-cola-x fp:atras 2; step c264-real-diagonal fp:tema:diagonal 5; llega "Diagonal: tocar la cola" "COLAFALSA.*salto 6" 830 236
