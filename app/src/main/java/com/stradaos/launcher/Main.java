@@ -17667,7 +17667,7 @@ public class Main extends Activity {
         final List<Runnable> r = new ArrayList<Runnable>();
         for (int i = 0; i < 3; i++) if (Eq.mine[i] != null) {
             final Eq.Curve c = Eq.mine[i];
-            l.add("★  " + I18n.t("Mío") + " " + (i + 1));
+            l.add("★  " + I18n.t("Mío " + (i + 1)));
             r.add(new Runnable() { public void run() { v.use(c); } });
         }
         for (final String n : Eq.PRESETS) { l.add(I18n.t(n)); r.add(new Runnable() { public void run() { v.use(Eq.preset(n)); } }); }
@@ -17681,7 +17681,7 @@ public class Main extends Activity {
 
     private void eqSaveAs(final EqView v) {
         String[] it = new String[3];
-        for (int i = 0; i < 3; i++) it[i] = I18n.t("Mío") + " " + (i + 1) + (Eq.mine[i] == null ? "  ·  " + I18n.t("vacío") : "  ·  " + I18n.t("se reemplaza"));
+        for (int i = 0; i < 3; i++) it[i] = I18n.t("Mío " + (i + 1)) + (Eq.mine[i] == null ? "  ·  " + I18n.t("vacío") : "  ·  " + I18n.t("se reemplaza"));
         new TB(this, dlg()).raw()
             .setTitle(I18n.t("¿Dónde lo guardas?"))
             .setItems(it, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {

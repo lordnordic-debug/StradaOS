@@ -2156,7 +2156,7 @@ if part c264; then
     cf() { adb shell am start -n com.falso.cola/.Z --es $1 $2 >/dev/null 2>&1; sleep 5; }
     llega() { local n0=$(van "$2") k; toca $3 $4 1; for k in $(seq 1 8); do [ "$(van "$2")" -gt "$n0" ] && { bien "$1" "$2"; return; }; sleep 1; done; mal "$1" "no llegó «$2»"; }
     sleep 3; cf cola 1; step c264-cola-real-0 inicio 4; step c264-cola-real fp:tema:vitrina 6
-    llega "Vitrina: tocar la que sigue" "COLAFALSA.*salto 4" 760 250; shot c264-real-siguiente; sleep 2; llega "Vitrina: tocar la de dos atrás" "COLAFALSA.*salto 2" 180 250; shot c264-real-salto
+    llega "Vitrina: tocar la que sigue" "COLAFALSA.*salto 4" 715 250; shot c264-real-siguiente; sleep 2; llega "Vitrina: tocar la de dos atrás" "COLAFALSA.*salto 2" 205 250; shot c264-real-salto
     llega "línea de tiempo: adelantar" "COLAFALSA.*mover 1[0-9][0-9]" 800 498; llega "aleatorio" "COLAFALSA.*SET_SHUFFLE_MODE -1/1" 104 510; llega "repetir: toda la lista" "COLAFALSA.*SET_REPEAT_MODE 2/-1" 396 510
     llega "repetir: esta canción" "COLAFALSA.*SET_REPEAT_MODE 1/-1" 396 510; shot c264-real-modos; llega "pausa" "COLAFALSA.*pausa" 250 510; shot c264-real-pausa; llega "reproducir" "COLAFALSA.*play" 250 510; llega "siguiente" "COLAFALSA.*siguiente" 322 510; llega "anterior" "COLAFALSA.*anterior" 178 510
     step c264-real-cola fp:cola 4; llega "cola: tocar un renglón" "COLAFALSA.*salto 5" 850 340; step c264-real-cola-x fp:atras 2; step c264-real-diagonal fp:tema:diagonal 5; llega "Diagonal: tocar la cola" "COLAFALSA.*salto 6" 830 236
