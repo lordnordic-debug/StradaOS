@@ -27,7 +27,7 @@ function mide(ev,o,propio){if(window.fbq)fbq(propio?'trackCustom':'track',ev,o||
 /* ── Antes y después: el vídeo manda y los botones saltan ── */
 var v=$('carro'),c=d.querySelector('.seg'),CORTE=2.3;
 function marca(){var ya=v.currentTime>=CORTE-.03;c.classList.toggle('ya',ya);$('b0').setAttribute('aria-pressed',!ya);$('b1').setAttribute('aria-pressed',ya)}
-v.addEventListener('timeupdate',marca);v.addEventListener('seeked',marca);
+if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function f(){marca();v.requestVideoFrameCallback(f)});else v.addEventListener('timeupdate',marca);v.addEventListener('seeked',marca);
 function ve(t){v.currentTime=t;if(!quieto){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
 $('b0').onclick=function(){ve(0)};$('b1').onclick=function(){ve(CORTE+.05)};
 if(quieto){v.removeAttribute('autoplay');v.pause()}
